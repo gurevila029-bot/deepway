@@ -1,5 +1,31 @@
 ﻿<!DOCTYPE html><html lang="ru"><head><script>
 (function(){
+  if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));}
+  if(window.caches){caches.keys().then(ks=>ks.forEach(k=>caches.delete(k)));}
+  if(location.hash.includes('access_token=')||location.search.includes('code=')||location.search.includes('reg=1')){
+    localStorage.setItem('abyss_registered_ok','1');
+    if(!location.pathname.includes('profile_999.html')){location.replace('=1');return;}
+  }
+  function paintReg694(){
+    if(localStorage.getItem('abyss_registered_ok')!=='1')return;
+    document.querySelectorAll('button').forEach(b=>{const t=(b.innerText||'').trim();if(t==='Войти'||t==='Войти через Google'){b.innerText='✔ Вы зарегистрированы (v694)';b.style.borderColor='#34d399';b.style.color='#34d399';b.onclick=null;}});
+    const bar=document.getElementById('hero-auth-690');
+    if(bar){bar.style.borderColor='rgba(52,211,153,0.55)';bar.innerHTML='<span style="color:#34d399;font-weight:800">● Вы зарегистрированы • Облачный сейф активен</span><span style="font-family:Consolas,monospace;font-size:10.5px;color:#a7f3d0;background:rgba(52,211,153,0.15);padding:2px 7px;border-radius:5px">ЗАЩИЩЕНО v694</span>';}
+  }
+  setInterval(paintReg694,180);
+  const w=setInterval(async()=>{
+    if(!window.supabase)return;clearInterval(w);
+    const sb=window.supabase.createClient('https://civmcalromhxxominvve.supabase.co','sb_publishable_NpSdAxNaQhBwFupz5i8nag_QEkxM6Re');
+    const {data:{session}}=await sb.auth.getSession();
+    if(session&&session.user){
+      localStorage.setItem('abyss_registered_ok','1');paintReg694();
+      const dump={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k)dump[k]=localStorage.getItem(k);}
+      await sb.from('player_vault').upsert({email:session.user.email,data:dump,updated_at:new Date().toISOString()});
+    }
+  },150);
+})();
+</script><script>
+(function(){
   if(location.hash.includes('access_token=')||location.search.includes('code=')){localStorage.setItem('abyss_registered_ok','1');}
   function paintReg693(){
     if(localStorage.getItem('abyss_registered_ok')!=='1')return;
