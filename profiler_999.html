@@ -106,7 +106,7 @@ window.claimPrestige609=()=>{
   const nextP=Math.min(6,(st.prest||0)+1);
   st.prest=nextP;st.pers=0;st.speech=0;st.strat=0;st.meta=0;
   localStorage.setItem(ST_KEY,JSON.stringify(st));
-  renderRings();openShaderToken609(nextP);
+  drawRings606();openShaderToken609(nextP);
 };
 function renderRings(){
   const items=[{n:'🎭 Личность',v:st.pers,c:'#38bdf8'},{n:'💬 Речь и Ложь',v:st.speech,c:'#0ea5e9'},{n:'♟️ Стратегия',v:st.strat,c:'#7dd3fc'},{n:'🛡️ Мета-Контроль',v:st.meta,c:'#34d399'}];
@@ -160,16 +160,19 @@ window.claimPrestige609=()=>{
   const nextP=Math.min(6,(st.prest||0)+1);
   st.prest=nextP;st.pers=0;st.speech=0;st.strat=0;st.meta=0;
   localStorage.setItem(ST_KEY,JSON.stringify(st));
-  renderRings();openShaderToken609(nextP);
+  drawRings606();openShaderToken609(nextP);
 };
 function drawRings606(){
-  const arr=[{n:'🎭 Личность',v:st.pers,c:'#38bdf8'},{n:'💬 Речь и Ложь',v:st.speech,c:'#0ea5e9'},{n:'♟️ Стратегия',v:st.strat,c:'#7dd3fc'},{n:'🛡️ Мета-Контроль',v:st.meta,c:'#34d399'}];
-  const r=24,circ=2*Math.PI*r,box=document.getElementById('pf-rings');
-  if(box)box.innerHTML=arr.map(x=>{const off=circ-(Math.min(105,x.v)/105)*circ;return '<div style="background:#040a17;border:1.5px solid #1e3a5f;border-radius:14px;padding:10px 6px;text-align:center"><svg width="62" height="62" viewBox="0 0 62 62"><circle cx="31" cy="31" r="'+r+'" fill="none" stroke="#0f2342" stroke-width="5.5"/><circle cx="31" cy="31" r="'+r+'" fill="none" stroke="'+x.c+'" stroke-width="5.5" stroke-dasharray="'+circ.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 31 31)" stroke-linecap="round"/><text x="31" y="36" text-anchor="middle" fill="#f0f9ff" font-size="12" font-weight="900">'+Math.round(x.v)+'%</text></svg><div style="font-size:11px;font-weight:800;color:#bae6fd;margin-top:3px">'+x.n+'</div></div>';}).join('');
+  const p=st.prest||0;
+  const pal=[['#38bdf8','#0ea5e9','#7dd3fc','#34d399'],['#c084fc','#a855f7','#e879f9','#38bdf8'],['#f43f5e','#e11d48','#fb7185','#fbbf24'],['#10b981','#059669','#34d399','#38bdf8'],['#f59e0b','#d97706','#fbbf24','#f43f5e'],['#fde047','#facc15','#fef08a','#c084fc']][Math.min(5,p)];
+  const arr=[{n:'🎭 Личность',v:st.pers,c:pal[0]},{n:'💬 Речь и Ложь',v:st.speech,c:pal[1]},{n:'♟️ Стратегия',v:st.strat,c:pal[2]},{n:'🛡️ Мета-Контроль',v:st.meta,c:pal[3]}];
+  const r=26,circ=2*Math.PI*r,box=document.getElementById('pf-rings');
+  if(box)box.innerHTML=arr.map(x=>{const off=circ-(Math.min(100,x.v)/100)*circ;return '<div style="background:#040a17;border:1.5px solid '+x.c+'55;border-radius:16px;padding:12px 6px;text-align:center;box-shadow:inset 0 0 18px '+x.c+'18"><svg width="74" height="74" viewBox="0 0 74 74" style="filter:drop-shadow(0 0 6px '+x.c+'66)"><circle cx="37" cy="37" r="32" fill="none" stroke="'+x.c+'33" stroke-width="1.5" stroke-dasharray="4 4"/><circle cx="37" cy="37" r="'+r+'" fill="none" stroke="#0f2342" stroke-width="6"/><circle cx="37" cy="37" r="'+r+'" fill="none" stroke="'+x.c+'" stroke-width="6" stroke-dasharray="'+circ.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 37 37)" stroke-linecap="round"/><text x="37" y="38" text-anchor="middle" fill="#f8fafc" font-size="13" font-weight="900">'+Math.round(x.v)+'%</text><text x="37" y="50" text-anchor="middle" fill="'+x.c+'" font-size="9" font-weight="900">P'+p+'/6</text></svg><div style="font-size:11.5px;font-weight:800;color:#e0f2fe;margin-top:3px">'+x.n+'</div></div>';}).join('');
   const avg=Math.round((st.pers+st.speech+st.strat+st.meta)/4);
-  const pNow=st.prest||0;const tl=document.getElementById("tok-list-609");if(tl)tl.innerHTML="🏅 Престиж "+pNow+"/6: "+(pNow?TOKENS609.slice(0,pNow).map(x=>x.ico+" "+x.name.split(" ")[0]).join(" • "):"Дойди до 100% во всех 4 кругах");const pb=document.getElementById("do-prest-btn");if(pb)pb.style.display=(st.pers>=100&&st.speech>=100&&st.strat>=100&&st.meta>=100&&pNow<6)?"inline-block":"none";
-const fl=document.getElementById('pf-fill');if(fl)fl.style.width=Math.min(100,Math.round((avg/105)*100))+'%';
-  const lv=document.getElementById('pf-lvl');if(lv)lv.innerText='Освоение: '+avg+'% / 105%';
+  const tl=document.getElementById('tok-list-609');if(tl)tl.innerHTML='🏅 Престиж '+p+'/6: '+(p?TOKENS609.slice(0,p).map(x=>x.ico+' '+x.name.split(' ')[0]).join(' • '):'Дойди до 100% во всех 4 кругах');
+  const pb=document.getElementById('do-prest-btn');if(pb)pb.style.display=(st.pers>=100&&st.speech>=100&&st.strat>=100&&st.meta>=100&&p<6)?'inline-block':'none';
+  const fl=document.getElementById('pf-fill');if(fl)fl.style.width=Math.min(100,avg)+'%';
+  const lv=document.getElementById('pf-lvl');if(lv)lv.innerText='Круг Престижа P'+p+': '+avg+'% / 100%';
   const pq=document.getElementById('piq-val');if(pq)pq.innerText='🧠 P-IQ Профайлера: '+Number(st.piq).toFixed(1);
 }
 drawRings606();
@@ -190,8 +193,8 @@ function renderPf(){
   if(pTab==='mat'){document.getElementById('pf-body').innerHTML='<div class="sig-card"><b style="color:#7dd3fc">📚 ПОЛНАЯ МАТРИЦА 15/15 КОНТУРОВ (ЭФФЕКТ 105%)</b><div style="font-size:13.5px;color:#bae6fd;margin-top:6px">1. Личность (Мотивы, Усталость, Сканер) → 2. Речь (Переписки, Нестыковки, Когнит-вирусы) → 3. Стратегия (Байес, Граф связей, Теория игр) → 4. Мета-уровень (Переговоры, Арбитр, Рефлексия 2.0, Латерал-взлом, Инженерия среды).</div></div>';return;}
   const list=DB[pTab]||DB.mot,item=list[idx%list.length];drawQ(item.t,item.s,item.q,item.ok,item.w,item.exp);
 }
-window.ansPf=i=>{if(lk)return;lk=true;total++;const sc=window._pfSc,win=i>=0&&window._pfOpts[i]===sc.ok;const kMap=["mot","fat","calc"].includes(pTab)?"pers":(["msg","lie","mem"].includes(pTab)?"speech":(["traj","net","game"].includes(pTab)?"strat":"meta"));if(win){hits++;const rtSec=(performance.now()-t0)/1000;const spdMult=rtSec<6?1.35:(rtSec<12?1.0:0.65);const heatMult=arbHeat>=50?0.5:1.0;const curV=st[kMap];const pDiv=Math.pow(1.45,st.prest||0);const gain=Math.max(0.05,(2.4/pDiv)*Math.pow(1-curV/106,2)*spdMult*heatMult);st[kMap]=Math.min(105,+(curV+gain).toFixed(2));st.piq=+(Number(st.piq)+gain*0.85).toFixed(2);resetArbHeat();}else{st[kMap]=Math.max(0,+(st[kMap]-1.35).toFixed(2));st.piq=Math.max(90,+(Number(st.piq)-0.9).toFixed(2));}localStorage.setItem(ST_KEY,JSON.stringify(st));renderRings();const pct=Math.min(105,Math.round((hits/total)*105));document.getElementById('pf-hud').innerText='🕵️ 15/15 Контуров · Точность: '+pct+'%';try{if(window.logBrainEvent)window.logBrainEvent(win,Math.max(500,Math.round(performance.now()-t0)));}catch(e){}document.getElementById('pf-fb').innerHTML=win?'<span style="color:#34d399">✅ Точно! '+sc.exp+'</span>':'<span style="color:#f87171">✘ Ошибка. '+sc.exp+'</span>';idx++;setTimeout(renderPf,2400);};
-renderRings();const ST_KEY='abyss_prof_606';
+window.ansPf=i=>{if(lk)return;lk=true;total++;const sc=window._pfSc,win=i>=0&&window._pfOpts[i]===sc.ok;const kMap=["mot","fat","calc"].includes(pTab)?"pers":(["msg","lie","mem"].includes(pTab)?"speech":(["traj","net","game"].includes(pTab)?"strat":"meta"));if(win){hits++;const rtSec=(performance.now()-t0)/1000;const spdMult=rtSec<6?1.35:(rtSec<12?1.0:0.65);const heatMult=arbHeat>=50?0.5:1.0;const curV=st[kMap];const pDiv=Math.pow(1.48,st.prest||0);const gain=Math.max(0.05,(2.4/pDiv)*Math.pow(1-curV/102,2.15)*spdMult*heatMult);st[kMap]=Math.min(105,+(curV+gain).toFixed(2));st.piq=+(Number(st.piq)+gain*0.85).toFixed(2);resetArbHeat();}else{st[kMap]=Math.max(0,+(st[kMap]-1.35).toFixed(2));st.piq=Math.max(90,+(Number(st.piq)-0.9).toFixed(2));}localStorage.setItem(ST_KEY,JSON.stringify(st));drawRings606();const pct=Math.min(105,Math.round((hits/total)*105));document.getElementById('pf-hud').innerText='🕵️ 15/15 Контуров · Точность: '+pct+'%';try{if(window.logBrainEvent)window.logBrainEvent(win,Math.max(500,Math.round(performance.now()-t0)));}catch(e){}document.getElementById('pf-fb').innerHTML=win?'<span style="color:#34d399">✅ Точно! '+sc.exp+'</span>':'<span style="color:#f87171">✘ Ошибка. '+sc.exp+'</span>';idx++;setTimeout(renderPf,2400);};
+drawRings606();const ST_KEY='abyss_prof_606';
 let st=JSON.parse(localStorage.getItem(ST_KEY)||'{"pers":0,"speech":0,"strat":0,"meta":0,"piq":100}');
 const TOKENS609=[
   {id:1,ico:'👁️',name:'Око Бездны (Холодный Хирург)',desc:'Отключение эмоционального шума. Вы видите людей как чистые векторы, микросигналы и уравнения.',col:[0.95,0.15,0.35]},
@@ -230,7 +233,7 @@ window.claimPrestige609=()=>{
   const nextP=Math.min(6,(st.prest||0)+1);
   st.prest=nextP;st.pers=0;st.speech=0;st.strat=0;st.meta=0;
   localStorage.setItem(ST_KEY,JSON.stringify(st));
-  renderRings();openShaderToken609(nextP);
+  drawRings606();openShaderToken609(nextP);
 };
 function drawRings606(){
   const arr=[{n:'🎭 Личность',v:st.pers,c:'#38bdf8'},{n:'💬 Речь и Ложь',v:st.speech,c:'#0ea5e9'},{n:'♟️ Стратегия',v:st.strat,c:'#7dd3fc'},{n:'🛡️ Мета-Контроль',v:st.meta,c:'#34d399'}];
