@@ -11,7 +11,22 @@ body{margin:0;background:#03050c;color:#f8fafc;font-family:-apple-system,BlinkMa
 .mbtn.act{background:#fbbf24;color:#04060e;border-color:#fbbf24}
 .locus-card{background:#090d18;border:2px solid #fbbf24;border-radius:18px;padding:24px 18px;margin:14px 0}
 input,textarea{background:#090d1a;border:2px solid #fbbf24;color:#fff;padding:12px 15px;border-radius:12px;font-size:15.5px;font-weight:800;text-align:center;width:100%;max-width:380px;outline:none}
-</style></head><body>
+</style><style id="turbo-120fps-698">*{backdrop-filter:none!important}#arcade-hub-649 button{transition:none!important;will-change:transform,background}#arcade-hub-649 button:active{transform:scale(0.95)}</style><style id="glass-hud-706">
+#neuro-wm-hud-699 > div{
+  background:linear-gradient(145deg,rgba(15,23,42,0.88),rgba(4,10,23,0.96))!important;
+  border:1px solid rgba(56,189,248,0.32)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,255,255,0.09)!important;
+}
+#mini-stage-649 > div:first-child{
+  display:inline-flex!important;align-items:center;gap:10px;
+  background:linear-gradient(145deg,rgba(56,189,248,0.12),rgba(15,23,42,0.92))!important;
+  border:1px solid rgba(56,189,248,0.45)!important;
+  border-radius:13px!important;padding:9px 20px!important;margin:4px 0 12px!important;
+  box-shadow:0 8px 26px rgba(56,189,248,0.16),inset 0 1px 0 rgba(255,255,255,0.1)!important;
+  font-size:14.5px!important;font-weight:800!important;letter-spacing:0.6px!important;color:#f8fafc!important;
+}
+</style>
+</head><body>
 <div class="top"><button type="button" class="nbtn" onclick="location.href='home_999.html'">← На главную</button><div style="font-size:13px;font-weight:900;color:#fbbf24" id="mp-hud">🏛️ Дворец Памяти • Объём: 6</div></div>
 <div class="wrap">
   <div style="font-size:11px;font-weight:900;color:#fbbf24;letter-spacing:1.1px">🏛️ ЧЕМПИОНСКИЙ ДВОРЕЦ ПАМЯТИ 5X • СЛОВА, СЮЖЕТЫ И ЧИСЛА PAO</div>
@@ -120,7 +135,7 @@ function finishPalace(){
   btn.id='mpDual160';btn.type='button';
   btn.innerText='🌌 Реактор 160 IQ (Память + Помехи)';
   btn.style.cssText='background:linear-gradient(90deg,#c084fc,#38bdf8);border:none;color:#020612;padding:7px 13px;border-radius:10px;font-weight:900;font-size:12px;cursor:pointer;margin-left:8px;';
-  btn.onclick=()=>{
+  btn .onpointerdown=()=>{
     const W=['КРИСТАЛЛ','ЯКОРЬ','КОМЕТА','ЛАЗЕР','МАЯК','ГРАВИТАЦИЯ','СФИНКС','ВЕКТОР'];
     const pick=[...W].sort(()=>Math.random()-0.5).slice(0,5);
     const n1=11+Math.floor(Math.random()*20),n2=14+Math.floor(Math.random()*20);
@@ -150,11 +165,47 @@ function finishPalace(){
     <button type="button" onclick="startMini649('photo')" style="background:linear-gradient(135deg,#0f2342,#081224);border:1.5px solid #38bdf8;color:#7dd3fc;padding:10px;border-radius:11px;font-weight:900;font-size:12.5px;cursor:pointer">👁️ Фото-Матрица</button>
     <button type="button" onclick="const w=document.querySelector('.wrap');if(w)w.style.display=w.style.display==='block'?'none':'block'" style="background:linear-gradient(135deg,#0f2342,#081224);border:1.5px solid #34d399;color:#34d399;padding:10px;border-radius:11px;font-weight:900;font-size:12.5px;cursor:pointer">🏛️ Слова и Числа</button>
   </div>
-  <div id="mini-stage-649" style="background:#040a17;border:1.5px solid #1e3a5f;border-radius:15px;padding:16px;text-align:center"></div>
+  <div id="neuro-wm-hud-699" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:10px;text-align:center">
+  <div style="background:#040a17;border:1px solid #1e3a5f;border-radius:11px;padding:7px"><div style="font-size:10px;color:#94a3b8;font-weight:800">ОБЪЁМ ПАМЯТИ</div><div id="wm-span-699" style="font-size:15px;font-weight:900;color:#38bdf8">4 бита</div></div>
+  <div style="background:#040a17;border:1px solid #1e3a5f;border-radius:11px;padding:7px"><div style="font-size:10px;color:#94a3b8;font-weight:800">СКОРОСТЬ</div><div id="wm-spd-699" style="font-size:15px;font-weight:900;color:#34d399">— мс/кл</div></div>
+  <div style="background:#040a17;border:1px solid #1e3a5f;border-radius:11px;padding:7px"><div style="font-size:10px;color:#94a3b8;font-weight:800">РАНГ ПАМЯТИ</div><div id="wm-rnk-699" style="font-size:15px;font-weight:900;color:#fde047">Калибровка</div></div>
+</div><div id="mini-stage-649" style="display:flex;flex-direction:column;align-items:center;justify-content:center;background:#040a17;border:1.5px solid #1e3a5f;border-radius:15px;padding:16px;text-align:center"></div>
 </div>
 <script>
 let ascLvl=1,flashMs=2600,chestPct=75;
 function pickEntropyCells(total,cols,cnt,lvl){
+  if(mode==='photo'){
+    const fl=window.getOmegaFlow709?window.getOmegaFlow709():{flashMs:1250,holdMs:0};
+    const pCols=ascLvl>=6?5:4,pTot=pCols*pCols,pPx=pCols===5?58:68;
+    const pal=[
+      {name:'ЗОЛОТЫЕ',bg:'#eab308',glow:'rgba(234,179,8,0.7)',txt:'#fde047'},
+      {name:'ИЗУМРУДНЫЕ',bg:'#10b981',glow:'rgba(16,185,129,0.7)',txt:'#6ee7b7'},
+      {name:'ФИОЛЕТОВЫЕ',bg:'#a855f7',glow:'rgba(168,85,247,0.7)',txt:'#d8b4fe'}
+    ];
+    const tgt=pal[Math.floor(Math.random()*pal.length)];
+    const tCnt=Math.min(7,2+Math.floor(ascLvl*0.5));
+    const decCnt=Math.min(pTot-tCnt-1,tCnt+2);
+    const pool=[...Array(pTot).keys()].sort(()=>Math.random()-0.5);
+    const tSet=new Set(pool.slice(0,tCnt));
+    const dMap=new Map();pool.slice(tCnt,tCnt+decCnt).forEach((id,k)=>{const o=pal.filter(x=>x.name!==tgt.name);dMap.set(id,o[k%o.length]);});
+    let fnd=0,lck=true;
+    const stg=document.getElementById('mini-stage-649');
+    stg.innerHTML='<div id="ph-h712">📸 ФОТО-ВСПЫШКА '+(fl.flashMs/1000).toFixed(2)+'с — ЗАПОМНИ ЦВЕТА!</div><div id="ph-g712" style="display:grid;grid-template-columns:repeat('+pCols+','+pPx+'px);gap:8px;justify-content:center;margin-top:8px"></div>';
+    const pg=document.getElementById('ph-g712');
+    for(let i=0;i<pTot;i++){
+      const b=document.createElement('button');b.type='button';
+      const isT=tSet.has(i),dec=dMap.get(i),col=isT?tgt:dec;
+      b.style.cssText='width:'+pPx+'px;height:'+pPx+'px;border-radius:12px;border:1.5px solid '+(col?col.bg:'#1e3a5f')+';background:'+(col?col.bg:'#081226')+';box-shadow:'+(col?'0 0 16px '+col.glow:'none')+';cursor:pointer';
+      setTimeout(()=>{b.style.background='#081226';b.style.borderColor='#1e3a5f';b.style.boxShadow='none';setTimeout(()=>{lck=false;},fl.holdMs);const h=document.getElementById('ph-h712');if(h)h.innerHTML='🎯 ОТКРОЙ ТОЛЬКО <span style="color:'+tgt.txt+';text-decoration:underline">'+tgt.name+'</span> ('+tCnt+' шт.)';},fl.flashMs);
+      b.onpointerdown=()=>{
+        if(lck||b.dataset.op)return;
+        if(isT){b.dataset.op='1';b.style.background=tgt.bg;b.style.boxShadow='0 0 18px '+target.glow;fnd++;if(fnd>=tCnt){lck=true;ascLvl++;localStorage.setItem('abyss_asc_lvl',ascLvl);setTimeout(()=>startMini649('photo'),400);}}
+        else{lck=true;b.style.background='#f43f5e';const prev=ascLvl;ascLvl=Math.max(1,ascLvl-1);localStorage.setItem('abyss_asc_lvl',ascLvl);setTimeout(()=>{stg.innerHTML='<div style="display:inline-flex;align-items:center;gap:12px;background:linear-gradient(145deg,rgba(244,63,94,0.12),rgba(15,23,42,0.9));border:1px solid rgba(244,63,94,0.45);border-radius:14px;padding:12px 22px;margin:8px 0 16px"><span style="background:rgba(244,63,94,0.2);border:1px solid #fb7185;color:#fda4af;padding:4px 9px;border-radius:7px;font-family:Consolas,monospace;font-size:12px;font-weight:900">УР. '+prev+' → '+ascLvl+'</span><span style="font-size:15px;font-weight:800;color:#f8fafc">Не тот цвет — возврат на '+ascLvl+' уровень</span></div><br><button type="button" onclick="startMini649(\'photo\')" style="background:#0284c7;border:none;color:#fff;padding:10px 22px;border-radius:10px;font-weight:900;cursor:pointer">Попробовать снова ▶</button>';},320);}
+      };
+      pg.appendChild(b);
+    }
+    return;
+  }
   if(lvl<=2){const s=Math.floor(Math.random()*total);return [...Array(total).keys()].sort((a,b)=>Math.abs(a-s)-Math.abs(b-s)+Math.random()*2).slice(0,cnt);}
   let best=[],maxD=-1;
   for(let t=0;t<40;t++){
@@ -182,11 +233,22 @@ window.startMini649=mode=>{
   if(mode==='mines'||mode==='photo'){
     const cols=ascLvl>=12?6:(ascLvl>=6?5:4),total=cols*cols,cnt=Math.min(Math.floor(total*0.55),3+Math.floor(ascLvl*0.75));
     const cells=pickEntropyCells(total,cols,cnt,ascLvl),px=cols===6?50:(cols===5?58:68);
+    const set703=new Set(cells),vis703=new Set();let islands=0;
+    for(const cell of cells){if(vis703.has(cell))continue;islands++;const q=[cell];vis703.add(cell);while(q.length){const u=q.pop(),r=Math.floor(u/cols),cl=u%cols;for(const [dr,dc] of [[1,0],[-1,0],[0,1],[0,-1]]){const nr=r+dr,nc=cl+dc,v=nr*cols+nc;if(nr>=0&&nr<cols&&nc>=0&&nc<cols&&set703.has(v)&&!vis703.has(v)){vis703.add(v);q.push(v);}}}}
+    let symHits=0;for(const cell of cells){const r=Math.floor(cell/cols),cl=cell%cols;if(set703.has(r*cols+(cols-1-cl)))symHits++;if(set703.has((cols-1-r)*cols+cl))symHits++;}
+    const asymRatio=1-(symHits/(cells.length*2));
+    let combBits=0;for(let i=0;i<cnt;i++)combBits+=Math.log2((total-i)/(i+1));
+    const islandRatio=islands/cnt;
+    const rawScore=(islandRatio*38)+(asymRatio*27)+(Math.min(1,combBits/26)*35);
+    const ent702=Math.min(99,Math.max(12,Math.round(rawScore)));
+    let best702=Math.max(cnt,Number(localStorage.getItem('abyss_wm_span')||4));if(cnt>Number(localStorage.getItem('abyss_wm_span')||4))localStorage.setItem('abyss_wm_span',best702);
+    const sE=document.getElementById('wm-span-699'),eE=document.getElementById('wm-ent-699'),rE=document.getElementById('wm-rnk-699');
+    if(sE)sE.innerText=cnt+' бит (макс '+best702+')';if(eE)eE.innerText=ent702+'%';if(rE)rE.innerText=best702>=12?'Сверхпамять 999':(best702>=9?'Элита (9+ бит)':(best702>=7?'Выше нормы (7+)':(best702>=5?'Продвинутый':'Калибровка')));
     let found=0,locked=true,t0=0;
     stg.innerHTML='<div style="font-size:13px;font-weight:900;color:#fde047;margin-bottom:8px">УРОВЕНЬ '+ascLvl+' ('+cols+'×'+cols+') • ЗАПОМНИ '+cnt+' КВАДРАТОВ ('+(flashMs/1000).toFixed(1)+'с)</div><div style="display:grid;grid-template-columns:repeat('+cols+','+px+'px);gap:8px;justify-content:center">'+[...Array(total).keys()].map(i=>'<button type="button" id="c662-'+i+'" style="width:'+px+'px;height:'+px+'px;border-radius:12px;border:1.5px solid rgba(56,189,248,0.35);background:'+(cells.includes(i)?'linear-gradient(145deg,#38bdf8,#0284c7)':'linear-gradient(145deg,#0f2342,#071124)')+';cursor:pointer"></button>').join('')+'</div>';
     setTimeout(()=>{
       locked=false;t0=performance.now();const top=stg.querySelector('div');if(top)top.innerText='УРОВЕНЬ '+ascLvl+' • ОТКРОЙ '+cnt+' КВАДРАТОВ ПО ПАМЯТИ:';
-      for(let i=0;i<total;i++){const b=document.getElementById('c662-'+i);if(!b)continue;b.style.background='linear-gradient(145deg,#0f2342,#071124)';b.onclick=()=>{if(locked||b.dataset.d)return;b.dataset.d='1';if(cells.includes(i)){b.style.background='linear-gradient(145deg,#34d399,#059669)';b.style.boxShadow='0 0 16px #10b981';found++;if(found>=cnt){locked=true;if((performance.now()-t0)/1000<cnt*0.65)flashMs=Math.max(1350,flashMs-90);nextUp(mode);}}else{locked=true;b.style.background='linear-gradient(145deg,#fb7185,#e11d48)';setTimeout(()=>showFail(mode),350);}};}
+      for(let i=0;i<total;i++){const b=document.getElementById('c662-'+i);if(!b)continue;b.style.background='linear-gradient(145deg,#0f2342,#071124)';b .onpointerdown=()=>{if(locked||b.dataset.d)return;b.dataset.d='1';if(cells.includes(i)){b.style.background='linear-gradient(145deg,#34d399,#059669)';b.style.boxShadow='0 0 16px #10b981';found++;if(found>=cnt){locked=true;if((performance.now()-t0)/1000<cnt*0.65)flashMs=Math.max(1350,flashMs-90);nextUp(mode);}}else{locked=true;b.style.background='linear-gradient(145deg,#fb7185,#e11d48)';setTimeout(()=>showFail(mode),350);}};}
     },flashMs);
   } else {
     const len=4+Math.min(8,Math.floor(ascLvl*0.7));let code='';for(let i=0;i<len;i++)code+=Math.floor(Math.random()*10);
@@ -204,24 +266,107 @@ html,body{height:100vh!important;max-height:100vh!important;overflow:hidden!impo
 window.addEventListener('wheel',e=>{if(!document.body.classList.contains('arch-mode'))e.preventDefault();},{passive:false});
 window.addEventListener('touchmove',e=>{if(!document.body.classList.contains('arch-mode'))e.preventDefault();},{passive:false});
 </script>
+
+
 <script>
 (function(){
-  function stylizeHeaders667(){
-    const stg=document.getElementById('mini-stage-649');
-    if(!stg)return;
-    const hdr=stg.firstElementChild;
-    if(!hdr||hdr.tagName!=='DIV'||hdr.dataset.lux667)return;
-    const t=(hdr.innerText||'').trim();
-    if(t.includes('УРОВЕНЬ')&&!t.includes('Ошибка')){
-      hdr.dataset.lux667='1';
-      const isMem=t.includes('ЗАПОМНИ');
-      const col=isMem?'#38bdf8':'#fde047';
-      const tag=isMem?'СКАНИРОВАНИЕ':'ВОСПРОИЗВЕДЕНИЕ';
-      hdr.innerHTML='<div style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(145deg,rgba(15,23,42,0.92),rgba(6,12,26,0.96));border:1px solid '+col+'66;border-radius:11px;padding:7px 15px;margin-bottom:4px;box-shadow:0 4px 18px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,255,255,0.08)"><span style="background:'+col+'22;border:1px solid '+col+';color:'+col+';padding:3px 8px;border-radius:6px;font-family:Consolas,monospace;font-size:11px;font-weight:900;letter-spacing:1.2px">'+tag+'</span><span style="font-size:13.5px;font-weight:800;letter-spacing:0.5px;color:#f8fafc">'+t+'</span></div>';
+  let lastRoundSig='',lastClick=0,diffs=[];
+  function syncOncePerRound701(){
+    const blue=[...document.querySelectorAll('#mini-stage-649 button[id^="c662-"]')].filter(b=>b.style.background.includes('38bdf8'));
+    if(blue.length>0){
+      const sig=blue.map(b=>b.id).join(',');
+      if(sig!==lastRoundSig){
+        lastRoundSig=sig;
+        const m=(document.getElementById('combo-hud-649')?.innerText||'').match(/(\d+)/);
+        const lvl=m?Number(m[1]):1;
+        const allCount=document.querySelectorAll('#mini-stage-649 button[id^="c662-"]').length;
+        const cols=allCount>=36?6:(allCount>=25?5:4);
+        let spread=0,pairs=0;
+        const idxs=blue.map(b=>Number(b.id.replace('c662-','')));
+        for(let i=0;i<idxs.length;i++)for(let j=i+1;j<idxs.length;j++){
+          spread+=Math.abs(Math.floor(idxs[i]/cols)-Math.floor(idxs[j]/cols))+Math.abs((idxs[i]%cols)-(idxs[j]%cols));pairs++;
+        }
+        const avgDist=pairs?(spread/pairs):1.5;
+        const ent=Math.min(99,Math.max(18,Math.round((avgDist/(cols*1.35))*75+lvl*2.5)));
+        let best=Math.max(blue.length,Number(localStorage.getItem('abyss_wm_span')||4));
+        if(blue.length>Number(localStorage.getItem('abyss_wm_span')||4))localStorage.setItem('abyss_wm_span',best);
+        const rnk=best>=12?'Сверхпамять 999':(best>=9?'Элита (9+ бит)':(best>=7?'Выше нормы (7+)':(best>=5?'Продвинутый':'Калибровка')));
+        const sEl=document.getElementById('wm-span-699'),eEl=document.getElementById('wm-ent-699'),rEl=document.getElementById('wm-rnk-699');
+        if(sEl)sEl.innerText=blue.length+' бит (макс '+best+')';
+        if(eEl)eEl.innerText=ent+'%';
+        if(rEl)rEl.innerText=rnk;
+      }
     }
   }
-  const obs=new MutationObserver(stylizeHeaders667);
-  window.addEventListener('DOMContentLoaded',()=>{const s=document.getElementById('mini-stage-649');if(s)obs.observe(s,{childList:true,subtree:true});stylizeHeaders667();});
+  setInterval(syncOncePerRound701,120);
+  window.addEventListener('pointerdown',e=>{
+    if(e.target.closest('#mini-stage-649 button[id^="c662-"]')){
+      const now=performance.now();
+      if(lastClick>0&&(now-lastClick)<3500){diffs.push(now-lastClick);if(diffs.length>10)diffs.shift();}
+      lastClick=now;
+      const pEl=document.getElementById('wm-spd-699');
+      if(pEl&&diffs.length)pEl.innerText=Math.round(diffs.reduce((a,x)=>a+x,0)/diffs.length)+' мс/кл';
+    }
+  },true);
+})();
+</script>
+<script>
+(function(){
+  let curMode707='sapper';
+  document.addEventListener('pointerdown',e=>{
+    const btn=e.target.closest('#arcade-hub-649 button');
+    if(!btn)return;
+    const t=(btn.innerText||'');
+    if(t.includes('Сапёр'))curMode707='sapper';
+    else if(t.includes('Фото-Матрица'))curMode707='photo';
+    else if(t.includes('Взлом'))curMode707='safe';
+  },true);
+  const obs707=new MutationObserver(()=>{
+    const all=[...document.querySelectorAll('#mini-stage-649 button[id^="c662-"]')];
+    const lit=all.filter(b=>b.style.background.includes('38bdf8'));
+    if(!lit.length||all[0]?.dataset.m707)return;
+    all[0].dataset.m707='1';
+    const empty=all.filter(b=>!b.style.background.includes('38bdf8'));
+    if(curMode707==='sapper'&&empty.length>=2){
+      const mines=empty.sort(()=>Math.random()-0.5).slice(0,Math.min(3,Math.floor(lit.length/2)+1));
+      mines.forEach(m=>{
+        m.style.background='#f43f5e';m.style.boxShadow='0 0 14px #f43f5e';m.innerText='💣';
+        setTimeout(()=>{if(!m.dataset.hit){m.style.background='#081226';m.style.boxShadow='none';m.innerText='';}},2200);
+        m.addEventListener('pointerdown',()=>{m.dataset.hit='1';m.style.background='#f43f5e';m.innerText='💥';},{once:true});
+      });
+    }else if(curMode707==='photo'){
+      const hdr=document.querySelector('#mini-stage-649 > div:first-child');
+      if(hdr)hdr.innerText='📸 ФОТО-ВСПЫШКА (0.8с) — СФОТОГРАФИРУЙ УЗОР!';
+      lit.forEach(b=>{setTimeout(()=>{b.style.background='#081226';b.style.boxShadow='none';},800);});
+    }
+  });
+  window.addEventListener('DOMContentLoaded',()=>{const st=document.getElementById('mini-stage-649');if(st)obs707.observe(st,{childList:true});});
+})();
+</script>
+<script>
+(function(){
+  let streak709=0,lastTap709=0,taps709=[];
+  window.getOmegaFlow709=()=>{
+    const avgMs=taps709.length?Math.round(taps709.reduce((a,b)=>a+b,0)/taps709.length):650;
+    const speedBonus=avgMs<380?1.35:(avgMs<550?1.15:1.0);
+    const mult=Math.min(6.0,Number((1+(streak709*0.35)*speedBonus).toFixed(1)));
+    const flashMs=Math.max(350,Math.round(1450/Math.pow(mult,0.85)));
+    const holdMs=mult>=2.5?Math.min(800,Math.round((mult-2.0)*180)):0;
+    return {mult,flashMs,holdMs,avgMs};
+  };
+  window.addEventListener('pointerdown',e=>{
+    const b=e.target.closest('#mini-stage-649 button');
+    if(!b)return;
+    const now=performance.now();
+    if(lastTap709>0&&(now-lastTap709)<3000){taps709.push(now-lastTap709);if(taps709.length>12)taps709.shift();}
+    lastTap709=now;
+    const bg=(b.style.background||'');
+    if(bg.includes('244, 63, 94')||bg.includes('#f43f5e')){streak709=Math.max(0,streak709-2);}
+    else if(b.dataset.op==='1'||b.dataset.hit==='1'){streak709=Math.min(15,streak709+0.25);}
+    const f=window.getOmegaFlow709();
+    const rEl=document.getElementById('wm-rnk-699');
+    if(rEl)rEl.innerText='Поток '+f.mult+'x • '+(f.flashMs/1000).toFixed(2)+'с';
+  },true);
 })();
 </script>
 </body></html>
