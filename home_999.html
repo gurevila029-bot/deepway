@@ -966,4 +966,18 @@ window.addEventListener('DOMContentLoaded',()=>{
   });
 })();
 </script>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+  setTimeout(()=>{
+    const playerBtn=[...document.querySelectorAll('button,div,span')].find(el=>el.children.length<=1&&(el.innerText||'').trim()==='Игрок');
+    if(playerBtn&&!document.getElementById('gm-prof-btn-671')){
+      const b=document.createElement('button');b.id='gm-prof-btn-671';b.type='button';
+      b.style.cssText='background:linear-gradient(90deg,#38bdf8,#34d399);border:none;color:#020612;padding:6px 13px;border-radius:10px;font-size:12px;font-weight:900;cursor:pointer;margin-left:8px;box-shadow:0 0 15px rgba(52,211,153,0.4)';
+      b.innerHTML='G • Войти / Регистрация (Gmail)';
+      b.onclick=()=>window.openGmailAuth668&&window.openGmailAuth668();
+      playerBtn.parentNode.insertBefore(b,playerBtn.nextSibling);
+    }
+  },400);
+});
+</script>
 </body></html>
