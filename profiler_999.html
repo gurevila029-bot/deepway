@@ -21,7 +21,7 @@ body{margin:0;background:#02040a;color:#f8fafc;font-family:-apple-system,BlinkMa
     <button type="button" class="tbtn act" id="pt-mot" onclick="setPfTab('mot')">🎭 Вычисление мотивов</button>
     <button type="button" class="tbtn" id="pt-fat" onclick="setPfTab('fat')">🔋 Усталость и ресурс</button>
     <button type="button" class="tbtn" id="pt-traj" onclick="setPfTab('traj')">🧭 Прогноз шага (Байес)</button>
-    <button type="button" class="tbtn" id="pt-calc" onclick="setPfTab('calc')">🧮 Калькулятор-Сканер</button><button type="button" class="tbtn" id="pt-msg" onclick="setPfTab('msg')">💬 Декодер Переписок</button><button type="button" class="tbtn" id="pt-mat" onclick="setPfTab('mat')">📚 Матрица факторов</button>
+    <button type="button" class="tbtn" id="pt-calc" onclick="setPfTab('calc')">🧮 Калькулятор-Сканер</button><button type="button" class="tbtn" id="pt-msg" onclick="setPfTab('msg')">💬 Декодер Переписок</button><button type="button" class="tbtn" id="pt-lie" onclick="setPfTab('lie')">🕵️ Детектор нестыковок</button><button type="button" class="tbtn" id="pt-neg" onclick="setPfTab('neg')">⚔️ Дуэль переговоров</button><button type="button" class="tbtn" id="pt-mat" onclick="setPfTab('mat')">📚 Матрица факторов</button>
   </div>
   <div id="pf-body"></div>
 </div>
@@ -47,7 +47,7 @@ const FACTORS=[
   {t:'5. Байесовский прогноз',d:'Смотри на вектор действий за последние 72 часа: куда человек вкладывает внимание, туда он и придёт.'}
 ];
 let pTab='mot',idx=0,hits=0,total=0,lk=false,t0=0;
-window.setPfTab=t=>{pTab=t;idx=0;['mot','fat','traj','calc','msg','mat'].forEach(x=>document.getElementById('pt-'+x).classList.toggle('act',x===t));renderPf();};
+window.setPfTab=t=>{pTab=t;idx=0;['mot','fat','traj','calc','msg','lie','neg','mat'].forEach(x=>document.getElementById('pt-'+x).classList.toggle('act',x===t));renderPf();};
 function renderPf(){
   if(pTab==='calc'){
   const SIGS=[
@@ -92,6 +92,26 @@ if(pTab==='msg'){
     document.getElementById('msg-out').innerHTML='<div style="background:#131a31;border:1.5px solid #38bdf8;border-radius:13px;padding:15px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;margin-bottom:10px"><div style="background:#090d1a;padding:9px;border-radius:9px"><span style="font-size:11px;color:#94a3b8">Уклонение / Манипуляция</span><br><b style="color:#f43f5e;font-size:18px">'+evade+'%</b></div><div style="background:#090d1a;padding:9px;border-radius:9px"><span style="font-size:11px;color:#94a3b8">Усталость автора текста</span><br><b style="color:#fbbf24;font-size:18px">'+fatigue+'%</b></div></div><div style="font-size:13.5px;color:#cbd5e1;margin-bottom:8px"><b>🧭 Вектор намерения:</b> <span style="color:#38bdf8">'+intent+'</span></div><div style="background:#090d1a;border-left:3px solid #34d399;padding:10px 12px;border-radius:8px;font-size:13px;color:#f1f5f9"><b>⚡ Оптимальный ответ 9999 IQ:</b><br>'+reply+'</div></div>';
   };
   return;
+}
+if(pTab==='lie'){
+  const LIES=[
+    {s:'1) «Я вышел из офиса ровно в 18:00 и сразу поехал домой без остановок». 2) «Дорога заняла 20 минут, в 18:20 я уже ужинал». 3) «В 18:12 я случайно встретил твоего коллегу в торговом центре в другом районе».',q:'Где математическая нестыковка в легенде?',ok:'Невозможная пространственно-временная траектория: нельзя быть в ТЦ другого района в 18:12 и ужинать дома в 18:20 при 20-минутной дороге',w:['Выход в 18:00 слишком поздний для конца рабочего дня','Ужинать в 18:20 вредно для здоровья','Коллега не мог находиться в торговом центре'],exp:'Проверка времени и расстояния мгновенно вскрывает выдуманную легенду.'},
+    {s:'1) «Проект провалился исключительно из-за внезапного сбоя сервера вчера ночью». 2) «Я лично проверял все отчёты за прошлую неделю — там был идеальный рост». 3) «Правда, доступ к панели статистики у меня отключился ещё 10 дней назад».',q:'На каком факте разваливается объяснение собеседника?',ok:'Он не мог проверять отчёты за прошлую неделю, если доступ к статистике отключился 10 дней назад',w:['Серверы никогда не ломаются по ночам','Идеальный рост невозможен в принципе','10 дней — слишком короткий срок для проверки'],exp:'Сопоставление дат (7 дней назад vs 10 дней назад) доказывает, что человек не контролировал процесс.'}
+  ];
+  const item=LIES[idx%LIES.length],opts=[item.ok,...item.w].sort(()=>Math.random()-0.5);
+  window._pfSc=item;window._pfOpts=opts;
+  document.getElementById('pf-body').innerHTML='<div class="sig-card" style="border-left-color:#fbbf24"><b style="color:#fde047">🕵️ ПЕРЕКРЁСТНЫЙ АУДИТ ПОКАЗАНИЙ:</b><div style="font-size:14.5px;margin-top:8px;color:#f1f5f9">'+item.s+'</div></div><div style="font-size:15px;font-weight:800;margin:10px 0;color:#38bdf8">'+item.q+'</div><div class="opts">'+opts.map((o,i)=>'<button type="button" class="obtn" onclick="ansPf('+i+')">['+(i+1)+'] '+o+'</button>').join('')+'</div><div id="pf-fb" style="margin-top:12px;font-size:13.5px;font-weight:800"></div>';
+  t0=performance.now();return;
+}
+if(pTab==='neg'){
+  const DUEL=[
+    {opp:'«Либо ты соглашаешься на мои условия прямо сейчас, либо я ухожу к конкурентам и ты останешься ни с чем!»',q:'Твой ход против ложного ультиматума (Снизь давление манипулятора):',ok:'«Я ценю наше общение, но в спешке решений не принимаю. Если тебе нужно решить за 5 минут — я не буду тебя задерживать.»',w:['«Подожди, не уходи! Я согласен на любые твои условия!»','«Да кому ты нужен, у конкурентов ещё хуже!»','«Ты поступаешь нечестно, мне очень обидно!»'],exp:'Готовность спокойно отпустить сделку мгновенно обнуляет блеф и ложный дефицит.'},
+    {opp:'«После всего, что я для тебя сделал, ты просто обязан пойти мне навстречу без лишних вопросов!»',q:'Твой ход против давления на чувство вины:',ok:'«Я благодарен за прошлую помощь, но этот вопрос давай решим по честным цифрам, выгодным для нас обоих.»',w:['«Да, ты прав, я перед тобой в долгу, делаю как скажешь»','«Ты сам ничего нормального никогда не делал!»','Молча согласиться, но потом сделать по-своему'],exp:'Разделение прошлой благодарности и текущей сделки лишает манипулятора рычага вины.'}
+  ];
+  const item=DUEL[idx%DUEL.length],opts=[item.ok,...item.w].sort(()=>Math.random()-0.5);
+  window._pfSc=item;window._pfOpts=opts;
+  document.getElementById('pf-body').innerHTML='<div class="sig-card" style="border-left-color:#f43f5e"><b style="color:#f43f5e">⚔️ ХОД МАНИПУЛЯТОРА:</b><div style="font-size:15.5px;margin-top:8px;color:#fff;font-style:italic">'+item.opp+'</div></div><div style="font-size:15px;font-weight:800;margin:10px 0;color:#34d399">'+item.q+'</div><div class="opts">'+opts.map((o,i)=>'<button type="button" class="obtn" onclick="ansPf('+i+')">['+(i+1)+'] '+o+'</button>').join('')+'</div><div id="pf-fb" style="margin-top:12px;font-size:13.5px;font-weight:800"></div>';
+  t0=performance.now();return;
 }
 if(pTab==='mat'){document.getElementById('pf-body').innerHTML=FACTORS.map(f=>'<div class="sig-card" style="border-left-color:#38bdf8"><b style="color:#fde047;font-size:15px">'+f.t+'</b><div style="font-size:13.5px;color:#cbd5e1;margin-top:4px">'+f.d+'</div></div>').join('');return;}
   lk=false;const list=SCENARIOS[pTab],sc=list[idx%list.length],opts=[sc.ok,...sc.w].sort(()=>Math.random()-0.5);
