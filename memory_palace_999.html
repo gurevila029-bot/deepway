@@ -113,4 +113,115 @@ function finishPalace(){
   const retryBtn=missed.length?'<button type="button" onclick="startRecall(['+missed.join(',')+'])" style="background:#ef4444;border:none;color:#fff;padding:12px 18px;border-radius:11px;font-weight:900;cursor:pointer;margin-right:8px">🎯 Добить забытые ('+missed.length+')</button>':'';
   document.getElementById('mp-stage').innerHTML='<div class="locus-card" style="border-color:#34d399"><div style="font-size:38px">🏛️🧠</div><h3 style="margin:6px 0;color:#34d399">ИТОГ МАРШРУТА: '+hits+' ИЗ '+testOrder.length+' ('+pct+'%)</h3><p style="font-size:13.5px;color:#cbd5e1">Следующий объём Дворца: <b>'+count+' мест</b> (цель: 100)</p><div>'+retryBtn+'<button type="button" onclick="startPalace(false)" style="background:linear-gradient(90deg,#fbbf24,#f59e0b);border:none;color:#04060e;padding:12px 24px;border-radius:11px;font-weight:900;cursor:pointer">Новый маршрут ('+count+') ▶</button></div></div>';
 }
-</script></body></html>
+</script><script>
+(function(){
+  const bar=document.querySelector('.top')||document.body;
+  const btn=document.createElement('button');
+  btn.id='mpDual160';btn.type='button';
+  btn.innerText='🌌 Реактор 160 IQ (Память + Помехи)';
+  btn.style.cssText='background:linear-gradient(90deg,#c084fc,#38bdf8);border:none;color:#020612;padding:7px 13px;border-radius:10px;font-weight:900;font-size:12px;cursor:pointer;margin-left:8px;';
+  btn.onclick=()=>{
+    const W=['КРИСТАЛЛ','ЯКОРЬ','КОМЕТА','ЛАЗЕР','МАЯК','ГРАВИТАЦИЯ','СФИНКС','ВЕКТОР'];
+    const pick=[...W].sort(()=>Math.random()-0.5).slice(0,5);
+    const n1=11+Math.floor(Math.random()*20),n2=14+Math.floor(Math.random()*20);
+    alert('🌌 ДВОЙНОЙ РЕАКТОР ПАМЯТИ 160 IQ:\n1) Запомни 5 слов: '+pick.join(' — ')+'\n2) И одновременно запомни два числа: '+n1+' и '+n2+'\nНажми ОК, когда готов к проверке!');
+    const ansSum=prompt('Шаг 1/2: Введи сумму двух фоновых чисел ('+n1+' + ?):');
+    const ansWords=prompt('Шаг 2/2: Введи через пробел запомненные 5 слов:');
+    const okN=Number(ansSum)===(n1+n2);
+    const gotW=pick.filter(w=>(ansWords||'').toUpperCase().includes(w)).length;
+    try{if(window.logBrainEvent)window.logBrainEvent(okN&&gotW>=4,5000);}catch(e){}
+    alert((okN&&gotW>=4?'🔥 РЕАКТОР 160 IQ ПРОЙДЕН! ':'📊 Результат: ')+'Счёт: '+(okN?'Верно ('+(n1+n2)+')':'Ошибка, было '+(n1+n2))+' | Слов удержано: '+gotW+'/5 ('+pick.join(', ')+')');
+  };
+  bar.appendChild(btn);
+})();
+</script>
+<div id="arcade-hub-649" style="max-width:960px;margin:8px auto;background:#071021;border:1.5px solid #1e3a5f;border-top:3px solid #fde047;border-radius:20px;padding:14px 20px">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+    <div style="font-size:12px;font-weight:900;color:#fde047;letter-spacing:1px">🔥 ИГРОВАЯ АРЕНА ПАМЯТИ • БЕСКОНЕЧНОЕ ВОСХОЖДЕНИЕ</div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <span id="combo-hud-649" style="background:#1e1b4b;border:1px solid #c084fc;color:#e879f9;padding:4px 10px;border-radius:8px;font-size:12px;font-weight:900">⚡ Уровень: 1</span>
+      <span id="chest-txt-649" style="font-size:12px;font-weight:900;color:#34d399">🎁 До Сундука: 75%</span>
+    </div>
+  </div>
+  <div style="background:#040a17;border:1px solid #1e3a5f;border-radius:99px;height:8px;overflow:hidden;margin-bottom:10px"><div id="chest-bar-649" style="height:100%;width:75%;background:linear-gradient(90deg,#f59e0b,#fde047,#34d399);transition:0.35s"></div></div>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px">
+    <button type="button" onclick="startMini649('mines')" style="background:linear-gradient(135deg,#0f2342,#081224);border:1.5px solid #f43f5e;color:#fff;padding:10px;border-radius:11px;font-weight:900;font-size:12.5px;cursor:pointer">💣 Сапёр Памяти</button>
+    <button type="button" onclick="startMini649('safe')" style="background:linear-gradient(135deg,#0f2342,#081224);border:1.5px solid #fde047;color:#fde047;padding:10px;border-radius:11px;font-weight:900;font-size:12.5px;cursor:pointer">⚡ Взлом Сейфа</button>
+    <button type="button" onclick="startMini649('photo')" style="background:linear-gradient(135deg,#0f2342,#081224);border:1.5px solid #38bdf8;color:#7dd3fc;padding:10px;border-radius:11px;font-weight:900;font-size:12.5px;cursor:pointer">👁️ Фото-Матрица</button>
+    <button type="button" onclick="const w=document.querySelector('.wrap');if(w)w.style.display=w.style.display==='block'?'none':'block'" style="background:linear-gradient(135deg,#0f2342,#081224);border:1.5px solid #34d399;color:#34d399;padding:10px;border-radius:11px;font-weight:900;font-size:12.5px;cursor:pointer">🏛️ Слова и Числа</button>
+  </div>
+  <div id="mini-stage-649" style="background:#040a17;border:1.5px solid #1e3a5f;border-radius:15px;padding:16px;text-align:center"></div>
+</div>
+<script>
+let ascLvl=1,flashMs=2600,chestPct=75;
+function pickEntropyCells(total,cols,cnt,lvl){
+  if(lvl<=2){const s=Math.floor(Math.random()*total);return [...Array(total).keys()].sort((a,b)=>Math.abs(a-s)-Math.abs(b-s)+Math.random()*2).slice(0,cnt);}
+  let best=[],maxD=-1;
+  for(let t=0;t<40;t++){
+    const cand=[...Array(total).keys()].sort(()=>Math.random()-0.5).slice(0,cnt);let d=0;
+    for(let i=0;i<cand.length;i++)for(let j=i+1;j<cand.length;j++){const dist=Math.abs(Math.floor(cand[i]/cols)-Math.floor(cand[j]/cols))+Math.abs((cand[i]%cols)-(cand[j]%cols));d+=(dist===1?-4:dist);}
+    if(d>maxD){maxD=d;best=cand;}
+  }
+  return best;
+}
+function nextUp(mode){
+  ascLvl++;chestPct+=25;if(chestPct>=100)chestPct=20;
+  document.getElementById('combo-hud-649').innerText='⚡ Уровень: '+ascLvl;
+  document.getElementById('chest-bar-649').style.width=chestPct+'%';
+  document.getElementById('chest-txt-649').innerText='🎁 До Сундука: '+chestPct+'%';
+  try{if(window.logBrainEvent)window.logBrainEvent(true,1500);}catch(e){}
+  setTimeout(()=>startMini649(mode),380);
+}
+function showFail(mode){
+  const prev=ascLvl;ascLvl=Math.max(1,ascLvl-1);
+  document.getElementById('combo-hud-649').innerText='⚡ Уровень: '+ascLvl;
+  document.getElementById('mini-stage-649').innerHTML='<div style="display:inline-flex;align-items:center;gap:12px;background:linear-gradient(145deg,rgba(244,63,94,0.12),rgba(15,23,42,0.9));border:1px solid rgba(244,63,94,0.45);border-radius:14px;padding:12px 22px;margin:8px 0 16px;box-shadow:0 8px 28px rgba(244,63,94,0.18),inset 0 1px 0 rgba(255,255,255,0.08)"><span style="background:rgba(244,63,94,0.2);border:1px solid #fb7185;color:#fda4af;padding:4px 9px;border-radius:7px;font-family:Consolas,monospace;font-size:12px;font-weight:900;letter-spacing:1.2px">УР. '+prev+' → '+ascLvl+'</span><span style="font-size:15px;font-weight:800;letter-spacing:0.6px;color:#f8fafc">Ошибка на '+prev+' уровне — возврат на '+ascLvl+' уровень</span></div><br><button type="button" onclick="startMini649(\''+mode+'\')" style="background:#38bdf8;border:none;color:#020612;padding:10px 22px;border-radius:10px;font-weight:900;cursor:pointer">Попробовать снова ▶</button>';
+}
+window.startMini649=mode=>{
+  const stg=document.getElementById('mini-stage-649');
+  if(mode==='mines'||mode==='photo'){
+    const cols=ascLvl>=12?6:(ascLvl>=6?5:4),total=cols*cols,cnt=Math.min(Math.floor(total*0.55),3+Math.floor(ascLvl*0.75));
+    const cells=pickEntropyCells(total,cols,cnt,ascLvl),px=cols===6?50:(cols===5?58:68);
+    let found=0,locked=true,t0=0;
+    stg.innerHTML='<div style="font-size:13px;font-weight:900;color:#fde047;margin-bottom:8px">УРОВЕНЬ '+ascLvl+' ('+cols+'×'+cols+') • ЗАПОМНИ '+cnt+' КВАДРАТОВ ('+(flashMs/1000).toFixed(1)+'с)</div><div style="display:grid;grid-template-columns:repeat('+cols+','+px+'px);gap:8px;justify-content:center">'+[...Array(total).keys()].map(i=>'<button type="button" id="c662-'+i+'" style="width:'+px+'px;height:'+px+'px;border-radius:12px;border:1.5px solid rgba(56,189,248,0.35);background:'+(cells.includes(i)?'linear-gradient(145deg,#38bdf8,#0284c7)':'linear-gradient(145deg,#0f2342,#071124)')+';cursor:pointer"></button>').join('')+'</div>';
+    setTimeout(()=>{
+      locked=false;t0=performance.now();const top=stg.querySelector('div');if(top)top.innerText='УРОВЕНЬ '+ascLvl+' • ОТКРОЙ '+cnt+' КВАДРАТОВ ПО ПАМЯТИ:';
+      for(let i=0;i<total;i++){const b=document.getElementById('c662-'+i);if(!b)continue;b.style.background='linear-gradient(145deg,#0f2342,#071124)';b.onclick=()=>{if(locked||b.dataset.d)return;b.dataset.d='1';if(cells.includes(i)){b.style.background='linear-gradient(145deg,#34d399,#059669)';b.style.boxShadow='0 0 16px #10b981';found++;if(found>=cnt){locked=true;if((performance.now()-t0)/1000<cnt*0.65)flashMs=Math.max(1350,flashMs-90);nextUp(mode);}}else{locked=true;b.style.background='linear-gradient(145deg,#fb7185,#e11d48)';setTimeout(()=>showFail(mode),350);}};}
+    },flashMs);
+  } else {
+    const len=4+Math.min(8,Math.floor(ascLvl*0.7));let code='';for(let i=0;i<len;i++)code+=Math.floor(Math.random()*10);
+    stg.innerHTML='<div style="font-size:13px;font-weight:900;color:#fde047;margin-bottom:8px">УРОВЕНЬ '+ascLvl+' • ЗАПОМНИ КОД ('+len+' ЦИФР):</div><div style="font-size:32px;font-weight:900;letter-spacing:6px;color:#38bdf8;margin:14px 0">'+code+'</div>';
+    setTimeout(()=>{stg.innerHTML='<div style="font-size:13px;font-weight:900;color:#7dd3fc;margin-bottom:8px">ВВЕДИ КОД ПО ПАМЯТИ (УРОВЕНЬ '+ascLvl+'):</div><input type="text" id="sf662" maxlength="'+len+'" style="font-size:26px;text-align:center;letter-spacing:5px;width:260px;background:#071021;border:2px solid #fde047;color:#fff;padding:10px;border-radius:10px">';const inp=document.getElementById('sf662');inp.focus();inp.oninput=()=>{if(inp.value.length>=len){if(inp.value===code)nextUp('safe');else showFail('safe');}};},Math.max(900,1700-ascLvl*60));
+  }
+};
+startMini649('mines');
+</script><style id="hard-noscroll-663">
+html,body{height:100vh!important;max-height:100vh!important;overflow:hidden!important;position:fixed!important;inset:0!important;width:100vw!important}
+.wrap{display:none!important}
+#arcade-hub-649{margin:6px auto!important;padding:12px 18px!important}
+</style>
+<script>
+window.addEventListener('wheel',e=>{if(!document.body.classList.contains('arch-mode'))e.preventDefault();},{passive:false});
+window.addEventListener('touchmove',e=>{if(!document.body.classList.contains('arch-mode'))e.preventDefault();},{passive:false});
+</script>
+<script>
+(function(){
+  function stylizeHeaders667(){
+    const stg=document.getElementById('mini-stage-649');
+    if(!stg)return;
+    const hdr=stg.firstElementChild;
+    if(!hdr||hdr.tagName!=='DIV'||hdr.dataset.lux667)return;
+    const t=(hdr.innerText||'').trim();
+    if(t.includes('УРОВЕНЬ')&&!t.includes('Ошибка')){
+      hdr.dataset.lux667='1';
+      const isMem=t.includes('ЗАПОМНИ');
+      const col=isMem?'#38bdf8':'#fde047';
+      const tag=isMem?'СКАНИРОВАНИЕ':'ВОСПРОИЗВЕДЕНИЕ';
+      hdr.innerHTML='<div style="display:inline-flex;align-items:center;gap:10px;background:linear-gradient(145deg,rgba(15,23,42,0.92),rgba(6,12,26,0.96));border:1px solid '+col+'66;border-radius:11px;padding:7px 15px;margin-bottom:4px;box-shadow:0 4px 18px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,255,255,0.08)"><span style="background:'+col+'22;border:1px solid '+col+';color:'+col+';padding:3px 8px;border-radius:6px;font-family:Consolas,monospace;font-size:11px;font-weight:900;letter-spacing:1.2px">'+tag+'</span><span style="font-size:13.5px;font-weight:800;letter-spacing:0.5px;color:#f8fafc">'+t+'</span></div>';
+    }
+  }
+  const obs=new MutationObserver(stylizeHeaders667);
+  window.addEventListener('DOMContentLoaded',()=>{const s=document.getElementById('mini-stage-649');if(s)obs.observe(s,{childList:true,subtree:true});stylizeHeaders667();});
+})();
+</script>
+</body></html>

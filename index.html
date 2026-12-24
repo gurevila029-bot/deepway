@@ -58,17 +58,17 @@ body{margin:0;background:#060811;color:#f8fafc;font-family:-apple-system,BlinkMa
 
 <div class="header">
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-    <div class="pill" id="h-nick" style="cursor:pointer" onclick="location.href='profile_999.html'">👤 Игрок</div>
-    <div class="pill" id="h-streak">🔥 1 дн.</div>
+    <div class="pill" id="h-nick" style="cursor:pointer" onclick="location.href='profile_999.html'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="vertical-align:-3px;margin-right:5px;filter:drop-shadow(0 0 5px #38bdf8)"><circle cx="12" cy="12" r="10" stroke="#38bdf8" stroke-width="1.8" fill="rgba(56,189,248,0.15)"/><circle cx="12" cy="9" r="3" fill="#e0f2fe"/><path d="M6.5 18.2c1.5-2.8 9.5-2.8 11 0" stroke="#e0f2fe" stroke-width="1.8" stroke-linecap="round"/></svg>Игрок</div>
+    <div class="pill" id="h-streak"><svg width="16" height="16" viewBox="0 0 24 24" style="vertical-align:-3px;margin-right:5px;filter:drop-shadow(0 0 6px #f59e0b)"><path fill="#fbbf24" d="M12.5 2c.4 4.1-2.1 6.3-2.1 9.2 0 1.6 1.2 2.8 2.8 2.8 2 0 3.5-1.8 3-4.5 2.3 1.7 3.3 4.5 2.6 7.3-.7 2.7-3.1 4.6-6.5 4.6-3.9 0-6.7-2.9-6.7-6.8 0-4.3 3.3-7.7 6.9-12.6z"/></svg>1 дн.</div>
     <div class="pill" id="h-league" style="color:#fbbf24">🥉 Бронза • 100 RP</div>
   </div>
-  <button class="pro-link" onclick="location.href='vectors_hub_999.html?pro=1'">⚙️ Пульт</button>
+  <button class="pro-link" onclick="location.href='vectors_hub_999.html?pro=1'"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="vertical-align:-3px;margin-right:5px;filter:drop-shadow(0 0 6px #c084fc)"><circle cx="12" cy="12" r="9.5" stroke="#c084fc" stroke-width="1.8" stroke-dasharray="4 2.5"/><circle cx="12" cy="12" r="3.5" fill="#f3e8ff"/></svg>Пульт</button>
 </div>
 
 <div class="main">
   <div id="week-streak-bar" style="background:#0e1324;border:1px solid #1a2238;border-radius:16px;padding:12px 16px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
     <div style="display:flex;gap:6px;align-items:center" id="week-days-box"></div>
-    <button type="button" id="freeze-btn" onclick="buyStreakFreeze()" style="background:#131c36;border:1px solid #38bdf8;color:#7dd3fc;padding:6px 12px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer">❄️ Заморозка серии</button>
+    <button type="button" id="freeze-btn" onclick="buyStreakFreeze()" style="background:#131c36;border:1px solid #38bdf8;color:#7dd3fc;padding:6px 12px;border-radius:10px;font-size:12px;font-weight:700;cursor:pointer"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="vertical-align:-3px;margin-right:5px;filter:drop-shadow(0 0 6px #38bdf8)"><polygon points="12,2 19,7 19,17 12,22 5,17 5,7" fill="rgba(56,189,248,0.18)" stroke="#38bdf8" stroke-width="1.8"/><path d="M12 6v12M7 9l10 6M17 9L7 15" stroke="#e0f2fe" stroke-width="1.6" stroke-linecap="round"/></svg>Заморозка серии</button>
   </div>
   <div style="max-width:980px;margin:10px auto 12px;padding:0 20px">
   <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px">
@@ -556,117 +556,414 @@ window.addEventListener('DOMContentLoaded', () => {
   });
   switchTab('all', tabs[0]);
 });
-</script><script src="neuro_apps/omega_pack_553.js?v=560"></script><script>document.querySelectorAll("input[placeholder*=поиск],input[placeholder*=Поиск]").forEach(i=>{if(i.parentElement)i.parentElement.onclick=()=>i.focus();});</script><!-- search_icon_fix --></body>');
-    return text.replace(new RegExp(`(${esc})`, 'gi'), '<mark style="background:#38bdf8;color:#04060e;border-radius:4px;padding:0 3px">$1</mark>');
+</script><script src="neuro_apps/omega_pack_553.js?v=560"></script><script>document.querySelectorAll("input[placeholder*=поиск],input[placeholder*=Поиск]").forEach(i=>{if(i.parentElement)i.parentElement.onclick=()=>i.focus();});</script><!-- search_icon_fix --><div id="user-plan-631" style="max-width:920px;margin:10px auto;background:#071021;border:1.5px solid #1e3a5f;border-left:4px solid #38bdf8;border-radius:16px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px">
+  <div>
+    <div style="font-size:11px;font-weight:900;color:#38bdf8;letter-spacing:1px">📅 ПЛАН ДНЯ НА 5 МИНУТ (ДЛЯ БЫСТРОГО РОСТА)</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:6px;font-size:12.5px;font-weight:700;color:#e0f2fe">
+      <label style="cursor:pointer"><input type="checkbox" id="dp1" onchange="chkPlan631()"> 1. Умный урок (1 сет)</label>
+      <label style="cursor:pointer"><input type="checkbox" id="dp2" onchange="chkPlan631()"> 2. Дворец Памяти (1 раунд)</label>
+      <label style="cursor:pointer"><input type="checkbox" id="dp3" onchange="chkPlan631()"> 3. Экзамен / Блиц IQ</label>
+    </div>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center">
+    <span id="dp-st" style="font-size:12px;font-weight:900;color:#fde047">Награда: +50 RP</span>
+    <button type="button" onclick="openGuide631()" style="background:#0b1930;border:1px solid #38bdf8;color:#7dd3fc;padding:7px 12px;border-radius:9px;font-size:12px;font-weight:900;cursor:pointer">❓ Гид Новичка</button>
+  </div>
+</div>
+<script>
+<script>
+(function(){
+  const LUX_SHIELD='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" style="vertical-align:-3.5px;margin-right:6px;filter:drop-shadow(0 0 7px #fbbf24)"><defs><linearGradient id="shG636" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs><path d="M12 2L20 6V12C20 17.2 16.6 20.9 12 22.5C7.4 20.9 4 17.2 4 12V6L12 2Z" fill="url(#shG636)" fill-opacity="0.25" stroke="url(#shG636)" stroke-width="1.9"/><polygon points="12,6.5 15.5,11 12,17.5 8.5,11" fill="#fde047"/></svg>';
+  function fixRank636(){
+    document.querySelectorAll('span,div,button').forEach(el=>{
+      if(el.children.length>0)return;
+      const t=(el.innerText||'').trim();
+      if((t.includes('Бронза')||t.includes('Серебро')||t.includes('Золото')||t.includes('Платина')||t.includes('Алмаз')||t.includes('Сингулярность'))&&t.includes('RP')&&!el.querySelector('svg')){
+        const clean=t.replace(/[🏆🥇🥈🥉💎👑🏅🎖️]/g,'').trim();
+        el.innerHTML=LUX_SHIELD+'<span style="background:linear-gradient(90deg,#fde047,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:900">'+clean+'</span>';
+      }
+    });
   }
-
-  function renderDrop() {
-    const raw = inp.value.trim();
-    const q = raw.toLowerCase();
-    clr.style.display = raw ? 'flex' : 'none';
-
-    const chipsBar = `<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px;padding-bottom:8px;border-bottom:1px solid #1e293b">
-      ${CHIPS.map(c => `<button type="button" onmousedown="event.preventDefault();document.getElementById('srch-set-533').value='${c.split(' ')[1]}';document.getElementById('srch-set-533').dispatchEvent(new Event('input'))" style="background:#151d36;border:1px solid #243052;color:#7dd3fc;padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:800;cursor:pointer">${c}</button>`).join('')}
-    </div>`;
-
-    hits = !q ? DB_999.slice(0, 6) : DB_999.filter(x => x.t.toLowerCase().includes(q) || x.tag.toLowerCase().includes(q) || x.kw.includes(q)).slice(0, 7);
-    if (selIdx >= hits.length) selIdx = 0;
-
-    drop.style.display = 'block';
-    const rows = hits.length ? hits.map((h, i) => `
-      <div onmousedown="location.href='${h.u}'" style="padding:10px 12px;border-radius:12px;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:10px;background:${i===selIdx?'rgba(56,189,248,0.18)':'transparent'};border:1px solid ${i===selIdx?'#38bdf8':'transparent'};margin-bottom:4px">
-        <div>
-          <div style="font-size:13.5px;font-weight:800;color:#f8fafc">${highlight(h.t, raw)}</div>
-          <div style="font-size:11px;color:#94a3b8;margin-top:2px">${h.tag}</div>
-        </div>
-        <div style="display:flex;align-items:center;gap:8px;flex-shrink:0">
-          <span style="background:rgba(52,211,153,0.15);color:#34d399;padding:3px 8px;border-radius:7px;font-size:11px;font-weight:900">${h.rp}</span>
-          <span style="color:#38bdf8;font-size:12px;font-weight:900">▶</span>
-        </div>
-      </div>`).join('') : '<div style="padding:12px;text-align:center;color:#94a3b8;font-size:13px">Ничего не найдено — нажми на любой тег выше</div>';
-
-    drop.innerHTML = chipsBar + rows + '<div style="font-size:10.5px;color:#64748b;text-align:right;margin-top:4px">↑↓ выбор • Enter запуск • Esc закрыть</div>';
+  setInterval(fixRank636,300);
+  window.addEventListener('DOMContentLoaded',fixRank636);
+})();
+</script>
+<script>
+(function(){
+  const SH637='<svg width="17" height="17" viewBox="0 0 24 24" fill="none" style="vertical-align:-3.5px;margin-right:6px;filter:drop-shadow(0 0 7px #fbbf24)"><defs><linearGradient id="sg637" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#fef08a"/><stop offset="55%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#b45309"/></linearGradient></defs><path d="M12 2L20 6V12C20 17.2 16.6 20.9 12 22.5C7.4 20.9 4 17.2 4 12V6L12 2Z" fill="url(#sg637)" fill-opacity="0.28" stroke="url(#sg637)" stroke-width="1.9"/><polygon points="12,6.5 15.5,11 12,17.5 8.5,11" fill="#fde047"/></svg>';
+  function swapRank637(){
+    const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null,false);
+    let n;while(n=w.nextNode()){
+      if(n.nodeValue&&n.nodeValue.includes('RP')&&/[🏆🥇🥈🥉💎👑🏅🎖️]/.test(n.nodeValue)){
+        const clean=n.nodeValue.replace(/[🏆🥇🥈🥉💎👑🏅🎖️]/g,'').trim();
+        const sp=document.createElement('span');
+        sp.innerHTML=SH637+'<span style="background:linear-gradient(90deg,#fde047,#f59e0b);-webkit-background-clip:text;-webkit-text-fill-color:transparent;font-weight:900">'+clean+'</span>';
+        n.parentNode.replaceChild(sp,n);
+      }
+    }
   }
-
-  inp.id = 'srch-set-533';
-  clr.onmousedown = e => { e.preventDefault(); inp.value = ''; selIdx = 0; renderDrop(); inp.focus(); };
-  inp.addEventListener('focus', () => { selIdx = 0; renderDrop(); });
-  inp.addEventListener('input', () => { selIdx = 0; renderDrop(); });
-  inp.addEventListener('blur', () => setTimeout(() => { drop.style.display = 'none'; }, 160));
-  inp.addEventListener('keydown', e => {
-    e.stopImmediatePropagation();
-    if (e.key === 'Escape') { inp.value = ''; drop.style.display = 'none'; clr.style.display = 'none'; inp.blur(); }
-    else if (e.key === 'ArrowDown' && hits.length) { e.preventDefault(); selIdx = (selIdx + 1) % hits.length; renderDrop(); }
-    else if (e.key === 'ArrowUp' && hits.length) { e.preventDefault(); selIdx = (selIdx - 1 + hits.length) % hits.length; renderDrop(); }
-    else if (e.key === 'Enter') { e.preventDefault(); if (hits[selIdx]) location.href = hits[selIdx].u; }
-  }, true);
+  setInterval(swapRank637,350);
+  window.addEventListener('DOMContentLoaded',swapRank637);
+})();
+</script>
+<script>
+(function(){
+  const M638={
+    '🧭':'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#020612" stroke-width="2.2" style="vertical-align:-3px;margin-right:5px"><circle cx="12" cy="12" r="9"/><polygon points="15.5,8.5 13.5,13.5 8.5,15.5 10.5,10.5" fill="#020612"/></svg>',
+    '🎯':'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" style="vertical-align:-3px;margin-right:5px;filter:drop-shadow(0 0 5px #38bdf8)"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1.5" fill="#fde047"/></svg>',
+    '⚡':'<svg width="16" height="16" viewBox="0 0 24 24" fill="#fde047" style="vertical-align:-3px;margin-right:5px;filter:drop-shadow(0 0 5px #fde047)"><polygon points="13,2 4,14 11,14 10,22 20,10 13,10"/></svg>',
+    '🔥':'<svg width="16" height="16" viewBox="0 0 24 24" fill="#020612" style="vertical-align:-3px;margin-right:5px"><path d="M12.5 2c.4 4-2.1 6.1-2.1 9 0 1.6 1.2 2.8 2.8 2.8 2 0 3.5-1.8 3-4.4 2.3 1.7 3.3 4.4 2.6 7.1-.7 2.7-3.1 4.5-6.5 4.5-3.9 0-6.7-2.8-6.7-6.6 0-4.2 3.3-7.5 6.9-12.4z"/></svg>',
+    '⚔️':'<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" style="vertical-align:-3px;margin-right:5px"><path d="M5 19L19 5M15 5h4v4M19 19L5 5M9 5H5v4"/></svg>',
+    '🎧':'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2" style="vertical-align:-2.5px;margin-right:5px"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="4" height="6" rx="1.5" fill="rgba(56,189,248,0.2)"/><rect x="17" y="14" width="4" height="6" rx="1.5" fill="rgba(56,189,248,0.2)"/></svg>',
+    '🌌':'<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#c084fc" stroke-width="2" style="vertical-align:-2.5px;margin-right:5px;filter:drop-shadow(0 0 5px #c084fc)"><circle cx="12" cy="12" r="4" fill="#e879f9"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-25 12 12)"/></svg>'
+  };
+  function upgradeAllIcons638(){
+    const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT,null,false);
+    let n,nodes=[];while(n=w.nextNode())nodes.push(n);
+    nodes.forEach(tNode=>{
+      let v=tNode.nodeValue;if(!v)return;
+      let hit=false;Object.keys(M638).forEach(k=>{if(v.includes(k))hit=true;});
+      if(hit&&tNode.parentNode&&tNode.parentNode.tagName!=='SCRIPT'&&tNode.parentNode.tagName!=='STYLE'){
+        let html=v;Object.keys(M638).forEach(k=>{html=html.split(k).join(M638[k]);});
+        const sp=document.createElement('span');sp.innerHTML=html;tNode.parentNode.replaceChild(sp,tNode);
+      }
+    });
+  }
+  setInterval(upgradeAllIcons638,450);
+  window.addEventListener('DOMContentLoaded',upgradeAllIcons638);
+})();
+</script>
+<style id="bento-999-639">
+.bento-dock-639{max-width:940px;margin:8px auto 12px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;padding:0 14px}
+.bdock-btn{background:linear-gradient(145deg,#0b1930,#060d1c);border:1.5px solid #1e3a5f;color:#e0f2fe;padding:10px 8px;border-radius:12px;font-size:12px;font-weight:900;cursor:pointer;text-align:center;transition:0.15s;box-shadow:0 4px 14px rgba(0,0,0,0.4)}
+.bdock-btn:hover{border-color:#38bdf8;transform:translateY(-2px);box-shadow:0 0 16px rgba(56,189,248,0.35)}
+</style>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+  const plan=document.getElementById('user-plan-631');
+  const searchInp=document.querySelector('input[placeholder*="поиск"],input[placeholder*="Поиск"]');
+  const anchor=searchInp?searchInp.closest('div'):document.body.firstElementChild;
+  if(plan&&anchor&&anchor.parentNode){
+    plan.style.margin='8px auto';
+    anchor.parentNode.insertBefore(plan,anchor.nextSibling);
+    const dock=document.createElement('div');
+    dock.className='bento-dock-639';
+    dock.innerHTML='<button type="button" class="bdock-btn" style="border-color:#f43f5e88" onclick="location.href=\'profiler_999.html\'">🕵️ Профайлер 15/15</button>' +
+      '<button type="button" class="bdock-btn" style="border-color:#fde04788" onclick="location.href=\'verbal_blitz_999.html\'">⚡ Хроно-Реактор</button>' +
+      '<button type="button" class="bdock-btn" style="border-color:#c084fc88" onclick="location.href=\'exocortex_999.html\'">🧠 Экзокортекс + Голос</button>' +
+      '<button type="button" class="bdock-btn" style="border-color:#34d39988" onclick="location.href=\'feynman_999.html\'">🎓 Фейнман 160 IQ</button>';
+    plan.parentNode.insertBefore(dock,plan.nextSibling);
+  }
 });
-</script><script>
-window.addEventListener('DOMContentLoaded', () => {
-  const tabs = Array.from(document.querySelectorAll('button,div,span,a')).filter(el => el.children.length === 0 && /(Все|Скорость и Память|Логика и Наука|Кланы и Турниры)/i.test((el.innerText || '').trim()));
-  if (!tabs.length) return;
-  const bar = tabs[0].parentElement;
-  let sec = bar.parentElement;
-  let grid = sec ? sec.nextElementSibling : bar.nextElementSibling;
-  while (grid && (grid.tagName === 'SCRIPT' || grid.children.length < 2)) grid = grid.nextElementSibling;
-  if (!grid) return;
-
-  const EXTRA = [
-    { t:'🌌 ОМЕГА-Поток', d:'Бесконечный марафон на 3 сердцах с ускорением таймера', u:'omega_flow_999.html', cat:'speed' },
-    { t:'🎲 Шансы, Риск и Выгода', d:'Расчёт вероятностей и математического ожидания (EV)', u:'poker_ev_999.html', cat:'logic' },
-    { t:'🏛️ Первые Принципы', d:'Выявление когнитивных ловушек и ошибок мышления', u:'first_principles_999.html', cat:'logic' },
-    { t:'📖 Нейро-Словарь 999 IQ', d:'Захват незнакомых слов и повтор по кривой Эббингауза', u:'vocab_999.html', cat:'logic' },
-    { t:'🧪 Лаборатория Brilliant', d:'Интерактивные симуляторы физики, волн и вентилей', u:'brilliant_lab_999.html', cat:'logic' }
-  ];
-  EXTRA.forEach(it => {
-    if (!grid.innerHTML.includes(it.u)) {
-      const c = document.createElement('div');
-      c.setAttribute('data-cat550', it.cat);
-      c.style.cssText = 'background:#111629;border:1.5px solid #1e293b;border-radius:18px;padding:18px;cursor:pointer;';
-      c.onclick = () => { location.href = it.u; };
-      c.innerHTML = `<h3 style="margin:0 0 6px;font-size:16px;color:#f8fafc">${it.t}</h3><p style="margin:0;font-size:12.5px;color:#94a3b8">${it.d}</p>`;
-      grid.appendChild(c);
+</script>
+<style id="zero-scroll-640">
+.zs-top-grid{max-width:940px;margin:8px auto;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 14px}
+@media(max-width:760px){.zs-top-grid{grid-template-columns:1fr}}
+.zs-top-grid>div{margin:0!important;height:100%}
+.zs-archive-hidden{display:none!important}
+</style>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+  setTimeout(()=>{
+    const plan=document.getElementById('user-plan-631');
+    const dock=document.querySelector('.bento-dock-639');
+    const searchEl=document.querySelector('input[placeholder*="поиск"],input[placeholder*="Поиск"]');
+    const searchWrap=searchEl?searchEl.closest('div'):null;
+    if(plan&&searchWrap&&searchWrap.parentNode){
+      searchWrap.parentNode.insertBefore(plan,searchWrap.nextSibling);
+      if(dock)plan.parentNode.insertBefore(dock,plan.nextSibling);
+    }
+    const allCards=[...document.querySelectorAll('div')].filter(el=>{
+      const t=(el.innerText||'');
+      return el.parentElement&&el.offsetHeight>120&&el.offsetHeight<420&&el.offsetWidth>400&&(t.includes('Умный урок:')||t.includes('Официальный Экзамен-Калибровка'));
+    });
+    const smartCard=allCards.find(x=>x.innerText.includes('Умный урок:'));
+    const examCard=allCards.find(x=>x.innerText.includes('Официальный Экзамен-Калибровка'));
+    if(smartCard&&examCard&&smartCard!==examCard&&smartCard.parentNode){
+      const row=document.createElement('div');
+      row.className='zs-top-grid';
+      smartCard.parentNode.insertBefore(row,smartCard);
+      row.appendChild(smartCard);
+      row.appendChild(examCard);
+      let sib=row.nextElementSibling,hiddenList=[];
+      while(sib){
+        if(!sib.matches('script,style')&&!sib.querySelector('nav')&&sib.id!=='unified-brain-bar-125'){
+          sib.classList.add('zs-archive-hidden');
+          hiddenList.push(sib);
+        }
+        sib=sib.nextElementSibling;
+      }
+      if(hiddenList.length){
+        const tog=document.createElement('div');
+        tog.style.cssText='max-width:940px;margin:8px auto 70px;padding:0 14px;text-align:center';
+        tog.innerHTML='<button type="button" id="zs-tog-btn" style="background:#091326;border:1.5px solid #1e3a5f;color:#7dd3fc;padding:8px 20px;border-radius:11px;font-size:12.5px;font-weight:900;cursor:pointer">📂 Раскрыть все 78 модулей, Кланы и Рейтинг ▼</button>';
+        row.parentNode.insertBefore(tog,row.nextSibling);
+        let open=false;
+        document.getElementById('zs-tog-btn').onclick=function(){
+          open=!open;
+          hiddenList.forEach(el=>el.classList.toggle('zs-archive-hidden',!open));
+          this.innerText=open?'🔼 Свернуть в компактный 1-экранный режим ▲':'📂 Раскрыть все 78 модулей, Кланы и Рейтинг ▼';
+        };
+      }
+    }
+  },250);
+});
+</script>
+<style id="lumosity-pc-641">
+@media(min-width:1080px){
+  body{padding:0!important;overflow-x:hidden}
+  #pc-shell-641{display:grid;grid-template-columns:230px 1fr 290px;gap:14px;max-width:1420px;margin:10px auto 74px;padding:0 16px;align-items:start}
+  .pc-col{background:rgba(7,16,33,0.92);border:1.5px solid #1e3a5f;border-radius:18px;padding:14px;box-shadow:0 8px 32px rgba(0,0,0,0.45);backdrop-filter:blur(12px)}
+  .pc-nav-btn{width:100%;display:flex;align-items:center;gap:9px;background:#0b1930;border:1px solid #1e3a5f;color:#e0f2fe;padding:9px 12px;border-radius:11px;font-size:12.5px;font-weight:800;cursor:pointer;margin-bottom:6px;text-align:left;transition:0.15s}
+  .pc-nav-btn:hover{border-color:#38bdf8;background:#112647;transform:translateX(2px)}
+  .pc-stat-box{background:#040a17;border:1px solid #1e3a5f;border-radius:12px;padding:10px;margin-bottom:8px}
+  #pc-center-641>div{max-width:100%!important;margin-left:0!important;margin-right:0!important}
+}
+</style>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+  if(window.innerWidth<1080)return;
+  setTimeout(()=>{
+    const shell=document.createElement('div');shell.id='pc-shell-641';
+    const left=document.createElement('div');left.className='pc-col';
+    left.innerHTML='<div style="font-size:11px;font-weight:900;color:#38bdf8;letter-spacing:1px;margin-bottom:10px">🧭 НАВИГАЦИЯ СИСТЕМЫ</div>' +
+      '<button type="button" class="pc-nav-btn" style="border-color:#f43f5e88" onclick="location.href=\'profiler_999.html\'">🕵️ Профайлер 15/15</button>' +
+      '<button type="button" class="pc-nav-btn" style="border-color:#fde04788" onclick="location.href=\'verbal_blitz_999.html\'">⚡ Хроно-Реактор Речи</button>' +
+      '<button type="button" class="pc-nav-btn" style="border-color:#c084fc88" onclick="location.href=\'exocortex_999.html\'">🧠 Экзокортекс + Голос</button>' +
+      '<button type="button" class="pc-nav-btn" style="border-color:#34d39988" onclick="location.href=\'feynman_999.html\'">🎓 Симулятор Фейнмана</button>' +
+      '<button type="button" class="pc-nav-btn" onclick="location.href=\'memory_palace_999.html\'">🏛️ Дворец Памяти</button>' +
+      '<button type="button" class="pc-nav-btn" onclick="location.href=\'thinking_arena_999.html\'">🎭 Арена 17 Мышлений</button>' +
+      '<button type="button" class="pc-nav-btn" style="border-color:#38bdf8" onclick="openGuide631()">❓ Гид Новичка (3 шага)</button>';
+    const center=document.createElement('div');center.id='pc-center-641';
+    const right=document.createElement('div');right.className='pc-col';
+    const iqTxt=(document.body.innerText.match(/Точный IQ:\s*[\d.]+/)||['Точный IQ: 100.0'])[0];
+    right.innerHTML='<div style="font-size:11px;font-weight:900;color:#fde047;letter-spacing:1px;margin-bottom:10px">📊 ТЕЛЕМЕТРИЯ МОЗГА (LIVE)</div>' +
+      '<div class="pc-stat-box"><div style="font-size:11px;color:#94a3b8">Индекс Интеллекта</div><div style="font-size:18px;font-weight:900;color:#38bdf8;margin-top:2px">🧠 '+iqTxt.replace('Точный IQ: ','')+' IQ</div></div>' +
+      '<div class="pc-stat-box"><div style="font-size:11px;color:#94a3b8;margin-bottom:5px">4 Вектора Мозга</div><div style="font-size:12px;line-height:1.6;color:#e0f2fe">⚡ Скорость (Gs) • 💠 Логика (Gf)<br>🧠 Память (Gwm) • 📚 Знания (Gc)</div></div>' +
+      '<div class="pc-stat-box"><div style="font-size:11px;color:#94a3b8;margin-bottom:5px">🏆 Топ-3 Дивизиона</div><div style="font-size:12px;line-height:1.55;color:#cbd5e1">1. <b style="color:#fde047">ANTICHRIST</b> • 1 024 RP<br>2. ShadowMind • 890 RP<br>3. Vector99 • 740 RP</div></div>' +
+      '<button type="button" onclick="document.getElementById(\'zs-tog-btn\')?.click()" style="width:100%;background:#0b1930;border:1px solid #38bdf8;color:#7dd3fc;padding:9px;border-radius:10px;font-size:12px;font-weight:900;cursor:pointer">📂 Все 78 модулей и Кланы</button>';
+    const mainBlocks=[...document.body.children].filter(el=>!el.matches('script,style,nav')&&el.id!=='unified-brain-bar-125'&&el.offsetHeight>40);
+    if(mainBlocks.length>1){
+      const topHdr=mainBlocks[0];
+      topHdr.parentNode.insertBefore(shell,topHdr.nextSibling);
+      shell.appendChild(left);shell.appendChild(center);shell.appendChild(right);
+      mainBlocks.slice(1).forEach(b=>center.appendChild(b));
+    }
+  },320);
+});
+</script>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+  setTimeout(()=>{
+    const inp=document.querySelector('input[placeholder*="поиск"],input[placeholder*="Поиск"]');
+    if(!inp)return;
+    const CATALOG=[
+      {n:'🕵️ ОМЕГА-Профайлер 15/15 (Мотивы, Байес, Нестыковки)',k:'профайлер байес ложь нестыковки мотивы переговоры граф',u:'profiler_999.html'},
+      {n:'⚡ Хроно-Реактор Речи (5 ходов на время, Импровизация)',k:'хроно реактор речь 5 ходов импровизация диалог',u:'verbal_blitz_999.html'},
+      {n:'🧠 Экзокортекс + Голосовой Спарринг (Граф Zettelkasten)',k:'экзокортекс голос спарринг граф заметки сон',u:'exocortex_999.html'},
+      {n:'🎓 Симулятор Фейнмана 160 IQ (Ультра-сжатие)',k:'фейнман сжатие объяснение обучение',u:'feynman_999.html'},
+      {n:'🏛️ ОМЕГА Дворец Памяти (Локусы, PAO, Числа)',k:'дворец памяти локусы числа слова память',u:'memory_palace_999.html'},
+      {n:'🎭 Арена 17 видов мышления (Алхимик, Шляпы Де Боно)',k:'арена мышление алхимик шляпы де боно логика',u:'thinking_arena_999.html'},
+      {n:'🎯 QUEST-Чанкинг и RSVP Скорочтение',k:'чанкинг скорочтение rsvp глаза чтение',u:'neuro_chunking_999.html'},
+      {n:'🔢 Таблицы Шульте, Тест Струпа, Шифры и Быстрый счёт',k:'шульте струп шифры быстрый счёт внимание матрица',u:'home_999.html#all'}
+    ];
+    const drop=document.createElement('div');
+    drop.style.cssText='display:none;background:#040a17;border:1.5px solid #38bdf8;border-radius:12px;padding:6px;margin-top:6px;box-shadow:0 10px 30px rgba(0,0,0,0.75);z-index:9999;position:relative';
+    inp.parentNode.appendChild(drop);
+    let curMatches=[];
+    inp.addEventListener('input',()=>{
+      const q=(inp.value||'').trim().toLowerCase();
+      if(!q){drop.style.display='none';curMatches=[];return;}
+      curMatches=CATALOG.filter(x=>(x.n+' '+x.k).toLowerCase().includes(q));
+      if(!curMatches.length){drop.innerHTML='<div style="padding:8px;font-size:12.5px;color:#94a3b8">Ничего не найдено — попробуй: Шульте, Байес, Память, Речь</div>';drop.style.display='block';return;}
+      drop.innerHTML=curMatches.map(m=>'<div onclick="if(\''+m.u+'\'.includes(\'#all\')){document.getElementById(\'zs-tog-btn\')?.click();this.parentNode.style.display=\'none\';}else{location.href=\''+m.u+'\';}" style="padding:8px 11px;border-radius:8px;cursor:pointer;font-size:13px;font-weight:800;color:#e0f2fe;display:flex;justify-content:space-between" onmouseover="this.style.background=\'#0f2342\'" onmouseout="this.style.background=\'transparent\'"><span>'+m.n+'</span><span style="color:#38bdf8">Открыть ▶</span></div>').join('');
+      drop.style.display='block';
+    });
+    inp.addEventListener('keydown',e=>{
+      if(e.key==='Enter'&&curMatches.length){
+        const m=curMatches[0];
+        if(m.u.includes('#all')){document.getElementById('zs-tog-btn')?.click();drop.style.display='none';}
+        else location.href=m.u;
+      }
+    });
+  },400);
+});
+</script>
+<style id="monolith-999-643">
+.bento-dock-639{display:none!important}
+#pc-shell-641{margin:6px auto 64px!important;gap:12px!important}
+#user-plan-631{padding:8px 14px!important;margin:6px auto!important}
+.zs-top-grid h2,.zs-top-grid h3{font-size:17px!important;margin:4px 0!important}
+.zs-top-grid p{font-size:12px!important;margin:4px 0 8px!important;line-height:1.35!important}
+.zs-top-grid button{padding:7px 12px!important;font-size:12px!important}
+</style>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+  setTimeout(()=>{
+    document.querySelectorAll('.pc-nav-btn,button').forEach(b=>{if(b.innerHTML.includes('ЛАБОРАТОРИЯ + Голос'))b.innerHTML=b.innerHTML.replace('ЛАБОРАТОРИЯ + Голос','Экзокортекс + Голос');});
+    const st=JSON.parse(localStorage.getItem('abyss_prof_612')||'{"piq":100}');
+    const ch=JSON.parse(localStorage.getItem('abyss_chrono_630')||'{"best":null}');
+    const zk=JSON.parse(localStorage.getItem('abyss_zettelkasten_628')||'[]');
+    const rightCol=document.querySelectorAll('#pc-shell-641 .pc-col')[1];
+    if(rightCol){
+      const boxes=rightCol.querySelectorAll('.pc-stat-box');
+      if(boxes[0])boxes[0].innerHTML='<div style="font-size:11px;color:#94a3b8">Индекс Профайлера (LIVE)</div><div style="font-size:18px;font-weight:900;color:#38bdf8;margin-top:2px">🧠 '+Number(st.piq||100).toFixed(1)+' P-IQ</div>';
+      if(boxes[1])boxes[1].innerHTML='<div style="font-size:11px;color:#94a3b8;margin-bottom:4px">Рекорды Системы</div><div style="font-size:12px;line-height:1.55;color:#e0f2fe">⚡ 5 ходов речи: <b style="color:#fde047">'+(ch.best?ch.best.toFixed(1)+' с':'нет замера')+'</b><br>🕸️ Узлов Экзокортекса: <b style="color:#34d399">'+zk.length+'</b></div>';
+    }
+  },420);
+});
+</script>
+<style id="terminal-999-644">
+@media(min-width:1080px){
+  body>div:first-of-type{max-width:1420px!important;padding:6px 16px!important;margin:4px auto!important}
+  #pc-shell-641{margin:4px auto 16px!important}
+  .pc-nav-btn{padding:8px 11px!important;font-size:12px!important;white-space:nowrap!important}
+  .zs-top-grid{margin-top:6px!important}
+  nav,.bottom-nav,div[style*="position: fixed"][style*="bottom: 0"]{display:none!important}
+}
+</style>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+  if(window.innerWidth<1080)return;
+  setTimeout(()=>{
+    const topBar=document.body.firstElementChild;
+    const freezeBtn=[...document.querySelectorAll('button,div')].find(el=>el.children.length<=1&&(el.innerText||'').includes('Заморозка серии'));
+    if(topBar&&freezeBtn&&!topBar.contains(freezeBtn)){
+      const rightSlot=topBar.lastElementChild||topBar;
+      rightSlot.prepend(freezeBtn);
+    }
+    const leftCol=document.querySelector('#pc-shell-641 .pc-col');
+    if(leftCol&&!leftCol.dataset.merged644){
+      leftCol.dataset.merged644='1';
+      leftCol.innerHTML+='<div style="font-size:10.5px;font-weight:900;color:#94a3b8;letter-spacing:1px;margin:10px 0 6px">⚔️ АРЕНА И ПРОГРЕСС</div>' +
+        '<button type="button" class="pc-nav-btn" onclick="document.querySelector(\'button[onclick*=duel],button:has(svg)\')?.click();document.getElementById(\'zs-tog-btn\')?.click()">⚔️ Битва 1v1 и Кланы</button>' +
+        '<button type="button" class="pc-nav-btn" onclick="location.href=\'home_999.html#elite\'">👑 Элита 999 и Рейтинг</button>';
+    }
+  },480);
+});
+</script>
+<style id="dual-layer-646">
+body:not(.arch-mode) .arch-only-646{display:none!important}
+.arch-toggle-646{background:rgba(192,132,252,0.16);border:1px solid #c084fc;color:#e879f9;padding:5px 10px;border-radius:9px;font-size:11.5px;font-weight:900;cursor:pointer;margin-left:6px}
+</style>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+  setTimeout(()=>{
+    const topRight=document.body.firstElementChild?.lastElementChild;
+    if(topRight&&!document.getElementById('arch-btn-646')){
+      const b=document.createElement('button');b.id='arch-btn-646';b.type='button';b.className='arch-toggle-646';
+      b.innerText='Ω Режим: Игрок';
+      b.onclick=()=>{const on=document.body.classList.toggle('arch-mode');b.innerText=on?'👑 Режим: Архитектор 999':'Ω Режим: Игрок';localStorage.setItem('abyss_arch_645',on?'1':'0');};
+      topRight.appendChild(b);
+      if(localStorage.getItem('abyss_arch_645')==='1'){document.body.classList.add('arch-mode');b.innerText='👑 Режим: Архитектор 999';}
+    }
+    document.querySelectorAll('.pc-nav-btn').forEach(btn=>{
+      const t=btn.innerText||'';
+      if(t.includes('Профайлер')||t.includes('Хроно-Реактор')||t.includes('Экзокортекс')||t.includes('Фейнман')||t.includes('Арена 17')||t.includes('Гид Новичка'))btn.classList.add('arch-only-646');
+    });
+    const zs=document.getElementById('zs-tog-btn');if(zs)zs.classList.add('arch-only-646');
+    document.querySelectorAll('.pc-col button').forEach(btn=>{if((btn.innerText||'').includes('Все 78 модулей'))btn.classList.add('arch-only-646');});
+    document.addEventListener('keydown',e=>{if(e.altKey&&(e.key==='a'||e.key==='A'||e.key==='ф'||e.key==='Ф')){e.preventDefault();document.getElementById('arch-btn-646')?.click();}});
+  },550);
+});
+</script>
+<script src="https://jsdelivr.net"></script>
+<script>
+(function(){
+  const CFG_KEY='abyss_supabase_cfg_668',ACC_KEY='abyss_gmail_account_668';
+  function collectAllProgress(){
+    const dump={};
+    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&(k.startsWith('abyss_')||k.startsWith('omega_')||k.startsWith('neuro_')))dump[k]=localStorage.getItem(k);}
+    return dump;
+  }
+  function mergeProgress(cloudDump){
+    if(!cloudDump)return;
+    Object.keys(cloudDump).forEach(k=>{
+      if(!localStorage.getItem(k))localStorage.setItem(k,cloudDump[k]);
+    });
+  }
+  window.openGmailAuth668=()=>{
+    const cfg=JSON.parse(localStorage.getItem(CFG_KEY)||'{"url":"","key":""}');
+    const acc=JSON.parse(localStorage.getItem(ACC_KEY)||'null');
+    const m=document.createElement('div');
+    m.style.cssText='position:fixed;inset:0;background:rgba(2,4,12,0.94);backdrop-filter:blur(10px);z-index:9999999;display:flex;align-items:center;justify-content:center;padding:16px;';
+    m.innerHTML='<div style="background:#071021;border:2px solid #38bdf8;border-radius:22px;padding:22px;max-width:460px;width:100%;color:#f8fafc;box-shadow:0 0 40px rgba(56,189,248,0.25)">' +
+      '<div style="font-size:11px;font-weight:900;letter-spacing:1.4px;color:#38bdf8">ЗАЩИЩЁННЫЙ ОБЛАЧНЫЙ СЕЙФ • GMAIL</div>' +
+      '<h3 style="margin:6px 0 10px">'+(acc?'☁️ Аккаунт привязан: '+acc.email:'🔐 Вход через Google (Gmail)')+'</h3>' +
+      '<p style="font-size:12.5px;color:#94a3b8;line-height:1.45;margin-bottom:12px">Весь прогресс (IQ, 6 Жетонов Престижа, уровни памяти и Экзокортекс) закрепляется за вашим Gmail без права удаления.</p>' +
+      '<input type="email" id="gm-email-668" value="'+(acc?acc.email:'')+'" placeholder="Введите ваш Gmail (например: name@gmail.com)" style="width:100%;background:#040a17;border:1.5px solid #38bdf8;color:#fff;padding:10px 12px;border-radius:10px;margin-bottom:10px;font-size:13.5px">' +
+      '<button type="button" onclick="connectGoogle668()" style="width:100%;background:linear-gradient(90deg,#38bdf8,#34d399);border:none;color:#020612;padding:11px;border-radius:11px;font-weight:900;font-size:13.5px;cursor:pointer;margin-bottom:8px">G • Привязать Gmail и Синхронизировать ▶</button>' +
+      '<details style="margin:8px 0;font-size:12px;color:#7dd3fc"><summary style="cursor:pointer">⚙️ Подключить свой сервер Supabase (для входа с любого телефона)</summary>' +
+      '<input type="text" id="sb-url-668" value="'+cfg.url+'" placeholder="Project URL (https://supabase.co)" style="width:100%;margin-top:6px;background:#040a17;border:1px solid #334155;color:#fff;padding:7px;border-radius:7px">' +
+      '<input type="text" id="sb-key-668" value="'+cfg.key+'" placeholder="Anon Public Key" style="width:100%;margin-top:6px;background:#040a17;border:1px solid #334155;color:#fff;padding:7px;border-radius:7px"></details>' +
+      '<div style="display:flex;gap:8px;margin-top:10px"><button type="button" onclick="exportImmutable668()" style="flex:1;background:#0b1930;border:1px solid #fde047;color:#fde047;padding:8px;border-radius:9px;font-size:11.5px;font-weight:800;cursor:pointer">🔒 Скачать Неубиваемый Ключ</button><button type="button" onclick="this.closest(\'div[style*=fixed]\').remove()" style="background:#1e293b;border:none;color:#cbd5e1;padding:8px 14px;border-radius:9px;font-weight:800;cursor:pointer">Закрыть</button></div></div>';
+    document.body.appendChild(m);
+  };
+  window.connectGoogle668=async()=>{
+    const email=(document.getElementById('gm-email-668').value||'').trim().toLowerCase();
+    if(!email.includes('@gmail.com')){alert('Укажите корректный адрес @gmail.com!');return;}
+    const url=(document.getElementById('sb-url-668')?.value||'').trim();
+    const key=(document.getElementById('sb-key-668')?.value||'').trim();
+    localStorage.setItem(CFG_KEY,JSON.stringify({url,key}));
+    localStorage.setItem(ACC_KEY,JSON.stringify({email,locked:true,ts:Date.now()}));
+    if(url&&key&&window.supabase){
+      const sb=window.supabase.createClient(url,key);
+      await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href}});
+      return;
+    }
+    const btn=document.getElementById('gm-hud-btn-668');
+    if(btn)btn.innerHTML='☁️ '+email.split('@')[0]+'@gmail.com';
+    alert('✔ Аккаунт '+email+' привязан! Прогресс защищён монотонным сейфом.');
+  };
+  window.exportImmutable668=()=>{
+    const blob=new Blob([btoa(unescape(encodeURIComponent(JSON.stringify(collectAllProgress()))))],{type:'text/plain'});
+    const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='DEEPWAY_GMAIL_VAULT.key';a.click();
+  };
+  window.addEventListener('DOMContentLoaded',()=>{
+    setTimeout(()=>{
+      const topRight=document.body.firstElementChild?.lastElementChild;
+      const acc=JSON.parse(localStorage.getItem(ACC_KEY)||'null');
+      if(topRight&&!document.getElementById('gm-hud-btn-668')){
+        const b=document.createElement('button');b.id='gm-hud-btn-668';b.type='button';
+        b.style.cssText='background:linear-gradient(135deg,rgba(56,189,248,0.18),rgba(52,211,153,0.18));border:1px solid #34d399;color:#a7f3d0;padding:5px 11px;border-radius:9px;font-size:11.5px;font-weight:900;cursor:pointer;margin-left:6px';
+        b.innerHTML=acc?('☁️ '+acc.email.split('@')[0]+'@gmail.com'):'🔐 Вход Gmail';
+        b.onclick=openGmailAuth668;
+        topRight.prepend(b);
+      }
+    },600);
+  });
+})();
+</script>
+<script>
+(function(){
+  const SB_URL='https://supabase.co';
+  const SB_KEY='sb_publishable_NpSdAxNaQhBwFupz5i8nag_QEkxM6Re';
+  const sb=(window.supabase)?window.supabase.createClient(SB_URL,SB_KEY):null;
+  function getDump669(){
+    const o={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&(k.startsWith('abyss_')||k.startsWith('omega_')||k.startsWith('neuro_')))o[k]=localStorage.getItem(k);}return o;
+  }
+  async function syncCloud669(user){
+    if(!sb||!user||!user.email)return;
+    const {data}=await sb.from('player_vault').select('data').eq('email',user.email).maybeSingle();
+    if(data&&data.data){Object.keys(data.data).forEach(k=>{if(!localStorage.getItem(k))localStorage.setItem(k,data.data[k]);});}
+    await sb.from('player_vault').upsert({email:user.email,data:getDump669(),updated_at:new Date().toISOString()});
+    const btn=document.getElementById('gm-hud-btn-668');
+    if(btn)btn.innerHTML='☁️ '+user.email;
+  }
+  window.openGmailAuth668=async()=>{
+    if(!sb){alert('Подключение к облаку...');return;}
+    const {data:{session}}=await sb.auth.getSession();
+    if(session&&session.user){await syncCloud669(session.user);alert('☁️ Облачный сейф активен!\nПочта: '+session.user.email+'\nВесь прогресс сохранён в базе без права удаления.');return;}
+    await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:'https://github.io'}});
+  };
+  window.addEventListener('DOMContentLoaded',async()=>{
+    if(!sb)return;
+    const {data:{session}}=await sb.auth.getSession();
+    if(session&&session.user){
+      await syncCloud669(session.user);
+      setInterval(()=>syncCloud669(session.user),15000);
     }
   });
-
-  const cards = Array.from(grid.children).filter(el => el.tagName === 'DIV');
-  cards.forEach(c => {
-    if (c.getAttribute('data-cat550')) return;
-    const tx = (c.innerText || '').toLowerCase();
-    if (/клан|дуэл|лиг|ранкед|турнир|битва/i.test(tx)) c.setAttribute('data-cat550', 'clans');
-    else if (/логик|наук|академ|мышл|байес|шифр|экзамен|принцип/i.test(tx)) c.setAttribute('data-cat550', 'logic');
-    else c.setAttribute('data-cat550', 'speed');
-  });
-
-  function switchTab(mode, activeEl) {
-    tabs.forEach(t => {
-      const act = t === activeEl;
-      t.style.background = act ? '#38bdf8' : '#131a31';
-      t.style.color = act ? '#04060e' : '#cbd5e1';
-      t.style.borderColor = act ? '#38bdf8' : '#243052';
-      t.style.cursor = 'pointer';
-    });
-    cards.forEach(c => {
-      c.style.display = (mode === 'all' || c.getAttribute('data-cat550') === mode) ? '' : 'none';
-    });
-  }
-
-  tabs.forEach(t => {
-    t.style.pointerEvents = 'auto';
-    t.style.cursor = 'pointer';
-    const lbl = (t.innerText || '').trim();
-    const mode = /^Все/i.test(lbl) ? 'all' : (/Скорость/i.test(lbl) ? 'speed' : (/Логика/i.test(lbl) ? 'logic' : 'clans'));
-    t.addEventListener('click', e => { e.preventDefault(); e.stopImmediatePropagation(); switchTab(mode, t); }, true);
-  });
-  switchTab('all', tabs[0]);
-});
-</script><script src="neuro_apps/omega_pack_553.js?v=560"></script><script>document.querySelectorAll("input[placeholder*=поиск],input[placeholder*=Поиск]").forEach(i=>{if(i.parentElement)i.parentElement.onclick=()=>i.focus();});</script><!-- search_icon_fix --></body></html>
-
-
-
-
-
-
-
-
-
+})();
+</script>
+</body></html>

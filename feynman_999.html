@@ -32,4 +32,29 @@ window.checkFeynman=()=>{
   document.getElementById('fn-fb').innerHTML='<div style="background:#131a31;border:1px solid '+(win?'#34d399':'#fbbf24')+';padding:12px;border-radius:11px"><b style="color:'+(win?'#34d399':'#fde047')+'">Ясность мысли: '+score+'%</b><br><div style="margin-top:6px;color:#cbd5e1"><b>Эталон простоты:</b> '+c.ideal+'</div><button type="button" onclick="idx++;renderF()" style="margin-top:8px;background:#38bdf8;border:none;color:#04060e;padding:6px 13px;border-radius:8px;font-weight:900;cursor:pointer">Дальше ▶</button></div>';
 };
 renderF();
-</script></body></html>
+</script><div style="margin-top:12px;border-top:1px solid #1e293b;padding-top:12px">
+  <button type="button" id="ultra160Btn" onclick="startUltra160()" style="background:linear-gradient(90deg,#c084fc,#38bdf8);border:none;color:#020612;padding:9px 16px;border-radius:10px;font-weight:900;font-size:13px;cursor:pointer">⚡ Режим 160 IQ: Ультра-Сжатие (≤ 7 слов за 10с) ▶</button>
+  <div id="ultra160Box" style="margin-top:10px"></div>
+</div>
+<script>
+let uTimer627=null;
+window.startUltra160=()=>{
+  clearInterval(uTimer627);
+  const c=CONCEPTS[Math.floor(Math.random()*CONCEPTS.length)];
+  let ms=100;
+  document.getElementById('ultra160Box').innerHTML='<div class="box" style="border-color:#c084fc"><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:900;color:#e879f9"><span>⚡ УЛЬТРА-СЖАТИЕ 160 IQ (СТРОГО 3–7 СЛОВ!):</span><span id="u-clk" style="color:#f43f5e">⏱️ 10.0с</span></div><h3 style="margin:6px 0;color:#fde047">«'+c.term+'»</h3><input type="text" id="u-inp" placeholder="Вырази суть в 3–7 словах и жми Enter..." style="width:100%;background:#090d1a;border:1.5px solid #c084fc;color:#fff;padding:10px;border-radius:9px"><div id="u-fb" style="margin-top:8px;font-size:13px;font-weight:800"></div></div>';
+  const inp=document.getElementById('u-inp');inp.focus();
+  inp.onkeydown=e=>{
+    if(e.key==='Enter'){
+      clearInterval(uTimer627);
+      const words=inp.value.trim().split(/\s+/).filter(Boolean);
+      const hits=c.keys.filter(k=>inp.value.toLowerCase().includes(k)).length;
+      const ok=words.length>=3&&words.length<=7&&hits>=1;
+      try{if(window.logBrainEvent)window.logBrainEvent(ok,10000-ms*100);}catch(err){}
+      document.getElementById('u-fb').innerHTML=ok?'<span style="color:#34d399">🔥 ИДЕАЛЬНОЕ СЖАТИЕ ('+words.length+' сл.)! Алмазная плотность мысли!</span>':'<span style="color:#f87171">✘ Слов: '+words.length+' (нужно 3–7 по сути). Эталон: '+c.ideal+'</span>';
+    }
+  };
+  uTimer627=setInterval(()=>{ms--;const el=document.getElementById('u-clk');if(el)el.innerText='⏱️ '+(ms/10).toFixed(1)+'с';if(ms<=0){clearInterval(uTimer627);document.getElementById('u-fb').innerHTML='<span style="color:#f87171">⏱️ Время вышло! На 160 IQ формула рождается до 10 сек.</span>';}},100);
+};
+</script>
+</body></html>

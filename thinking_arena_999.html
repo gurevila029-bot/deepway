@@ -96,4 +96,27 @@ function renderAlchemist(){
 }
 window.runAlch=()=>{const a=document.getElementById('m1').value,b=document.getElementById('m2').value,q=(document.getElementById('alch-q').value||'моя цель').trim();try{if(window.logBrainEvent)window.logBrainEvent(true,1800);}catch(e){}document.getElementById('alch-out').innerHTML='<div style="background:#131a31;border:1px solid #c084fc;padding:14px;border-radius:12px"><b style="color:#fde047">⚡ Формула ['+a+' × '+b+'] для «'+q+'»:</b><br><br>1. <b>Рычаг «'+a+'»:</b> выдели 1 главный элемент, определяющий 80% успеха.<br>2. <b>Броня «'+b+'»:</b> найди точку отказа заранее и преврати её в защиту.</div>';};
 renderQuiz();
-</script></body></html>
+</script><script>
+(function(){
+  const bar=document.querySelector('.top')||document.body;
+  const btn=document.createElement('button');
+  btn.id='taStorm160';btn.type='button';
+  btn.innerText='⚡ Изоморф-Штурм 160 IQ (30с)';
+  btn.style.cssText='background:linear-gradient(90deg,#fde047,#f59e0b);border:none;color:#020612;padding:7px 13px;border-radius:10px;font-weight:900;font-size:12px;cursor:pointer;margin-left:8px;';
+  btn.onclick=()=>{
+    const L=['Теория игр + Биология + Трикстер','Термодинамика + Психология + Рычаг Архимеда','Теория графов + Юмор + Инверсия'];
+    const lens=L[Math.floor(Math.random()*L.length)];
+    const ideas=[];const tEnd=Date.now()+30000;
+    while(Date.now()<tEnd){
+      const left=Math.max(1,Math.round((tEnd-Date.now())/1000));
+      const inp=prompt('⚡ ИЗОМОРФ-ШТУРМ ('+left+'с осталось)\nЛинзы: '+lens+'\nВведи идею #'+(ideas.length+1)+' (или Отмена для стопа):');
+      if(!inp)break;
+      if(inp.trim().length>2)ideas.push(inp.trim());
+    }
+    try{if(window.logBrainEvent)window.logBrainEvent(ideas.length>=3,30000);}catch(e){}
+    alert('🌌 ИТОГ ШТУРМА 160 IQ:\nСгенерировано связок: '+ideas.length+'\n'+(ideas.length?ideas.map((x,i)=>(i+1)+') '+x).join('\n'):'Пусто'));
+  };
+  bar.appendChild(btn);
+})();
+</script>
+</body></html>

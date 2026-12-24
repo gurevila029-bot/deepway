@@ -1,0 +1,51 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>DEEPWAY // ХРОНО-РЕАКТОР 9999 IQ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#020612;color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}
+.top{max-width:900px;margin:10px auto 0;padding:8px 18px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:#091326;border:1.5px solid #1e3a5f;color:#e0f2fe;padding:8px 14px;border-radius:11px;font-weight:800;cursor:pointer;font-size:13px}
+.wrap{max-width:900px;margin:8px auto;background:#071021;border:1.5px solid #1e3a5f;border-top:3px solid #fde047;border-radius:20px;padding:18px 22px}
+.chrono-bar{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.cstat{background:#040a17;border:1.5px solid #1e3a5f;border-radius:12px;padding:8px 12px;text-align:center}
+.box{background:#040a17;border:1.5px solid #1e3a5f;border-radius:15px;padding:16px}
+input{width:100%;background:#071021;border:1.5px solid #38bdf8;color:#fff;padding:11px 14px;border-radius:10px;font-size:14.5px;outline:none}
+.chip{display:inline-block;background:#0f2342;border:1px solid #38bdf8;color:#7dd3fc;padding:5px 10px;border-radius:8px;font-size:12.5px;font-weight:700;margin:3px}
+</style></head><body>
+<div class="top"><button type="button" class="nbtn" onclick="location.href='home_999.html'">← На главную</button><button type="button" onclick="resetChrono630()" class="nbtn" style="border-color:#94a3b8;color:#94a3b8;font-size:11.5px">Сброс калибровки</button></div>
+<div class="wrap">
+  <div style="font-size:11px;font-weight:900;color:#fde047;letter-spacing:1.1px;margin-bottom:8px">⚡ АДАПТИВНЫЙ ХРОНО-РЕАКТОР 9999 IQ • СЖАТИЕ ВРЕМЕНИ ОТ ТВОЕЙ БАЗЫ ДО 3.5с</div>
+  <div class="chrono-bar">
+    <div class="cstat"><span style="font-size:11px;color:#94a3b8">Твоя База</span><br><b id="ch-base" style="color:#38bdf8;font-size:15px">Замер сейчас</b></div>
+    <div class="cstat"><span style="font-size:11px;color:#94a3b8">Цель (-10%)</span><br><b id="ch-goal" style="color:#fde047;font-size:15px">1-й раунд</b></div>
+    <div class="cstat"><span style="font-size:11px;color:#94a3b8">Рекорд (5 ходов)</span><br><b id="ch-best" style="color:#34d399;font-size:15px">—</b></div>
+  </div>
+  <div id="vb-body"></div>
+</div><script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+const CH_KEY='abyss_chrono_630';
+let ch=JSON.parse(localStorage.getItem(CH_KEY)||'{"base":null,"goal":null,"best":null,"lvl":1}');
+const PROMPTS=['«Ты слишком дорого оцениваешь свою работу!»','«У меня сейчас вообще нет времени на твои идеи.»','«Ты вечно всё усложняешь на ровном месте!»','«А докажи, что это вообще сработает?»','«Все нормальные люди делают по-другому!»'];
+let iv=null,moves=[],tStart=0;
+function updHud(){document.getElementById('ch-base').innerText=ch.base?ch.base.toFixed(1)+' с':'Замер сейчас';document.getElementById('ch-goal').innerText=ch.goal?ch.goal.toFixed(1)+' с (Ур.'+ch.lvl+')':'Без лимита';document.getElementById('ch-best').innerText=ch.best?ch.best.toFixed(1)+' с':'—';}
+window.resetChrono630=()=>{ch={base:null,goal:null,best:null,lvl:1};localStorage.setItem(CH_KEY,JSON.stringify(ch));window.shareDuel631=()=>{const t="⚡ Мой рекорд в DEEPWAY: 5 ходов в разговоре за "+(ch.best||10).toFixed(1)+" сек! Сможешь быстрее? https://github.io";navigator.clipboard?.writeText(t);alert("📋 Вызов скопирован в буфер! Отправь другу в Telegram или ВК:\n\n"+t);};
+renderVb();};
+function parseMoves(raw){const p=raw.split(/(?:\s*[;,.]\s*|\s+(?=[2-5][\)\.\-\s]))/).map(s=>s.replace(/^[1-5][\)\.\-\s]+/,'').trim()).filter(s=>s.length>1);return p.length?p:[raw.trim()];}
+function renderVb(){
+  clearInterval(iv);moves=[];updHud();
+  const pr=PROMPTS[Math.floor(Math.random()*PROMPTS.length)],isCal=!ch.goal;
+  document.getElementById('vb-body').innerHTML='<div class="box"><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:900;color:#38bdf8"><span>'+(isCal?'📏 КАЛИБРОВКА ТВОЕЙ БАЗОВОЙ СКОРОСТИ (5 ХОДОВ)':'🔥 БОЙ: УЛОЖИСЬ В '+ch.goal.toFixed(1)+' СЕК!')+'</span><span id="vb-clk" style="color:#fde047;font-size:15px">⏱️ 0.0с</span></div><h3 style="margin:8px 0">'+pr+'</h3><div style="font-size:11.5px;color:#93c5fd;margin-bottom:8px">Вводи по 1 ходу через Enter (или списком 1.. 2.. 3..)</div><input type="text" id="vb-inp" placeholder="Впиши ход и нажми Enter..." autofocus><div id="vb-chips" style="margin-top:10px"></div></div>';
+  const inp=document.getElementById('vb-inp');inp.focus();tStart=0;
+  inp.onkeydown=e=>{if(e.key==='Enter'&&inp.value.trim().length>1){if(!tStart)tStart=performance.now();parseMoves(inp.value).forEach(m=>{if(moves.length<5)moves.push(m);});inp.value='';document.getElementById('vb-chips').innerHTML=moves.map((m,i)=>'<span class="chip">['+(i+1)+'] '+m+'</span>').join('');if(moves.length>=5){clearInterval(iv);finish5();}}};
+  iv=setInterval(()=>{if(!tStart)return;const el=(performance.now()-tStart)/1000,c=document.getElementById('vb-clk');if(c)c.innerText=isCal?'⏱️ '+el.toFixed(1)+'с':'⏱️ Осталось: '+Math.max(0,ch.goal-el).toFixed(1)+'с';},100);
+}
+function finish5(){
+  const el=Math.max(1.5,(performance.now()-tStart)/1000);let msg='';
+  if(!ch.base){ch.base=el;ch.best=el;ch.goal=Math.max(3.5,+(el*0.9).toFixed(1));ch.lvl=2;msg='📏 БАЗА: '+el.toFixed(1)+'с! Новая цель (-10%): '+ch.goal.toFixed(1)+'с!';}
+  else if(el<=ch.goal){if(!ch.best||el<ch.best)ch.best=el;ch.lvl++;ch.goal=Math.max(3.5,+(ch.goal*0.9).toFixed(1));msg='🔥 РЕКОРД ('+el.toFixed(1)+'с)! Новая цель (-10%): '+ch.goal.toFixed(1)+'с!';}
+  else{if(!ch.best||el<ch.best)ch.best=el;msg='⏱️ Время: '+el.toFixed(1)+'с (Цель '+ch.goal.toFixed(1)+'с). Ещё раз!';}
+  localStorage.setItem(CH_KEY,JSON.stringify(ch));updHud();
+  try{if(window.logBrainEvent)window.logBrainEvent(el<=(ch.goal||99),Math.round(el*1000));}catch(e){}
+  document.getElementById('vb-chips').innerHTML+='<div style="margin-top:10px;padding:10px;background:#0b1930;border-radius:10px;border:1px solid #fde047"><b style="color:#fde047">'+msg+'</b> <button type="button" onclick="renderVb()" style="margin-left:8px;background:#fde047;border:none;color:#020612;padding:6px 14px;border-radius:8px;font-weight:900;cursor:pointer">Следующий раунд ▶</button><button type="button" onclick="shareDuel631()" style="margin-left:8px;background:#38bdf8;border:none;color:#020612;padding:6px 12px;border-radius:8px;font-weight:900;cursor:pointer">📲 Бросить вызов другу</button></div>';
+}
+window.shareDuel631=()=>{const t="⚡ Мой рекорд в DEEPWAY: 5 ходов в разговоре за "+(ch.best||10).toFixed(1)+" сек! Сможешь быстрее? https://github.io";navigator.clipboard?.writeText(t);alert("📋 Вызов скопирован в буфер! Отправь другу в Telegram или ВК:\n\n"+t);};
+renderVb();
+</script></body></html>

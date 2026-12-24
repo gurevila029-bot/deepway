@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>DEEPWAY // 5 ХОДОВ В СЕКУНДУ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#020612;color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}
+.top{max-width:880px;margin:10px auto 0;padding:8px 18px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:#091326;border:1.5px solid #1e3a5f;color:#e0f2fe;padding:8px 14px;border-radius:11px;font-weight:800;cursor:pointer;font-size:13px}
+.wrap{max-width:880px;margin:8px auto;background:#071021;border:1.5px solid #1e3a5f;border-top:3px solid #fde047;border-radius:20px;padding:18px 22px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 14px}
+.tbtn{background:#0b1930;border:1.5px solid #1e3a5f;color:#bae6fd;padding:8px 13px;border-radius:10px;font-size:12.5px;font-weight:800;cursor:pointer}
+.tbtn.act{background:#fde047;color:#020612;border-color:#fde047}
+.box{background:#040a17;border:1.5px solid #1e3a5f;border-radius:15px;padding:16px;margin:8px 0}
+input{width:100%;background:#071021;border:1.5px solid #38bdf8;color:#fff;padding:10px 13px;border-radius:10px;font-size:14px;outline:none}
+.chip{display:inline-block;background:#0f2342;border:1px solid #38bdf8;color:#7dd3fc;padding:5px 10px;border-radius:8px;font-size:12.5px;font-weight:700;margin:3px}
+</style></head><body>
+<div class="top"><button type="button" class="nbtn" onclick="location.href='home_999.html'">← На главную</button><div id="vb-hud" style="font-size:13px;font-weight:900;color:#fde047">⚡ Скорость речи: 0 ходов/мин</div></div>
+<div class="wrap">
+  <div style="font-size:11px;font-weight:900;color:#fde047;letter-spacing:1.1px">⚡ РЕЧЕВОЙ ФОРСАЖ 999 IQ • МГНОВЕННАЯ ГЕНЕРАЦИЯ ХОДОВ В ДИАЛОГЕ</div>
+  <div class="tabs">
+    <button type="button" class="tbtn act" id="vt-5" onclick="setVbTab('5')">🎯 5 Ходов на 1 фразу (15с)</button>
+    <button type="button" class="tbtn" id="vt-br" onclick="setVbTab('br')">🔗 Ассоциативный мост (5с)</button>
+    <button type="button" class="tbtn" id="vt-ch" onclick="setVbTab('ch')">🚀 Цепная реакция (5с)</button>
+  </div>
+  <div id="vb-body"></div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script>
+<script>
+const PROMPTS=['«Ты слишком дорого оцениваешь свою работу!»','«У меня сейчас вообще нет времени на твои идеи.»','«Ты вечно всё усложняешь на ровном месте!»','«А докажи, что это вообще сработает?»','«Все нормальные люди делают по-другому!»'];
+const WORDS=['ШАХМАТЫ','ТУМАН','ЗЕРКАЛО','МОЛНИЯ','КЛЮЧ','ЛАБИРИНТ','МАГНИТ','ЧАСЫ','ОКЕАН','ГРАВИТАЦИЯ','МАСКА','ОГОНЬ'];
+const STARTS=['Главное преимущество холодного ума в том, что...','Когда собеседник давит на эмоции, лучший ход — это...','Любую сложную проблему можно взломать, если...','Настоящая сила в переговорах проявляется тогда, когда...'];
+let vTab='5',iv=null,moves=[],tStart=0;
+
+window.setVbTab=t=>{vTab=t;clearInterval(iv);['5','br','ch'].forEach(x=>document.getElementById('vt-'+x).classList.toggle('act',x===t));renderVb();};
+
+function renderVb(){
+  clearInterval(iv);moves=[];
+  if(vTab==='5'){
+    const pr=PROMPTS[Math.floor(Math.random()*PROMPTS.length)];
+    let sec=150;
+    document.getElementById('vb-body').innerHTML='<div class="box"><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:900;color:#38bdf8"><span>РЕПЛИКА СОБЕСЕДНИКА (ПРИДУМАЙ 5 РАЗНЫХ ОТВЕТОВ):</span><span id="vb-clk" style="color:#f43f5e;font-size:14px">⏱️ 15.0с</span></div>' +
+      '<h3 style="margin:8px 0 10px;color:#fff">'+pr+'</h3>' +
+      '<div style="font-size:11.5px;color:#93c5fd;margin-bottom:8px">Векторы: 1) Юмор • 2) Факт • 3) Вопрос • 4) Граница • 5) Поворот (Жми Enter после каждого!)</div>' +
+      '<input type="text" id="vb-inp" placeholder="Впиши ход и нажми Enter..." autofocus>' +
+      '<div id="vb-chips" style="margin-top:10px;min-height:36px"></div></div>';
+    const inp=document.getElementById('vb-inp');inp.focus();tStart=performance.now();
+    inp.onkeydown=e=>{
+      if(e.key==='Enter'&&inp.value.trim().length>1){
+        moves.push(inp.value.trim());inp.value='';
+        document.getElementById('vb-chips').innerHTML=moves.map((m,i)=>'<span class="chip">['+(i+1)+'] '+m+'</span>').join('');
+        if(moves.length>=5){clearInterval(iv);finish5(true);}
+      }
+    };
+    iv=setInterval(()=>{sec--;const c=document.getElementById('vb-clk');if(c)c.innerText='⏱️ '+(sec/10).toFixed(1)+'с';if(sec<=0){clearInterval(iv);finish5(false);}},100);
+  } else if(vTab==='br'){
+    const w1=WORDS[Math.floor(Math.random()*WORDS.length)];
+    let w2=WORDS[Math.floor(Math.random()*WORDS.length)];while(w2===w1)w2=WORDS[Math.floor(Math.random()*WORDS.length)];
+    let sec=60;
+    document.getElementById('vb-body').innerHTML='<div class="box"><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:900;color:#c084fc"><span>СКЛЕЙ 2 СЛОВА В ОДНУ ЯРКУЮ ФРАЗУ / МЕТАФОРУ:</span><span id="vb-clk" style="color:#f43f5e">⏱️ 6.0с</span></div>' +
+      '<h2 style="margin:10px 0;color:#fde047;text-align:center">'+w1+'  ⚡  '+w2+'</h2>' +
+      '<input type="text" id="vb-inp" placeholder="Например: В тумане переговоров шахматы выигрывает тот, кто..." autofocus>' +
+      '<div id="vb-fb" style="margin-top:10px;font-size:13px;font-weight:800"></div></div>';
+    const inp=document.getElementById('vb-inp');inp.focus();tStart=performance.now();
+    inp.onkeydown=e=>{
+      if(e.key==='Enter'&&inp.value.trim().length>4){
+        clearInterval(iv);
+        try{if(window.logBrainEvent)window.logBrainEvent(true,Math.round(performance.now()-tStart));}catch(err){}
+        document.getElementById('vb-fb').innerHTML='<span style="color:#34d399">✅ Мгновенная связка за '+((performance.now()-tStart)/1000).toFixed(1)+'с!</span> <button type="button" onclick="renderVb()" style="margin-left:8px;background:#38bdf8;border:none;color:#020612;padding:5px 12px;border-radius:7px;font-weight:900;cursor:pointer">Ещё пара ▶</button>';
+      }
+    };
+    iv=setInterval(()=>{sec--;const c=document.getElementById('vb-clk');if(c)c.innerText='⏱️ '+(sec/10).toFixed(1)+'с';if(sec<=0){clearInterval(iv);document.getElementById('vb-fb').innerHTML='<span style="color:#f87171">⏱️ Пауза! В разговоре нельзя молчать дольше 5 сек.</span> <button type="button" onclick="renderVb()" style="margin-left:8px;background:#38bdf8;border:none;color:#020612;padding:5px 12px;border-radius:7px;font-weight:900;cursor:pointer">Повторить ▶</button>';}},100);
+  } else {
+    const stTxt=STARTS[Math.floor(Math.random()*STARTS.length)];
+    let sec=60;
+    document.getElementById('vb-body').innerHTML='<div class="box"><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:900;color:#34d399"><span>ПРОДОЛЖИ МЫСЛЬ БЕЗ ОСТАНОВКИ:</span><span id="vb-clk" style="color:#f43f5e">⏱️ 6.0с</span></div>' +
+      '<h3 style="margin:10px 0;color:#7dd3fc">'+stTxt+'</h3>' +
+      '<input type="text" id="vb-inp" placeholder="Допиши концовку и нажми Enter..." autofocus>' +
+      '<div id="vb-fb" style="margin-top:10px;font-size:13px;font-weight:800"></div></div>';
+    const inp=document.getElementById('vb-inp');inp.focus();tStart=performance.now();
+    inp.onkeydown=e=>{
+      if(e.key==='Enter'&&inp.value.trim().length>3){
+        clearInterval(iv);
+        try{if(window.logBrainEvent)window.logBrainEvent(true,Math.round(performance.now()-tStart));}catch(err){}
+        document.getElementById('vb-fb').innerHTML='<span style="color:#34d399">🚀 Поток удержан! ('+((performance.now()-tStart)/1000).toFixed(1)+'с)</span> <button type="button" onclick="renderVb()" style="margin-left:8px;background:#34d399;border:none;color:#020612;padding:5px 12px;border-radius:7px;font-weight:900;cursor:pointer">Дальше ▶</button>';
+      }
+    };
+    iv=setInterval(()=>{sec--;const c=document.getElementById('vb-clk');if(c)c.innerText='⏱️ '+(sec/10).toFixed(1)+'с';if(sec<=0){clearInterval(iv);document.getElementById('vb-fb').innerHTML='<span style="color:#f87171">⏱️ Обрыв потока!</span> <button type="button" onclick="renderVb()" style="margin-left:8px;background:#34d399;border:none;color:#020612;padding:5px 12px;border-radius:7px;font-weight:900;cursor:pointer">Ещё раз ▶</button>';}},100);
+  }
+}
+
+function finish5(full){
+  const elSec=Math.max(1,(performance.now()-tStart)/1000);
+  const hpm=Math.round((moves.length/elSec)*60);
+  document.getElementById('vb-hud').innerText='⚡ Скорость речи: '+hpm+' ходов/мин';
+  try{if(window.logBrainEvent)window.logBrainEvent(moves.length>=3,Math.round(elSec*1000));}catch(e){}
+  document.getElementById('vb-chips').innerHTML+='<div style="margin-top:12px;padding:10px;background:#0b1930;border-radius:10px;border:1px solid #fde047"><b style="color:#fde047">'+(full?'🔥 5 ИЗ 5 ХОДОВ ЗА '+elSec.toFixed(1)+' СЕК! ('+hpm+' ходов/мин)':'⏱️ Успел '+moves.length+' из 5 ходов ('+hpm+' ходов/мин)')+'</b> <button type="button" onclick="renderVb()" style="margin-left:10px;background:#fde047;border:none;color:#020612;padding:6px 14px;border-radius:8px;font-weight:900;cursor:pointer">Новая реплика ▶</button></div>';
+}
+
+renderVb();
+</script></body></html>
