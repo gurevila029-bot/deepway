@@ -25,7 +25,10 @@
   </div>
   <div class="rings" id="pf-rings"></div>
   <div style="display:flex;justify-content:space-between;font-size:11.5px;font-weight:800;color:#93c5fd"><span>📊 ШКАЛА ОСВОЕНИЯ СИСТЕМЫ ПРОФАЙЛИНГА</span><span id="pf-lvl-txt">0% (Уровень: Наблюдатель)</span></div>
-  <div class="pbar-bg"><div class="pbar-fill" id="pf-pbar"></div></div>  <div class="tabs">
+  <div class="pbar-bg"><div class="pbar-fill" id="pf-pbar"></div></div>  <div id="piq-bar" style="display:flex;justify-content:space-between;align-items:center;margin:8px 0 6px;font-size:12.5px;font-weight:900;color:#7dd3fc"><span id="piq-val">🧠 P-IQ Профайлера: 100.0</span><span id="pf-lvl">Освоение: 14% / 105%</span></div>
+<div id="pf-rings" style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px"></div>
+<div style="background:#040a17;border:1px solid #1e3a5f;border-radius:99px;height:10px;overflow:hidden;margin-bottom:14px"><div id="pf-fill" style="height:100%;background:linear-gradient(90deg,#0284c7,#38bdf8,#7dd3fc);width:14%;transition:0.4s"></div></div>
+<div class="tabs">
     <button type="button" class="tbtn act" id="pt-mot" onclick="setPfTab('mot')">🎭 Мотивы</button>
     <button type="button" class="tbtn" id="pt-fat" onclick="setPfTab('fat')">🔋 Усталость</button>
     <button type="button" class="tbtn" id="pt-traj" onclick="setPfTab('traj')">🧭 Байес</button>
@@ -70,8 +73,20 @@ function renderRings(){
   document.getElementById('piq-badge').innerText='🧠 P-IQ Профайлера: '+Number(st.piq).toFixed(1);
 }
 window.resetArbHeat=()=>{arbHeat=0;const b=document.getElementById('arb-heat-btn');if(b){b.innerText='🛡️ Перегрев: 0% (Сброс)';b.style.borderColor='#38bdf8';b.style.color='#7dd3fc';}};
-function bumpArbHeat(d=12){arbHeat=Math.min(100,arbHeat+d);const b=document.getElementById('arb-heat-btn');if(b){b.innerText=(arbHeat>=70?'⚠️ АПОФЕНИЯ ':'🛡️ Перегрев: ')+arbHeat+'% (Сброс)';b.style.borderColor=arbHeat>=70?'#f43f5e':'#38bdf8';b.style.color=arbHeat>=70?'#fda4af':'#7dd3fc';}}
-window.setPfTab=t=>{pTab=t;idx=0;['mot','fat','traj','calc','msg','lie','neg','net','game','mem','arb','ref','lat','env','mat'].forEach(x=>{const e=document.getElementById('pt-'+x);if(e)e.classList.toggle('act',x===t);});renderPf();};
+function bumpArbHeat(d=12){arbHeat=Math.min(100,arbHeat+d);const b=document.getElementById('arb-heat-btn');if(b){b.innerText=(arbHeat>=70?'⚠️ АПОФЕНИЯ ':'🛡️ Перегрев: ')+arbHeat+'% (Сброс)';b.style.borderColor=arbHeat>=70?'#38bdf8':'#38bdf8';b.style.color=arbHeat>=70?'#fda4af':'#7dd3fc';}}
+window.setPfTab=t=>{pTab=t;idx=0;['mot','fat','traj','calc','msg','lie','neg','net','game','mem','arb','ref','lat','env','mat'].forEach(x=>{const e=document.getElementById('pt-'+x);if(e)e.classList.toggle('act',x===t);});const ST_KEY='abyss_prof_606';
+let st=JSON.parse(localStorage.getItem(ST_KEY)||'{"pers":18,"speech":15,"strat":12,"meta":10,"piq":100}');
+function drawRings606(){
+  const arr=[{n:'🎭 Личность',v:st.pers,c:'#38bdf8'},{n:'💬 Речь и Ложь',v:st.speech,c:'#0ea5e9'},{n:'♟️ Стратегия',v:st.strat,c:'#7dd3fc'},{n:'🛡️ Мета-Контроль',v:st.meta,c:'#34d399'}];
+  const r=24,circ=2*Math.PI*r,box=document.getElementById('pf-rings');
+  if(box)box.innerHTML=arr.map(x=>{const off=circ-(Math.min(105,x.v)/105)*circ;return '<div style="background:#040a17;border:1.5px solid #1e3a5f;border-radius:14px;padding:10px 6px;text-align:center"><svg width="62" height="62" viewBox="0 0 62 62"><circle cx="31" cy="31" r="'+r+'" fill="none" stroke="#0f2342" stroke-width="5.5"/><circle cx="31" cy="31" r="'+r+'" fill="none" stroke="'+x.c+'" stroke-width="5.5" stroke-dasharray="'+circ.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 31 31)" stroke-linecap="round"/><text x="31" y="36" text-anchor="middle" fill="#f0f9ff" font-size="12" font-weight="900">'+Math.round(x.v)+'%</text></svg><div style="font-size:11px;font-weight:800;color:#bae6fd;margin-top:3px">'+x.n+'</div></div>';}).join('');
+  const avg=Math.round((st.pers+st.speech+st.strat+st.meta)/4);
+  const fl=document.getElementById('pf-fill');if(fl)fl.style.width=Math.min(100,Math.round((avg/105)*100))+'%';
+  const lv=document.getElementById('pf-lvl');if(lv)lv.innerText='Освоение: '+avg+'% / 105%';
+  const pq=document.getElementById('piq-val');if(pq)pq.innerText='🧠 P-IQ Профайлера: '+Number(st.piq).toFixed(1);
+}
+drawRings606();
+renderPf();};
 function drawQ(title,sig,q,ok,w,exp){
   const opts=[ok,...w].sort(()=>Math.random()-0.5);window._pfSc={ok,exp};window._pfOpts=opts;
   document.getElementById('pf-body').innerHTML='<div class="sig-card"><b style="color:#38bdf8">'+title+'</b><div style="font-size:15px;margin-top:8px;color:#f0f9ff">'+sig+'</div></div><div style="font-size:15.5px;font-weight:800;margin:10px 0;color:#7dd3fc">'+q+'</div><div class="opts">'+opts.map((o,i)=>'<button type="button" class="obtn" onclick="bumpArbHeat(12);ansPf('+i+')">['+(i+1)+'] '+o+'</button>').join('')+'</div><div id="pf-fb" style="margin-top:12px;font-size:13.5px;font-weight:800"></div>';
@@ -89,5 +104,17 @@ function renderPf(){
   const list=DB[pTab]||DB.mot,item=list[idx%list.length];drawQ(item.t,item.s,item.q,item.ok,item.w,item.exp);
 }
 window.ansPf=i=>{if(lk)return;lk=true;total++;const sc=window._pfSc,win=i>=0&&window._pfOpts[i]===sc.ok;if(win){hits++;resetArbHeat();st.piq=+(Number(st.piq)+1.4).toFixed(1);if(['mot','fat','calc'].includes(pTab))st.pers=Math.min(105,st.pers+5);else if(['msg','lie','mem'].includes(pTab))st.speech=Math.min(105,st.speech+5);else if(['traj','net','game'].includes(pTab))st.strat=Math.min(105,st.strat+5);else st.meta=Math.min(105,st.meta+5);localStorage.setItem(ST_KEY,JSON.stringify(st));renderRings();}const pct=Math.min(105,Math.round((hits/total)*105));document.getElementById('pf-hud').innerText='🕵️ 15/15 Контуров · Точность: '+pct+'%';try{if(window.logBrainEvent)window.logBrainEvent(win,Math.max(500,Math.round(performance.now()-t0)));}catch(e){}document.getElementById('pf-fb').innerHTML=win?'<span style="color:#34d399">✅ Точно! '+sc.exp+'</span>':'<span style="color:#f87171">✘ Ошибка. '+sc.exp+'</span>';idx++;setTimeout(renderPf,2400);};
-renderRings();renderPf();
+renderRings();const ST_KEY='abyss_prof_606';
+let st=JSON.parse(localStorage.getItem(ST_KEY)||'{"pers":18,"speech":15,"strat":12,"meta":10,"piq":100}');
+function drawRings606(){
+  const arr=[{n:'🎭 Личность',v:st.pers,c:'#38bdf8'},{n:'💬 Речь и Ложь',v:st.speech,c:'#0ea5e9'},{n:'♟️ Стратегия',v:st.strat,c:'#7dd3fc'},{n:'🛡️ Мета-Контроль',v:st.meta,c:'#34d399'}];
+  const r=24,circ=2*Math.PI*r,box=document.getElementById('pf-rings');
+  if(box)box.innerHTML=arr.map(x=>{const off=circ-(Math.min(105,x.v)/105)*circ;return '<div style="background:#040a17;border:1.5px solid #1e3a5f;border-radius:14px;padding:10px 6px;text-align:center"><svg width="62" height="62" viewBox="0 0 62 62"><circle cx="31" cy="31" r="'+r+'" fill="none" stroke="#0f2342" stroke-width="5.5"/><circle cx="31" cy="31" r="'+r+'" fill="none" stroke="'+x.c+'" stroke-width="5.5" stroke-dasharray="'+circ.toFixed(1)+'" stroke-dashoffset="'+off.toFixed(1)+'" transform="rotate(-90 31 31)" stroke-linecap="round"/><text x="31" y="36" text-anchor="middle" fill="#f0f9ff" font-size="12" font-weight="900">'+Math.round(x.v)+'%</text></svg><div style="font-size:11px;font-weight:800;color:#bae6fd;margin-top:3px">'+x.n+'</div></div>';}).join('');
+  const avg=Math.round((st.pers+st.speech+st.strat+st.meta)/4);
+  const fl=document.getElementById('pf-fill');if(fl)fl.style.width=Math.min(100,Math.round((avg/105)*100))+'%';
+  const lv=document.getElementById('pf-lvl');if(lv)lv.innerText='Освоение: '+avg+'% / 105%';
+  const pq=document.getElementById('piq-val');if(pq)pq.innerText='🧠 P-IQ Профайлера: '+Number(st.piq).toFixed(1);
+}
+drawRings606();
+renderPf();
 </script></body></html>
