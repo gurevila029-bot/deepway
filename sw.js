@@ -1,4 +1,4 @@
-﻿const CACHE_NAME = 'omega-999-offline-v692';
+﻿const CACHE_NAME = 'omega-999-offline-v693';
 self.addEventListener('install', e => { self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(clients.claim()); });
 self.addEventListener('fetch', e => {

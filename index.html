@@ -1,4 +1,26 @@
-﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>DEEPWAY // Тренажёр ума</title>
+﻿<!DOCTYPE html><html lang="ru"><head><script>
+(function(){
+  if(location.hash.includes('access_token=')||location.search.includes('code=')){localStorage.setItem('abyss_registered_ok','1');}
+  function paintReg693(){
+    if(localStorage.getItem('abyss_registered_ok')!=='1')return;
+    document.querySelectorAll('button').forEach(b=>{const t=(b.innerText||'').trim();if(t==='Войти'||t==='Войти через Google'){b.innerText='✔ Вы зарегистрированы';b.style.borderColor='#34d399';b.style.color='#34d399';b.onclick=null;}});
+    const bar=document.getElementById('hero-auth-690');
+    if(bar){bar.style.borderColor='rgba(52,211,153,0.55)';bar.innerHTML='<span style="color:#34d399;font-weight:800">● Вы зарегистрированы • Облачный сейф активен</span><span style="font-family:Consolas,monospace;font-size:10.5px;color:#a7f3d0;background:rgba(52,211,153,0.15);padding:2px 7px;border-radius:5px">ЗАЩИЩЕНО</span>';}
+  }
+  setInterval(paintReg693,200);
+  const w=setInterval(async()=>{
+    if(!window.supabase)return;clearInterval(w);
+    const sb=window.supabase.createClient('https://civmcalromhxxominvve.supabase.co','sb_publishable_NpSdAxNaQhBwFupz5i8nag_QEkxM6Re');
+    const {data:{session}}=await sb.auth.getSession();
+    if(session&&session.user){
+      localStorage.setItem('abyss_registered_ok','1');
+      paintReg693();
+      const dump={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k)dump[k]=localStorage.getItem(k);}
+      await sb.from('player_vault').upsert({email:session.user.email,data:dump,updated_at:new Date().toISOString()});
+    }
+  },150);
+})();
+</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>DEEPWAY // Тренажёр ума</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#060811;color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:78px}
