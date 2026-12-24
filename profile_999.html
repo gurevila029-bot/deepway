@@ -1,4 +1,21 @@
-﻿<!DOCTYPE html><html lang="ru"><head><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+﻿<!DOCTYPE html><html lang="ru"><head><script>
+(function(){
+  if(location.hash.includes('access_token=')||location.search.includes('code=')){localStorage.setItem('abyss_registered_ok','1');}
+  function paintReg(){
+    if(localStorage.getItem('abyss_registered_ok')!=='1')return;
+    document.querySelectorAll('button').forEach(b=>{if((b.innerText||'').trim()==='Войти'){b.innerText='✔ Вы зарегистрированы';b.style.borderColor='#34d399';b.style.color='#34d399';b.onclick=null;}});
+    const bar=document.getElementById('hero-auth-690');
+    if(bar){bar.style.borderColor='rgba(52,211,153,0.55)';bar.innerHTML='<span style="color:#34d399;font-weight:800">● Вы зарегистрированы • Облачный сейф активен</span><span style="font-family:Consolas,monospace;font-size:10.5px;color:#a7f3d0;background:rgba(52,211,153,0.15);padding:2px 7px;border-radius:5px">ЗАЩИЩЕНО</span>';}
+  }
+  setInterval(paintReg,200);
+  const waitSb=setInterval(async()=>{
+    if(!window.supabase)return;clearInterval(waitSb);
+    const sb=window.supabase.createClient('https://civmcalromhxxominvve.supabase.co','sb_publishable_NpSdAxNaQhBwFupz5i8nag_QEkxM6Re');
+    const {data:{session}}=await sb.auth.getSession();
+    if(session&&session.user){localStorage.setItem('abyss_registered_ok','1');paintReg();}
+  },150);
+})();
+</script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 window.openAuthHead=()=>{
   if(document.getElementById('mHead'))return;
