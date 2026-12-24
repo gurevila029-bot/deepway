@@ -25,7 +25,40 @@ body{margin:0;background:#02040a;color:#f8fafc;font-family:-apple-system,BlinkMa
   </div>
   <div id="pf-body"></div>
 </div>
-<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>const SCENARIOS={
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>const NAMES=['Алексей','Дмитрий','Максим','Артём','Кирилл','Игорь','Сергей','Олег','Виктор','Денис'];
+const PLACES=['в торговом центре на другом конце города','на вокзале в 15 км от офиса','в аэропорту на регистрации','в банке в соседнем районе'];
+let seen600=[];
+function pickUnique(arr){let x=arr[Math.floor(Math.random()*arr.length)];for(let i=0;i<8;i++){if(!seen600.includes(x.q))break;x=arr[Math.floor(Math.random()*arr.length)];}seen600.push(x.q);if(seen600.length>12)seen600.shift();return x;}
+function genDynamicBayes(){
+  const pH=[10,15,20,25,30][Math.floor(Math.random()*5)];
+  const pEH=[70,75,80,85,90][Math.floor(Math.random()*5)];
+  const pEnH=[5,10,15,20][Math.floor(Math.random()*4)];
+  const post=Math.round(((pH/100)*(pEH/100))/(((pH/100)*(pEH/100))+((1-pH/100)*(pEnH/100)))*100);
+  const act=['ухода ключевого клиента','срыва дедлайна партнёром','скрытого перехода к конкуренту','отказа от сделки'][Math.floor(Math.random()*4)];
+  const w1=Math.min(98,post+19),w2=Math.max(4,post-21),w3=Math.max(3,Math.round(post/2));
+  return {
+    sig:'Вводные Байеса: Базовая вероятность '+act+' = '+pH+'%. Появился тревожный сигнал (снижение контакта и уход от конкретики). Вероятность этого сигнала при срыве = '+pEH+'%, а при норме = '+pEnH+'%.',
+    q:'Вычисли точную апостериорную вероятность '+act+' по формуле Байеса:',
+    ok:post+'% — критический уровень риска, нужно немедленно менять тактику и фиксировать страховку',
+    w:[w1+'% — можно полностью расслабиться и ничего не менять',w2+'% — сигнал вообще не влияет на исход события',w3+'% — вероятность упала ниже базовой нормы'],
+    exp:'Формула Байеса: ('+pH+'% × '+pEH+'%) / ('+pH+'% × '+pEH+'% + '+(100-pH)+'% × '+pEnH+'%) = '+post+'%.'
+  };
+}
+function genDynamicLie(){
+  const nm=NAMES[Math.floor(Math.random()*NAMES.length)];
+  const pl=PLACES[Math.floor(Math.random()*PLACES.length)];
+  const h=14+Math.floor(Math.random()*6);
+  const dur=25+Math.floor(Math.random()*15);
+  const meet=8+Math.floor(Math.random()*9);
+  return {
+    s:'1) '+nm+': «Я вышел с работы ровно в '+h+':00 и сразу поехал прямо домой без остановок». 2) «Дорога заняла '+dur+' минут, в '+h+':'+dur+' я уже был дома». 3) «При этом в '+h+':'+(meet<10?'0'+meet:meet)+' тебя видели '+pl+'».',
+    q:'Где математическая нестыковка в легенде ('+nm+')?',
+    ok:'Невозможная траектория: в '+h+':'+(meet<10?'0'+meet:meet)+' он был '+pl+', поэтому не мог приехать домой в '+h+':'+dur+' без остановок',
+    w:['Выход в '+h+':00 невозможен по трудовому графику','Дорога не может занимать ровно '+dur+' минут','Свидетель перепутал день недели и месяц'],
+    exp:'Сопоставление отметки времени ('+h+':'+(meet<10?'0'+meet:meet)+') и координат полностью опровергает прямую поездку домой.'
+  };
+}
+const SCENARIOS={
   mot:[
     {sig:'Наблюдение: Собеседник говорит спокойно, но при вопросе о конкретном сроке внезапно начинает хвалить твои успехи, меняет тему и торопит с решением «прямо сейчас».',q:'Вычисли скрытый мотив по отклонению от базовой линии:',ok:'Маскировка слабого места в сроках/условиях через лесть и искусственный дефицит времени',w:['Искреннее восхищение без всякого расчёта','Случайная забывчивость','Желание сэкономить твоё время из альтруизма'],exp:'Увод от фактов в эмоции и спешку строго на одном вопросе указывает на главную уязвимость сделки.'},
     {sig:'Наблюдение: В споре оппонент не отвечает на твой главный аргумент, а цепляется к оговорке и обвиняет тебя в неуважении, переводя разговор на твою личность.',q:'Какой психологический приём и мотив за этим стоят?',ok:'Перехват инициативы через инверсию вины (DARVO), чтобы уйти от поражения по фактам',w:['Забота о чистоте твоей речи','Попытка помочь тебе сформулировать мысль','Полное согласие с твоими аргументами'],exp:'Переход на личность в ответ на факты — математический маркер отсутствия аргументов по существу.'}
@@ -98,7 +131,7 @@ if(pTab==='lie'){
     {s:'1) «Я вышел из офиса ровно в 18:00 и сразу поехал домой без остановок». 2) «Дорога заняла 20 минут, в 18:20 я уже ужинал». 3) «В 18:12 я случайно встретил твоего коллегу в торговом центре в другом районе».',q:'Где математическая нестыковка в легенде?',ok:'Невозможная пространственно-временная траектория: нельзя быть в ТЦ другого района в 18:12 и ужинать дома в 18:20 при 20-минутной дороге',w:['Выход в 18:00 слишком поздний для конца рабочего дня','Ужинать в 18:20 вредно для здоровья','Коллега не мог находиться в торговом центре'],exp:'Проверка времени и расстояния мгновенно вскрывает выдуманную легенду.'},
     {s:'1) «Проект провалился исключительно из-за внезапного сбоя сервера вчера ночью». 2) «Я лично проверял все отчёты за прошлую неделю — там был идеальный рост». 3) «Правда, доступ к панели статистики у меня отключился ещё 10 дней назад».',q:'На каком факте разваливается объяснение собеседника?',ok:'Он не мог проверять отчёты за прошлую неделю, если доступ к статистике отключился 10 дней назад',w:['Серверы никогда не ломаются по ночам','Идеальный рост невозможен в принципе','10 дней — слишком короткий срок для проверки'],exp:'Сопоставление дат (7 дней назад vs 10 дней назад) доказывает, что человек не контролировал процесс.'}
   ];
-  const item=LIES[idx%LIES.length],opts=[item.ok,...item.w].sort(()=>Math.random()-0.5);
+  const item=genDynamicLie(),opts=[item.ok,...item.w].sort(()=>Math.random()-0.5);
   window._pfSc=item;window._pfOpts=opts;
   document.getElementById('pf-body').innerHTML='<div class="sig-card" style="border-left-color:#fbbf24"><b style="color:#fde047">🕵️ ПЕРЕКРЁСТНЫЙ АУДИТ ПОКАЗАНИЙ:</b><div style="font-size:14.5px;margin-top:8px;color:#f1f5f9">'+item.s+'</div></div><div style="font-size:15px;font-weight:800;margin:10px 0;color:#38bdf8">'+item.q+'</div><div class="opts">'+opts.map((o,i)=>'<button type="button" class="obtn" onclick="ansPf('+i+')">['+(i+1)+'] '+o+'</button>').join('')+'</div><div id="pf-fb" style="margin-top:12px;font-size:13.5px;font-weight:800"></div>';
   t0=performance.now();return;
@@ -114,7 +147,7 @@ if(pTab==='neg'){
   t0=performance.now();return;
 }
 if(pTab==='mat'){document.getElementById('pf-body').innerHTML=FACTORS.map(f=>'<div class="sig-card" style="border-left-color:#38bdf8"><b style="color:#fde047;font-size:15px">'+f.t+'</b><div style="font-size:13.5px;color:#cbd5e1;margin-top:4px">'+f.d+'</div></div>').join('');return;}
-  lk=false;const list=SCENARIOS[pTab],sc=list[idx%list.length],opts=[sc.ok,...sc.w].sort(()=>Math.random()-0.5);
+  lk=false;const sc=pTab==='traj'?genDynamicBayes():pickUnique(SCENARIOS[pTab]),opts=[sc.ok,...sc.w].sort(()=>Math.random()-0.5);
   window._pfSc=sc;window._pfOpts=opts;
   document.getElementById('pf-body').innerHTML='<div class="sig-card"><div style="font-size:11.5px;font-weight:900;color:#f43f5e;margin-bottom:6px">🔍 ВХОДНЫЕ ДАННЫЕ НАБЛЮДЕНИЯ:</div><div style="font-size:15px;color:#f1f5f9">'+sc.sig+'</div></div><div style="font-size:15.5px;font-weight:800;margin:10px 0;color:#fde047">'+sc.q+'</div><div class="opts">'+opts.map((o,i)=>'<button type="button" class="obtn" onclick="ansPf('+i+')">['+(i+1)+'] '+o+'</button>').join('')+'</div><div id="pf-fb" style="margin-top:12px;font-size:13.5px;font-weight:800"></div>';
   t0=performance.now();
