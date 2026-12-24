@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>DEEPWAY // НЕЙРО-СЛОВАРЬ 999 IQ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0%,#101d3b 0%,#060811 74%);color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}
+.top{max-width:900px;margin:14px auto 0;padding:10px 20px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:#111629;border:1px solid #1e293b;color:#e2e8f0;padding:8px 14px;border-radius:12px;font-weight:800;cursor:pointer;font-size:13px}
+.wrap{max-width:900px;margin:10px auto;padding:0 20px}
+.box{background:#0e1324;border:1.5px solid #1e293b;border-top:3px solid #38bdf8;border-radius:22px;padding:22px;margin-bottom:16px}
+.add-row{display:grid;grid-template-columns:1fr 1.6fr auto;gap:8px;margin-top:12px}
+input{background:#090d1a;border:1.5px solid #243052;color:#fff;padding:11px 13px;border-radius:11px;font-size:13.5px;outline:none}
+input:focus{border-color:#38bdf8}
+.w-card{background:#131a31;border:1px solid #243052;border-radius:14px;padding:14px 16px;margin-bottom:9px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+@media(max-width:680px){.add-row{grid-template-columns:1fr}}
+</style></head><body>
+<div class="top"><button type="button" class="nbtn" onclick="location.href='home_999.html'">← На главную</button><div style="font-size:13.5px;font-weight:900;color:#38bdf8" id="vb-hud">📖 Слов в памяти: 0</div></div>
+<div class="wrap">
+  <div class="box">
+    <div style="font-size:11px;font-weight:900;color:#38bdf8;letter-spacing:1px">📖 ЛИЧНЫЙ НЕЙРО-СЛОВАРЬ + ИНТЕРВАЛЬНОЕ ПОВТОРЕНИЕ ЭББИНГАУЗА</div>
+    <h2 style="margin:4px 0 6px">Захват незнакомых слов и закрепление навсегда</h2>
+    <p style="font-size:13px;color:#94a3b8;margin:0">Выдели мышкой любое незнакомое слово на любой странице игры — появится кнопка <b>«📖 В словарь»</b>. Или добавь термин вручную ниже:</p>
+    <div class="add-row">
+      <input type="text" id="new-w" placeholder="Слово или термин...">
+      <input type="text" id="new-d" placeholder="Простое объяснение (или оставь пустым для авто-поиска)...">
+      <button type="button" onclick="manualAdd544()" style="background:linear-gradient(90deg,#38bdf8,#818cf8);border:none;color:#04060e;padding:11px 18px;border-radius:11px;font-weight:900;cursor:pointer">+ Добавить</button>
+    </div>
+  </div>
+  <div id="quiz-area"></div>
+  <div id="vocab-list"></div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+const INTERVALS = [10, 60, 1440, 10080]; // 10 мин -> 1 час -> 24 часа -> 7 дней
+window.manualAdd544 = () => {
+  const w = document.getElementById('new-w').value.trim();
+  const d = document.getElementById('new-d').value.trim();
+  if (!w) return;
+  window.addWordToVocab544(w, d);
+  document.getElementById('new-w').value = '';
+  document.getElementById('new-d').value = '';
+  renderVocab();
+};
+
+window.trainWord544 = idx => {
+  const list = window.getVocab544(), item = list[idx];
+  if (!item) return;
+  const qa = document.getElementById('quiz-area');
+  const others = list.filter((_, i) => i !== idx).map(x => x.def);
+  const fakes = [...others, 'Случайная ошибка вычисления при высокой скорости', 'Необратимые финансовые затраты из прошлого', 'Механическое заучивание без понимания смысла'].slice(0, 3);
+  const opts = [item.def, ...fakes].sort(() => Math.random() - 0.5);
+  qa.innerHTML = `<div class="box" style="border-top-color:#34d399">
+    <div style="font-size:11.5px;font-weight:900;color:#34d399">🧠 ПРОВЕРКА ПО КРИВОЙ ЭББИНГАУЗА • СТУПЕНЬ ${item.stage + 1}/4</div>
+    <h3 style="margin:6px 0 12px">Что означает термин: «<span style="color:#fde047">${item.w}</span>»?</h3>
+    <div style="display:grid;gap:8px">${opts.map(o => `<button type="button" onclick="ansVocab544(${idx}, '${o.replace(/'/g,"\\'")}')" style="background:#151d36;border:1.5px solid #243052;color:#fff;padding:12px 14px;border-radius:11px;text-align:left;font-weight:700;cursor:pointer">${o}</button>`).join('')}</div>
+  </div>`;
+};
+
+window.ansVocab544 = (idx, chosen) => {
+  const list = window.getVocab544(), item = list[idx];
+  const ok = chosen === item.def;
+  try { if (window.logBrainEvent) window.logBrainEvent(ok, 1600); } catch (e) {}
+  if (ok) {
+    item.stage = Math.min(3, (item.stage || 0) + 1);
+    item.nextAt = Date.now() + INTERVALS[item.stage] * 60000;
+    alert(`✅ Верно! Интервал памяти увеличен: следующий повтор через ${INTERVALS[item.stage] >= 1440 ? Math.round(INTERVALS[item.stage]/1440)+' дн.' : INTERVALS[item.stage]+' мин.'}`);
+  } else {
+    item.stage = 0;
+    item.nextAt = Date.now() + 600000;
+    alert(`✘ Забыто! Правильно: ${item.def}\nСброшено на этап 1 (повтор через 10 мин).`);
+  }
+  window.saveVocab544(list);
+  document.getElementById('quiz-area').innerHTML = '';
+  renderVocab();
+};
+
+function renderVocab() {
+  let list = window.getVocab544();
+  if (!list.length) {
+    list = [
+      { w: 'Эвристика', def: 'Быстрое правило или приём в уме для мгновенного решения сложной задачи без долгого перебора всех вариантов.', stage: 0, nextAt: Date.now() - 1000 },
+      { w: 'Корреляция', def: 'Взаимосвязь двух событий, когда они меняются одновременно, но одно не обязательно является причиной другого.', stage: 0, nextAt: Date.now() - 1000 }
+    ];
+    window.saveVocab544(list);
+  }
+  document.getElementById('vb-hud').innerText = `📖 Слов в памяти: ${list.length}`;
+  const now = Date.now();
+  document.getElementById('vocab-list').innerHTML = list.map((x, i) => {
+    const due = x.nextAt <= now;
+    const minsLeft = Math.max(1, Math.round((x.nextAt - now) / 60000));
+    return `<div class="w-card">
+      <div style="flex:1;min-width:220px"><b style="font-size:15.5px;color:#38bdf8">${x.w}</b> <span style="font-size:10.5px;padding:2px 7px;border-radius:6px;background:${x.verified?"rgba(52,211,153,0.18)":"rgba(251,191,36,0.18)"};color:${x.verified?"#34d399":"#fde047"}">${x.verified?"✔ Проверено":"✍️ Заметка"}</span> <button type="button" onclick="verifyWord545(${i})" style="background:transparent;border:1px solid #334155;color:#7dd3fc;padding:2px 7px;border-radius:6px;font-size:10.5px;cursor:pointer">🔍 Сверить</button><div style="font-size:13px;color:#cbd5e1;margin-top:3px">${x.def}</div></div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <button type="button" onclick="trainWord544(${i})" style="background:${due?'linear-gradient(90deg,#34d399,#10b981)':'#1e293b'};border:none;color:${due?'#04060e':'#94a3b8'};padding:8px 13px;border-radius:10px;font-size:12px;font-weight:900;cursor:pointer">${due ? '⚡ Повторить сейчас ▶' : '⏳ Повтор через ' + minsLeft + 'м (Проверить)'}</button>
+        <button type="button" onclick="const l=getVocab544();l.splice(${i},1);saveVocab544(l);renderVocab()" style="background:transparent;border:1px solid #334155;color:#64748b;padding:7px 10px;border-radius:9px;cursor:pointer">✕</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+renderVocab();
+</script></body></html>

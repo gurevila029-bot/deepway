@@ -1,0 +1,47 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>КОНТР-МАНЁВР И ЗАЩИТА ГРАНИЦ // 999 IQ</title>
+<style>
+  *{box-sizing:border-box}body{margin:0;background:#050406;color:#e5e7eb;font-family:Consolas,Segoe UI,monospace}
+  .top{background:#09070a;border-bottom:1px solid #3f1d24;padding:8px 16px;display:flex;justify-content:space-between;align-items:center}
+  .nbtn{background:#18090c;border:1px solid #dc2626;color:#fecaca;padding:5px 12px;font-family:inherit;font-weight:800;font-size:12px;cursor:pointer}
+  .wrap{max-width:820px;margin:20px auto;background:#09070a;border-top:3px solid #ef4444;border:1px solid #3f1d24;padding:22px;width:95%}
+  .qbox{background:#0d090d;border-left:4px solid #ef4444;padding:16px;font-size:14.5px;line-height:1.6;margin:14px 0}
+  .obtn{width:100%;background:#120d14;border:1px solid #3f1d24;color:#f5eeee;padding:12px 15px;text-align:left;font-family:inherit;font-size:13.5px;cursor:pointer;margin-bottom:8px;font-weight:700}
+  .obtn:hover{border-color:#ef4444;background:#1f1016}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <button class="nbtn" onclick="location.href='index.html?skipIntro=1'">← ГЛАВНОЕ МЕНЮ</button>
+  <b style="color:#ef4444">🛡️ КОНТР-МАНЁВР: НЕЙТРАЛИЗАЦИЯ МАНИПУЛЯЦИЙ (Gc)</b>
+</div>
+<div class="wrap">
+  <div class="qbox" id="q"></div>
+  <div id="opts"></div>
+  <div id="fb" style="margin-top:12px;font-size:13.5px;font-weight:800"></div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script>
+<script>
+const TRAPS = [
+  { q: '[ДВОЙНАЯ СВЯЗКА / ЛОЖНЫЙ ВЫБОР]: «Ты переведёшь деньги сегодня до 18:00 или мне отдать этот заказ другому человеку?». Как сломать ложную дилемму?', opts: ['Выбрать один из двух вариантов, чтобы не потерять заказ.', 'Разрушить бинарную рамку: «Ни то, ни другое — оплата пойдёт по графику после проверки спецификации, либо работаем с другим объёмом».', 'Начать оправдываться, почему банк долго проводит платежи.'], ok: 1, exp: 'Любой выбор внутри чужой ложной вилки означает проигрыш. Нужно отвергнуть саму постановку «или-или».' },
+  { q: '[ГАЗЛАЙТИНГ И ОБЕСЦЕНИВАНИЕ]: «Ты всё слишком остро воспринимаешь, я вообще ничего такого не обещал, тебе показалось». Твой ответ?', opts: ['Начать доказывать, что ты не сумасшедший и у тебя хорошая память.', 'Холодная фиксация факта без эмоций: «Моё восприятие здесь ни при чём. У нас есть переписка от вторника, где зафиксирована сумма и срок».', 'Извиниться за эмоциональность.'], ok: 1, exp: 'На газлайтинг нельзя отвечать защитой своей адекватности — нужно мгновенно возвращать разговор к твёрдым фактам.' },
+  { q: '[ПЕРЕКЛАДЫВАНИЕ ОТВЕТСТВЕННОСТИ]: «Ну ты же умный человек, сам придумай, как разрулить этот косяк, который я допустил». Твой ход?', opts: ['Взяться исправлять чужую ошибку, чтобы показать свой профессионализм.', 'Вернуть мяч на сторону оппонента: «Именно потому, что я ценю наше время, жду от тебя 2 варианта решения к 15:00».', 'Накричать и отказаться общаться.'], ok: 1, exp: 'Похвала («ты же умный») — это крючок, чтобы повесить на тебя чужую работу. Комплимент принимается, но задача возвращается автору.' }
+];
+let i = 0, t0 = 0;
+function nextT() {
+  const tr = TRAPS[i % TRAPS.length]; i++; t0 = performance.now();
+  document.getElementById('q').innerText = tr.q;
+  document.getElementById('fb').innerText = '';
+  const box = document.getElementById('opts'); box.innerHTML = '';
+  tr.opts.forEach((o, idx) => {
+    const b = document.createElement('button'); b.className = 'obtn'; b.innerText = `${idx+1}. ${o}`;
+    b.onmousedown = e => {
+      e.preventDefault(); const rt = Math.round(performance.now() - t0);
+      const fb = document.getElementById('fb');
+      if (idx === tr.ok) { fb.style.color = '#10b981'; fb.innerText = '✔ РАМКА УДЕРЖАНА! ' + tr.exp; if (window.logBrainEvent) window.logBrainEvent(true, rt); }
+      else { fb.style.color = '#ef4444'; fb.innerText = '✘ ПОПАЛ В ЛОВУШКУ! ' + tr.exp; if (window.logBrainEvent) window.logBrainEvent(false, rt); }
+      setTimeout(nextT, 2800);
+    };
+    box.appendChild(b);
+  });
+}
+nextT();
+</script></body></html>
+

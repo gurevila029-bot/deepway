@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>DEEPWAY // ИЗОЛЯТОР АНОМАЛИЙ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0%,#14081c 0%,#030205 78%);color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}
+.top{max-width:980px;margin:14px auto 0;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.nbtn{background:#120d1a;border:1px solid #2e1d42;color:#e2e8f0;padding:8px 14px;border-radius:12px;font-weight:800;cursor:pointer;font-size:13px}
+.nbtn:hover{border-color:#c084fc}
+.wrap{max-width:980px;margin:10px auto;padding:0 20px}
+.ward-hdr{background:linear-gradient(135deg,#1a0c29,#0a0612);border:1.5px solid #7e22ce;border-top:3px solid #c084fc;border-radius:20px;padding:16px 22px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+.grid2{display:grid;grid-template-columns:1fr 1.1fr;gap:16px}
+.panel{background:#0b0812;border:1.5px solid #261938;border-radius:20px;padding:18px}
+.clue{background:#140e21;border-left:4px solid #c084fc;border-radius:11px;padding:11px 14px;margin-bottom:9px;font-size:13.5px;line-height:1.45;color:#f3e8ff}
+.ent-card{background:#100c1a;border:1px solid #241836;border-radius:11px;padding:9px 12px;margin-bottom:7px;font-size:12px;line-height:1.4;color:#cbd5e1}
+.opts{display:grid;grid-template-columns:1fr;gap:8px;margin-top:12px}
+.obtn{background:#161026;border:1.5px solid #352352;color:#fff;padding:12px 14px;border-radius:12px;font-weight:800;font-size:13.5px;cursor:pointer;text-align:left;transition:0.14s}
+.obtn:hover{border-color:#c084fc;background:#24193d}
+@media(max-width:780px){.grid2{grid-template-columns:1fr}}
+</style></head><body>
+<div class="top"><button type="button" class="nbtn" onclick="location.href='home_999.html'">← На главную</button><div style="font-size:13.5px;font-weight:900;color:#c084fc" id="aw-hud">🕯️ Изгнано аномалий: 0</div></div>
+<div class="wrap">
+  <div class="ward-hdr">
+    <div><div style="font-size:11px;font-weight:900;color:#c084fc;letter-spacing:1.2px">🕯️ ОТСЕК ИЗОЛЯЦИИ • ДЕДУКТИВНЫЙ АНАЛИЗ</div><h2 style="margin:3px 0 0;font-size:19px">Вычисли сущность по 3 датчикам и проведи ритуал изгнания</h2></div>
+    <div id="aw-timer" style="background:#160b24;border:1.5px solid #c084fc;color:#e9d5ff;padding:8px 14px;border-radius:12px;font-weight:900;font-size:14px">⏳ 45.0с</div>
+  </div>
+  <div class="grid2">
+    <div class="panel">
+      <div style="font-size:12px;font-weight:900;color:#c084fc;margin-bottom:10px;text-transform:uppercase">📡 Показания датчиков в камере</div>
+      <div id="clues-box"></div>
+      <div style="font-size:12px;font-weight:800;color:#94a3b8;margin-top:14px">🔮 Выбери сущность и верный протокол изгнания:</div>
+      <div class="opts" id="aw-opts"></div>
+      <div id="aw-fb" style="margin-top:12px;font-size:13px;font-weight:800;min-height:20px"></div>
+    </div>
+    <div class="panel">
+      <div style="font-size:12px;font-weight:900;color:#38bdf8;margin-bottom:10px;text-transform:uppercase">📖 Архив классификации сущностей</div>
+      <div id="codex-box"></div>
+    </div>
+  </div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+const ENTITIES = [
+  { name: '❄️ Ледяной Полуночник', temp: 'Ниже −10°C', light: 'Боится УФ-луча', sign: 'Треугольник в круге', ritual: 'Протокол ОМЕГА-7 (УФ + Термо-разряд)' },
+  { name: '🪞 Зеркальный Фантом', temp: 'От +5°C до +15°C', light: 'Не отражается в зеркале', sign: 'Двойная спираль', ritual: 'Протокол СФЕРА-3 (Акустический импульс)' },
+  { name: '🔥 Пепельный Шептун', temp: 'Выше +38°C', light: 'Усиливается от фонарика', sign: 'Перечёркнутый глаз', ritual: 'Протокол ТЕНЬ-0 (Полная темнота + Азот)' },
+  { name: '⏳ Хроно-Скиталец', temp: 'Ровно 0°C (стрелки часов замерли)', light: 'Мерцает с частотой 2 Гц', sign: 'Песочные часы', ritual: 'Протокол ТАКТ-9 (Магнитный контур)' },
+  { name: '⚙️ Ржавый Имитатор', temp: 'От +18°C до +24°C', light: 'Искрит при включении лазера', sign: 'Шестерня без зубьев', ritual: 'Протокол ИМПУЛЬС-4 (ЭМИ-сброс)' },
+  { name: '👁️ Безликий Наблюдатель', temp: 'Ниже −10°C', light: 'Не реагирует на УФ-луч', sign: 'Пустой квадрат', ritual: 'Протокол ВАКУУМ-1 (Герметизация + Соль)' }
+];
+
+let banished = 0, lk = false, t0 = 0, tmr = null, target = null, curOpts = [];
+
+function startCase(){
+  clearInterval(tmr); lk = false;
+  document.getElementById('aw-fb').innerText = '';
+  document.getElementById('codex-box').innerHTML = ENTITIES.map(e => `<div class="ent-card"><b style="color:#f8fafc">${e.name}</b> • <span style="color:#c084fc">${e.ritual}</span><br>🌡️ ${e.temp} &nbsp;|&nbsp; 🔦 ${e.light} &nbsp;|&nbsp; 🔯 Знак: ${e.sign}</div>`).join('');
+
+  target = ENTITIES[Math.floor(Math.random() * ENTITIES.length)];
+  const clues = [
+    `🌡️ Термодатчик отсека фиксирует: <b>${target.temp}</b>`,
+    `🔦 Тест излучателем показал: <b>${target.light}</b>`,
+    `🔯 На бетонной стене проступил символ: <b>${target.sign}</b>`
+  ].sort(() => Math.random() - 0.5);
+  document.getElementById('clues-box').innerHTML = clues.map(c => `<div class="clue">${c}</div>`).join('');
+
+  const others = ENTITIES.filter(e => e.name !== target.name).sort(() => Math.random() - 0.5).slice(0, 3);
+  curOpts = [target, ...others].sort(() => Math.random() - 0.5);
+  document.getElementById('aw-opts').innerHTML = curOpts.map((e, i) => `<button type="button" class="obtn" onclick="execRitual(${i})">[${i + 1}] ${e.name} → ${e.ritual}</button>`).join('');
+
+  t0 = performance.now();
+  const lim = 45000, tEl = document.getElementById('aw-timer');
+  tmr = setInterval(() => {
+    const rem = Math.max(0, lim - (performance.now() - t0));
+    tEl.innerText = `⏳ ${(rem / 1000).toFixed(1)}с`;
+    if (rem <= 0 && !lk) {
+      lk = true; clearInterval(tmr);
+      try { if (window.logBrainEvent) window.logBrainEvent(false, lim); } catch (e) {}
+      document.getElementById('aw-fb').innerHTML = `<span style="color:#f43f5e">💀 Контур прорван! Это был: ${target.name} (${target.ritual})</span>`;
+      setTimeout(startCase, 3200);
+    }
+  }, 100);
+}
+
+window.execRitual = i => {
+  if (lk) return; lk = true; clearInterval(tmr);
+  const rt = Math.max(250, Math.round(performance.now() - t0));
+  const win = curOpts[i].name === target.name, bs = document.querySelectorAll('.obtn'), fb = document.getElementById('aw-fb');
+  try { if (window.logBrainEvent) window.logBrainEvent(win, rt); } catch (e) {}
+  if (win) {
+    bs[i].style.borderColor = '#34d399'; bs[i].style.background = 'rgba(16,185,129,0.2)';
+    banished++;
+    fb.innerHTML = `<span style="color:#34d399">✅ Сущность изгнана за ${(rt/1000).toFixed(1)}с! (+1 RP)</span>`;
+  } else {
+    bs[i].style.borderColor = '#f43f5e';
+    bs.forEach((b, k) => { if (curOpts[k].name === target.name) b.style.borderColor = '#34d399'; });
+    fb.innerHTML = `<span style="color:#f43f5e">❌ Ошибка ритуала (-1 RP)! Верно: ${target.name} → ${target.ritual}</span>`;
+  }
+  document.getElementById('aw-hud').innerText = `🕯️ Изгнано аномалий: ${banished}`;
+  setTimeout(startCase, 3000);
+};
+
+startCase();
+</script></body></html>

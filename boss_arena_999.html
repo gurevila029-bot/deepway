@@ -1,0 +1,226 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>DEEPWAY // БОЙ С БОССОМ 999 IQ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0%,#1a103c 0%,#060811 72%);color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:84px;overflow-x:hidden}
+#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}
+@keyframes shakeHit{0%,100%{transform:translateX(0)}25%{transform:translateX(-8px)}50%{transform:translateX(8px)}75%{transform:translateX(-5px)}}
+.shake{animation:shakeHit 0.28s ease}
+.top{max-width:880px;margin:14px auto 0;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.nbtn{background:#111629;border:1px solid #1e293b;color:#e2e8f0;padding:8px 14px;border-radius:12px;font-weight:800;cursor:pointer;font-size:13px}
+.nbtn:hover{border-color:#38bdf8}
+.wrap{max-width:880px;margin:10px auto;background:#0e1324;border:1.5px solid #243052;border-top:3px solid #f43f5e;border-radius:24px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,0.65)}
+.fighters{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;background:#090d1a;border:1px solid #1e293b;border-radius:18px;padding:16px;margin-bottom:16px}
+.hp-track{height:10px;background:#1e293b;border-radius:99px;overflow:hidden;margin-top:6px}
+.hp-fill{height:100%;transition:width 0.3s ease}
+.vault-dots{display:flex;justify-content:center;gap:8px;margin-bottom:14px}
+.v-lock{padding:5px 11px;border-radius:9px;font-size:12px;font-weight:900;background:#131a31;border:1px solid #243052;color:#64748b}
+.v-lock.open{background:rgba(52,211,153,0.16);border-color:#34d399;color:#34d399}
+.stage{background:linear-gradient(165deg,#131a31,#0d1224);border:2px solid #243052;border-radius:18px;padding:26px 20px;text-align:center;min-height:130px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.q-main{font-size:20px;font-weight:800;line-height:1.4;max-width:700px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:16px}
+.obtn{background:#151d36;border:2px solid #243052;color:#fff;padding:15px;border-radius:14px;font-weight:800;font-size:15px;cursor:pointer;text-align:left;transition:0.14s}
+.obtn:hover{border-color:#38bdf8;background:#1c2747;transform:translateY(-1px)}
+.vabank-btn{background:linear-gradient(90deg,#f59e0b,#ef4444);border:none;color:#fff;padding:9px 16px;border-radius:11px;font-weight:900;font-size:12.5px;cursor:pointer;box-shadow:0 6px 18px rgba(239,68,68,0.35)}
+.vabank-btn.on{outline:2px solid #fde047;box-shadow:0 0 22px rgba(250,204,21,0.7)}
+@media(max-width:680px){.fighters,.opts{grid-template-columns:1fr}}
+</style></head><body>
+<style>
+body.horror-mode{background:radial-gradient(circle at 50% 42%,#190408 0%,#020102 78%)!important;box-shadow:inset 0 0 110px rgba(0,0,0,0.96)}
+body.horror-mode .wrap{background:#090204!important;border-color:#7f1d1d!important;border-top-color:#ef4444!important}
+body.horror-mode .stage{background:#050102!important;border-color:#450a0a!important}
+body.horror-mode .obtn{background:#120407!important;border-color:#450a0a!important}
+body.horror-mode .obtn:hover{border-color:#ef4444!important;background:#24070d!important}
+.mode-sw{display:flex;gap:6px;background:#090d1a;padding:4px;border-radius:12px;border:1px solid #1e293b}
+.msw-btn{border:none;padding:6px 12px;border-radius:9px;font-size:12px;font-weight:900;cursor:pointer;background:transparent;color:#94a3b8}
+.msw-btn.act{background:#38bdf8;color:#04060e}
+body.horror-mode .msw-btn.act{background:#dc2626;color:#fff}
+</style>
+
+<div class="top">
+  <button type="button" class="nbtn" onclick="location.href='home_999.html'">← На главную</button>
+  <div class="mode-sw">
+    <button type="button" id="sw-boss" class="msw-btn act" onclick="setArenaMode('boss')">⚔️ Битва с Боссами</button>
+    <button type="button" id="sw-horror" class="msw-btn" onclick="setArenaMode('horror')">🕯️ Хоррор: Бункер</button>
+  </div>
+  <div style="font-size:13px;font-weight:900;color:#fbbf24" id="loot-cnt">🎁 Трофеи: 0</div>
+</div>
+
+<div class="wrap" id="arena-wrap">
+  <div class="fighters">
+    <div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:900"><span id="p-lbl">🛡️ ТВОЙ РАЗУМ</span><span id="p-hp-txt" style="color:#34d399">100 HP</span></div>
+      <div class="hp-track"><div id="p-hp-bar" class="hp-fill" style="width:100%;background:#34d399"></div></div>
+    </div>
+    <div style="font-size:18px;font-weight:900;color:#f43f5e">VS</div>
+    <div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:900"><span id="b-lbl">👹 ТЕНЕВОЙ СТРАТЕГ</span><span id="b-hp-txt" style="color:#f43f5e">100 HP</span></div>
+      <div class="hp-track"><div id="b-hp-bar" class="hp-fill" style="width:100%;background:#f43f5e"></div></div>
+    </div>
+  </div>
+
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px">
+    <div class="vault-dots" id="locks-row" style="margin:0"></div>
+    <button type="button" id="vb-btn" class="vabank-btn" onclick="toggleVaBank()">🔥 СТАВКА ВА-БАНК (2X RP): ВЫКЛ</button>
+  </div>
+
+  <div class="stage" id="stage"><div class="q-main">—</div></div>
+  <div class="opts" id="opts"></div>
+  <div id="arena-fb" style="margin-top:14px;font-size:13.5px;font-weight:800;text-align:center;min-height:22px"></div>
+</div>
+
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+const LOOT_KEY = 'abyss_arena_trophies_485';
+let mode = 'boss', pHp = 100, bHp = 100, stageIdx = 0, locksOpen = 0, vaBank = false, lk = false, t0 = 0, curQ = null, curBtns = [];
+
+const BOSSES = [
+  { name: '👹 ТЕНЕВОЙ КРУПЬЕ', hp: 100, reward: '🎭 Титул: Повелитель Блефа' },
+  { name: '🤖 ХАКЕР БЕЗДНЫ', hp: 125, reward: '🔐 Титул: Взломщик Сейфов' },
+  { name: '👁️ МАСТЕР ИЛЛЮЗИЙ', hp: 150, reward: '⚡ Титул: Холодный Снайпер' },
+  { name: '👑 ОРАКУЛ СИНГУЛЯРНОСТИ', hp: 175, reward: '🌌 Артефакт: Глаз Архитектора' }
+];
+
+const HORROR_ENTITIES = [
+  { name: '🕯️ ШЁПОТ ВЕНТИЛЯЦИИ (Дверь 1)', hp: 100, reward: '🔦 Артефакт: Фонарь Бездны' },
+  { name: '👤 ТЕНЬ ЗА СТЕКЛОМ (Дверь 2)', hp: 125, reward: '🗝️ Артефакт: Ключ Изолятора' },
+  { name: '📻 СИГНАЛ ИЗ ПУСТОТЫ (Дверь 3)', hp: 150, reward: '💀 Артефакт: Печать Выжившего' }
+];
+
+const HORROR_QS = [
+  { q: '🕯️ В радиоэфире бункера 3 сигнала. Первый говорит: «Выход за дверью А». Второй: «Первый лжёт». Третий: «Выход не за дверью А». Правду говорит только ОДИН сигнал. Какая дверь ведёт наружу?', ok: 'Дверь Б (вторая)', w: ['Дверь А', 'Ни одна дверь', 'Обе двери заминированы'] },
+  { q: '🕯️ У тебя осталась 1 спичка, а в ледяной комнате стоят керосиновая лампа, газовая горелка и дровяная печь. Что ты зажжёшь первым, чтобы выжить?', ok: 'Спичку', w: ['Керосиновую лампу', 'Газовую горелку', 'Дровяную печь'] },
+  { q: '🕯️ Тень шепчет: «Если ты назовёшь моё имя — я исчезну. Я есть у каждого, но меня невозможно увидеть в полной темноте». Кто это?', ok: 'Твоя собственная тень', w: ['Страх', 'Отражение', 'Тишина'] },
+  { q: '🕯️ На кодовом замке гермодвери выцарапано: «2 — 6 — 12 — 20 — ?». Нажми верное число до того, как погаснет фонарь:', ok: '30', w: ['28', '32', '24'] },
+  { q: '🕯️ В коридоре два стража: один всегда лжёт, другой всегда говорит правду. Какой один вопрос задать любому, чтобы узнать дверь спасения?', ok: '«Какую дверь назовёт спасительной другой страж?» (и выбрать противоположную)', w: ['«Ты говоришь правду?»', '«Эта дверь безопасна?»', '«Кто из вас лжец?»'] },
+  { q: '🕯️ В тёмной комнате 3 выключателя, в соседнем отсеке 3 лампы. Войти туда можно только 1 раз. Как безошибочно определить каждый выключатель?', ok: 'Включить 1-й на 5 мин, выключить, включить 2-й и потрогать лампы', w: ['Включить все три сразу', 'Включить два и выбить дверь', 'Определить по звуку тока'] }
+];
+
+const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+
+function getTrophies(){ return JSON.parse(localStorage.getItem(LOOT_KEY) || '[]'); }
+function updLootHud(){ document.getElementById('loot-cnt').innerText = `🎁 Трофеи: ${getTrophies().length}`; }
+
+window.setArenaMode = m => {
+  mode = m;
+  document.body.classList.toggle('horror-mode', m === 'horror');
+  document.getElementById('sw-boss').classList.toggle('act', m === 'boss');
+  document.getElementById('sw-horror').classList.toggle('act', m === 'horror');
+  stageIdx = 0; locksOpen = 0; pHp = 100;
+  const list = m === 'horror' ? HORROR_ENTITIES : BOSSES;
+  bHp = list[0].hp;
+  renderStatus();
+  nextTurn();
+};
+
+window.toggleVaBank = () => {
+  vaBank = !vaBank;
+  const b = document.getElementById('vb-btn');
+  b.classList.toggle('on', vaBank);
+  b.innerText = vaBank ? '🔥 СТАВКА ВА-БАНК (2X RP): ВКЛ!' : '🔥 СТАВКА ВА-БАНК (2X RP): ВЫКЛ';
+};
+
+function renderStatus(){
+  const list = mode === 'horror' ? HORROR_ENTITIES : BOSSES;
+  const cur = list[stageIdx % list.length];
+  document.getElementById('p-lbl').innerText = mode === 'horror' ? '🧠 РАССУДОК' : '🛡️ ТВОЙ РАЗУМ';
+  document.getElementById('p-hp-txt').innerText = `${pHp}%`;
+  document.getElementById('p-hp-bar').style.width = `${pHp}%`;
+  document.getElementById('b-lbl').innerText = cur.name;
+  document.getElementById('b-hp-txt').innerText = `${bHp} HP`;
+  document.getElementById('b-hp-bar').style.width = `${Math.min(100, Math.round((bHp / cur.hp) * 100))}%`;
+
+  const locks = [0, 1, 2, 3].map(i => `<div class="v-lock ${i < locksOpen ? 'open' : ''}">${i < locksOpen ? (mode==='horror'?'🔦 ОТКРЫТО':'🔓 ВЗЛОМАН') : (mode==='horror'?'🚪 ГЕРМОДВЕРЬ':'🔒 ЗАМОК')} ${i + 1}</div>`).join('');
+  document.getElementById('locks-row').innerHTML = locks;
+  updLootHud();
+}
+
+function buildArenaQuestion(){
+  if (mode === 'horror') return HORROR_QS[r(0, HORROR_QS.length - 1)];
+  const type = r(1, 3);
+  if (type === 1) {
+    const a = r(13, 29), b = r(11, 24), c = r(3, 5), ans = (a + b) * c;
+    return { q: `🔐 Код сейфа:  (${a} + ${b}) × ${c} = ?`, ok: String(ans), w: [String(ans + 10), String(a + b * c), String(ans - c)] };
+  }
+  if (type === 2) {
+    const n = r(19, 59);
+    return { q: `💻 Перехват шифра: переведи двоичный код  ${n.toString(2)}  в десятичное число:`, ok: String(n), w: [String(n + 2), String(n - 1), String(n + 4)] };
+  }
+  const bank = [
+    { q: '🎭 В «Дилемме заключённого» индивидуальная выгода заставляет обоих выбрать:', ok: 'Взаимное предательство', w: ['Сотрудничество', 'Ничью', 'Отказ от игры'] },
+    { q: '⚡ В парадоксе Монти Холла смена двери повышает шанс забрать приз до:', ok: '66.7% (две трети)', w: ['50%', '33.3%', '100%'] },
+    { q: '♟️ Позиция в шахматах, когда любой ход ухудшает положение игрока, но шаха нет:', ok: 'Цугцванг', w: ['Пат', 'Гамбит', 'Вилка'] }
+  ];
+  return bank[r(0, bank.length - 1)];
+}
+
+function nextTurn(){
+  lk = false;
+  document.getElementById('arena-fb').innerText = '';
+  curQ = buildArenaQuestion();
+  document.getElementById('stage').innerHTML = `<div class="q-main">${curQ.q}</div>`;
+  curBtns = [curQ.ok, ...curQ.w].sort(() => Math.random() - 0.5);
+  document.getElementById('opts').innerHTML = curBtns.map((tx, i) => `<button type="button" class="obtn" onclick="hitArena(${i})">[${i + 1}] ${tx}</button>`).join('');
+  t0 = performance.now();
+}
+
+window.hitArena = i => {
+  if (lk) return; lk = true;
+  const rt = Math.max(250, Math.round(performance.now() - t0));
+  const win = curBtns[i] === curQ.ok;
+  const bs = document.querySelectorAll('.obtn');
+  const fb = document.getElementById('arena-fb');
+  const wrap = document.getElementById('arena-wrap');
+  const mult = vaBank ? 2 : 1;
+
+  try {
+    if (window.logBrainEvent) { window.logBrainEvent(win, rt); if (vaBank) window.logBrainEvent(win, rt); }
+  } catch (e) {}
+
+  if (win) {
+    bs[i].style.borderColor = '#34d399';
+    const dmg = (rt < 3500 ? 35 : 25) * mult;
+    bHp = Math.max(0, bHp - dmg);
+    locksOpen = Math.min(4, locksOpen + 1);
+    wrap.classList.remove('shake'); void wrap.offsetWidth; wrap.classList.add('shake');
+    fb.innerHTML = `<span style="color:#34d399">💥 Прямое попадание! -${dmg} HP противнику (${vaBank ? '+2 RP Ва-банк!' : '+1 RP'})</span>`;
+  } else {
+    bs[i].style.borderColor = '#f43f5e';
+    bs.forEach((b, k) => { if (curBtns[k] === curQ.ok) b.style.borderColor = '#34d399'; });
+    const hit = 25 * mult;
+    pHp = Math.max(0, pHp - hit);
+    wrap.classList.remove('shake'); void wrap.offsetWidth; wrap.classList.add('shake');
+    fb.innerHTML = `<span style="color:#f43f5e">🩸 Промах! -${hit}% ${mode==='horror'?'Рассудка':'HP'} (${vaBank ? '-2 RP Ва-банк' : '-1 RP'}). Ответ: ${curQ.ok}</span>`;
+  }
+
+  if (vaBank) toggleVaBank();
+  renderStatus();
+
+  if (bHp <= 0) {
+    const list = mode === 'horror' ? HORROR_ENTITIES : BOSSES;
+    const defeated = list[stageIdx % list.length];
+    const tr = getTrophies();
+    if (!tr.includes(defeated.reward)) { tr.push(defeated.reward); localStorage.setItem(LOOT_KEY, JSON.stringify(tr)); }
+    updLootHud();
+    document.getElementById('stage').innerHTML = `<div style="font-size:34px;margin-bottom:6px">🎁✨</div><h3 style="margin:0 0 6px;color:#34d399">${mode==='horror'?'Гермодверь открыта!':'Босс повержен!'}</h3><div style="font-size:14px;color:#fde047;font-weight:900">Получен трофей из Нейро-кейса: ${defeated.reward}</div>`;
+    document.getElementById('opts').innerHTML = `<button type="button" class="obtn" style="grid-column:1/-1;text-align:center;border-color:#38bdf8" onclick="advanceStage()">▶ Следующий уровень</button>`;
+    return;
+  }
+
+  if (pHp <= 0) {
+    document.getElementById('stage').innerHTML = `<div style="font-size:34px;margin-bottom:6px">💀</div><h3 style="margin:0 0 6px;color:#f43f5e">${mode==='horror'?'Рассудок поглощён тьмой...':'Твой щит пробит!'}</h3><div style="font-size:13.5px;color:#94a3b8">Соберись с мыслями и возьми реванш.</div>`;
+    document.getElementById('opts').innerHTML = `<button type="button" class="obtn" style="grid-column:1/-1;text-align:center;border-color:#f43f5e" onclick="setArenaMode(mode)">🔄 Начать заново</button>`;
+    return;
+  }
+
+  setTimeout(nextTurn, 1300);
+};
+
+window.advanceStage = () => {
+  stageIdx++; locksOpen = 0; pHp = Math.min(100, pHp + 35);
+  const list = mode === 'horror' ? HORROR_ENTITIES : BOSSES;
+  bHp = list[stageIdx % list.length].hp;
+  renderStatus();
+  nextTurn();
+};
+
+setArenaMode('boss');
+</script></body></html>

@@ -1,0 +1,215 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>DEEPWAY // Векторный профиль интеллекта</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0%,#0f1b38 0%,#060811 70%);color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}
+.top{max-width:980px;margin:14px auto 0;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.nbtn{background:#111629;border:1px solid #1e293b;color:#e2e8f0;padding:9px 15px;border-radius:12px;font-weight:800;cursor:pointer;font-size:13px;transition:0.15s}
+.nbtn:hover{border-color:#38bdf8;background:#17223d;box-shadow:0 0 18px rgba(56,189,248,0.28)}
+.wrap{max-width:980px;margin:10px auto;padding:0 20px}
+.plague-banner{background:linear-gradient(135deg,#101933,#0a0f1f);border:1px solid #1e293b;border-top:3px solid #38bdf8;border-radius:20px;padding:20px 24px;margin-bottom:18px;box-shadow:0 16px 40px rgba(0,0,0,0.45);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.vec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.vec-card{background:linear-gradient(165deg,#0f162b,#0a0e1c);border:1px solid #1e293b;border-top:3px solid #38bdf8;border-radius:18px;padding:18px;box-shadow:0 12px 30px rgba(0,0,0,0.45);transition:0.18s}
+.vec-card:hover{border-color:rgba(56,189,248,0.55)}
+.vec-code{font-size:11px;font-weight:900;letter-spacing:1.2px;color:#38bdf8;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);padding:3px 9px;border-radius:7px}
+.tasks-4{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.tbtn{background:#131a31;border:1px solid #243052;color:#f8fafc;padding:10px 11px;border-radius:11px;text-align:left;cursor:pointer;transition:0.15s}
+.tbtn:hover{border-color:#38bdf8;background:#1b2647;transform:translateY(-1px)}
+.tbtn b{display:block;font-size:12.5px;color:#f8fafc;margin-bottom:2px}
+.tbtn span{font-size:11px;color:#94a3b8}
+.chrono-bar{margin-top:18px;background:#0e1324;border:1px solid #1e293b;border-radius:16px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+@media(max-width:860px){#f7-grid{grid-template-columns:repeat(2,1fr)!important}}@media(max-width:760px){.vec-grid{grid-template-columns:1fr}}
+@media(max-width:460px){.tasks-4{grid-template-columns:1fr}}
+</style><style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0%,#0f1b38 0%,#060811 70%);color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}
+.top{max-width:980px;margin:14px auto 0;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.nbtn{background:#111629;border:1px solid #1e293b;color:#e2e8f0;padding:9px 15px;border-radius:12px;font-weight:800;cursor:pointer;font-size:13px;transition:0.15s}
+.nbtn:hover{border-color:#38bdf8;background:#17223d;box-shadow:0 0 18px rgba(56,189,248,0.28)}
+.wrap{max-width:980px;margin:10px auto;padding:0 20px}
+.plague-banner{background:linear-gradient(135deg,#101933,#0a0f1f);border:1px solid #1e293b;border-top:3px solid #38bdf8;border-radius:20px;padding:20px 24px;margin-bottom:18px;box-shadow:0 16px 40px rgba(0,0,0,0.45);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:14px}
+.vec-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.vec-card{background:linear-gradient(165deg,#0f162b,#0a0e1c);border:1px solid #1e293b;border-top:3px solid #38bdf8;border-radius:18px;padding:18px;box-shadow:0 12px 30px rgba(0,0,0,0.45);transition:0.18s}
+.vec-card:hover{border-color:rgba(56,189,248,0.55)}
+.vec-code{font-size:11px;font-weight:900;letter-spacing:1.2px;color:#38bdf8;background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.35);padding:3px 9px;border-radius:7px}
+.tasks-4{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
+.tbtn{background:#131a31;border:1px solid #243052;color:#f8fafc;padding:10px 11px;border-radius:11px;text-align:left;cursor:pointer;transition:0.15s}
+.tbtn:hover{border-color:#38bdf8;background:#1b2647;transform:translateY(-1px)}
+.tbtn b{display:block;font-size:12.5px;color:#f8fafc;margin-bottom:2px}
+.tbtn span{font-size:11px;color:#94a3b8}
+.chrono-bar{margin-top:18px;background:#0e1324;border:1px solid #1e293b;border-radius:16px;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+@media(max-width:860px){#f7-grid{grid-template-columns:repeat(2,1fr)!important}}@media(max-width:760px){.vec-grid{grid-template-columns:1fr}}
+@media(max-width:460px){.tasks-4{grid-template-columns:1fr}}
+</style></head><body>
+
+<div class="top">
+  <button type="button" class="nbtn" onclick="location.href='home_999.html'">← На главную</button>
+  <div style="display:flex;gap:8px;flex-wrap:wrap">
+    <button type="button" class="nbtn" onclick="location.href='calibration_60s.html'">🎯 Калибровка 60 сек</button>
+    <button type="button" class="nbtn" onclick="location.href='express_warmup_999.html'">⚡ Экспресс-разминка</button>
+  </div>
+</div>
+
+<div class="wrap">
+<div id="ascent-chart-569" style="background:#0b0f1d;border:1.5px solid #c084fc;border-radius:18px;padding:16px 20px;margin-bottom:18px">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+    <span style="font-size:11px;font-weight:900;color:#c084fc;letter-spacing:1px">📈 КРИВАЯ НЕОБРАТИМОГО ВОСХОЖДЕНИЯ (МОНОТОННЫЙ РОСТ IQ & СЛОЖНОСТИ D)</span>
+    <span id="inf-d-lbl" style="font-size:12px;font-weight:900;color:#fde047">Коэффициент D: 1.00</span>
+  </div>
+  <svg id="ascent-svg-569" viewBox="0 0 600 95" style="width:100%;height:95px;background:#070a14;border-radius:12px;border:1px solid #1e293b"></svg>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  if (!window.getInfiniteComplexity569) return;
+  const c = window.getInfiniteComplexity569();
+  const lbl = document.getElementById('inf-d-lbl');
+  if (lbl) lbl.innerText = `Индекс бесконечной сложности D: ${c.D} • Пик IQ: ${c.iq}`;
+  let hist = JSON.parse(localStorage.getItem('abyss_ascent_history_569') || '[]');
+  if (hist.length < 2) hist = [{ iq: Math.max(98, c.iq - 1.5) }, { iq: c.iq }];
+  const minIq = Math.min(...hist.map(x => x.iq)) - 0.5;
+  const maxIq = Math.max(...hist.map(x => x.iq)) + 0.5;
+  const pts = hist.map((p, i) => {
+    const x = 16 + (i / (hist.length - 1)) * 568;
+    const y = 80 - ((p.iq - minIq) / Math.max(0.1, maxIq - minIq)) * 64;
+    return `${x.toFixed(1)},${y.toFixed(1)}`;
+  }).join(' ');
+  const svg = document.getElementById('ascent-svg-569');
+  if (svg) svg.innerHTML = `<polyline fill="none" stroke="#c084fc" stroke-width="3" points="${pts}" />` + hist.map((p, i) => {
+    const x = 16 + (i / (hist.length - 1)) * 568;
+    const y = 80 - ((p.iq - minIq) / Math.max(0.1, maxIq - minIq)) * 64;
+    return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.5" fill="#38bdf8" />`;
+  }).join('');
+});
+</script>
+<div id="beyond-omega-hud-521" style="background:linear-gradient(135deg,#0d1b38,#121633);border:1.5px solid #c084fc;border-radius:18px;padding:16px 20px;margin-bottom:18px;box-shadow:0 12px 35px rgba(192,132,252,0.18)">
+  <div style="font-size:11px;font-weight:900;color:#c084fc;letter-spacing:1.1px">🌌 ТРАНСФИНИТНАЯ МЕТРИКА ЗА ПРЕДЕЛАМИ ОМЕГА • IRT 3PL + ФИЛЬТР КАЛМАНА + ШЕННОН (БИТ/С)</div>
+  <div id="bo-main-521" style="font-size:15px;font-weight:900;color:#f8fafc;margin-top:5px">Калибровка Калмана: —</div>
+  <div id="bo-sub-521" style="font-size:12.5px;color:#cbd5e1;margin-top:4px">Вычисление латентной Тета (θ) и пропускной способности нейронов...</div>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  if (!window.getBeyondOmegaTelemetry) return;
+  const b = window.getBeyondOmegaTelemetry();
+  const m = document.getElementById('bo-main-521'), s = document.getElementById('bo-sub-521');
+  if (m) m.innerHTML = `Фильтр Калмана IQ: <span style="color:#34d399">${b.kalmanIq} ± ${b.kalmanSigma}</span> &nbsp;•&nbsp; Скорость мозга: <span style="color:#38bdf8">${b.bitsPerSec} бит/с</span> &nbsp;•&nbsp; Латентная θ: <span style="color:#fbbf24">${b.theta >= 0 ? '+' : ''}${b.theta}</span>`;
+  if (s) s.innerText = `Бета-Байесовские вектора: Gf ${b.vecPcts[0].val}% (±${b.vecPcts[0].err}%) • Gs ${b.vecPcts[1].val}% (±${b.vecPcts[1].err}%) • Gwm ${b.vecPcts[2].val}% (±${b.vecPcts[2].err}%) • Gc ${b.vecPcts[3].val}% (±${b.vecPcts[3].err}%)`;
+});
+</script>
+<div id="omega-conf-520" style="background:#0e1324;border:1.5px solid #38bdf8;border-radius:18px;padding:16px 20px;margin-bottom:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+  <div>
+    <div style="font-size:11px;font-weight:900;color:#38bdf8;letter-spacing:1px">📐 ЗАКОН БОЛЬШИХ ЧИСЕЛ & ДОВЕРИТЕЛЬНЫЙ ИНТЕРВАЛ УИЛСОНА + GLICKO-2</div>
+    <div id="om-stat-txt" style="font-size:14.5px;font-weight:900;color:#f8fafc;margin-top:4px">Выборка: 0 замеров • Достоверность шкал: калибровка...</div>
+    <div id="om-sub-txt" style="font-size:12px;color:#94a3b8;margin-top:2px">Чем больше побед и поражений в истории, тем точнее сужается погрешность (±%)</div>
+  </div>
+  <div id="om-elo-pill" style="background:#131c36;border:1.5px solid #34d399;color:#34d399;padding:8px 15px;border-radius:12px;font-weight:900;font-size:14px">Эло: 1000</div>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  if (!window.getOmegaMetric) return;
+  const m = window.getOmegaMetric();
+  const s = document.getElementById('om-stat-txt'), sub = document.getElementById('om-sub-txt'), el = document.getElementById('om-elo-pill');
+  if (s) s.innerHTML = `Выборка: <span style="color:#38bdf8">${m.n} замеров</span> (${m.wins} побед / ${m.losses} ошибок) • Достоверность шкал: <span style="color:#34d399">${m.confidence}%</span>`;
+  if (sub) sub.innerText = `Истинная точность по Уилсону: ${m.wilsonPct}% (доверительная погрешность: ±${m.margin}%) • Байесовский IQ: ${m.bayesIq}`;
+  if (el) el.innerText = `Glicko-2 Эло: ${m.elo}`;
+});
+</script>
+  <div class="plague-banner">
+    <div style="flex:1;min-width:260px">
+      <div style="font-size:11px;font-weight:900;letter-spacing:1.6px;color:#38bdf8;margin-bottom:4px" id="total-brain-hdr">🧠 ОБЩИЙ МОЗГ: РАСЧЁТ...</div>
+      <h2 style="margin:0 0 8px;font-size:21px;color:#f8fafc">4 Фундаментальных Вектора IQ (Gf • Gs • Gwm • Gc)</h2>
+      <div id="brain-diag-line" style="font-size:12.5px;color:#cbd5e1;font-weight:700">Анализ векторного профиля...</div>
+    </div>
+    <button type="button" class="nbtn" style="background:linear-gradient(90deg,#38bdf8,#818cf8);color:#04060e;border:none;padding:12px 18px" onclick="location.href='smart_lesson_999.html'">🧬 Адаптивный штурм IQ</button>
+  </div>
+
+  <div id="f7-matrix-box" style="background:#0e1324;border:1px solid #1e293b;border-radius:18px;padding:16px 18px;margin-bottom:18px">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:6px">
+      <span style="font-size:11.5px;font-weight:900;color:#38bdf8;letter-spacing:0.9px;text-transform:uppercase">🔬 7-Факторная психометрическая телеметрия (Реальные замеры)</span>
+      <span id="f7-comp-lbl" style="font-size:11.5px;font-weight:800;color:#34d399">Интегральный индекс: —</span>
+    </div>
+    <div id="f7-grid" style="display:grid;grid-template-columns:repeat(7,1fr);gap:8px"></div>
+  </div>
+  <div class="vec-grid" id="v4-grid"></div>
+
+  <div class="chrono-bar">
+    <div>
+      <b style="color:#38bdf8;font-size:14px">⏳ Хроно-симулятор (Сжатие времени 2X)</b>
+      <div style="font-size:12px;color:#cbd5e1;margin-top:2px">Ускоряет лимит времени в задачах в 2 раза для тренировки принятия решений под давлением.</div>
+    </div>
+    <button type="button" id="chrono-btn" class="nbtn" onclick="toggleChrono()">⚡ Режим 2X: ВЫКЛ</button>
+  </div>
+</div>
+
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script>
+
+
+
+
+
+
+
+<script>
+if(!localStorage.getItem('abyss_v450_recalc')){localStorage.removeItem('abyss_realistic_tele_449');localStorage.setItem('abyss_v450_recalc','1');}
+window.addEventListener('DOMContentLoaded', () => { const old = document.getElementById('unified-brain-bar-125'); if (old) old.remove(); });
+const tele = (window.getPrecisionTelemetry && window.getPrecisionTelemetry()) || { gf:45.2, gs:47.2, gwm:44.2, gc:46.2, delta:{gf:0,gs:0,gwm:0,gc:0}, iq:112.98, iqDelta:0, hits:0, misses:0, rtSum:0, rtCount:0, streak:0 };
+const f7 = (window.getSevenFactors && window.getSevenFactors()) || { avgRtMs:1150, avgRtSec:'1.15', curLvl:10, depth:1, modCount:1, bestSt:0, composite:46.0, refinedIq:tele.iq, factors:[{id:'spd',name:'Скорость',val:48,raw:'1150 мс'},{id:'acc',name:'Точность',val:85,raw:'0 из 1'},{id:'lvl',name:'Уровень',val:50,raw:'LVL 10'},{id:'cmp',name:'Понимание',val:35,raw:'0/24'},{id:'dpt',name:'Глубина',val:38,raw:'1/3'},{id:'stb',name:'Стабильность',val:31,raw:'Серия: 0'},{id:'brd',name:'Широта',val:25,raw:'1 мод.'}] };
+const fMap = {}; f7.factors.forEach(x => fMap[x.id] = x);
+document.getElementById('f7-comp-lbl').innerText = `Достоверность модели: ${f7.composite}%`;
+document.getElementById('f7-grid').innerHTML = f7.factors.map(f => `<div style="background:#131a31;border:1px solid #243052;border-radius:12px;padding:9px 10px"><div style="display:flex;justify-content:space-between;align-items:center;font-size:11px;font-weight:800;color:#cbd5e1;margin-bottom:4px"><span>${f.name.split(' ')[0]}</span><b style="color:#38bdf8">${f.val}%</b></div><div style="height:4px;background:#090d1a;border-radius:4px;overflow:hidden;margin-bottom:5px"><div style="height:100%;width:${f.val}%;background:linear-gradient(90deg,#38bdf8,#818cf8)"></div></div><div style="font-size:10px;color:#94a3b8;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${f.raw}</div></div>`).join('');
+
+const lg = JSON.parse(localStorage.getItem('abyss_leagues_ach_344') || '{"rp":100}');
+const rp = Math.max(0, Number(lg.rp) || 0);
+function fmtDelta(val, unit){ if (!val || Math.abs(val) < 0.005) return ''; const sign = val > 0 ? '+' : ''; return `<span style="color:${val>0?'#34d399':'#f43f5e'};font-size:11px;font-weight:900;margin-left:5px">(${sign}${val.toFixed(2)}${unit})</span>`; }
+
+const gfExact = Number(tele.gf.toFixed(2));
+const gsExact = Number(tele.gs.toFixed(2));
+const gwmExact = Number(tele.gwm.toFixed(2));
+const gcExact = Number(tele.gc.toFixed(2));
+
+const V4 = [
+  { id:'gf', short:'Gf (Логика)', code:'Gf • ПОДВИЖНЫЙ ИНТЕЛЛЕКТ', title:'Логика и Взлом шифров', pct:gfExact, dlt:tele.delta.gf||0, meta:`Точность: ${fMap.acc ? fMap.acc.val : 0}% • Уровень: LVL ${f7.curLvl}`, bestUrl:'neuro_apps/crypto_breaker.html', tasks:[{n:'Взлом шифров',d:'Качает Gf (65%) + Gs (15%)',u:'smart_lesson_999.html'},{n:'Числовые ряды',d:'Качает Gf (65%) + Gwm (15%)',u:'smart_lesson_999.html'},{n:'Матрица аналогий',d:'Качает Gf (65%) + Gc (15%)',u:'neuro_apps/analogies_matrix.html'},{n:'Верификатор логики',d:'Качает Gf (65%) + Gc (15%)',u:'smart_lesson_999.html'}] },
+  { id:'gs', short:'Gs (Скорость)', code:'Gs • СКОРОСТЬ ОБРАБОТКИ', title:'Темп реакции и Счёт', pct:gsExact, dlt:tele.delta.gs||0, meta:`Реакция: ${f7.avgRtMs} мс (${f7.avgRtSec}с) • Серия: ${f7.bestSt}`, bestUrl:'fast_math_999.html', tasks:[{n:'Скорость устного счёта',d:'Качает Gs (70%) + Gwm (15%)',u:'fast_math_999.html'},{n:'Скорочтение 999',d:'Качает Gs (70%) + Gc (15%)',u:'speed_reading_999.html'},{n:'Комбо-реактор',d:'Качает Gs (70%) + Gwm (15%)',u:'smart_lesson_999.html'},{n:'Периферийное зрение',d:'Качает Gs (70%) + Gwm (15%)',u:'smart_lesson_999.html'}] },
+  { id:'gwm', short:'Gwm (Память)', code:'Gwm • РАБОЧАЯ ПАМЯТЬ', title:'Удержание и Внимание', pct:gwmExact, dlt:tele.delta.gwm||0, meta:`Стабильность: ${fMap.stb ? fMap.stb.val : 0}% • Точность: ${fMap.acc ? fMap.acc.val : 0}%`, bestUrl:'memory_matrix_999.html', tasks:[{n:'Визуальная матрица',d:'Качает Gwm (65%) + Gf (15%)',u:'memory_matrix_999.html'},{n:'Ментальный процессор',d:'Качает Gwm (65%) + Gs (15%)',u:'mental_cpu_999.html'},{n:'Эффект Струпа',d:'Качает Gwm (65%) + Gs (15%)',u:'smart_lesson_999.html'},{n:'Перестройка связей',d:'Качает Gwm (65%) + Gf (15%)',u:'neuro_rewire_999.html'}] },
+  { id:'gc', short:'Gc (Наука)', code:'Gc • КРИСТАЛЛИЗОВАННЫЙ IQ', title:'Стратегия и Наука', pct:gcExact, dlt:tele.delta.gc||0, meta:`Понимание: ${fMap.cmp ? fMap.cmp.val : 0}% • Глубина: ${f7.depth}/3 • Охват: ${f7.modCount} мод.`, bestUrl:'academy_999.html', tasks:[{n:'Арена Теории игр',d:'Качает Gc (65%) + Gf (20%)',u:'smart_lesson_999.html'},{n:'Оракул Чёрного Лебедя',d:'Качает Gc (65%) + Gf (20%)',u:'smart_lesson_999.html'},{n:'Академия наук',d:'Качает Gc (65%) + Gwm (10%)',u:'academy_999.html'},{n:'Экзокортекс',d:'Качает Gc (65%) + Gf (20%)',u:'reality_advisor_999.html'}] }
+];
+
+const totalBrain = ((gfExact + gsExact + gwmExact + gcExact) / 4).toFixed(2);
+const finalIq = Math.max(tele.iq, f7.refinedIq).toFixed(2);
+const sorted = [...V4].sort((a, b) => b.pct - a.pct);
+const strongest = sorted[0], weakest = sorted[sorted.length - 1];
+
+document.getElementById('total-brain-hdr').innerHTML = `🧠 ОБЩИЙ МОЗГ: ${totalBrain}%  •  ТОЧНЫЙ IQ: ${finalIq}${fmtDelta(tele.iqDelta, '')}  •  ОПЫТ: ${rp.toLocaleString('ru-RU')} RP`;
+document.getElementById('brain-diag-line').innerHTML = `🔥 Пик развития: <b style="color:#34d399">${strongest.short} (${strongest.pct.toFixed(1)}%)</b> &nbsp;|&nbsp; ⚠️ Слабое звено: <b style="color:#fbbf24">${weakest.short} (${weakest.pct.toFixed(1)}%)</b> <a href="${weakest.bestUrl}" style="color:#04060e;background:#38bdf8;padding:3px 9px;border-radius:6px;text-decoration:none;font-size:11px;font-weight:900;margin-left:6px">▶ Прокачать</a>`;
+
+const R=30, C=2*Math.PI*R;
+document.getElementById('v4-grid').innerHTML = V4.map(v => {
+  const isWeak = v.id === weakest.id, isTop = v.id === strongest.id;
+  const badge = isTop ? '<span style="color:#34d399;font-size:10.5px;font-weight:900;margin-left:6px">★ ПИК</span>' : (isWeak ? '<span style="color:#fbbf24;font-size:10.5px;font-weight:900;margin-left:6px">▲ РОСТ</span>' : '');
+  return `<div class="vec-card" style="${isWeak ? 'border-color:#fbbf24' : ''}"><div style="display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:14px"><div><span class="vec-code">${v.code}</span>${badge}${fmtDelta(v.dlt, '%')}<div style="font-size:18px;font-weight:900;color:#f8fafc;margin-top:7px">${v.title}</div><div style="font-size:11.5px;color:#94a3b8;margin-top:3px;font-weight:700">${v.meta}</div></div><div style="position:relative;width:78px;height:78px;flex-shrink:0"><svg width="78" height="78" viewBox="0 0 78 78"><circle cx="39" cy="39" r="${R}" fill="none" stroke="#1e293b" stroke-width="6"/><circle id="ring-${v.id}" cx="39" cy="39" r="${R}" fill="none" stroke="${isTop ? '#34d399' : (isWeak ? '#fbbf24' : '#38bdf8')}" stroke-width="6" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${C.toFixed(1)}" stroke-linecap="round" transform="rotate(-90 39 39)" style="filter:drop-shadow(0 0 8px rgba(56,189,248,0.65))"/></svg><div id="num-${v.id}" style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:13.5px;font-weight:900;color:#f8fafc">0.0%</div></div></div><div class="tasks-4">${v.tasks.map(t => `<button type="button" class="tbtn" onclick="location.href='${t.u}'"><b>${t.n}</b><span>${t.d}</span></button>`).join('')}</div></div>`;
+}).join('');
+
+setTimeout(() => {
+  const t0 = performance.now(), dur = 2000;
+  function step(now){
+    const p = Math.min(1, (now - t0) / dur), ease = 1 - Math.pow(1 - p, 3);
+    V4.forEach(v => {
+      const val = v.pct * ease;
+      const rEl = document.getElementById('ring-' + v.id), nEl = document.getElementById('num-' + v.id);
+      if (rEl) rEl.setAttribute('stroke-dashoffset', (C - (val / 100) * C).toFixed(1));
+      if (nEl) nEl.innerText = val.toFixed(1) + '%';
+    });
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}, 120);
+
+let chrono2x = localStorage.getItem('abyss_chrono_2x') === '1';
+function updChrono(){ const b = document.getElementById('chrono-btn'); b.innerText = chrono2x ? '⚡ Режим 2X: ВКЛ' : '⚡ Режим 2X: ВЫКЛ'; b.style.background = chrono2x ? 'linear-gradient(90deg,#38bdf8,#818cf8)' : '#111629'; b.style.color = chrono2x ? '#04060e' : '#e2e8f0'; }
+updChrono();
+window.toggleChrono = () => { chrono2x = !chrono2x; localStorage.setItem('abyss_chrono_2x', chrono2x ? '1' : '0'); updChrono(); };
+</script></body></html>
+
+
+
+

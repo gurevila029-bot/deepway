@@ -1,0 +1,89 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>6 ВЕКТОРОВ ИНТЕЛЛЕКТА // Glr + G-Meta + БАЗА 25МБ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#04050a;color:#f1f5f9;font-family:"Segoe UI",Consolas,sans-serif}
+.top{background:#090b14;border-bottom:1px solid #38bdf8;padding:12px 22px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:rgba(255,255,255,0.05);border:1px solid rgba(56,189,248,0.4);color:#bae6fd;padding:6px 14px;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px}
+.wrap{max-width:980px;margin:20px auto;background:#090b14;border:1px solid rgba(56,189,248,0.35);border-top:4px solid #38bdf8;border-radius:14px;padding:24px}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.hbox{background:#111424;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:12px;text-align:center}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.tab{background:#111424;border:1px solid rgba(255,255,255,0.1);color:#94a3b8;padding:12px;border-radius:8px;font-weight:800;cursor:pointer;font-size:12.5px}
+.tab.act{background:#0c4a6e;border-color:#38bdf8;color:#fff}
+.card{background:#111424;border-left:4px solid #fbbf24;padding:18px;border-radius:8px;font-size:15px;line-height:1.55;margin-bottom:14px}
+textarea{width:100%;background:#111424;border:1px solid #38bdf8;color:#fff;padding:12px;border-radius:8px;font-family:inherit;font-size:14px;min-height:84px;margin-bottom:10px}
+.c-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.cbtn{background:#15192e;border:1px solid rgba(255,255,255,0.12);color:#fff;padding:12px;border-radius:8px;font-weight:800;cursor:pointer;font-size:13px}
+.cbtn:hover{border-color:#fbbf24;background:#1e293b}
+.sbtn{width:100%;background:linear-gradient(90deg,#0284c7,#7e22ce);border:none;color:#fff;padding:13px;border-radius:8px;font-weight:800;cursor:pointer;font-size:14px}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <div style="display:flex;gap:8px"><button type="button" class="nbtn" onclick="location.href='vectors_hub_999.html'">← ВСЕ 6 ВЕКТОРОВ</button><button type="button" class="nbtn" onclick="location.href='index.html?skipIntro=1'">МЕНЮ [ESC]</button></div>
+  <b style="color:#38bdf8">⚡ РЕАКТОР 6 ВЕКТОРОВ: Glr + G-Meta + БАЗА 25 МБ</b>
+</div>
+<div class="wrap">
+  <div class="hud">
+    <div class="hbox"><div style="font-size:10px;color:#94a3b8">5. ВЕКТОР Glr (СИНТЕЗ)</div><b id="vglr" style="font-size:18px;color:#38bdf8">1.00%</b></div>
+    <div class="hbox"><div style="font-size:10px;color:#94a3b8">6. ВЕКТОР G-Meta (КАЛИБРОВКА)</div><b id="vgmeta" style="font-size:18px;color:#fbbf24">1.00%</b></div>
+    <div class="hbox"><div style="font-size:10px;color:#94a3b8">УЗЛОВ В БАЗЕ 25 МБ</div><b id="vdb" style="font-size:18px;color:#34d399">—</b></div>
+  </div>
+  <div class="tabs">
+    <button type="button" class="tab act" id="t0" onclick="setT(0)">5. Glr: 3 НЕСТАНДАРТНЫХ ВЫХОДА</button>
+    <button type="button" class="tab" id="t1" onclick="setT(1)">6. G-Meta: КАЛИБРОВКА РИСКА</button>
+    <button type="button" class="tab" id="t2" onclick="setT(2)">🗄 БАЗА 25 МБ (42 000 ЗАДАЧ)</button>
+  </div>
+  <div class="card" id="qt">—</div>
+  <div id="box-txt"><textarea id="ginp" placeholder="Напиши свой самостоятельный синтез без подсказок..."></textarea><button type="button" class="sbtn" onclick="checkTxt()">⚡ ПРОВЕРИТЬ МОЙ ОТВЕТ</button></div>
+  <div id="box-meta" style="display:none"><div class="c-row" id="m-opts"></div></div>
+  <div id="fb" style="margin-top:14px;font-size:14px;font-weight:800;line-height:1.5"></div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script>
+<script src="neuro_apps/db_100mb/cognitive_vault_25mb.js"></script><script>
+const K6='abyss_vec56_275';let st=JSON.parse(localStorage.getItem(K6)||'{"glrXp":0,"metaXp":0,"dbDone":0}');
+let tab=0,cur=null,tmr=null;
+function pct(xp){return Math.min(99.00,1+98*(1-Math.exp(-xp/150)));}
+function upd(){
+  const cnt=window.COGNITIVE_VAULT_25MB?window.COGNITIVE_VAULT_25MB.length:0;
+  document.getElementById('vglr').innerText=pct(st.glrXp).toFixed(2)+'%';
+  document.getElementById('vgmeta').innerText=pct(st.metaXp).toFixed(2)+'%';
+  document.getElementById('vdb').innerText=(st.dbDone||0)+' / '+cnt.toLocaleString();
+}
+const GLR=[
+  {q:'<b>ТУПИК Glr:</b> Клиент говорит: <i>«Продукт отличный, но свободного бюджета нет до конца года»</i>.<br><b>Задача:</b> Напиши <b>2–3 нестандартных способа</b> закрыть сделку без живых денег клиента сейчас:',keys:['бартер','процент','доля','прибыл','рассроч','тест','пилот','отсроч','услуг','трафик'],ideal:'1) Оплата процентом от будущей сэкономленной прибыли; 2) Встречный бартер услугами/трафиком; 3) Пилот на 10% объёма с фиксацией оплаты из бюджета нового года.'},
+  {q:'<b>ТУПИК Glr:</b> Ключевой специалист уходит за 3 дня до сдачи проекта, документация не готова.<br><b>Задача:</b> Напиши <b>2–3 асимметричных хода</b>, чтобы спасти дедлайн:',keys:['аудит','консульт','этап','сократ','ядро','mvp','перенос','аутсорс','запис','интервью'],ideal:'1) Записать 40-минутное видео-интервью с уходящим спецом по узким местам; 2) Урезать релиз до критического ядра (MVP); 3) Нанять внешнего ревьюера на 4 часа.'}
+];
+const META=[
+  {q:'<b>КАЛИБРОВКА G-Meta:</b> В городе 100 такси: 85 зелёных и 15 синих. Свидетель ночью говорит, что видел СИНЕЕ такси (точность его зрения ночью <b>80%</b>). Верно ли, что такси с вероятностью >50% было СИНИМ?',truth:false,exp:'НЕТ! Истинных синих опознаний: 15×0.8=12. Ложных опознаний зелёных: 85×0.2=17. Вероятность синего всего 12/29 = 41.4%.'},
+  {q:'<b>КАЛИБРОВКА G-Meta:</b> Честная монета 6 раз подряд выпала орлом. Верно ли, что шанс решки на 7-м броске теперь выше 50%?',truth:false,exp:'НЕТ! У монеты нет памяти — вероятность остаётся ровно 50%.'}
+];
+window.setT=t=>{tab=t;[0,1,2].forEach(i=>document.getElementById('t'+i).classList.toggle('act',i===t));gen();};
+function gen(){
+  clearTimeout(tmr);document.getElementById('fb').innerText='';upd();
+  document.getElementById('box-txt').style.display=(tab===0||tab===2)?'block':'none';
+  document.getElementById('box-meta').style.display=tab===1?'block':'none';
+  if(tab===0){cur=GLR[Math.floor(Math.random()*GLR.length)];document.getElementById('qt').innerHTML=cur.q;document.getElementById('ginp').value='';document.getElementById('ginp').focus();}
+  else if(tab===2){
+    const db=window.COGNITIVE_VAULT_25MB||[];const item=db[Math.floor(Math.random()*db.length)]||{q:'База загружается...',k:['сдвиг'],ans:'Инвариант сдвига.'};
+    cur={q:item.q,keys:item.k,ideal:item.ans,isDb:true};document.getElementById('qt').innerHTML=cur.q;document.getElementById('ginp').value='';document.getElementById('ginp').focus();
+  }else{
+    cur=META[Math.floor(Math.random()*META.length)];document.getElementById('qt').innerHTML=cur.q;const box=document.getElementById('m-opts');box.innerHTML='';
+    [{l:'ДА (Уверен 95%)',v:true,c:0.95},{l:'ДА (Осторожно 65%)',v:true,c:0.65},{l:'НЕТ (Осторожно 65%)',v:false,c:0.65},{l:'НЕТ (Уверен 95%)',v:false,c:0.95}].forEach(o=>{
+      const b=document.createElement('button');b.className='cbtn';b.innerText=o.l;b.onmousedown=e=>{e.preventDefault();evalMeta(o.v,o.c);};box.appendChild(b);
+    });
+  }
+}
+window.checkTxt=function(){
+  const txt=document.getElementById('ginp').value.trim().toLowerCase(),fb=document.getElementById('fb');
+  if(txt.length<12){fb.style.color='#fbbf24';fb.innerText='⚠ Напиши развёрнутый ответ (от 12 символов)!';return;}
+  const hits=cur.keys.filter(k=>txt.includes(k)).length;
+  if(hits>=1){st.glrXp+=1.2;if(cur.isDb)st.dbDone=(st.dbDone||0)+1;localStorage.setItem(K6,JSON.stringify(st));upd();fb.style.color='#34d399';fb.innerHTML=`✔ СИЛЬНЫЙ СИНТЕЗ!<br><span style="color:#38bdf8">Эталон: ${cur.ideal}</span>`;if(window.logBrainEvent)window.logBrainEvent(true,1200);tmr=setTimeout(gen,3200);}
+  else{st.glrXp=Math.max(0,st.glrXp-0.3);localStorage.setItem(K6,JSON.stringify(st));upd();fb.style.color='#f43f5e';fb.innerHTML=`✘ НУЖНО ТОЧНЕЕ.<br><span style="color:#38bdf8">Эталон: ${cur.ideal}</span>`;}
+};
+function evalMeta(val,conf){
+  const fb=document.getElementById('fb'),ok=(val===cur.truth);
+  if(ok){const g=conf===0.95?1.4:0.8;st.metaXp+=g;fb.style.color='#34d399';fb.innerText=`✔ ТОЧНАЯ КАЛИБРОВКА (+${g} XP)! `+cur.exp;if(window.logBrainEvent)window.logBrainEvent(true,1100);}
+  else{const p=conf===0.95?1.2:0.5;st.metaXp=Math.max(0,st.metaXp-p);fb.style.color='#f43f5e';fb.innerText=`✘ ОШИБКА САМОУВЕРЕННОСТИ (−${p} XP)! `+cur.exp;if(window.logBrainEvent)window.logBrainEvent(false,1400);}
+  localStorage.setItem(K6,JSON.stringify(st));upd();tmr=setTimeout(gen,3200);
+}
+gen();
+</script></body></html>
+

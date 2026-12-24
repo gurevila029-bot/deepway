@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>СМЫСЛОВОЕ СКОРОЧТЕНИЕ // 999 IQ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#04050a;color:#f1f5f9;font-family:"Segoe UI",Consolas,sans-serif}
+.top{background:#090b14;border-bottom:1px solid #10b981;padding:12px 22px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:rgba(255,255,255,0.05);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;padding:6px 14px;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px}
+.wrap{max-width:920px;margin:20px auto;background:#090b14;border:1px solid rgba(16,185,129,0.35);border-top:4px solid #10b981;border-radius:14px;padding:24px}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.hbox{background:#111424;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:12px;text-align:center}
+.flash{background:#111424;border:1px solid #10b981;border-radius:10px;padding:24px;font-size:17px;line-height:1.65;min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;margin-bottom:14px}
+textarea{width:100%;background:#111424;border:1px solid #10b981;color:#fff;padding:12px;border-radius:8px;font-family:inherit;font-size:14px;min-height:78px;margin-bottom:10px}
+.sbtn{width:100%;background:linear-gradient(90deg,#059669,#0284c7);border:none;color:#fff;padding:13px;border-radius:8px;font-weight:800;cursor:pointer;font-size:14px}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <div style="display:flex;gap:8px"><button type="button" class="nbtn" onclick="location.href='vectors_hub_999.html'">← 4 ВЕКТОРА</button><button type="button" class="nbtn" onclick="location.href='index.html?skipIntro=1'">МЕНЮ [ESC]</button></div>
+  <b style="color:#34d399">👁️ СМЫСЛОВОЕ СКОРОЧТЕНИЕ 999 IQ (ФОТОЗАХВАТ + СЖАТИЕ СУТИ)</b>
+</div>
+<div class="wrap">
+  <div class="hud">
+    <div class="hbox"><div style="font-size:10px;color:#94a3b8">СКОРОСТЬ СКАНА</div><b id="wpm" style="font-size:18px;color:#34d399">480 СЛОВ/МИН</b></div>
+    <div class="hbox"><div style="font-size:10px;color:#94a3b8">СЖАТО АБЗАЦЕВ</div><b id="wn" style="font-size:18px;color:#fbbf24">0</b></div>
+    <div class="hbox"><div style="font-size:10px;color:#94a3b8">ОКНО ВСПЫШКИ</div><b id="sec" style="font-size:18px;color:#38bdf8">3.5 СЕК</b></div>
+  </div>
+  <div class="flash" id="fl">Нажми «ЗАПУСТИТЬ ВСПЫШКУ ТЕКСТА» — сфотографируй весь абзац взглядом без проговаривания про себя.</div>
+  <button type="button" class="sbtn" id="start-btn" onclick="flashText()">⚡ ЗАПУСТИТЬ ВСПЫШКУ ТЕКСТА</button>
+  <div id="ans-box" style="display:none;margin-top:12px">
+    <textarea id="ginp" placeholder="Выдай главный смысл, ключевую цифру и вывод в 1 предложении..."></textarea>
+    <button type="button" class="sbtn" onclick="checkSum()">✔ ПРОВЕРИТЬ ГЛУБИНУ ПОНИМАНИЯ</button>
+  </div>
+  <div id="fb" style="margin-top:14px;font-size:14px;font-weight:800;line-height:1.5"></div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+let wins=0,ms=3500,cur=null,last=-1;
+const TEXTS=[
+  {t:'Несмотря на рекордный рост выручки на 45% во втором квартале, операционная прибыль компании сократилась вдвое из-за резкого удорожания логистики и кассового разрыва по дебиторской задолженности.',keys:['прибыл','сократ','упал','вдвое','логистик','разрыв','выручк'],ideal:'Выручка выросла на 45%, но прибыль упала вдвое из-за дорогой логистики и кассового разрыва.'},
+  {t:'При внедрении двухфакторной аутентификации количество успешных взломов серверов снизилось на 94%, однако 6% атак по-прежнему проходят через социальную инженерию и фишинг сотрудников.',keys:['94','6','фишинг','соц','инженер','взлом','сотрудник'],ideal:'Защита отбила 94% взломов, но 6% атак проходят через обман сотрудников (фишинг).'},
+  {t:'Эксперимент показал, что команды, принимающие решения за 15 минут на основе 3 ключевых метрик, обходят по точности прогнозов аналитиков, тратящих 4 часа на изучение 40 второстепенных показателей.',keys:['15','3','метрик','точн','обход','шум','40','быстр'],ideal:'Быстрые решения по 3 главным метрикам (15 мин) точнее долгого анализа 40 лишних показателей.'}
+];
+window.flashText=function(){
+  document.getElementById('fb').innerText='';document.getElementById('ans-box').style.display='none';document.getElementById('start-btn').style.display='none';
+  let i=Math.floor(Math.random()*TEXTS.length);if(i===last)i=(i+1)%TEXTS.length;last=i;cur=TEXTS[i];
+  const fl=document.getElementById('fl');fl.innerText=cur.t;fl.style.borderColor='#fbbf24';
+  const words=cur.t.split(' ').length;document.getElementById('wpm').innerText=Math.round(words/(ms/60000))+' СЛОВ/МИН';
+  setTimeout(()=>{fl.innerHTML='<span style="color:#64748b">[ ТЕКСТ СКРЫТ • ВОССТАНОВИ СУТЬ ИЗ ЗРИТЕЛЬНОЙ ПАМЯТИ ]</span>';fl.style.borderColor='#10b981';document.getElementById('ans-box').style.display='block';document.getElementById('ginp').value='';document.getElementById('ginp').focus();},ms);
+};
+window.checkSum=function(){
+  const txt=document.getElementById('ginp').value.trim().toLowerCase(),fb=document.getElementById('fb');
+  if(txt.length<8){fb.style.color='#fbbf24';fb.innerText='⚠ Напиши выжимку смысла!';return;}
+  const hits=cur.keys.filter(k=>txt.includes(k)).length;
+  document.getElementById('ans-box').style.display='none';document.getElementById('start-btn').style.display='block';
+  if(hits>=1){wins++;ms=Math.max(1800,ms-150);document.getElementById('wn').innerText=wins;document.getElementById('sec').innerText=(ms/1000).toFixed(1)+' СЕК';fb.style.color='#34d399';fb.innerHTML=`✔ ТОЧНЫЙ ЗАХВАТ СМЫСЛА!<br><span style="color:#38bdf8">Эталон сжатия: ${cur.ideal}</span>`;if(window.logBrainEvent)window.logBrainEvent(true,1100);}
+  else{fb.style.color='#f43f5e';fb.innerHTML=`✘ УПУЩЕН ГЛАВНЫЙ ФАКТ.<br><span style="color:#38bdf8">Эталон сжатия: ${cur.ideal}</span>`;if(window.logBrainEvent)window.logBrainEvent(false,1400);}
+};
+</script></body></html>
+

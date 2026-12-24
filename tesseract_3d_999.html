@@ -1,0 +1,139 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>3D-РЕАКТОР ТЕССЕРАКТОВ // 999 IQ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050406;color:#e5e7eb;font-family:Consolas,monospace}
+.top{background:#09070a;border-bottom:2px solid #ef4444;padding:10px 22px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:#18090c;border:1px solid #dc2626;color:#fecaca;padding:6px 14px;font-weight:800;cursor:pointer}
+.grid{max-width:1180px;margin:20px auto;padding:0 18px;display:grid;grid-template-columns:490px 1fr;gap:20px}
+.box{background:#09070a;border:1px solid #3f1d24;border-top:3px solid #ef4444;padding:18px}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:14px}
+.hbox{background:#0e090d;border:1px solid #271216;padding:10px;text-align:center}
+canvas{display:block;margin:0 auto;background:#050305;border:1px solid #3f1d24;cursor:grab}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tab{flex:1;background:#120d14;border:1px solid #3f1d24;color:#a1a1aa;padding:10px;font-weight:900;cursor:pointer}
+.tab.act{background:#7f1d1d;border-color:#ef4444;color:#fff}
+.obtn{width:100%;background:#120d14;border:1px solid #3f1d24;color:#fff;padding:14px;font-weight:800;cursor:pointer;text-align:left;font-family:inherit;font-size:14px;margin-bottom:9px}
+.obtn:hover{border-color:#ef4444;background:#1f1016}
+</style></head><body>
+<div class="top">
+  <div style="display:flex;gap:8px"><button class="nbtn" onclick="location.href='index.html?skipIntro=1'">← ГЛАВНОЕ МЕНЮ [ESC]</button><button class="nbtn" onclick="location.href='neuro_dashboard_3d.html'">🧬 3D-ПРОФИЛЬ</button></div>
+  <b style="color:#ef4444">🧊 3D-РЕАКТОР ПРОСТРАНСТВЕННОГО ИНТЕЛЛЕКТА (999 IQ)</b>
+</div>
+<div class="grid">
+  <div class="box">
+    <div class="tabs"><button class="tab act" id="t3" onclick="setM('3d')">🧊 3D-ПОЛИКУБЫ</button><button class="tab" id="t4" onclick="setM('4d')">🌌 N-МЕРНЫЕ КУБЫ</button></div>
+    <canvas id="cv" width="450" height="360"></canvas>
+  </div>
+  <div class="box">
+    <div class="hud">
+      <div class="hbox"><div style="font-size:10px;color:#a1a1aa">ПРОСТРАНСТВ. Gv-IQ</div><div id="iq" style="font-size:16px;font-weight:900;color:#10b981">—</div></div>
+      <div class="hbox"><div style="font-size:10px;color:#a1a1aa">РЕШЕНО / ЛУЧ Gf</div><div id="wn" style="font-size:16px;font-weight:900;color:#fbbf24">—</div></div>
+      <div class="hbox"><div style="font-size:10px;color:#a1a1aa">СКОРОСТЬ</div><div id="rt" style="font-size:16px;font-weight:900;color:#38bdf8">—</div></div>
+    </div>
+    <div id="qt" style="font-size:15.5px;font-weight:800;line-height:1.5;margin:12px 0 16px">—</div>
+    <div id="qo"></div>
+    <div id="fb" style="margin-top:12px;font-size:14px;font-weight:800"></div>
+  </div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+const cv=document.getElementById('cv'),ctx=cv.getContext('2d'),S_KEY='abyss_gv_pro_241';
+let prof=JSON.parse(localStorage.getItem(S_KEY)||'{"iq":106.5,"wins":0,"seen":[]}');
+let mode='3d',curDim=4,ax=0.45,ay=0.6,aw=0.3,drag=false,lx=0,ly=0,ans='',exp='',t0=0,blks=new Array(),tmr=null,lastQt=-1;
+cv.onpointerdown=e=>{drag=true;lx=e.clientX;ly=e.clientY;};window.onpointerup=()=>drag=false;
+cv.onpointermove=e=>{if(!drag)return;ay+=(e.clientX-lx)*0.012;ax+=(e.clientY-ly)*0.012;lx=e.clientX;ly=e.clientY;};
+window.setM=m=>{mode=m;document.getElementById('t3').classList.toggle('act',m==='3d');document.getElementById('t4').classList.toggle('act',m==='4d');gen();};
+
+function iqPct(iq){const z=(iq-100)/15,t=1/(1+0.2316419*Math.abs(z)),d=0.3989423*Math.exp(-z*z/2);let p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));if(z>0)p=1-p;return(p*100).toFixed(1);}
+function updHud(rt){
+  const s=window.getRealBrainStats?window.getRealBrainStats():{};
+  document.getElementById('iq').innerHTML=prof.iq.toFixed(2)+' IQ<div style="font-size:10px;color:#fbbf24">Выше '+iqPct(prof.iq)+'%</div>';
+  document.getElementById('wn').innerHTML=prof.wins+' шт.<div style="font-size:10px;color:#38bdf8">Gf: '+Number(s.chcGf||38.2).toFixed(1)+'%</div>';
+  if(rt)document.getElementById('rt').innerText=(rt/1000).toFixed(1)+'с';
+}
+
+function growUnique(cnt){
+  const dirs=new Array(new Array(1,0,0),new Array(-1,0,0),new Array(0,1,0),new Array(0,-1,0),new Array(0,0,1),new Array(0,0,-1));
+  for(let a=0;a<60;a++){
+    const pts=new Array(new Array(0,0,0));
+    while(pts.length<cnt){
+      const b=pts[Math.floor(Math.random()*pts.length)],d=dirs[Math.floor(Math.random()*6)];
+      const nx=b[0]+d[0],ny=b[1]+d[1],nz=b[2]+d[2];
+      if(!pts.some(p=>p[0]===nx&&p[1]===ny&&p[2]===nz))pts.push(new Array(nx,ny,nz));
+    }
+    const mx=Math.min(...pts.map(p=>p[0])),my=Math.min(...pts.map(p=>p[1])),mz=Math.min(...pts.map(p=>p[2]));
+    const sig=pts.map(p=>(p[0]-mx)+','+(p[1]-my)+','+(p[2]-mz)).sort().join('|');
+    if(!prof.seen.includes(sig)){prof.seen.push(sig);if(prof.seen.length>400)prof.seen.shift();return pts;}
+  }
+  return growUnique(cnt+1);
+}
+
+function gen(){
+  clearTimeout(tmr);document.getElementById('fb').innerText='';document.getElementById('qo').innerHTML='';t0=performance.now();updHud();
+  lastQt=(lastQt+1)%3;
+  if(mode==='3d'){
+    const cnt=Math.min(18,5+Math.floor(prof.wins/2)+Math.floor(Math.random()*4));
+    blks=growUnique(cnt);const n=blks.length;let sh=0;
+    for(let i=0;i<n;i++)for(let j=i+1;j<n;j++)if(Math.abs(blks[i][0]-blks[j][0])+Math.abs(blks[i][1]-blks[j][1])+Math.abs(blks[i][2]-blks[j][2])===1)sh++;
+    const faces=n*6-sh*2,xs=blks.map(p=>p[0]),ys=blks.map(p=>p[1]),zs=blks.map(p=>p[2]);
+    const dx=Math.max(...xs)-Math.min(...xs)+1,dy=Math.max(...ys)-Math.min(...ys)+1,dz=Math.max(...zs)-Math.min(...zs)+1,miss=(dx*dy*dz)-n;
+    if(lastQt===0){document.getElementById('qt').innerText='[УНИКАЛЬНАЯ ФИГУРА] Сколько единичных кубиков образуют эту 3D-конструкцию?';ans=n+' кубиков';exp='Конструкция состоит из '+n+' блоков (габарит '+dx+'×'+dy+'×'+dz+').';render(new Array(n+' кубиков',(n+1)+' кубиков',(n-1)+' кубиков',(n+2)+' кубиков'));}
+    else if(lastQt===1){document.getElementById('qt').innerText='[ПЛОЩАДЬ ПОКРЫТИЯ] Если окунуть эту фигуру из '+n+' кубиков в краску, сколько граней окрасится снаружи?';ans=faces+' граней';exp='Всего '+n*6+' граней минус '+sh*2+' скрытых стыков = '+faces+' внешних граней.';render(new Array(faces+' граней',(faces+2)+' граней',(faces-2)+' граней',(faces+4)+' граней'));}
+    else{document.getElementById('qt').innerText='[ДОСТРОЙКА ОБЪЁМА] Сколько блоков не хватает до сплошного параллелепипеда '+dx+'×'+dy+'×'+dz+'?';ans=miss+' блоков';exp='Объём '+dx+'×'+dy+'×'+dz+' = '+(dx*dy*dz)+' бл., минус '+n+' имеющихся = '+miss+' блоков.';render(new Array(miss+' блоков',(miss+1)+' блоков',Math.max(1,miss-1)+' блоков',(miss+2)+' блоков'));}
+  }else{
+    blks=new Array();const dim=4+Math.floor(Math.random()*4);curDim=dim,dn=dim===4?'4D-Тессеракта':dim===5?'5D-Пентеракта':dim===6?'6D-Хексеракта':'7D-Гептеракта';
+    if(lastQt===0){const v=Math.pow(2,dim);document.getElementById('qt').innerText='Сколько вершин (узлов) у '+dn+' (D='+dim+')?';ans=v+' вершин';exp='2^'+dim+' = '+v+' вершин.';render(new Array(v+' вершин',(v/2)+' вершин',(v*2)+' вершин',(dim*8)+' вершин'));}
+    else if(lastQt===1){const e=dim*Math.pow(2,dim-1);document.getElementById('qt').innerText='Сколько рёбер соединяют вершины '+dn+' (D='+dim+')?';ans=e+' рёбер';exp=dim+' × 2^'+(dim-1)+' = '+e+' рёбер.';render(new Array(e+' рёбер',(e-dim)+' рёбер',(e+dim)+' рёбер',Math.pow(2,dim)+' рёбер'));}
+    else{const c=dim*2;document.getElementById('qt').innerText='Сколько гиперграней размерности (D−1) ограничивают '+dn+'?';ans=c+' гиперграней';exp='2 × '+dim+' = '+c+' гиперграней.';render(new Array(c+' гиперграней',(c+2)+' гиперграней',(c-2)+' гиперграней',(dim*dim)+' гиперграней'));}
+  }
+}
+
+function render(arr){
+  const u=[...new Set(arr)];while(u.length<4)u.push((parseInt(u[0])+u.length+3)+' шт.');
+  u.sort(()=>Math.random()-0.5).forEach((tx,i)=>{
+    const b=document.createElement('button');b.className='obtn';b.innerText=(i+1)+'. '+tx;
+    b.onmousedown=e=>{e.preventDefault();const fb=document.getElementById('fb'),rt=Math.round(performance.now()-t0),spd=rt<7000?1.25:1.0;
+      if(tx===ans){prof.wins++;prof.iq=Math.min(156,prof.iq+0.06*spd);localStorage.setItem(S_KEY,JSON.stringify(prof));
+        try{const b=JSON.parse(localStorage.getItem('abyss_unified_brain_v125')||'{}');b.chcGf=Math.min(99.9,Number(b.chcGf||38.2)+1.1*spd);localStorage.setItem('abyss_unified_brain_v125',JSON.stringify(b));}catch(x){}
+        if(window.logBrainEvent)window.logBrainEvent(true,Math.min(4000,Math.round(rt/2)));updHud(rt);fb.style.color='#10b981';fb.innerText='✔ ТОЧНО за '+(rt/1000).toFixed(1)+'с! '+exp;tmr=setTimeout(gen,1700);
+      }else{prof.iq=Math.max(95,prof.iq-0.25);localStorage.setItem(S_KEY,JSON.stringify(prof));if(window.logBrainEvent)window.logBrainEvent(false,rt);updHud(rt);fb.style.color='#ef4444';fb.innerText='✘ ОШИБКА! '+exp;tmr=setTimeout(gen,2100);}
+    };document.getElementById('qo').appendChild(b);
+  });
+}
+
+function proj(x,y,z){const cx=Math.cos(ax),sx=Math.sin(ax),cy=Math.cos(ay),sy=Math.sin(ay);let y1=y*cx-z*sx,z1=y*sx+z*cx,x2=x*cy+z1*sy,z2=-x*sy+z1*cy,sc=470/(z2+8.5);return new Array(225+x2*sc,180+y1*sc);}
+function loop(){
+  ctx.clearRect(0,0,450,360);if(!drag){ay+=0.014;aw+=0.018;}
+  if(mode==='3d'&&blks.length){
+    const mx=blks.reduce((a,b)=>a+b[0],0)/blks.length,my=blks.reduce((a,b)=>a+b[1],0)/blks.length,mz=blks.reduce((a,b)=>a+b[2],0)/blks.length;
+    const v=new Array(new Array(-0.45,-0.45,-0.45),new Array(0.45,-0.45,-0.45),new Array(0.45,0.45,-0.45),new Array(-0.45,0.45,-0.45),new Array(-0.45,-0.45,0.45),new Array(0.45,-0.45,0.45),new Array(0.45,0.45,0.45),new Array(-0.45,0.45,0.45));
+    const ed=new Array(new Array(0,1),new Array(1,2),new Array(2,3),new Array(3,0),new Array(4,5),new Array(5,6),new Array(6,7),new Array(7,4),new Array(0,4),new Array(1,5),new Array(2,6),new Array(3,7));
+    blks.forEach(([bx,by,bz])=>{const p=v.map(([vx,vy,vz])=>proj(vx+bx-mx,vy+by-my,vz+bz-mz));ctx.strokeStyle='#ef4444';ctx.lineWidth=1.7;ed.forEach(([a,b])=>{ctx.beginPath();ctx.moveTo(p[a][0],p[a][1]);ctx.lineTo(p[b][0],p[b][1]);ctx.stroke();});});
+    }else{
+    const D=curDim||4,tot=1<<D,vN=new Array();
+    for(let i=0;i<tot;i++){const pt=new Array();for(let k=0;k<D;k++)pt.push((i&(1<<k))?1:-1);vN.push(pt);}
+    const cols=new Array('#ef4444','#fbbf24','#38bdf8','#a855f7');
+    const p=vN.map(c=>{
+      let x=c[0],y=c[1],z=c[2];
+      for(let k=3;k<D;k++){
+        const ang=aw*(1+(k-3)*0.35),cs=Math.cos(ang),sn=Math.sin(ang),w=c[k];
+        const nx=x*cs-w*sn,nw=x*sn+w*cs,f=2.5/(3.4-nw);
+        x=nx*f;y=y*f;z=z*f;
+      }
+      return proj(x*1.35,y*1.35,z*1.35);
+    });
+    for(let i=0;i<tot;i++)for(let j=i+1;j<tot;j++){
+      const diff=i^j;
+      if(diff&&!(diff&(diff-1))){
+        const bit=Math.log2(diff);
+        ctx.strokeStyle=bit<3?cols[0]:cols[Math.min(3,bit-2)];
+        ctx.lineWidth=D>=6?0.9:(bit>=3?1.3:2.0);
+        ctx.beginPath();ctx.moveTo(p[i][0],p[i][1]);ctx.lineTo(p[j][0],p[j][1]);ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(loop);
+}
+gen();loop();
+</script></body></html>
+
+
+

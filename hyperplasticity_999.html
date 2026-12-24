@@ -1,0 +1,133 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>РЕАКТОР ГИПЕРПЛАСТИЧНОСТИ // 999 IQ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#04050a;color:#f1f5f9;font-family:"Segoe UI",Consolas,sans-serif}
+.top{background:#090b14;border-bottom:1px solid #c084fc;padding:12px 22px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:rgba(255,255,255,0.05);border:1px solid rgba(192,132,252,0.45);color:#e9d5ff;padding:6px 14px;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px}
+.wrap{max-width:920px;margin:20px auto;background:#090b14;border:1px solid rgba(192,132,252,0.35);border-top:4px solid #c084fc;border-radius:14px;padding:24px;text-align:center}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.hbox{background:#111424;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:10px}
+.mode-bar{padding:11px;border-radius:8px;font-weight:900;font-size:15px;letter-spacing:1px;margin-bottom:14px}
+.stage{background:#0d1120;border:1px solid #334155;border-radius:12px;padding:24px;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:14px}
+.tbar{height:6px;background:#1e293b;border-radius:4px;overflow:hidden;margin-bottom:16px}.tfill{height:100%;background:#c084fc;width:100%}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kbtn{background:#15192e;border:2px solid #475569;color:#fff;padding:18px 8px;border-radius:10px;font-weight:900;font-size:16px;cursor:pointer;transition:0.1s}
+.kbtn:hover{border-color:#c084fc;background:#231942}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <div style="display:flex;gap:8px"><button type="button" class="nbtn" onclick="location.href='vectors_hub_999.html'">← 6 ВЕКТОРОВ</button><button type="button" class="nbtn" onclick="location.href='index.html?skipIntro=1'">МЕНЮ [ESC]</button></div>
+  <b style="color:#e879f9">🧬 РЕАКТОР ГИПЕРПЛАСТИЧНОСТИ 999 IQ (ПЕРЕСТРОЙКА НЕЙРОННЫХ СВЯЗЕЙ)</b>
+</div>
+<div class="wrap">
+  <div class="hud">
+    <div class="hbox"><div style="font-size:10px;color:#94a3b8">УРОВЕНЬ ПЛАСТИЧНОСТИ</div><b id="plvl" style="font-size:17px;color:#e879f9">УР. 1</b></div>
+    <div class="hbox"><div style="font-size:10px;color:#94a3b8">ПЕРЕСТРОЕНО СВЯЗЕЙ</div><b id="pwins" style="font-size:17px;color:#34d399">0</b></div>
+    <div class="hbox"><div style="font-size:10px;color:#94a3b8">ОКНО РЕАКЦИИ</div><b id="plim" style="font-size:17px;color:#fbbf24">2.60 с</b></div>
+    <div class="hbox"><div style="font-size:10px;color:#94a3b8">КАНАЛ КОРЫ</div><b id="pchan" style="font-size:14px;color:#38bdf8">—</b></div>
+  </div>
+  <div class="mode-bar" id="mbar">—</div>
+  <div class="stage" id="stage">—</div>
+  <div class="tbar"><div class="tfill" id="tf"></div></div>
+  <div class="grid4" id="btns"></div>
+  <div id="fb" style="margin-top:12px;font-size:13.5px;font-weight:800;min-height:20px"></div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+const H_KEY='abyss_hyperplast_319';
+let st=JSON.parse(localStorage.getItem(H_KEY)||'{"lvl":1,"wins":0,"streak":0}');
+let ansIdx=0,t0=0,raf=null,inv=false;
+
+function getLimit(){return Math.max(950,2600-(st.lvl-1)*110);}
+function updHud(chanName){
+  document.getElementById('plvl').innerText=`УР. ${st.lvl} (${st.streak}/3)`;
+  document.getElementById('pwins').innerText=st.wins;
+  document.getElementById('plim').innerText=(getLimit()/1000).toFixed(2)+' с';
+  document.getElementById('pchan').innerText=chanName;
+}
+
+function nextNode(){
+  cancelAnimationFrame(raf);
+  inv=(Math.random()<0.48); // Внезапная инверсия нейронных путей!
+  const mbar=document.getElementById('mbar');
+  if(inv){
+    mbar.style.background='rgba(244,63,94,0.18)';mbar.style.border='1px solid #f43f5e';mbar.style.color='#fda4af';
+    mbar.innerText='🔄 ЗЕРКАЛЬНАЯ ИНВЕРСИЯ: ЖМИ ПРОТИВОПОЛОЖНУЮ КНОПКУ (1↔4, 2↔3)!';
+  }else{
+    mbar.style.background='rgba(52,211,153,0.14)';mbar.style.border='1px solid #10b981';mbar.style.color='#6ee7b7';
+    mbar.innerText='⚡ ПРЯМОЙ КОНТУР: ЖМИ ТОЧНОЕ СОВПАДЕНИЕ!';
+  }
+
+  // Каждый ход меняем сенсорный канал (Пространство / Числа / Струп-Цвет), разрушая шаблон!
+  const channel=Math.floor(Math.random()*3);
+  const stg=document.getElementById('stage'),box=document.getElementById('btns');
+  box.innerHTML='';
+  let rawTarget=0,labels=[];
+
+  if(channel===0){
+    updHud('ПРОСТРАНСТВО');
+    const dirs=['⬅ ВЛЕВО','⬆ ВВЕРХ','⬇ ВНИЗ','➡ ВПРАВО'];
+    rawTarget=Math.floor(Math.random()*4);
+    stg.innerHTML=`<div style="font-size:12px;color:#94a3b8;margin-bottom:6px">СИГНАЛ НАПРАВЛЕНИЯ:</div><div style="font-size:38px;font-weight:900;color:#38bdf8">${dirs[rawTarget]}</div>`;
+    labels=dirs;
+  }else if(channel===1){
+    updHud('МАТЕМАТИКА');
+    const a=4+Math.floor(Math.random()*12),b=3+Math.floor(Math.random()*9),ok=a+b;
+    rawTarget=Math.floor(Math.random()*4);
+    const vals=[ok-3,ok+2,ok-1,ok+4];vals[rawTarget]=ok;
+    stg.innerHTML=`<div style="font-size:12px;color:#94a3b8;margin-bottom:6px">МГНОВЕННЫЙ СЧЁТ:</div><div style="font-size:40px;font-weight:900;color:#fbbf24">${a} + ${b}</div>`;
+    labels=vals.map(v=>String(v));
+  }else{
+    updHud('ЦВЕТ-КОНФЛИКТ');
+    const cols=[{n:'КРАСНЫЙ',h:'#ef4444'},{n:'СИНИЙ',h:'#38bdf8'},{n:'ЗЕЛЁНЫЙ',h:'#10b981'},{n:'ЖЁЛТЫЙ',h:'#fbbf24'}];
+    rawTarget=Math.floor(Math.random()*4);
+    let wordIdx=(rawTarget+1+Math.floor(Math.random()*3))%4;
+    stg.innerHTML=`<div style="font-size:12px;color:#94a3b8;margin-bottom:6px">ОПРЕДЕЛИ ЦВЕТ ШРИФТА:</div><div style="font-size:42px;font-weight:900;color:${cols[rawTarget].h}">${cols[wordIdx].n}</div>`;
+    labels=cols.map(c=>c.n);
+  }
+
+  // При зеркальной инверсии 0<->3 и 1<->2!
+  ansIdx=inv?(3-rawTarget):rawTarget;
+
+  labels.forEach((lbl,i)=>{
+    const b=document.createElement('button');b.className='kbtn';
+    b.innerHTML=`<div style="font-size:10px;color:#94a3b8;margin-bottom:4px">[ КЛАВИША ${i+1} ]</div>${lbl}`;
+    b.onmousedown=e=>{e.preventDefault();pick(i);};
+    box.appendChild(b);
+  });
+
+  const lim=getLimit();t0=performance.now();
+  function tick(){
+    const dt=performance.now()-t0,p=Math.max(0,100-(dt/lim)*100);
+    const tf=document.getElementById('tf');tf.style.width=p+'%';
+    tf.style.background=p>45?'#c084fc':p>20?'#fbbf24':'#ef4444';
+    if(dt>=lim){pick(-1);return;}
+    raf=requestAnimationFrame(tick);
+  }
+  raf=requestAnimationFrame(tick);
+}
+
+function pick(idx){
+  cancelAnimationFrame(raf);
+  const rt=Math.round(performance.now()-t0),fb=document.getElementById('fb');
+  if(idx===ansIdx){
+    st.wins++;st.streak++;
+    let up='';
+    if(st.streak>=3){st.streak=0;st.lvl++;up=` 🔥 ПЛАСТИЧНОСТЬ ВЫРОСЛА ДО УР.${st.lvl}!`;}
+    localStorage.setItem(H_KEY,JSON.stringify(st));
+    if(window.logBrainEvent)window.logBrainEvent(true,rt);
+    fb.style.color='#34d399';fb.innerText=`✔ НЕЙРОННЫЙ МОСТ ПОСТРОЕН (${rt} мс)!${up}`;
+    nextNode();
+  }else{
+    st.streak=0;if(st.lvl>1)st.lvl--;
+    localStorage.setItem(H_KEY,JSON.stringify(st));
+    if(window.logBrainEvent)window.logBrainEvent(false,rt);
+    fb.style.color='#f43f5e';fb.innerText=idx===-1?'⏰ ВРЕМЯ ВЫШЛО — УСКОРЯЙ ПЕРЕКЛЮЧЕНИЕ!':'✘ СРАБОТАЛ СТАРЫЙ РЕФЛЕКС — ПЕРЕСТРАИВАЙ СВЯЗЬ!';
+    setTimeout(nextNode,950);
+  }
+}
+
+document.addEventListener('keydown',e=>{
+  const i=['1','2','3','4'].indexOf(e.key);
+  if(i>=0)pick(i);
+});
+nextNode();
+</script></body></html>
+

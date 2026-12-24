@@ -1,0 +1,98 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ВИЗУАЛЬНАЯ МАТРИЦА // DEEPWAY</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#060811;color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:78px;user-select:none}
+#unified-brain-bar-125, body > button:first-of-type {display:none!important}
+.top{max-width:720px;margin:12px auto 0;padding:10px 20px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:#111629;border:1px solid #1e293b;color:#e2e8f0;padding:8px 14px;border-radius:12px;font-weight:700;cursor:pointer;font-size:13px}
+.wrap{max-width:720px;margin:10px auto;background:#0e1324;border:1px solid #1e293b;border-top:3px solid #38bdf8;border-radius:22px;padding:24px;text-align:center}
+.hud{display:flex;justify-content:space-between;align-items:center;font-size:13.5px;font-weight:800;margin-bottom:14px;background:#111629;padding:10px 16px;border-radius:14px}
+.board{display:grid;gap:8px;margin:18px auto;max-width:380px;aspect-ratio:1/1}
+.cell{background:#151d36;border:2px solid #243052;border-radius:14px;cursor:pointer;transition:transform 0.12s,background 0.18s,box-shadow 0.18s}
+.cell:hover{border-color:#38bdf8}
+.cell.lit{background:linear-gradient(135deg,#38bdf8,#818cf8);border-color:#bae6fd;box-shadow:0 0 22px rgba(56,189,248,0.65);transform:scale(0.97)}
+.cell.ok{background:#10b981;border-color:#6ee7b7;box-shadow:0 0 18px rgba(16,185,129,0.5)}
+.cell.err{background:#f43f5e;border-color:#fda4af;box-shadow:0 0 18px rgba(244,63,94,0.6)}
+.cell.miss{background:rgba(251,191,36,0.35);border-color:#fbbf24}
+</style></head><body>
+<div class="top">
+  <button type="button" class="nbtn" onclick="location.href='home_999.html'">← На главную</button>
+  <span style="font-size:14px;font-weight:800;color:#38bdf8">🔲 Визуальная матрица памяти</span>
+</div>
+<div class="wrap">
+  <div class="hud">
+    <span id="m-lvl" style="color:#38bdf8">Уровень 1 (Сетка 3×3)</span>
+    <span id="m-hp" style="color:#f43f5e">❤️❤️❤️</span>
+    <span id="m-pts" style="color:#fbbf24">Очки: 0</span>
+  </div>
+  <div id="m-hint" style="font-size:15px;font-weight:800;color:#e2e8f0;min-height:24px">Запомни расположение светящихся плиток...</div>
+  <div id="board" class="board"></div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+let lvl=1,hp=3,score=0,targetSet=new Set(),foundSet=new Set(),canClick=false,t0=0;
+
+function startRound(){
+  if(hp<=0){
+    document.getElementById('m-hint').innerHTML=`<span style="color:#fbbf24">Игра окончена! Итоговый счёт: ${score}</span>`;
+    document.getElementById('board').innerHTML=`<button class="nbtn" style="grid-column:1/-1;padding:16px;background:#0284c7;border:none;font-size:15px" onclick="lvl=1;hp=3;score=0;startRound()">🔄 Сыграть ещё раз</button>`;
+    return;
+  }
+
+  const size = lvl<=2 ? 3 : (lvl<=5 ? 4 : (lvl<=9 ? 5 : 6));
+  const count = Math.min(size*size - 2, 3 + Math.floor(lvl * 1.1));
+  const showMs = Math.max(850, 1750 - lvl * 65);
+
+  document.getElementById('m-lvl').innerText=`Уровень ${lvl} (Сетка ${size}×${size})`;
+  document.getElementById('m-hp').innerText='❤️'.repeat(hp)+'🖤'.repeat(3-hp);
+  document.getElementById('m-pts').innerText=`Очки: ${score}`;
+  document.getElementById('m-hint').innerText='👀 Запоминай узор...';
+
+  targetSet.clear(); foundSet.clear(); canClick=false;
+  while(targetSet.size < count) targetSet.add(Math.floor(Math.random() * size * size));
+
+  const b=document.getElementById('board');
+  b.style.gridTemplateColumns=`repeat(${size}, 1fr)`;
+  b.innerHTML='';
+  for(let i=0;i<size*size;i++){
+    const c=document.createElement('div');
+    c.className='cell' + (targetSet.has(i)?' lit':'');
+    c.dataset.idx=i;
+    c.onmousedown=()=>tapCell(i, c);
+    b.appendChild(c);
+  }
+
+  setTimeout(()=>{
+    document.querySelectorAll('.cell').forEach(el=>el.classList.remove('lit'));
+    document.getElementById('m-hint').innerText=`🎯 Воспроизведи узор (${count} плиток)`;
+    canClick=true; t0=performance.now();
+  }, showMs);
+}
+
+function tapCell(idx, el){
+  if(!canClick || foundSet.has(idx)) return;
+  if(targetSet.has(idx)){
+    foundSet.add(idx);
+    el.classList.add('ok');
+    if(foundSet.size === targetSet.size){
+      canClick=false;
+      const rt=Math.round(performance.now()-t0);
+      score += lvl * 15;
+      lvl++;
+      if(window.logBrainEvent) window.logBrainEvent(true, rt);
+      document.getElementById('m-hint').innerHTML='<span style="color:#34d399">✔ Безупречно! Следующий уровень...</span>';
+      setTimeout(startRound, 700);
+    }
+  }else{
+    canClick=false;
+    el.classList.add('err');
+    hp--;
+    if(window.logBrainEvent) window.logBrainEvent(false, 1500);
+    document.querySelectorAll('.cell').forEach((c, i)=>{
+      if(targetSet.has(i) && !foundSet.has(i)) c.classList.add('miss');
+    });
+    document.getElementById('m-hint').innerHTML='<span style="color:#f43f5e">✘ Ошибка! Жёлтым отмечены пропущенные плитки</span>';
+    setTimeout(startRound, 1300);
+  }
+}
+
+startRound();
+</script></body></html>

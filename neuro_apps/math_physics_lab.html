@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>МОДУЛЬ #13 // ЛАБОРАТОРИЯ НАУК (АВТО-ОБУЧЕНИЕ)</title>
+<style>
+  *{box-sizing:border-box}body{margin:0;background:#050406;color:#e5e7eb;font-family:Consolas,Segoe UI,monospace}
+  .wrap{max-width:800px;margin:20px auto;background:#09070a;border-top:3px solid #dc2626;border:1px solid #3f1d24;padding:22px;width:95%}
+  .theory-card{background:#16090d;border:1px solid #ef4444;border-left:4px solid #ef4444;padding:12px 14px;margin:12px 0;font-size:13px;line-height:1.5;color:#fecaca}
+  .qbox{background:#0d090d;border-left:4px solid #f59e0b;padding:15px;font-size:14.5px;line-height:1.55;margin:12px 0}
+  input{width:100%;background:#0d090d;border:1px solid #dc2626;color:#fff;padding:12px;font-family:inherit;font-size:15px}
+  .btn{width:100%;background:#7f1d1d;border:1px solid #ef4444;color:#fff;padding:12px;font-family:inherit;font-weight:900;cursor:pointer;margin-top:10px}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #3f1d24;padding-bottom:10px">
+    <div><div style="font-size:11px;color:#ef4444;font-weight:800">МОДУЛЬ #13 // АДАПТИВНОЕ ОБУЧЕНИЕ БЕЗ ЗАМКОВ</div><div style="font-size:17px;font-weight:900">МАТЕМАТИКА И ФИЗИКА: АВТО-ЗАПОМИНАНИЕ</div></div>
+    <div id="prog-lbl" style="color:#f59e0b;font-weight:900">ОСВОЕНО: 0/8</div>
+  </div>
+  <div id="theory-box" class="theory-card" style="display:none"></div>
+  <div id="topic-badge" style="font-size:11.5px;color:#fbbf24;margin-top:10px"></div>
+  <div class="qbox" id="q-txt"></div>
+  <input id="ans" type="number" step="any" placeholder="Введи точный ответ и нажми Enter..." onkeydown="if(event.key==='Enter')checkSci()">
+  <button class="btn" onclick="checkSci()">⚡ ПРОВЕРИТЬ И ЗАКРЕПИТЬ В МОЗГЕ</button>
+  <div id="fb" style="margin-top:12px;font-size:13px;font-weight:800"></div>
+</div>
+<script src="neuro_universal_boost.js"></script><script src="neuro_brain_engine_v125.js"></script><script src="neuro_curriculum_v141.js"></script>
+<script>
+const TASKS = [
+  { id:'m_asym', tag:'Математика • Асимметрия убытков', theory:'Рост на X% и падение на X% НЕ возвращают к исходной сумме. Формула потерь: p² (где p в долях). Пример: +20% и -20% → 0.2 × 0.2 = 0.04 (потеряно 4%).', gen:()=>{ const p=[20,25,50][Math.floor(Math.random()*3)]; return { q:`Капитал вырос на ${p}%, а затем упал на ${p}%. Сколько % от исходной суммы потеряно?`, a: Math.round((1-(1+p/100)*(1-p/100))*1000)/10 }; } },
+  { id:'p_kin', tag:'Физика • Относительная скорость', theory:'При движении навстречу друг другу скорости складываются: V_сбл = V1 + V2. Время встречи: t = S / (V1 + V2).', gen:()=>{ const v1=70, v2=50, s=[240,360][Math.floor(Math.random()*2)]; return { q:`Расстояние ${s} км. Выехали навстречу со скоростями ${v1} и ${v2} км/ч. Через сколько часов встреча?`, a: s/(v1+v2) }; } },
+  { id:'m_harm', tag:'Математика • Гармоническое среднее', theory:'На двух равных отрезках пути средняя скорость считается по формуле: V_ср = 2·V1·V2 / (V1 + V2).', gen:()=>{ const v1=60, v2=[90,120][Math.floor(Math.random()*2)]; return { q:`Первую половину пути ехали ${v1} км/ч, вторую — ${v2} км/ч. Средняя скорость (км/ч)?`, a: Math.round((2*v1*v2)/(v1+v2)) }; } },
+  { id:'p_imp', tag:'Физика • Кинетическая энергия', theory:'Кинетическая энергия E = m·v² / 2 растёт пропорционально квадрату скорости. Рост скорости в k раз удлиняет тормозной путь в k² раз.', gen:()=>{ const k=[2,3,4][Math.floor(Math.random()*3)]; return { q:`Скорость машины выросла в ${k} раза. Во сколько раз увеличился тормозной путь?`, a: k*k }; } },
+  { id:'m_rule72', tag:'Математика • Правило 72', theory:'Время удвоения капитала при сложной ставке R% годовых: Лет ≈ 72 / R.', gen:()=>{ const r=[12,18,24,36][Math.floor(Math.random()*4)]; return { q:`Ставка ${r}% годовых с реинвестированием. За сколько лет капитал удвоится?`, a: Math.round((72/r)*10)/10 }; } },
+  { id:'p_eff', tag:'Физика • КПД системы', theory:'Коэффициент полезного действия: η = (A_полезная / A_затраченная) × 100%.', gen:()=>{ const z=400, p=[280,320,360][Math.floor(Math.random()*3)]; return { q:`Затрачено ${z} Дж, полезная работа ${p} Дж. Чему равен КПД (%)?`, a: Math.round((p/z)*100) }; } },
+  { id:'m_kelly', tag:'Математика • Критерий Келли', theory:'Оптимальная доля капитала для ставки при выплате 1:1 и шансе успеха p: f* = 2p - 1.', gen:()=>{ const p=[0.6,0.7,0.75][Math.floor(Math.random()*3)]; return { q:`Шанс выигрыша ${Math.round(p*100)}%, выплата 1:1. Оптимальный % банка по Келли?`, a: Math.round((2*p-1)*100) }; } },
+  { id:'p_ohm', tag:'Физика • Закон Ома', theory:'Сила тока I = U / R (Амперы = Вольты / Омы).', gen:()=>{ const r=[4,6,8][Math.floor(Math.random()*3)], i=[3,4,5][Math.floor(Math.random()*3)]; return { q:`Напряжение ${r*i} В, сопротивление ${r} Ом. Чему равна сила тока в Амперах?`, a: i }; } }
+];
+
+let curTask = null, curQ = null, forceTheory = false;
+
+function nextTask() {
+  const mastered = window.getMasteredTopics ? window.getMasteredTopics() : [];
+  const unlearned = TASKS.filter(t => !mastered.includes(t.id));
+  document.getElementById('prog-lbl').innerText = `ОСВОЕНО: ${TASKS.length - unlearned.length}/${TASKS.length}`;
+
+  if (unlearned.length > 0 && (mastered.length === 0 || Math.random() < 0.65)) {
+    curTask = unlearned[0];
+  } else {
+    const pool = mastered.length ? TASKS.filter(t => mastered.includes(t.id)) : TASKS;
+    curTask = pool[Math.floor(Math.random() * pool.length)];
+  }
+
+  curQ = curTask.gen();
+  const isNew = !mastered.includes(curTask.id);
+  const tBox = document.getElementById('theory-box');
+
+  if (isNew || forceTheory) {
+    tBox.style.display = 'block';
+    tBox.innerHTML = `<b>📖 ${isNew ? 'НОВАЯ ТЕМА — ИЗУЧИ ФОРМУЛУ И РЕШИ ПРИМЕР НИЖЕ' : 'ПОВТОРЕНИЕ ФОРМУЛЫ ПОСЛЕ ОШИБКИ'}:</b><br>${curTask.theory}`;
+    forceTheory = false;
+  } else {
+    tBox.style.display = 'none';
+  }
+
+  document.getElementById('topic-badge').innerText = (isNew ? '🆕 ИЗУЧЕНИЕ: ' : '⚔️ БОЕВАЯ ПРАКТИКА: ') + curTask.tag;
+  document.getElementById('q-txt').innerText = curQ.q;
+  document.getElementById('ans').value = '';
+  document.getElementById('ans').focus();
+}
+
+window.checkSci = function() {
+  const raw = document.getElementById('ans').value;
+  if (raw === '' || isNaN(Number(raw))) return;
+  const v = Number(raw), fb = document.getElementById('fb');
+  if (Math.abs(v - curQ.a) <= 0.3) {
+    const wasNew = window.isTopicMastered ? !window.isTopicMastered(curTask.id) : false;
+    if (window.autoMasterTopic) window.autoMasterTopic(curTask.id);
+    const btn = document.getElementById('btn-academy-141');
+    if (btn && window.getMasteredTopics) btn.innerText = '📚 БАЗА ЗНАНИЙ (' + window.getMasteredTopics().length + '/16)';
+    fb.style.color = '#10b981';
+    fb.innerText = wasNew
+      ? `✔ ВЕРНО (${curQ.a})! Тема «${curTask.tag}» автоматически усвоена и добавлена в твой Единый Мозг!`
+      : `✔ ТОЧНО (${curQ.a})! Скорость и точность зафиксированы.`;
+    setTimeout(nextTask, 1500);
+  } else {
+    forceTheory = true;
+    fb.style.color = '#ef4444';
+    fb.innerText = `✘ ОШИБКА! Правильный ответ: ${curQ.a}. Сейчас покажу формулу ещё раз для закрепления.`;
+    setTimeout(nextTask, 2000);
+  }
+};
+nextTask();
+</script></body></html>
+

@@ -1,0 +1,50 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>DEEPWAY // PRO & OMEGA ТАРИФЫ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#03050c;color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}
+.top{max-width:940px;margin:14px auto 0;padding:10px 20px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:#0e1324;border:1px solid #1e293b;color:#e2e8f0;padding:8px 14px;border-radius:12px;font-weight:800;cursor:pointer;font-size:13px}
+.wrap{max-width:940px;margin:10px auto;padding:0 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:16px 0}
+.plan{background:#0b0f1d;border:1.5px solid #1e293b;border-radius:20px;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.plan.hot{border-color:#c084fc;box-shadow:0 0 30px rgba(192,132,252,0.18)}
+.price{font-size:26px;font-weight:900;margin:8px 0;color:#fde047}
+ul{padding-left:18px;font-size:12.5px;color:#cbd5e1;line-height:1.55;margin:10px 0 16px}
+input{background:#090d1a;border:1.5px solid #38bdf8;color:#fff;padding:11px 14px;border-radius:11px;font-size:14px;outline:none}
+</style></head><body>
+<div class="top"><button type="button" class="nbtn" onclick="location.href='home_999.html'">← На главную</button><div id="pro-badge" style="font-size:13px;font-weight:900;color:#34d399">Статус: FREE</div></div>
+<div class="wrap">
+  <div style="background:#0b0f1d;border:1.5px solid #38bdf8;border-radius:20px;padding:20px;text-align:center">
+    <div style="font-size:11px;font-weight:900;color:#38bdf8;letter-spacing:1.1px">👑 ДОСТУП КО ВСЕМ ПРОТОКОЛАМ ИНТЕЛЛЕКТА 9999 IQ</div>
+    <h2 style="margin:6px 0">DEEPWAY PRO & OMEGA</h2>
+    <p style="font-size:13px;color:#94a3b8;margin:0">Первым 1 000 игрокам — <b>7 дней PRO бесплатно</b> при калибровке или по промокоду от Архитектора</p>
+  </div>
+  <div class="grid">
+    <div class="plan"><div><b style="color:#94a3b8">FREE • СТАРТ</b><div class="price" style="color:#f8fafc">0 ₽</div><ul><li>Разгон мозга и Устный счёт</li><li>Ранкед 60с и Дуэли 1 на 1</li><li>Нейро-Словарь (до 25 слов)</li><li>Дворец Памяти (до 12 мест)</li></ul></div><button type="button" class="nbtn" onclick="location.href='home_999.html'">Текущий базовый</button></div>
+    <div class="plan"><div><b style="color:#38bdf8">PRO • МЕСЯЦ</b><div class="price">490 ₽ <span style="font-size:12px;color:#94a3b8">/ $5.99</span></div><ul><li>Чистый Синтез (1.5X IQ без кнопок)</li><li>Арена 17 мышлений + Фейнман</li><li>Дворец Памяти до 100 слов и PAO</li><li>Все частоты 8–80 Гц + Авто-Резонанс</li></ul></div><button type="button" onclick="activateDemoPro('PRO (30 дней)')" style="background:#38bdf8;border:none;color:#04060e;padding:11px;border-radius:11px;font-weight:900;cursor:pointer">Активировать PRO ▶</button></div>
+    <div class="plan hot"><div><b style="color:#c084fc">OMEGA • ГОД (-50%)</b><div class="price">2 990 ₽ <span style="font-size:12px;color:#94a3b8">/ $39.90</span></div><ul><li>Всё из тарифа PRO на 365 дней</li><li>Безлимитный Нейро-Словарь</li><li>Полная телеметрия Калмана и 4 оси</li><li>Приоритетный значок в Лигах</li></ul></div><button type="button" onclick="activateDemoPro('OMEGA (365 дней)')" style="background:linear-gradient(90deg,#c084fc,#38bdf8);border:none;color:#04060e;padding:11px;border-radius:11px;font-weight:900;cursor:pointer">Выбрать OMEGA ▶</button></div>
+    <div class="plan"><div><b style="color:#fde047">LIFETIME • НАВСЕГДА</b><div class="price">6 990 ₽ <span style="font-size:12px;color:#94a3b8">/ $89</span></div><ul><li>Вечный доступ без продлений</li><li>Все будущие обновления ядра</li><li>Золотая рамка профиля</li><li>Экспорт и облако прогресса</li></ul></div><button type="button" onclick="activateDemoPro('OMEGA LIFETIME')" style="background:#fbbf24;border:none;color:#04060e;padding:11px;border-radius:11px;font-weight:900;cursor:pointer">Открыть навсегда ▶</button></div>
+  </div>
+  <div style="background:#0b0f1d;border:1.5px solid #243052;border-radius:18px;padding:18px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+    <b style="font-size:13.5px;color:#fde047">🎁 Промокод на бесплатный доступ:</b>
+    <input type="text" id="promo-inp" placeholder="Например: OMEGA999 или ANTICHRIST999" style="flex:1;min-width:210px">
+    <button type="button" onclick="applyPromo584()" style="background:linear-gradient(90deg,#34d399,#10b981);border:none;color:#04060e;padding:11px 18px;border-radius:11px;font-weight:900;cursor:pointer">Применить код ▶</button>
+  </div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+function refreshProStatus(){
+  const isArch=localStorage.getItem('abyss_architect_999')==='1';
+  const cur=isArch?'👑 OMEGA LIFETIME (АРХИТЕКТОР)':(localStorage.getItem('abyss_pro_tier_584')||'FREE (Пробный доступ открыт)');
+  document.getElementById('pro-badge').innerText='Статус: '+cur;
+}
+window.activateDemoPro=t=>{localStorage.setItem('abyss_pro_tier_584',t);refreshProStatus();alert('✔ Тариф «'+t+'» активирован! Все элитные режимы открыты.');};
+window.applyPromo584=()=>{
+  const c=(document.getElementById('promo-inp').value||'').trim().toUpperCase();
+  if(['OMEGA999','ANTICHRIST999','DEEPWAY7','999IQ'].includes(c)){
+    localStorage.setItem('abyss_pro_tier_584','OMEGA PRO (По промокоду '+c+')');
+    refreshProStatus();alert('🎉 Промокод '+c+' принят! Активирован полный доступ DEEPWAY OMEGA PRO!');
+  }else{alert('Введи действующий промокод (например: OMEGA999 или ANTICHRIST999).');}
+};
+refreshProStatus();
+</script></body></html>

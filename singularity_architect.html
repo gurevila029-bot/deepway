@@ -1,0 +1,131 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>БЕЗДНА ЧУМЫ // СИНГУЛЯРНОСТЬ 999 IQ</title>
+<style>
+  *{box-sizing:border-box}body{margin:0;background:#050406;color:#e5e7eb;font-family:Consolas,Segoe UI,monospace;display:flex;flex-direction:column;min-height:100vh}
+  .top{background:#09070a;border-bottom:1px solid #ef4444;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+  .nbtn{background:#18090c;border:1px solid #dc2626;color:#fecaca;padding:6px 12px;font-family:inherit;font-weight:800;font-size:12px;cursor:pointer}
+  .nbtn:hover{background:#7f1d1d;color:#fff}
+  .wrap{max-width:1180px;margin:16px auto;padding:0 16px;width:100%;display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1}
+  .pane{background:#09070a;border-top:3px solid #ef4444;border:1px solid #3f1d24;padding:18px;display:flex;flex-direction:column}
+  textarea{width:100%;height:130px;background:#060408;border:1px solid #dc2626;color:#fff;padding:12px;font-family:inherit;font-size:13.5px;resize:vertical;margin:10px 0}
+  .abtn{width:100%;background:#7f1d1d;border:1px solid #ef4444;color:#fff;padding:12px;font-family:inherit;font-weight:900;font-size:13.5px;cursor:pointer}
+  .abtn:hover{background:#991b1b}
+  .out{margin-top:12px;background:#060408;border:1px solid #271216;padding:14px;font-size:13px;line-height:1.55;flex:1;overflow-y:auto;max-height:360px}
+  .chat{flex:1;min-height:240px;max-height:340px;overflow-y:auto;background:#060408;border:1px solid #271216;padding:12px;margin:10px 0;font-size:13px;line-height:1.5}
+  .row{display:flex;gap:8px}
+  input{flex:1;background:#0d090d;border:1px solid #dc2626;color:#fff;padding:10px;font-family:inherit;font-size:13.5px}
+  @media(max-width:900px){.wrap{grid-template-columns:1fr}}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <div><b style="color:#ef4444;font-size:16px;letter-spacing:1.5px">🌌 СИНГУЛЯРНОСТЬ // АРХИТЕКТОР РЕАЛЬНОСТИ 999 IQ</b></div>
+  <div style="display:flex;gap:8px">
+    <button class="nbtn" onclick="location.href='neuro_dashboard_3d.html'">🧬 3D-ПРОФИЛЬ</button>
+    <button class="nbtn" onclick="location.href='dual_agent_sim.html'">⚔️ ДВОЙНОЙ АГЕНТ</button>
+    <button class="nbtn" onclick="location.href='index.html?skipIntro=1'">☰ ВСЕ 26 МОДУЛЕЙ</button>
+  </div>
+</div>
+<div class="wrap">
+  <div class="pane">
+    <div style="font-size:12px;color:#ef4444;font-weight:900">1. ВВОД РЕАЛЬНОЙ СИТУАЦИИ / ПЕРЕПИСКИ / КОНФЛИКТА</div>
+    <textarea id="real-case" placeholder="Вставь сюда реальное сообщение, описание переговоров, торга или сложного выбора..."></textarea>
+    <button type="button" class="abtn" onmousedown="event.preventDefault();analyzeSingularity()">⚡ ЗАПУСТИТЬ 4D-СИНТЕЗ И ДЕРЕВО РЕШЕНИЙ</button>
+    <div class="out" id="analysis-out"><span style="color:#71717a">Здесь появится рентген скрытых мотивов, 3 тактических вектора ответа с вероятностью успеха и персональный предохранитель на основе твоей биометрии.</span></div>
+  </div>
+  <div class="pane">
+    <div style="font-size:12px;color:#f59e0b;font-weight:900">2. ПОЛИГОН ОТРАБОТКИ (ЖИВОЙ СПАРРИНГ ПО ТВОЕМУ КЕЙСУ)</div>
+    <div class="chat" id="spar-chat"><div style="color:#71717a">После анализа ситуации слева здесь автоматически откроется живой спарринг-оппонент по твоему сценарию.</div></div>
+    <div class="row">
+      <input id="spar-inp" type="text" placeholder="Отработай свой ответ вживую (Enter)..." onkeydown="if(event.key==='Enter')sendSpar()">
+      <button type="button" class="abtn" style="width:auto;padding:10px 14px;background:#18090c" onmousedown="event.preventDefault();startVoiceSpar()">🎤 ГОЛОС</button><button type="button" class="abtn" style="width:auto;padding:10px 18px" onmousedown="event.preventDefault();sendSpar()">УДАР</button>
+    </div>
+  </div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js">window.startVoiceSpar = function() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { alert('Голосовой ввод доступен в Microsoft Edge / Chrome при подключённом микрофоне.'); return; }
+  const rec = new SR();
+  rec.lang = 'ru-RU';
+  const inp = document.getElementById('spar-inp');
+  inp.placeholder = '🎙 Говори свой ответ сейчас...';
+  rec.onresult = e => { inp.value = e.results[0][0].transcript; sendSpar(); };
+  rec.onerror = () => { inp.placeholder = 'Отработай свой ответ вживую (Enter)...'; };
+  rec.start();
+};
+</script>
+<script>
+let sparHist = [];
+
+window.analyzeSingularity = async function() {
+  const txt = document.getElementById('real-case').value.trim();
+  if (!txt) return;
+  const out = document.getElementById('analysis-out');
+  const s = window.getRealBrainStats ? window.getRealBrainStats() : {};
+  out.innerHTML = '⏳ <b>Сингулярность сканирует ситуацию через твой 4D-профиль и Qwen2.5-3B...</b>';
+
+  const guardNote = `Твои текущие метрики: IQ=${s.iqDisplay || '95'}, Скорость Gs=${s.chcGs || '0'}%, Стратегия Gc=${s.chcGc || '0'}%, Когерентность=${s.langevinPct || '0'}%.`;
+
+  try {
+    const r = await fetch('http://localhost' + ':11434/api/chat', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'qwen2.5:3b', stream: false, keep_alive: '30m',
+        options: { num_predict: 380, num_ctx: 1536, temperature: 0.65 },
+        messages: [{
+          role: 'user',
+          content: `Ты стратег уровня 999 IQ. Проанализируй реальную ситуацию игрока: "${txt}". Учти его биометрию: ${guardNote}. Выдай чёткий структурированный разбор в 4 пунктах:
+1) РЕНТГЕН СКРЫТЫХ МОТИВОВ И ЛОВУШЕК: чего на самом деле хочет оппонент и где подвох.
+2) 3 ТАКТИЧЕСКИХ ХОДА (Силовой / Калиброванный вопрос / Инверсия) с готовыми фразами и вероятностью успеха (%).
+3) ПЕРСОНАЛЬНЫЙ ПРЕДОХРАНИТЕЛЬ: от какой ошибки (спешка, оправдания, иллюзия) игроку нужно удержаться исходя из его метрик.
+4) ПЕРВАЯ ПРОВОКАЦИЯ ОППОНЕНТА: напиши 1 жёсткую реплику от лица оппонента для начала спарринга.`
+        }]
+      })
+    });
+    const ans = ((await r.json()).message?.content || '').replace(/\n/g, '<br>');
+    out.innerHTML = `<div style="color:#f5eeee">${ans}</div>`;
+    sparHist = [
+      { role: 'system', content: `Ты жёсткий оппонент в ситуации: "${txt}". Веди диалог реалистично, дави на слабые места, отвечай кратко (1-2 предложения).` },
+      { role: 'assistant', content: 'Я слушаю твоё предложение. Убеди меня, почему я должен принять твои условия прямо сейчас.' }
+    ];
+    document.getElementById('spar-chat').innerHTML = `<div style="color:#ef4444"><b>ОППОНЕНТ (В ОБРАЗЕ):</b> Я слушаю твоё предложение. Убеди меня, почему я должен принять твои условия прямо сейчас.</div>`;
+    if (window.logBrainEvent) window.logBrainEvent(true, 1500);
+  } catch (e) {
+    out.innerHTML = '⚠ <b>Локальная Ollama (11434) сейчас не запущена.</b> Запусти игру через главный ярлык, чтобы активировать нейросеть Qwen2.5.';
+  }
+};
+
+window.sendSpar = async function() {
+  const inp = document.getElementById('spar-inp'), msg = inp.value.trim();
+  if (!msg) return;
+  inp.value = '';
+  const chat = document.getElementById('spar-chat');
+  chat.innerHTML += `<div style="color:#f5eeee;margin-top:8px"><b>ТЫ:</b> ${msg}</div>`;
+  chat.scrollTop = chat.scrollHeight;
+
+  const isWeak = /\b(извини|прости|ну|наверное|постараюсь|пожалуйста)\b/i.test(msg) || msg.length < 7;
+  if (window.logBrainEvent) window.logBrainEvent(!isWeak, 1400);
+
+  sparHist.push({ role: 'user', content: msg });
+  try {
+    const r = await fetch('http://localhost' + ':11434/api/chat', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: 'qwen2.5:3b', stream: false, keep_alive: '30m', options: { num_predict: 110, num_ctx: 1024 }, messages: sparHist })
+    });
+    const rep = (await r.json()).message?.content?.trim() || 'Интересный ход. Фиксируем на бумаге?';
+    sparHist.push({ role: 'assistant', content: rep });
+    chat.innerHTML += `<div style="color:#ef4444;margin-top:8px"><b>ОППОНЕНТ:</b> ${rep}</div>`;
+    chat.scrollTop = chat.scrollHeight;
+  } catch (e) {}
+};
+window.startVoiceSpar = function() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { alert('Голосовой ввод доступен в Microsoft Edge / Chrome при подключённом микрофоне.'); return; }
+  const rec = new SR();
+  rec.lang = 'ru-RU';
+  const inp = document.getElementById('spar-inp');
+  inp.placeholder = '🎙 Говори свой ответ сейчас...';
+  rec.onresult = e => { inp.value = e.results[0][0].transcript; sendSpar(); };
+  rec.onerror = () => { inp.placeholder = 'Отработай свой ответ вживую (Enter)...'; };
+  rec.start();
+};
+</script></body></html>
+
+

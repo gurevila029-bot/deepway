@@ -1,0 +1,45 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>DEEPWAY // ОМЕГА-ПОТОК 999 IQ</title><style>*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0%,#1a0f36 0%,#060811 74%);color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}.top{max-width:900px;margin:14px auto 0;padding:10px 20px;display:flex;justify-content:space-between;align-items:center}.nbtn{background:#111629;border:1px solid #1e293b;color:#e2e8f0;padding:8px 14px;border-radius:12px;font-weight:800;cursor:pointer;font-size:13px}.wrap{max-width:900px;margin:10px auto;background:#0e1324;border:1.5px solid #243052;border-top:3px solid #c084fc;border-radius:24px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,0.65)}.time-track{height:10px;background:#131a31;border-radius:99px;overflow:hidden;margin:12px 0 18px}.time-fill{height:100%;width:100%;background:linear-gradient(90deg,#34d399,#38bdf8,#c084fc);transition:width 0.08s linear}.stage{background:#131a31;border:2px solid #243052;border-radius:18px;padding:28px 20px;text-align:center;min-height:130px;display:flex;align-items:center;justify-content:center}.q-txt{font-size:21px;font-weight:900}.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:15px}.obtn{background:#151d36;border:2px solid #243052;color:#fff;padding:15px;border-radius:14px;font-weight:800;font-size:15px;cursor:pointer;text-align:left}.obtn:hover{border-color:#c084fc;background:#1e294a}@media(max-width:680px){.opts{grid-template-columns:1fr}}</style></head><body><div class="top"><button type="button" class="nbtn" onclick="location.href='home_999.html'">↠ На главную</button><div id="of-lives" style="font-size:16px;font-weight:900">❤️❤️❤️</div><div id="of-rec" style="font-size:13.5px;font-weight:900;color:#c084fc">🏆 Рекорд: 0</div></div><div class="wrap" id="of-wrap"><div style="display:flex;justify-content:space-between;font-size:13px;font-weight:900"><span id="of-wave" style="color:#c084fc">🌌 ВОЛНА 1 • Лимит: 9.00с</span><span id="of-clk" style="color:#34d399">⏳ 9.00с</span></div><div class="time-track"><div class="time-fill" id="of-bar"></div></div><div class="stage"><div class="q-txt" id="of-q">—</div></div><div class="opts" id="of-opts"></div><div style="text-align:center;font-size:11.5px;color:#64748b;margin-top:12px">⚡ Киберспорт: жми клавиши 1, 2, 3 или 4 для мгновенного ответа</div></div><script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+setInterval(()=>{const o=document.getElementById('unified-brain-bar-125');if(o)o.remove();},250);
+const REC_KEY='abyss_omega_flow_rec_503',r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+let wave=1,lives=3,curQ=null,curOpts=[],lk=false,tmr=null,t0=0;
+function getRec(){return Number(localStorage.getItem(REC_KEY)||0);}
+function updHud(){document.getElementById('of-lives').innerText='❤️'.repeat(lives)+'🖤'.repeat(Math.max(0,3-lives));document.getElementById('of-rec').innerText='🏆 Рекорд волн: '+getRec();}
+function genWaveQ(){
+  const t=r(1,4);
+  if(t===1){const a=r(12+wave,28+wave),b=r(11,24),c=r(3,5);return{q:`(${a} + ${b}) × ${c} = ?`,ok:String((a+b)*c),w:[String((a+b)*c+10),String(a+b*c),String((a+b)*c-c)]};}
+  if(t===2){const a=r(3,7),d=r(3,8),s1=a,s2=s1*d+2,s3=s2*d+2;return{q:`Ряд: ${s1} → ${s2} → ${s3} → ?`,ok:String(s3*d+2),w:[String(s3*d+3),String(s3+d),String(s3*d)]};}
+  if(t===3){const n=r(17,63);return{q:`Двоичный код ${n.toString(2)} = ?`,ok:String(n),w:[String(n+2),String(n-1),String(n+4)]};}
+  const cs=[{w:'КРАСНЫЙ',ok:'СИНИЙ'},{w:'ЗЕЛЁНЫЙ',ok:'КРАСНЫЙ'},{w:'СИНИЙ',ok:'ЖЁЛТЫЙ'},{w:'ЖЁЛТЫЙ',ok:'ЗЕЛЁНЫЙ'}],it=cs[r(0,3)];
+  return{q:`Струп: слово «${it.w}» → противоположный цвет:`,ok:it.ok,w:['КРАСНЫЙ','СИНИЙ','ЗЕЛЁНЫЙ','ЖЁЛТЫЙ'].filter(x=>x!==it.ok)};
+}
+function startWave(){
+  clearInterval(tmr);lk=false;updHud();
+  if(lives<=0){
+    const rec=getRec();
+    document.getElementById('of-wrap').innerHTML=`<div style="text-align:center;padding:18px"><div style="font-size:44px">🌌🏆</div><h2 style="margin:8px 0;color:#c084fc">ОМЕГА-ПОТОК ЗАВЕРШЁН</h2><p style="font-size:15px;color:#cbd5e1">Пройдено волн: <b>${wave-1}</b> • Лучший рекорд: <b>${rec}</b></p><button type="button" class="nbtn" style="background:linear-gradient(90deg,#c084fc,#38bdf8);color:#04060e;padding:12px 22px;font-size:14.5px" onclick="location.reload()">🔄 Новый забег ▶</button></div>`;
+    return;
+  }
+  const limSec=Math.max(2.5,Number((9.0-(wave-1)*0.25).toFixed(2)));
+  document.getElementById('of-wave').innerText=`🌌 ВОЛНА ${wave} • Лимит: ${limSec.toFixed(2)}с`;
+  curQ=genWaveQ();
+  document.getElementById('of-q').innerText=curQ.q;
+  curOpts=[curQ.ok,...curQ.w].sort(()=>Math.random()-0.5);
+  document.getElementById('of-opts').innerHTML=curOpts.map((o,i)=>`<button type="button" class="obtn" onclick="pickWave(${i})">[${i+1}] ${o}</button>`).join('');
+  t0=performance.now();
+  const bar=document.getElementById('of-bar'),clk=document.getElementById('of-clk');
+  tmr=setInterval(()=>{
+    const rem=Math.max(0,limSec*1000-(performance.now()-t0));
+    clk.innerText='⏳ '+(rem/1000).toFixed(2)+'с';
+    bar.style.width=(rem/(limSec*1000))*100+'%';
+    if(rem<=0&&!lk){lk=true;clearInterval(tmr);lives--;try{if(window.logBrainEvent)window.logBrainEvent(false,limSec*1000);}catch(e){}startWave();}
+  },60);
+}
+window.pickWave=i=>{
+  if(lk)return;lk=true;clearInterval(tmr);
+  const win=curOpts[i]===curQ.ok;
+  try{if(window.logBrainEvent)window.logBrainEvent(win,1000);}catch(e){}
+  if(win){if(wave>getRec())localStorage.setItem(REC_KEY,String(wave));wave++;}else{lives--;}
+  startWave();
+};
+startWave();
+</script></body></html>

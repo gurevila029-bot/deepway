@@ -1,0 +1,104 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>DEEPWAY // ЛАБОРАТОРИЯ BRILLIANT 999 IQ</title><style>*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0%,#0f1b38 0%,#060811 72%);color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}.top{max-width:920px;margin:14px auto 0;padding:10px 20px;display:flex;justify-content:space-between;align-items:center}.nbtn{background:#111629;border:1px solid #1e293b;color:#e2e8f0;padding:8px 14px;border-radius:12px;font-weight:800;cursor:pointer;font-size:13px}.nbtn:hover{border-color:#38bdf8}.wrap{max-width:920px;margin:10px auto;background:#0e1324;border:1.5px solid #243052;border-top:3px solid #38bdf8;border-radius:24px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,0.65)}.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}.tab{flex:1;min-width:150px;background:#131a31;border:1.5px solid #243052;color:#94a3b8;padding:10px;border-radius:12px;font-weight:800;font-size:12.5px;cursor:pointer}.tab.act{background:rgba(56,189,248,0.16);border-color:#38bdf8;color:#fff}.sim-stage{background:#090d1a;border:1.5px solid #1e293b;border-radius:18px;padding:18px;margin-bottom:14px;text-align:center}.ctrl-row{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}.ctrl-box{background:#131a31;border:1px solid #243052;border-radius:14px;padding:12px 14px}input[type=range]{width:100%;accent-color:#38bdf8;cursor:pointer}.gate-btn{padding:12px 18px;border-radius:12px;font-weight:900;font-size:15px;cursor:pointer;border:2px solid #243052;background:#151d36;color:#94a3b8}.gate-btn.on{background:rgba(52,211,153,0.22);border-color:#34d399;color:#34d399}.check-btn{width:100%;background:linear-gradient(90deg,#38bdf8,#818cf8);border:none;color:#04060e;padding:14px;border-radius:14px;font-weight:900;font-size:15px;cursor:pointer;margin-top:14px}@media(max-width:680px){.ctrl-row{grid-template-columns:1fr}}</style></head><body><div class="top"><button type="button" class="nbtn" onclick="location.href='home_999.html'">← На главную</button><div style="font-size:13.5px;font-weight:900;color:#38bdf8" id="bl-hud">🔬 Лаборатория Brilliant • Решено: 0</div></div><div class="wrap"><div style="font-size:11.5px;font-weight:900;color:#38bdf8;letter-spacing:1px;margin-bottom:10px">🔬 ИНТЕРАКТИВНЫЕ СИМУЛЯТОРЫ ПОНИМАНИЯ 999 IQ</div><div class="tabs"><button type="button" class="tab act" onclick="setLab('wave',this)">🌊 Резонанс Волны</button><button type="button" class="tab" onclick="setLab('lever',this)">⚣Ж, Рычаг Архимеда</button><button type="button" class="tab" onclick="setLab('gates',this)">🔌 Логич. Вентили</button><button type="button" class="tab" onclick="setLab('lock',this)">🔐 Кодовый Сейф</button></div><div id="lab-body"></div><div id="lab-fb" style="margin-top:12px;font-size:13.5px;font-weight:800;text-align:center;min-height:22px"></div></div><script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+setInterval(()=>{const o=document.getElementById('unified-brain-bar-125');if(o)o.remove();},250);
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+let curLab='wave',solvedLab=0,curSim={};
+window.setLab=(m,btn)=>{
+  curLab=m;
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('act'));
+  if(btn)btn.classList.add('act');
+  document.getElementById('lab-fb').innerText='';
+  buildLab();
+};
+function winLab(msg){
+  solvedLab++;
+  document.getElementById('bl-hud').innerText=`🧪 Лаборатория Brilliant • Решено: ${solvedLab}`;
+  try{if(window.logBrainEvent)window.logBrainEvent(true,1400);}catch(e){}
+  document.getElementById('lab-fb').innerHTML=`<span style="color:#34d399">✅ ${msg} (+1 RP и рост Gf Логики!)</span>`;
+  setTimeout(buildLab,2000);
+}
+function buildLab(){
+  const box=document.getElementById('lab-body');
+  if(curLab==='wave'){
+    curSim={tAmp:r(22,42),tFreq:r(2,5),uAmp:15,uFreq:1};
+    box.innerHTML=`<div style="font-size:15px;font-weight:800;margin-bottom:10px">Совмести голубую волну с пунктирной эталонной (Амплитуда и Частота):</div>
+      <div class="sim-stage"><svg id="wave-svg" viewBox="0 0 460 130" style="width:100%;height:130px"></svg><div id="wave-acc" style="font-size:13px;font-weight:900;color:#38bdf8;margin-top:4px">Точность резонанса: 0%</div></div>
+      <div class="ctrl-row">
+        <div class="ctrl-box"><div style="font-size:12px;font-weight:800;margin-bottom:6px">Амплитуда сигнала: <b id="lbl-amp">15</b></div><input type="range" min="10" max="45" value="15" oninput="curSim.uAmp=+this.value;updWave()"></div>
+        <div class="ctrl-box"><div style="font-size:12px;font-weight:800;margin-bottom:6px">Частота колебаний: <b id="lbl-frq">1</b> Гц</div><input type="range" min="1" max="6" value="1" oninput="curSim.uFreq=+this.value;updWave()"></div>
+      </div>`;
+    window.updWave=()=>{
+      document.getElementById('lbl-amp').innerText=curSim.uAmp;
+      document.getElementById('lbl-frq').innerText=curSim.uFreq;
+      let pT='',pU='';
+      for(let x=0;x<=460;x+=5){
+        const yT=65-Math.sin((x/460)*Math.PI*2*curSim.tFreq)*curSim.tAmp;
+        const yU=65-Math.sin((x/460)*Math.PI*2*curSim.uFreq)*curSim.uAmp;
+        pT+=`${x},${yT.toFixed(1)} `;pU+=`${x},${yU.toFixed(1)} `;
+      }
+      document.getElementById('wave-svg').innerHTML=`<line x1="0" y1="65" x2="460" y2="65" stroke="#1e293b"/><polyline fill="none" stroke="#fbbf24" stroke-width="2.5" stroke-dasharray="5 5" points="${pT}"/><polyline fill="none" stroke="#38bdf8" stroke-width="3" points="${pU}"/>`;
+      const err=Math.abs(curSim.uAmp-curSim.tAmp)*1.6+Math.abs(curSim.uFreq-curSim.tFreq)*18;
+      const acc=Math.max(0,Math.min(100,Math.round(100-err)));
+      document.getElementById('wave-acc').innerText=`Точность резонанса: ${acc}%`;
+      if(acc>=95&&!curSim.done){curSim.done=true;winLab(`Идеальный резонанс волны достигнут (${acc}%)!`);}
+    };
+    updWave();
+  }else if(curLab==='lever'){
+    const mL=r(4,9),dL=r(2,5),mR=r(2,6);
+    curSim={mL,dL,mR,dR:1};
+    box.innerHTML=`<div style="font-size:15px;font-weight:800;margin-bottom:10px">Уравновесь рычаг Архимеда (M₁ × L₁ = M₂ × L₂): слева груз <b>${mL} кг</b> на делении <b>${dL}</b>. Куда поставить правый груз <b>${mR} кг</b>?</div>
+      <div class="sim-stage"><svg id="lev-svg" viewBox="0 0 460 135" style="width:100%;height:135px"></svg><div id="lev-ang" style="font-size:13px;font-weight:900;color:#fbbf24">Перекос рычага: —</div></div>
+      <div class="ctrl-box" style="margin-top:10px"><div style="font-size:12px;font-weight:800;margin-bottom:6px">Плечо правого груза (L₂): <b id="lbl-dr">1</b> деление</div><input type="range" min="1" max="10" value="1" oninput="curSim.dR=+this.value;updLever()"></div>
+      <button type="button" class="check-btn" onclick="checkLever()">⚖️ Зафиксировать равновесие</button>`;
+    window.updLever=()=>{
+      document.getElementById('lbl-dr').innerText=curSim.dR;
+      const diff=(curSim.mR*curSim.dR)-(curSim.mL*curSim.dL);
+      const deg=Math.max(-22,Math.min(22,diff*1.4));
+      document.getElementById('lev-ang').innerText=diff===0?'✅ ИДЕАЛЬНЫЙ ГОРИЗОНТ (0.0°)!':`Перекос момента сил: ${diff>0?'+':''}${diff} Н·м`;
+      document.getElementById('lev-ang').style.color=diff===0?'#34d399':'#fbbf24';
+      const lx=230-curSim.dL*20,rx=230+curSim.dR*20;
+      document.getElementById('lev-svg').innerHTML=`<polygon points="230,75 215,120 245,120" fill="#334155"/><g transform="rotate(${deg} 230 75)"><line x1="30" y1="75" x2="430" y2="75" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/><rect x="${lx-16}" y="47" width="32" height="26" rx="5" fill="#f43f5e"/><text x="${lx}" y="64" fill="#fff" font-size="11" font-weight="900" text-anchor="middle">${curSim.mL}кг</text><rect x="${rx-16}" y="47" width="32" height="26" rx="5" fill="#34d399"/><text x="${rx}" y="64" fill="#04060e" font-size="11" font-weight="900" text-anchor="middle">${curSim.mR}кг</text></g>`;
+    };
+    window.checkLever=()=>{
+      if(curSim.mR*curSim.dR===curSim.mL*curSim.dL)winLab(`Рычаг сбалансирован: ${curSim.mL}×${curSim.dL} = ${curSim.mR}×${curSim.dR}!`);
+      else document.getElementById('lab-fb').innerHTML=`<span style="color:#f43f5e">✘ Моменты не равны (${curSim.mL*curSim.dL} ≠ ${curSim.mR*curSim.dR}). Подбери плечо точнее!</span>`;
+    };
+    updLever();
+  }else if(curLab==='gates'){
+    curSim={a:0,b:0,c:0};
+    box.innerHTML=`<div style="font-size:15px;font-weight:800;margin-bottom:10px">Подай сигнал <b>[ 1 ]</b> на выходную лампу: входы <b>A</b> и <b>B</b> идут через вентиль <b>AND (И)</b>, а <b>C</b> — через инвертор <b>NOT (НЕ)</b> в общий <b>AND</b>:</div>
+      <div class="sim-stage" id="gate-vis"></div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:12px">
+        <button type="button" id="ga" class="gate-btn" onclick="togG('a')">Вход A: 0</button>
+        <button type="button" id="gb" class="gate-btn" onclick="togG('b')">Вход B: 0</button>
+        <button type="button" id="gc" class="gate-btn" onclick="togG('c')">Вход C: 0</button>
+      </div>`;
+    window.togG=k=>{
+      curSim[k]=curSim[k]?0:1;
+      ['a','b','c'].forEach(x=>{const b=document.getElementById('g'+x);b.classList.toggle('on',!!curSim[x]);b.innerText=`Вход ${x.toUpperCase()}: ${curSim[x]}`;});
+      const ab=curSim.a&&curSim.b?1:0,notC=curSim.c?0:1,out=ab&&notC?1:0;
+      document.getElementById('gate-vis').innerHTML=`<div style="font-size:14px;font-weight:900;color:#cbd5e1">(A [${curSim.a}] AND B [${curSim.b}] = <span style="color:${ab?'#34d399':'#f43f5e'}">${ab}</span>) &nbsp;AND&nbsp; (NOT C [${curSim.c}] = <span style="color:${notC?'#34d399':'#f43f5e'}">${notC}</span>)</div><div style="font-size:28px;font-weight:900;margin-top:10px;color:${out?'#34d399':'#64748b'}">${out?'💡 КОНТУР ЗАМКНУТ [ 1 ]':'⚫ ВЫХОД ОБЕСТОЧЕН [ 0 ]'}</div>`;
+      if(out&&!curSim.done){curSim.done=true;winLab('Логическая схема собрана: A=1, B=1, C=0 → Выход 1!');}
+    };
+    togG('c');togG('c');
+  }else{
+    const start=r(2,6),step=r(3,7),n1=start,n2=n1+step,n3=n2+step*2,n4=n3+step*3;
+    curSim={ans:n4,v1:n1,v2:n2,v3:n3,u:n3};
+    box.innerHTML=`<div style="font-size:15px;font-weight:800;margin-bottom:10px">Вычисли скрытый закон ускорения и выставь 4-й барабан замка:</div>
+      <div class="sim-stage" style="display:flex;justify-content:center;gap:12px;align-items:center">
+        <div style="background:#131a31;border:2px solid #243052;padding:14px 18px;border-radius:12px;font-size:22px;font-weight:900">${n1}</div>
+        <div style="background:#131a31;border:2px solid #243052;padding:14px 18px;border-radius:12px;font-size:22px;font-weight:900">${n2}</div>
+        <div style="background:#131a31;border:2px solid #243052;padding:14px 18px;border-radius:12px;font-size:22px;font-weight:900">${n3}</div>
+        <div style="background:#131c36;border:2px solid #38bdf8;padding:14px 18px;border-radius:12px;font-size:22px;font-weight:900;color:#38bdf8" id="dial-val">${n3}</div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;margin-top:12px">
+        <button type="button" class="nbtn" onclick="curSim.u-=5;updDial()">−5</button>
+        <button type="button" class="nbtn" onclick="curSim.u-=1;updDial()">−1</button>
+        <button type="button" class="nbtn" onclick="curSim.u+=1;updDial()">+1</button>
+        <button type="button" class="nbtn" onclick="curSim.u+=5;updDial()">+5</button>
+      </div>
+      <button type="button" class="check-btn" onclick="if(curSim.u===curSim.ans)winLab('Код замка взломан: '+curSim.ans+'!');else document.getElementById('lab-fb').innerHTML='<span style=color:#f43f5e>✘ Замок не поддался. Проверь разницу между соседними числами!</span>'">🔓 Открыть кодовый замок</button>`;
+    window.updDial=()=>{document.getElementById('dial-val').innerText=curSim.u;};
+  }
+}
+buildLab();
+</script></body></html>

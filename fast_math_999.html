@@ -1,0 +1,374 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>БЫСТРЫЙ СЧЁТ 999 IQ // 9 ТЕМ + ДРОБИ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#04050a;color:#f1f5f9;font-family:"Segoe UI",Consolas,sans-serif}
+.top{background:#090b14;border-bottom:1px solid #10b981;padding:10px 22px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:rgba(255,255,255,0.05);border:1px solid rgba(16,185,129,0.4);color:#a7f3d0;padding:6px 14px;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px}
+.wrap{max-width:980px;margin:14px auto;background:#090b14;border:1px solid rgba(16,185,129,0.35);border-top:4px solid #10b981;border-radius:14px;padding:20px}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:12px}
+.hbox{background:#111424;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:10px;text-align:center}
+.stage{background:#0d1322;border:1px solid #10b981;border-radius:12px;padding:24px 18px;text-align:center;margin:10px 0}
+.expr{font-size:38px;font-weight:900;color:#fff;letter-spacing:1.5px}
+.tbar{height:6px;background:#1e293b;border-radius:4px;overflow:hidden;margin-bottom:12px}.tfill{height:100%;background:#10b981;width:100%}
+input{width:100%;background:#111424;border:1px solid #10b981;color:#fff;padding:13px;border-radius:8px;font-size:23px;text-align:center;font-family:inherit;margin-bottom:10px}
+.sbtn{width:100%;background:linear-gradient(90deg,#059669,#0284c7);border:none;color:#fff;padding:13px;border-radius:8px;font-weight:800;cursor:pointer;font-size:14px}
+.topics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:10px}
+.tcard{background:#0d1322;border:1px solid rgba(255,255,255,0.08);border-radius:7px;padding:7px 10px;font-size:11.5px;display:flex;justify-content:space-between;align-items:center}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <div style="display:flex;gap:8px"><button type="button" class="nbtn" onclick="location.href='vectors_hub_999.html'">← 4 ВЕКТОРА</button><button type="button" class="nbtn" onclick="location.href='index.html?skipIntro=1'">МЕНЮ [ESC]</button></div>
+  <b style="color:#34d399">⚡ КВАНТОВЫЙ РЕАКТОР СЧЁТА 999 IQ (9 ТЕМ • ПЕРСОНАЛЬНАЯ АДАПТАЦИЯ)</b>
+</div>
+<div class="wrap">
+  <div class="hud">
+    <div class="hbox"><div style="font-size:10px;color:#94a3b8">ТЕМА / МИКРО-УРОВЕНЬ</div><b id="ulvl" style="font-size:15px;color:#fbbf24">—</b></div>
+    <div class="hbox"><div style="font-size:10px;color:#94a3b8">СЕРИЯ В ТЕМЕ</div><b id="ustr" style="font-size:15px;color:#34d399">0 / 2</b></div>
+    <div class="hbox"><div style="font-size:10px;color:#94a3b8">СРЕДНЯЯ СКОРОСТЬ</div><b id="urt" style="font-size:15px;color:#38bdf8">—</b></div>
+    <div class="hbox"><div style="font-size:10px;color:#94a3b8">МАСТЕРСТВО (1%→99%)</div><b id="upct" style="font-size:15px;color:#c084fc">1.00%</b></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+    <div id="live-chrono" style="font-size:12.5px;font-weight:800;color:#38bdf8">⏱ ВРЕМЯ: 0.00 с</div>
+    <button type="button" class="nbtn" style="border-color:#fbbf24;color:#fbbf24" onclick="showTrick()">💡 ТРЮК 999 IQ</button>
+  </div>
+  <div class="stage"><div class="expr" id="expr">—</div></div>
+  <div class="tbar"><div class="tfill" id="tf"></div></div>
+  <input id="inp" type="text" placeholder="ВВЕДИ ОТВЕТ (АВТО-ПРИЁМ БЕЗ ENTER • ДРОБИ: 3/4 ИЛИ 0.75)..." onkeydown="if(event.key==='Enter'){event.preventDefault();chk();}">
+  <button type="button" class="sbtn" onclick="chk()">⚡ ПОДТВЕРДИТЬ ОТВЕТ</button>
+  <div id="fb" style="margin-top:10px;font-size:13.5px;font-weight:800;text-align:center"></div>
+
+  <div style="margin-top:10px;background:#111424;border:1px solid rgba(56,189,248,0.25);border-radius:8px;padding:8px 14px;display:flex;justify-content:space-between;font-size:11.5px;color:#94a3b8">
+    <span>ТОЧНЫЙ БАЛЛ IRT: <b id="irt-val" style="color:#34d399">—</b></span>
+    <span>ПРОЦЕНТИЛЬ: <b id="irt-pct" style="color:#fbbf24">—</b></span>
+    <span>ПОТОК КОРЫ: <b id="irt-bit" style="color:#38bdf8">—</b></span>
+  </div>
+
+  <div class="topics" id="tgrid"></div>
+
+  <div style="margin-top:10px;background:#0a0e1a;border:1px solid rgba(52,211,153,0.3);border-radius:8px;padding:8px 12px">
+    <div style="display:flex;justify-content:space-between;font-size:10.5px;color:#94a3b8;margin-bottom:4px">
+      <span>📈 ЖИВАЯ ВОЛНА ПОТОКА (ВВЕРХ = РОСТ СКОРОСТИ И ТОЧНОСТИ / ВНИЗ = ОШИБКА)</span>
+      <b id="wave-idx" style="color:#34d399">ВОЛНА: 100.0</b>
+    </div>
+    <canvas id="wave-cv" height="58" style="width:100%;display:block;background:#060912;border-radius:5px"></canvas>
+  </div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+const K9='abyss_math9_adaptive_293';
+const DEF={add:{l:2,s:0,ok:2,t:2},sub:{l:1,s:0,ok:1,t:2},mul:{l:2,s:0,ok:2,t:2},div:{l:1,s:0,ok:1,t:3},pct:{l:1,s:0,ok:1,t:3},frac:{l:1,s:0,ok:1,t:1},dec:{l:1,s:0,ok:1,t:1},pow:{l:1,s:0,ok:1,t:1},buf:{l:1,s:0,ok:1,t:1}};
+let st=JSON.parse(localStorage.getItem(K9)||JSON.stringify({xp:15,rts:[],wave:[100,101.5,102.2],topics:DEF}));
+for(const k in DEF)if(!st.topics[k])st.topics[k]={...DEF[k]};
+
+const TNAMES={add:'➕ Сложение',sub:'➖ Вычитание',mul:'✖ Умножение',div:'➗ Деление',pct:'💯 Проценты',frac:'🍕 Дроби',dec:'🔹 Десятичные',pow:'⚡ Степени/Корни',buf:'🧠 Буфер ОЗУ'};
+let curT='add',validAns=[],trick='',t0=0,raf=null,tmr=null;
+
+function iqPct(iq){const z=(iq-100)/15,t=1/(1+0.2316419*Math.abs(z)),d=0.3989423*Math.exp(-z*z/2);let p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));if(z>0)p=1-p;return(p*100).toFixed(2);}
+function norm(s){return String(s).trim().replace(',','.').replace(/\s+/g,'').toLowerCase();}
+function isMatch(val){const n=norm(val);return n!==''&&validAns.some(a=>norm(a)===n);}
+
+function updUi(){
+  const tp=st.topics[curT];
+  const pct=Math.min(99.0,1+98*(1-Math.exp(-st.xp/220))).toFixed(2);
+  const avg=st.rts.length?Math.round(st.rts.slice(-10).reduce((a,b)=>a+b,0)/Math.min(10,st.rts.length)):3500;
+  document.getElementById('ulvl').innerText=`${TNAMES[curT]} • Ур.${tp.l}/5`;
+  document.getElementById('ustr').innerText=`${tp.s} / 2`;
+  document.getElementById('urt').innerText=(avg/1000).toFixed(2)+' с';
+  document.getElementById('upct').innerText=pct+'%';
+
+  const topM=document.body.innerText.match(/МОЗГ:\s*([\d.]+)/);
+  const b=JSON.parse(localStorage.getItem('abyss_unified_brain_v125')||'{}');
+  const iq=topM?Number(topM[1]):Number(b.realIq||103.8);
+  document.getElementById('irt-val').innerText=iq.toFixed(4)+' IQ';
+  document.getElementById('irt-pct').innerText='Выше '+iqPct(iq)+'%';
+  document.getElementById('irt-bit').innerText=(Math.log2(tp.l*6+4)/(avg/1000)).toFixed(3)+' бит/с';
+
+  document.getElementById('tgrid').innerHTML=Object.keys(TNAMES).map(k=>{
+    const o=st.topics[k],ac=o.t?Math.round(o.ok/o.t*100):70;
+    const col=o.l===1&&ac<65?'#fbbf24':(o.l>=4?'#34d399':'#38bdf8');
+    return `<div class="tcard" style="${k===curT?'border-color:#10b981;background:#131d33':''}"><span>${TNAMES[k]}</span><b style="color:${col}">Ур.${o.l}/5 (${ac}%)</b></div>`;
+  }).join('');
+}
+
+window.showTrick=()=>{const fb=document.getElementById('fb');fb.style.color='#fbbf24';fb.innerText='💡 ПРИЁМ 999 IQ: '+trick;};
+
+function gen(){
+  cancelAnimationFrame(raf);clearTimeout(tmr);document.getElementById('fb').innerText='';
+  const inp=document.getElementById('inp');inp.value='';inp.focus();
+
+  // Умный выбор: даём приоритет новым и слабым темам (на лёгком микро-уровне!), чередуя с сильными
+  const keys=Object.keys(TNAMES);
+  const weights=keys.map(k=>{const o=st.topics[k];return(o.l<=2||o.ok/o.t<0.7)?35:18;});
+  let rw=Math.random()*weights.reduce((a,b)=>a+b,0);
+  for(let i=0;i<keys.length;i++){rw-=weights[i];if(rw<=0){curT=keys[i];break;}}
+
+  const L=st.topics[curT].l,el=document.getElementById('expr'),r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+  updUi();
+
+  if(curT==='add'){
+    const a=L===1?r(12,35):L===2?r(35,85):L===3?r(75,160):r(140,360);
+    const b=L===1?r(11,29):L===2?r(25,75):L===3?r(55,140):r(110,280);
+    validAns=[String(a+b)];el.innerText=`${a} + ${b}`;trick='Складывай слева направо: сначала старшие разряды, потом единицы.';
+  }else if(curT==='sub'){
+    const b=L===1?r(8,22):L===2?r(18,48):L===3?r(45,95):r(95,220);
+    const a=b+(L===1?r(12,30):L===2?r(22,65):L===3?r(40,110):r(85,250));
+    validAns=[String(a-b)];el.innerText=`${a} − ${b}`;trick='Вычитай круглые десятки/сотни, затем скорректируй единицы.';
+  }else if(curT==='mul'){
+    const a=L===1?r(4,9):L===2?r(11,16):L===3?r(14,24):r(18,36);
+    const b=L===1?r(3,8):L===2?r(3,6):L===3?r(4,8):r(6,12);
+    validAns=[String(a*b)];el.innerText=`${a} × ${b}`;trick=`Разбей ${a} на 10 + ${a-10} и умножь по частям.`;
+  }else if(curT==='div'){
+    // Плавная лестница деления от простых табличных до двузначных!
+    const d=L===1?r(2,5):L===2?r(4,8):L===3?r(6,11):r(8,15);
+    const q=L===1?r(4,9):L===2?r(7,13):L===3?r(11,17):r(12,22);
+    validAns=[String(q)];el.innerText=`${d*q} ÷ ${d}`;
+    trick=L<=2?`Вспомни таблицу умножения на ${d}: сколько раз ${d} помещается в ${d*q}?`:`Разбей ${d*q} на ${d*10} (это 10) + ${d*q-d*10} (это ${q-10}).`;
+  }else if(curT==='pct'){
+    // Плавная лестница процентов!
+    if(L===1){const p=[10,50][r(0,1)],base=r(3,12)*20;validAns=[String(base*p/100)];el.innerText=`${p}% от ${base}`;trick=p===10?`10% — это просто отбросить один ноль у числа ${base}.`:`50% — это ровно половина от ${base}.`;}
+    else if(L===2){const p=[20,25][r(0,1)],base=r(2,10)*20;validAns=[String(base*p/100)];el.innerText=`${p}% от ${base}`;trick=p===25?`25% — это четверть числа (раздели ${base} пополам и ещё раз пополам).`:`Найди 10% (${base/10}) и умножь на 2.`;}
+    else if(L===3){const p=[15,25,30][r(0,2)],base=r(3,12)*20;validAns=[String(base*p/100)];el.innerText=`${p}% от ${base}`;trick=`Найди 10% от ${base} (это ${base/10}) и умножь на ${p/10}.`;}
+    else{const p=[15,35,40,45][r(0,3)],base=r(4,14)*20;validAns=[String(base*p/100)];el.innerText=`${p}% от ${base}`;trick=`Разбей процент: например, 35% = 30% + 5% (половина от 10%).`;}
+  }else if(curT==='frac'){
+    const pool=L===1?[
+      {q:'1/2 + 1/2',a:['1'],tr:'Две половинки дают целую единицу (1).'},
+      {q:'1/4 + 1/4',a:['1/2','0.5','2/4'],tr:'Четверть плюс четверть = половина (1/2 или 0.5).'},
+      {q:'1/5 + 2/5',a:['3/5','0.6'],tr:'Знаменатели одинаковые: сложи числители 1 + 2 = 3 (3/5 или 0.6).'},
+      {q:'1/2 от 18',a:['9'],tr:'1/2 — это просто разделить 18 на 2.'}
+    ]:L===2?[
+      {q:'1/2 + 1/4',a:['3/4','0.75'],tr:'Половина (0.5) + четверть (0.25) = 3/4 или 0.75.'},
+      {q:'3/4 от 20',a:['15'],tr:'Раздели 20 на 4 (= 5) и умножь на 3 (= 15).'},
+      {q:'1 − 1/4',a:['3/4','0.75'],tr:'Единица это 4/4. Вычти 1/4 = 3/4 (или 0.75).'}
+    ]:[
+      {q:'2/3 от 24',a:['16'],tr:'Раздели 24 на 3 (= 8) и умножь на 2 (= 16).'},
+      {q:'1/2 + 1/5',a:['7/10','0.7'],tr:'0.5 + 0.2 = 0.7 (или 7/10).'},
+      {q:'3/5 от 35',a:['21'],tr:'35 ÷ 5 = 7; 7 × 3 = 21.'}
+    ];
+    const it=pool[r(0,pool.length-1)];validAns=it.a;el.innerText=it.q;trick=it.tr;
+  }else if(curT==='dec'){
+    if(L===1){const a=r(1,5),b=r(1,4);const res=((a*2+b*2)/10).toFixed(1).replace(/\.0$/,'');validAns=[res];el.innerText=`${(a*0.2).toFixed(1)} + ${(b*0.2).toFixed(1)}`;trick='Складывай как обычные числа, сохраняя запятую на месте.';}
+    else if(L===2){const a=r(12,35)/10,b=r(4,11)/10;const res=(a+b).toFixed(1).replace(/\.0$/,'');validAns=[res];el.innerText=`${a.toFixed(1)} + ${b.toFixed(1)}`;trick='Сложи целые части, затем десятые доли.';}
+    else if(L===3){const b=r(6,18)*2;validAns=[String(b*0.5)];el.innerText=`0.5 × ${b}`;trick='Умножить на 0.5 — это просто разделить число пополам.';}
+    else{const b=r(3,9)*4;validAns=[String(b*0.25)];el.innerText=`0.25 × ${b}`;trick='Умножить на 0.25 — это разделить число на 4.';}
+  }else if(curT==='pow'){
+    if(L<=2){const n=r(3,10);validAns=[String(n*n)];el.innerText=`${n}²`;trick=`Умножь число ${n} само на себя (${n} × ${n}).`;}
+    else{const n=r(6,14);validAns=[String(n)];el.innerText=`√${n*n}`;trick=`Какое число при умножении само на себя даёт ${n*n}?`;}
+  }else{
+    const s=r(12,28),m=2,sub=r(4,12);validAns=[String(s*m-sub)];
+    el.innerHTML=`<span style="color:#fbbf24">ЗАПОМНИ: ${s}</span>`;trick=`Удержи ${s} в уме, удвой и вычти ${sub}.`;
+    setTimeout(()=>{if(document.getElementById('expr'))el.innerHTML=`[ ? ] × ${m} − ${sub}`;},1600);
+  }
+
+  const lim=12000;t0=performance.now();
+  function tick(){
+    const dt=performance.now()-t0,p=Math.max(0,100-(dt/lim)*100);
+    const tf=document.getElementById('tf');tf.style.width=p+'%';
+    tf.style.background=p>45?'#10b981':p>20?'#fbbf24':'#ef4444';
+    document.getElementById('live-chrono').innerText=`⏱ ТЕКУЩИЙ ПРИМЕР: ${(dt/1000).toFixed(2)} с`;
+    if(dt>=lim){finishTurn(false,lim,'⏰ ВРЕМЯ ВЫШЛО!');return;}
+    raf=requestAnimationFrame(tick);
+  }
+  raf=requestAnimationFrame(tick);
+}
+
+function finishTurn(ok,rt,msg){
+  cancelAnimationFrame(raf);
+  const tp=st.topics[curT];tp.t++;
+  const lastW=st.wave[st.wave.length-1]||100;
+  let note='';
+
+  if(ok){
+    tp.ok++;tp.s++;st.xp+=1.1;st.rts.push(rt);
+    const dW=Math.max(0.4,2.8-(rt/1000)*0.42);
+    st.wave.push(Number((lastW+dW).toFixed(2)));
+    if(tp.s>=2){tp.s=0;if(tp.l<5){tp.l++;note=` 🔥 ${TNAMES[curT]}: ПОВЫШЕНИЕ ДО Ур.${tp.l}/5!`;}}
+    if(window.logBrainEvent)window.logBrainEvent(true,Math.min(4000,Math.round(rt/2)));
+  }else{
+    tp.s=0;
+    st.wave.push(Number(Math.max(50,lastW-1.5).toFixed(2)));
+    if(tp.l>1){tp.l--;note=` ⬇ ${TNAMES[curT]}: Снизили до Ур.${tp.l}/5, чтобы закрепить базу без перегруза.`;}
+    if(window.logBrainEvent)window.logBrainEvent(false,rt);
+  }
+  if(st.wave.length>48)st.wave.shift();
+  localStorage.setItem(K9,JSON.stringify(st));updUi();
+
+  const fb=document.getElementById('fb');
+  fb.style.color=ok?'#34d399':'#f43f5e';
+  fb.innerText=ok?`✔ ТОЧНО за ${(rt/1000).toFixed(2)}с!${note}`:`${msg} Верно: ${validAns[0]}.${note}`;
+  tmr=setTimeout(gen,ok?1350:2300);
+}
+
+window.chk=function(){
+  const val=document.getElementById('inp').value;
+  if(norm(val)===''||document.getElementById('fb').innerText!=='')return;
+  finishTurn(isMatch(val),Math.round(performance.now()-t0),'✘ ОШИБКА!');
+};
+
+document.getElementById('inp').addEventListener('input',()=>{
+  const v=document.getElementById('inp').value;
+  if(isMatch(v)&&document.getElementById('fb').innerText==='')chk();
+});
+
+(function waveLoop(){
+  const cv=document.getElementById('wave-cv'),ctx=cv.getContext('2d'),pts=st.wave;
+  const W=cv.width=cv.offsetWidth||860,H=cv.height=58;ctx.clearRect(0,0,W,H);
+  const minV=Math.min(...pts)-1.5,maxV=Math.max(...pts)+1.5,span=Math.max(1,maxV-minV),sx=W/Math.max(1,pts.length-1);
+  const up=pts[pts.length-1]>=pts[Math.max(0,pts.length-2)];
+  const idxEl=document.getElementById('wave-idx');
+  if(idxEl){idxEl.innerText='ВОЛНА: '+pts[pts.length-1].toFixed(1);idxEl.style.color=up?'#34d399':'#f43f5e';}
+  ctx.strokeStyle=up?'#34d399':'#f43f5e';ctx.lineWidth=2.5;ctx.beginPath();
+  pts.forEach((v,i)=>{const x=i*sx,y=H-8-((v-minV)/span)*(H-16);if(i===0)ctx.moveTo(x,y);else ctx.lineTo(x,y);});
+  ctx.stroke();
+  requestAnimationFrame(waveLoop);
+})();
+
+gen();
+</script><script>
+(function(){
+  let seen = new Array();
+  let pinnedTopic = null;
+
+  function gcd(a, b) { a = Math.abs(a); b = Math.abs(b); while (b) { const t = b; b = a % b; a = t; } return a || 1; }
+
+  // Клик по любой из 9 карточек тем фиксирует тренировку на ней (повторный клик возвращает Авто-режим)
+  const prevUpd = window.updUi;
+  window.updUi = function() {
+    prevUpd();
+    const cards = document.querySelectorAll('.tcard');
+    const keys = Object.keys(TNAMES);
+    cards.forEach((c, idx) => {
+      const k = keys[idx];
+      c.style.cursor = 'pointer';
+      if (pinnedTopic === k) {
+        c.style.borderColor = '#fbbf24';
+        c.style.boxShadow = '0 0 10px rgba(251,191,36,0.35)';
+      }
+      c.onclick = () => {
+        pinnedTopic = (pinnedTopic === k) ? null : k;
+        gen();
+      };
+    });
+  };
+
+  // Переопределяем генератор: процедурные дроби без повторов + анти-дубль последних 30 примеров
+  const origGen = window.gen;
+  window.gen = function() {
+    let tries = 0;
+    do {
+      origGen();
+      if (pinnedTopic && curT !== pinnedTopic) {
+        curT = pinnedTopic;
+        origGen();
+      }
+      // Если выпали дроби — генерируем бесконечные процедурные дроби с НОД вместо 3 шаблонов!
+      if (curT === 'frac') {
+        const L = st.topics.frac.l;
+        const el = document.getElementById('expr');
+        const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+        if (L === 1) {
+          const den = [3, 4, 5, 6, 8, 10][r(0, 5)];
+          const n1 = r(1, den - 2), n2 = r(1, den - n1);
+          const sum = n1 + n2, g = gcd(sum, den);
+          const simp = (den / g === 1) ? String(sum / g) : `${sum / g}/${den / g}`;
+          const dec = Number((sum / den).toFixed(3));
+          validAns = [simp, `${sum}/${den}`, String(dec)];
+          el.innerText = `${n1}/${den} + ${n2}/${den}`;
+          trick = `Знаменатель одинаковый (${den}): сложи числители ${n1} + ${n2} = ${sum}, ответ ${simp}.`;
+        } else if (L === 2) {
+          const den = [2, 3, 4, 5, 6][r(0, 4)], num = r(1, den - 1);
+          const mult = r(2, 9), whole = den * mult;
+          validAns = [String(num * mult)];
+          el.innerText = `${num}/${den} от ${whole}`;
+          trick = `Раздели ${whole} на знаменатель ${den} (= ${mult}) и умножь на числитель ${num}.`;
+        } else {
+          const pairs = [[2,4],[2,6],[3,6],[2,8],[4,8],[2,10],[5,10],[3,9],[4,12]];
+          const [d1, d2] = pairs[r(0, pairs.length - 1)];
+          const n1 = r(1, d1 - 1), n2 = r(1, d2 - 1);
+          const k = d2 / d1, top = n1 * k + n2, g = gcd(top, d2);
+          const simp = (d2 / g === 1) ? String(top / g) : `${top / g}/${d2 / g}`;
+          const dec = Number((top / d2).toFixed(3));
+          validAns = [simp, `${top}/${d2}`, String(dec)];
+          el.innerText = `${n1}/${d1} + ${n2}/${d2}`;
+          trick = `Приведи к общему знаменателю ${d2}: ${n1 * k}/${d2} + ${n2}/${d2} = ${simp}.`;
+        }
+      }
+      tries++;
+    } while (seen.includes(document.getElementById('expr').innerText) && tries < 15);
+
+    const curTxt = document.getElementById('expr').innerText;
+    if (!curTxt.includes('ЗАПОМНИ')) {
+      seen.push(curTxt);
+      if (seen.length > 30) seen.shift();
+    }
+    updUi();
+  };
+
+  gen();
+})();
+</script><script>
+(function(){
+  let blindAudio = false;
+  const topBar = document.querySelector('.top div');
+  if (topBar && !document.getElementById('btn-blind-326')) {
+    const b = document.createElement('button');
+    b.id = 'btn-blind-326';
+    b.className = 'nbtn';
+    b.style.cssText = 'border-color:#fbbf24;color:#fbbf24;margin-left:8px';
+    b.innerText = '🔊 СЛЕПОЙ РЕЖИМ (НА СЛУХ)';
+    b.onclick = () => {
+      blindAudio = !blindAudio;
+      b.innerText = blindAudio ? '👁️ ВЕРНУТЬ ЭКРАН' : '🔊 СЛЕПОЙ РЕЖИМ (НА СЛУХ)';
+      b.style.background = blindAudio ? '#78350f' : '';
+      speakCur();
+    };
+    topBar.appendChild(b);
+  }
+
+  function speakCur() {
+    const el = document.getElementById('expr');
+    if (!el || !blindAudio) return;
+    const raw = el.innerText.replace('−', ' минус ').replace('+', ' плюс ').replace('×', ' умножить на ').replace('÷', ' разделить на ').replace('/', ' дробь ');
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(raw);
+      u.lang = 'ru-RU'; u.rate = 1.15;
+      window.speechSynthesis.speak(u);
+    }
+    el.innerHTML = '<span style="color:#fbbf24;font-size:20px">🎧 СЛУШАЙ ПРИМЕР И ВВОДИ ОТВЕТ В КАРМАНЕ ПАМЯТИ...</span>';
+  }
+
+  const prevGen = window.gen;
+  window.gen = function() {
+    prevGen();
+    if (blindAudio) setTimeout(speakCur, 80);
+  };
+})();
+</script><script>
+(function(){
+  let streak = 0, tier = 1;
+  const origLogMath = window.logBrainEvent;
+  window.logBrainEvent = function(isWin, rtMs) {
+    try {
+      if (typeof origLogMath === 'function') origLogMath.call(this, isWin, rtMs);
+    } catch (err) {}
+    if (isWin && (Number(rtMs) || 3000) < 3500) {
+      streak++;
+      if (streak >= 2 && tier < 4) { tier++; streak = 0; }
+    } else if (!isWin) {
+      streak = 0;
+      if (tier > 1) tier--;
+    }
+    let badge = document.getElementById('math-tier-badge');
+    if (!badge) {
+      badge = document.createElement('div');
+      badge.id = 'math-tier-badge';
+      badge.style.cssText = 'position:fixed;top:14px;right:18px;background:#111629;border:1.5px solid #fbbf24;color:#fde047;padding:6px 13px;border-radius:11px;font-size:12px;font-weight:900;z-index:99999;';
+      document.body.appendChild(badge);
+    }
+    badge.innerText = `🔥 Граница предела: Уровень ${tier}/4`;
+  };
+})();
+</script>
+</body></html>
+
+
+
+
+

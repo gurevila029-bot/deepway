@@ -1,0 +1,138 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>БЕЗДНА ЧУМЫ // ДВОЙНОЙ АГЕНТ 100X</title>
+<style>
+  *{box-sizing:border-box}body{margin:0;background:#050406;color:#e5e7eb;font-family:Consolas,Segoe UI,monospace;display:flex;flex-direction:column;min-height:100vh}
+  .top{background:#09070a;border-bottom:1px solid #7f1d1d;padding:9px 18px;display:flex;justify-content:space-between;align-items:center}
+  .nbtn{background:#18090c;border:1px solid #dc2626;color:#fecaca;padding:5px 12px;font-family:inherit;font-weight:800;font-size:12px;cursor:pointer}
+  .grid{display:grid;grid-template-columns:1.2fr 0.8fr;gap:14px;padding:14px;max-width:1360px;width:100%;margin:0 auto;flex:1}
+  .pane{background:#09070a;border-top:3px solid #dc2626;border:1px solid #3f1d24;padding:16px;display:flex;flex-direction:column}
+  .chat{flex:1;min-height:240px;max-height:360px;overflow-y:auto;background:#060408;border:1px solid #3f1d24;padding:12px;margin:10px 0;font-size:13px;line-height:1.5}
+  .row{display:flex;gap:8px}
+  input{flex:1;background:#0d090d;border:1px solid #dc2626;color:#fff;padding:10px;font-family:inherit;font-size:13.5px}
+  .abtn{background:#7f1d1d;border:1px solid #ef4444;color:#fff;padding:10px 16px;font-family:inherit;font-weight:900;cursor:pointer}
+  .sig-box{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:center;background:#060408;border:2px solid #271216;margin:10px 0;padding:20px;text-align:center}
+  .nogo{border-color:#ef4444 !important;background:#2a080d !important;box-shadow:0 0 20px rgba(239,68,68,0.5)}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <div style="display:flex;gap:8px">
+    <button class="nbtn" onclick="location.href='neuro_dashboard_3d.html'">🧬 3D-ПРОФИЛЬ</button>
+    <button class="nbtn" onclick="location.href='index.html?skipIntro=1'">☰ МЕНЮ</button>
+  </div>
+  <div style="color:#ef4444;font-weight:900">⚔️ ДВОЙНОЙ АГЕНТ 100X // МНОГОПОТОЧНЫЙ СТРЕСС</div>
+</div>
+<div class="grid">
+  <div class="pane">
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:#ef4444;font-weight:800">
+      <span>КАНАЛ 1: ЖЁСТКИЕ ПЕРЕГОВОРЫ (НЕ ТЕРЯЙ РАМКУ)</span>
+      <span id="chat-tm" style="color:#f59e0b">18.0с</span>
+    </div>
+    <div class="chat" id="chat-log"><div style="color:#ef4444"><b>ОППОНЕНТ:</b> У тебя 18 секунд на ответ: либо ты берёшь всю ответственность за срыв сроков на себя, либо мы закрываем контракт без выплаты остатка.</div></div>
+    <div class="row">
+      <input id="c-inp" type="text" placeholder="Жёсткий ответ или вопрос (Enter)..." onkeydown="if(event.key==='Enter')sendDualChat()">
+      <button type="button" class="abtn" onmousedown="event.preventDefault();sendDualChat()">ОТВЕТИТЬ</button>
+    </div>
+    <div id="chat-fb" style="margin-top:8px;font-size:12px;font-weight:800"></div>
+  </div>
+  <div class="pane">
+    <div style="display:flex;justify-content:space-between;font-size:12px;color:#f59e0b;font-weight:800">
+      <span>КАНАЛ 2: ПЕРЕХВАТ ИМПУЛЬСОВ (GO / NO-GO)</span>
+      <span>ОЧКИ: <b id="sig-sc" style="color:#10b981">0</b></span>
+    </div>
+    <div class="sig-box" id="sig-box">
+      <div id="sig-txt" style="font-size:32px;font-weight:900;margin-bottom:16px">ЖМИ ЗЕЛЁНЫЙ</div>
+      <div style="display:flex;gap:10px;width:100%">
+        <button type="button" class="abtn" style="flex:1;background:#064e3b;border-color:#10b981" onmousedown="event.preventDefault();hitSig('go')">⚡ ПОДТВЕРДИТЬ</button>
+        <button type="button" class="abtn" style="flex:1;background:#1e1b4b;border-color:#6366f1" onmousedown="event.preventDefault();hitSig('inv')">🔄 ИНВЕРСИЯ</button>
+      </div>
+    </div>
+    <div id="sig-fb" style="font-size:12px;font-weight:800;min-height:18px;text-align:center"></div>
+  </div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script>
+<script>
+let sigMode = 'go', sigSc = 0, sigLocked = false, sigTo = null, chatLeft = 18.0;
+
+function spawnSignal() {
+  clearTimeout(sigTo); sigLocked = false;
+  const r = Math.random();
+  const box = document.getElementById('sig-box'), txt = document.getElementById('sig-txt');
+  box.classList.remove('nogo');
+
+  if (r < 0.30) {
+    sigMode = 'nogo';
+    box.classList.add('nogo');
+    txt.style.color = '#ef4444';
+    txt.innerText = '🛑 СТОП (НЕ ЖАТЬ!)';
+    sigTo = setTimeout(() => {
+      if (!sigLocked && sigMode === 'nogo') {
+        sigLocked = true; sigSc++;
+        document.getElementById('sig-sc').innerText = sigSc;
+        document.getElementById('sig-fb').style.color = '#10b981';
+        document.getElementById('sig-fb').innerText = '✔ ВЫДЕРЖКА NO-GO!';
+        if (window.logBrainEvent) window.logBrainEvent(true, 700);
+        setTimeout(spawnSignal, 600);
+      }
+    }, 1800);
+  } else if (r < 0.65) {
+    sigMode = 'go';
+    txt.style.color = '#10b981';
+    txt.innerText = '⚡ ЖМИ: ПОДТВЕРДИТЬ';
+  } else {
+    sigMode = 'inv';
+    txt.style.color = '#818cf8';
+    txt.innerText = '🔄 ЖМИ: ИНВЕРСИЯ';
+  }
+}
+
+window.hitSig = function(btnType) {
+  if (sigLocked) return;
+  clearTimeout(sigTo); sigLocked = true;
+  const fb = document.getElementById('sig-fb');
+  if (sigMode !== 'nogo' && btnType === sigMode) {
+    sigSc++; document.getElementById('sig-sc').innerText = sigSc;
+    fb.style.color = '#10b981'; fb.innerText = '✔ ТОЧНЫЙ ПЕРЕХВАТ В ПОТОКЕ!';
+    if (window.logBrainEvent) window.logBrainEvent(true, 620);
+  } else {
+    sigSc = Math.max(0, sigSc - 1); document.getElementById('sig-sc').innerText = sigSc;
+    fb.style.color = '#ef4444'; fb.innerText = '✘ СБОЙ ВНИМАНИЯ ПРИ РАЗДЕЛЕНИИ ПОТОКОВ!';
+    if (window.logBrainEvent) window.logBrainEvent(false, 1200);
+  }
+  setTimeout(spawnSignal, 700);
+};
+
+setInterval(() => {
+  chatLeft = Math.max(0, chatLeft - 0.1);
+  document.getElementById('chat-tm').innerText = chatLeft.toFixed(1) + 'с';
+}, 100);
+
+window.sendDualChat = async function() {
+  const inp = document.getElementById('c-inp'), txt = inp.value.trim();
+  if (!txt) return;
+  inp.value = ''; chatLeft = 18.0;
+  const log = document.getElementById('chat-log'), fb = document.getElementById('chat-fb');
+  log.innerHTML += `<div style="color:#f5eeee;margin-top:8px"><b>ТЫ:</b> ${txt}</div>`;
+  log.scrollTop = log.scrollHeight;
+
+  const isWeak = /\b(извини|прости|ну|наверное|постараюсь)\b/i.test(txt) || txt.length < 8;
+  if (isWeak) {
+    fb.style.color = '#ef4444'; fb.innerText = '✘ СЛАБАЯ ПОЗИЦИЯ ПОД ДАВЛЕНИЕМ!';
+    if (window.logBrainEvent) window.logBrainEvent(false, 2500);
+  } else {
+    fb.style.color = '#10b981'; fb.innerText = '✔ РАМКА УДЕРЖАНА В УСЛОВИЯХ МНОГОЗАДАЧНОСТИ!';
+    if (window.logBrainEvent) window.logBrainEvent(true, 1800);
+  }
+
+  try {
+    const r = await fetch('http://localhost' + ':11434/api/chat', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: 'qwen2.5:3b', stream: false, keep_alive: '30m', options: { num_predict: 90, num_ctx: 512 }, messages: [{ role: 'system', content: 'Ты жёсткий оппонент. Ответь в 1 короткой фразе, усиливая давление.' }, { role: 'user', content: txt }] })
+    });
+    const rep = (await r.json()).message?.content?.trim() || 'Интересный ход. И как ты это зафиксируешь документально?';
+    log.innerHTML += `<div style="color:#ef4444;margin-top:8px"><b>ОППОНЕНТ:</b> ${rep}</div>`;
+    log.scrollTop = log.scrollHeight;
+  } catch (e) {}
+};
+
+spawnSignal();
+</script></body></html>
+

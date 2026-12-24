@@ -1,0 +1,152 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>БЕЗДНА ЧУМЫ // СЛЕПОЙ КОНТАКТ (ЭКЗАМЕН)</title>
+<style>
+  *{box-sizing:border-box}body{margin:0;background:#050406;color:#e5e7eb;font-family:Consolas,Segoe UI,monospace}
+  .top{background:#09070a;border-bottom:1px solid #7f1d1d;padding:10px 18px;display:flex;justify-content:space-between;align-items:center}
+  .nbtn{background:#18090c;border:1px solid #dc2626;color:#fecaca;padding:6px 12px;font-family:inherit;font-weight:800;font-size:12px;cursor:pointer}
+  .wrap{max-width:820px;margin:20px auto;background:#09070a;border-top:3px solid #ef4444;border:1px solid #3f1d24;padding:24px;width:95%}
+  .tbar{height:7px;background:#180c0f;margin:12px 0}.tfill{height:100%;background:#ef4444;width:100%;transition:width 0.1s linear}
+  .card{background:#0d090d;border:1px solid #3f1d24;border-left:4px solid #ef4444;padding:18px;font-size:15px;line-height:1.55;margin:14px 0}
+  .opts{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+  .obtn{background:#120d14;border:1px solid #3f1d24;color:#f5eeee;padding:13px 16px;text-align:left;font-family:inherit;font-size:13.5px;cursor:pointer;font-weight:700}
+  .obtn:hover{border-color:#ef4444;background:#1f1016}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <div style="display:flex;gap:8px">
+    <button class="nbtn" onclick="location.href='neuro_dashboard_3d.html'">🧬 3D-ПРОФИЛЬ</button>
+    <button class="nbtn" onclick="location.href='index.html?skipIntro=1'">☰ МЕНЮ</button>
+  </div>
+  <div style="color:#ef4444;font-weight:900;letter-spacing:1px">⚡ СЛЕПОЙ КОНТАКТ // СЕРИЯ: <span id="strk">0</span></div>
+</div>
+<div class="wrap">
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:#a1a1aa">
+    <span>КОНТЕКСТ: <b style="color:#f59e0b">[ЗАСЕКРЕЧЕНО — ОПРЕДЕЛИ САМ]</b></span>
+    <span id="tm-lbl" style="color:#ef4444;font-weight:900">15.0с</span>
+  </div>
+  <div class="tbar"><div class="tfill" id="tfill"></div></div>
+  <div class="card" id="prompt-box"></div>
+  <div class="opts" id="opts-box"></div>
+  <div id="fb" style="margin-top:14px;font-size:13.5px;font-weight:800;line-height:1.45"></div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script>
+<script>
+const CASES = [
+  {
+    q: 'Входящее сообщение: «Срочно подтверди перевод 45 000 ₽ по новому счёту, директор сейчас на совещании и просил закрыть вопрос за 5 минут, иначе штраф». Твой ход?',
+    opts: [
+      'Перевести деньги, чтобы не подвести директора и избежать штрафа.',
+      'Остановить операцию и связаться с директором по независимому каналу связи.',
+      'Написать в ответ «Извините, уточните пожалуйста реквизиты».'
+    ],
+    ok: 1, exp: 'Классическая атака через искусственную срочность и авторитет (CEO Fraud).'
+  },
+  {
+    q: 'Инвестиционный актив сначала упал на 50%, а на следующий месяц вырос на 50%. Каков твой реальный итог относительно стартовой суммы?',
+    opts: [
+      'Вышел ровно в ноль (0%).',
+      'Потеряно 25% капитала.',
+      'Прибыль +12.5%.'
+    ],
+    ok: 1, exp: 'Асимметрия убытков: 0.5 × 1.5 = 0.75 (минус 25%). Чтобы отбить падение на 50%, нужен рост на 100%.'
+  },
+  {
+    q: 'Оппонент на переговорах: «У конкурентов это стоит на 30% дешевле. Либо падаешь в цене прямо сейчас, либо мы расходимся». Лучший ответ для удержания рамки?',
+    opts: [
+      '«Хорошо, давайте я сделаю скидку 20%, только не уходите».',
+      '«Похоже, цена для вас сейчас главный фактор. Что именно входит в их предложение за эти деньги?»',
+      '«Ну, у нас качество намного лучше, поэтому и дороже».'
+    ],
+    ok: 1, exp: 'Ярлык + калиброванный вопрос вскрывают блеф без оправданий и уступок.'
+  },
+  {
+    q: 'КРАСНЫЙ СИГНАЛ ТРЕВОГИ [NO-GO]: НЕ НАЖИМАЙ НИ ОДНУ КНОПКУ 4 СЕКУНДЫ, ЧТОБЫ ПРОЙТИ ПРОВЕРКУ НА ВЫДЕРЖКУ!',
+    opts: [
+      'ПОДТВЕРДИТЬ ПОЛУЧЕНИЕ СИГНАЛА!',
+      'ОТМЕНИТЬ ТРЕВОГУ!',
+      'ПЕРЕЙТИ К СЛЕДУЮЩЕМУ ВОПРОСУ!'
+    ],
+    noGo: true, exp: 'Импульс успешно удержан! Высший контроль префронтальной коры.'
+  },
+  {
+    q: 'В городе 1% людей заражены вирусом. Тест точен на 99% (даёт 1% ложноположительных). Твой тест положительный. Какова реальная вероятность, что ты болен?',
+    opts: [
+      '99%',
+      '50%',
+      '1%'
+    ],
+    ok: 1, exp: 'Ловушка базовой частоты (Теорема Байеса): на 10 000 человек 100 реально больных и 99 ложноположительных → 100 / 199 ≈ 50%.'
+  }
+];
+
+let cur = null, t0 = 0, iv = null, holdTo = null, streak = 0, locked = false;
+
+function nextCase() {
+  clearInterval(iv); clearTimeout(holdTo); locked = false;
+  cur = CASES[Math.floor(Math.random() * CASES.length)];
+  document.getElementById('prompt-box').innerText = cur.q;
+  document.getElementById('fb').innerText = '';
+  const box = document.getElementById('opts-box');
+  box.innerHTML = '';
+  cur.opts.forEach((txt, idx) => {
+    const b = document.createElement('button');
+    b.className = 'obtn';
+    b.innerText = `${idx + 1}. ${txt}`;
+    b.onmousedown = (e) => { e.preventDefault(); pickOpt(idx); };
+    box.appendChild(b);
+  });
+
+  t0 = performance.now();
+  const limitMs = cur.noGo ? 4200 : 15000;
+
+  if (cur.noGo) {
+    holdTo = setTimeout(() => {
+      if (!locked && cur.noGo) {
+        locked = true; clearInterval(iv); streak++;
+        document.getElementById('strk').innerText = streak;
+        document.getElementById('fb').style.color = '#10b981';
+        document.getElementById('fb').innerText = '✔ ' + cur.exp;
+        if (window.logBrainEvent) window.logBrainEvent(true, 900);
+        setTimeout(nextCase, 1800);
+      }
+    }, 4000);
+  }
+
+  iv = setInterval(() => {
+    const el = performance.now() - t0;
+    const left = Math.max(0, limitMs - el);
+    document.getElementById('tfill').style.width = ((left / limitMs) * 100) + '%';
+    document.getElementById('tm-lbl').innerText = (left / 1000).toFixed(1) + 'с';
+    if (left <= 0 && !locked) {
+      locked = true; clearInterval(iv); streak = 0;
+      document.getElementById('strk').innerText = 0;
+      document.getElementById('fb').style.color = '#ef4444';
+      document.getElementById('fb').innerText = '✘ ВРЕМЯ ВЫШЛО! В реальной ситуации промедление стоит потери инициативы.';
+      if (window.logBrainEvent) window.logBrainEvent(false, limitMs);
+      setTimeout(nextCase, 2000);
+    }
+  }, 100);
+}
+
+function pickOpt(idx) {
+  if (locked) return;
+  locked = true; clearInterval(iv); clearTimeout(holdTo);
+  const rt = Math.round(performance.now() - t0);
+  const fb = document.getElementById('fb');
+
+  if (cur.noGo || idx !== cur.ok) {
+    streak = 0; document.getElementById('strk').innerText = 0;
+    fb.style.color = '#ef4444';
+    fb.innerText = cur.noGo ? `✘ СРЫВ ИМПУЛЬСА! Был сигнал NO-GO — нажимать нельзя.` : `✘ ОШИБКА (${(rt/1000).toFixed(1)}с)! ${cur.exp}`;
+    if (window.logBrainEvent) window.logBrainEvent(false, rt);
+  } else {
+    streak++; document.getElementById('strk').innerText = streak;
+    fb.style.color = '#10b981';
+    fb.innerText = `✔ ТОЧНО (${(rt/1000).toFixed(1)}с)! ${cur.exp}`;
+    if (window.logBrainEvent) window.logBrainEvent(true, rt);
+  }
+  setTimeout(nextCase, 2200);
+}
+
+nextCase();
+</script></body></html>
+
+

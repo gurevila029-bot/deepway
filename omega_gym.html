@@ -1,0 +1,794 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>БЕЗДНА ЧУМЫ // ОМЕГА-ЦЕХ (РАЗГОН IQ И СКОРОСТИ)</title>
+<style>
+  *{box-sizing:border-box}body{margin:0;background:#050406;color:#e5e7eb;font-family:Consolas,Segoe UI,monospace}
+  .top{background:#09070a;border-bottom:1px solid #ef4444;padding:10px 18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
+  .nbtn{background:#18090c;border:1px solid #dc2626;color:#fecaca;padding:6px 12px;font-family:inherit;font-weight:800;font-size:12px;cursor:pointer}
+  .nbtn:hover{background:#7f1d1d;color:#fff}
+  .tabs{display:flex;gap:8px;justify-content:center;padding:14px;background:#09070a;border-bottom:1px solid #271216;flex-wrap:wrap}
+  .tbtn{background:#120d14;border:1px solid #3f1d24;color:#a1a1aa;padding:10px 16px;font-family:inherit;font-weight:900;font-size:12.5px;cursor:pointer}
+  .tbtn.act{background:#7f1d1d;border-color:#ef4444;color:#fff}
+  .wrap{max-width:860px;margin:18px auto;background:#09070a;border-top:3px solid #ef4444;border:1px solid #3f1d24;padding:22px;width:95%;text-align:center}
+  .arena{min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#060408;border:1px solid #271216;padding:20px;margin:14px 0}
+  .abtn{background:#7f1d1d;border:1px solid #ef4444;color:#fff;padding:11px 20px;font-family:inherit;font-weight:900;font-size:13.5px;cursor:pointer;margin:6px}
+  .abtn:hover{background:#991b1b}
+  .mgrid{display:grid;grid-template-columns:repeat(4,24px);gap:3px;padding:6px;background:#120d14;border:1px solid #3f1d24;cursor:pointer}
+  .mgrid:hover{border-color:#ef4444}
+  .mc{width:24px;height:24px;background:#09070a}.mc.on{background:#ef4444}
+  input{width:100%;background:#0d090d;border:1px solid #dc2626;color:#fff;padding:10px;font-family:inherit;font-size:13.5px;margin-top:8px}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <div><b style="color:#ef4444;font-size:15px">⚡ ОМЕГА-ЦЕХ // РАЗГОН IQ, СКОРОСТИ И МНОГОМЕРНОГО ВЗГЛЯДА</b></div>
+  <div style="display:flex;gap:8px">
+    <button class="nbtn" onclick="location.href='neuro_dashboard_3d.html'">🧬 3D-ПРОФИЛЬ</button>
+    <button class="nbtn" onclick="location.href='index.html?skipIntro=1'">☰ ВСЕ 26 МОДУЛЕЙ</button>
+  </div>
+</div>
+<div class="tabs">
+  <button class="tbtn act" id="tab-tach" onclick="setMode('tach')">1. ТАХИСТОСКОП (0.28с)</button>
+  <button class="tbtn" id="tab-rot" onclick="setMode('rot')">2. МЕНТАЛЬНОЕ ВРАЩЕНИЕ (IQ)</button>
+  <button class="tbtn" id="tab-flex" onclick="setMode('flex')">3. ИНВЕРСИЯ ПРАВИЛ (ГИБКОСТЬ)</button>
+  <button class="tbtn" id="tab-persp" onclick="setMode('persp')">4. 3 УГЛА ВЗГЛЯДА (ПЕРСПЕКТИВА)</button>
+</div>
+<div class="wrap">
+  <div id="mode-desc" style="font-size:13px;color:#fecaca;font-weight:800"></div>
+  <div class="arena" id="arena"></div>
+  <div id="fb" style="margin-top:10px;font-size:13.5px;font-weight:800;min-height:22px"></div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script>
+<script>
+let curMode = 'tach', t0 = 0, tachCode = '', flexStep = 0, flexRule = 0, flexA = 0, flexB = 0;
+
+function setMode(m) {
+  curMode = m;
+  document.querySelectorAll('.tbtn').forEach(b => b.classList.remove('act'));
+  document.getElementById('tab-' + m).classList.add('act');
+  document.getElementById('fb').innerText = '';
+  if (m === 'tach') initTach();
+  if (m === 'rot') initRot();
+  if (m === 'flex') initFlex();
+  if (m === 'persp') initPersp();
+}
+
+let tachProf = JSON.parse(localStorage.getItem('abyss_tach_profile_v170') || '{"num":{"ms":1100,"wins":0,"errs":0,"cap":4},"let":{"ms":1250,"wins":0,"errs":0,"cap":4},"mix":{"ms":1350,"wins":0,"errs":0,"cap":4},"weakChars":{},"chunkMode":false,"streakAtCap":0}');
+if (!tachProf.weakChars) tachProf.weakChars = {};
+['num','let','mix'].forEach(k => { if (!tachProf[k].cap) tachProf[k].cap = 4; });
+let curTachType = 'num', curTachLen = 2, curUseChunk = false;
+
+function saveTachProf() { localStorage.setItem('abyss_tach_profile_v170', JSON.stringify(tachProf)); }
+
+function pickSmartChannel() {
+  const score = k => ((tachProf[k].wins || 0) * 90) - ((tachProf[k].errs || 0) * 110) - tachProf[k].ms;
+  const channels = ['num', 'let', 'mix'].sort((a, b) => score(a) - score(b));
+  return Math.random() < 0.72 ? channels[0] : channels[Math.floor(Math.random() * 3)];
+}
+
+function getWeakList(poolStr) {
+  return Object.entries(tachProf.weakChars || {})
+    .filter(([ch, cnt]) => cnt > 0 && poolStr.includes(ch))
+    .sort((a, b) => b[1] - a[1])
+    .map(x => x[0]);
+}
+
+function formatChunked(code) {
+  if (!curUseChunk || code.length < 4) return code;
+  const mid = Math.ceil(code.length / 2);
+  return code.slice(0, mid) + ' — ' + code.slice(mid);
+}
+
+function initTach() {
+  curTachType = pickSmartChannel();
+  const p = tachProf[curTachType];
+  const rawTarget = (curTachType === 'mix' ? 3 : 2) + Math.floor((p.wins || 0) / 3);
+  const userCap = p.cap || 4;
+
+  // Если игрок дошёл до своего потолка (4 или 5 символов), чередуем: 65% закрепление базы (cap), 35% штурм (cap + 1) с Чанкинг-Мостом
+  if (rawTarget > userCap) {
+    if (Math.random() < 0.65) {
+      curTachLen = userCap;
+      curUseChunk = tachProf.chunkMode && curTachLen >= 4;
+    } else {
+      curTachLen = Math.min(6, userCap + 1);
+      curUseChunk = true; // На новой сложной длине всегда включаем профессиональное дробление на чанки!
+    }
+  } else {
+    curTachLen = Math.min(6, rawTarget);
+    curUseChunk = tachProf.chunkMode && curTachLen >= 4;
+  }
+
+  const names = { num: 'ЦИФРЫ', let: 'БУКВЫ', mix: 'ГИБРИД' };
+  const weakCh = ['num', 'let', 'mix'].sort((a, b) => (((tachProf[a].wins||0)*90)-((tachProf[a].errs||0)*110)-tachProf[a].ms) - (((tachProf[b].wins||0)*90)-((tachProf[b].errs||0)*110)-tachProf[b].ms))[0];
+  const topBadChars = Object.entries(tachProf.weakChars).filter(x => x[1] > 0).sort((a,b) => b[1] - a[1]).slice(0, 4).map(x => x[0]).join(', ');
+  const dispMs = curUseChunk && curTachLen > userCap ? p.ms + 220 : p.ms;
+
+  document.getElementById('tab-tach').innerText = `1. ТАХИСТОСКОП (${dispMs}мс)`;
+  document.getElementById('mode-desc').innerHTML = `
+    <div style="font-size:11.5px;color:#a1a1aa;margin-bottom:5px">
+      📊 БУФЕР ЗРЕНИЯ: Цифры <b style="color:#f5eeee">до ${tachProf.num.cap} симв.</b> | Буквы <b style="color:#f5eeee">до ${tachProf.let.cap} симв.</b> | Гибрид <b style="color:#f5eeee">до ${tachProf.mix.cap} симв.</b>
+    </div>
+    <div style="font-size:11.5px;color:#fbbf24;margin-bottom:6px">
+      🧬 ПРОФ-АДАПТАЦИЯ: Слабый канал — <b>${names[weakCh]}</b>${curUseChunk ? ' • <span style="color:#10b981">[ВКЛЮЧЁН ЧАНКИНГ-МОСТ: УЧИ БЛОКАМИ]</span>' : ''}${topBadChars ? ` • Проблемные: <b style="color:#ef4444">${topBadChars}</b>` : ''}
+    </div>
+    <div>ВСПЫШКА: <span style="color:#ef4444">${names[curTachType]}</span> (${curTachLen} симв. за ${(dispMs/1000).toFixed(2)} сек)</div>
+  `;
+  document.getElementById('arena').innerHTML = `<button class="abtn" onmousedown="event.preventDefault();fireTach()">⚡ ЗАПУСТИТЬ ВСПЫШКУ (${dispMs} МС)</button>`;
+}
+
+function buildTargetedCode(pool, len) {
+  const weak = getWeakList(pool);
+  return Array.from({length: len}, () => {
+    if (weak.length > 0 && Math.random() < 0.55) {
+      return weak[Math.floor(Math.random() * Math.min(3, weak.length))];
+    }
+    return pool[Math.floor(Math.random() * pool.length)];
+  }).join('');
+}
+
+window.fireTach = function() {
+  const p = tachProf[curTachType];
+  const digits = '23456789';
+  const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+  const mixed = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+  if (curTachType === 'num') {
+    tachCode = (curTachLen === 2 && (p.wins || 0) < 2) ? String(20 + Math.floor(Math.random() * 31)) : buildTargetedCode(digits, curTachLen);
+  } else if (curTachType === 'let') {
+    tachCode = buildTargetedCode(letters, curTachLen);
+  } else {
+    tachCode = buildTargetedCode(mixed, curTachLen);
+  }
+
+  const dispMs = curUseChunk && curTachLen > (p.cap || 4) ? p.ms + 220 : p.ms;
+  const visualStr = formatChunked(tachCode);
+
+  const ar = document.getElementById('arena');
+  ar.innerHTML = `<div style="font-size:50px;font-weight:900;letter-spacing:8px;color:#ef4444">${visualStr}</div>`;
+  setTimeout(() => {
+    t0 = performance.now();
+    ar.innerHTML = `<div style="font-size:13px;color:#a1a1aa">Введи увиденное слитно (${curTachLen} симв.):</div>
+      <input id="t-inp" type="text" maxlength="${curTachLen}" style="max-width:260px;text-align:center;font-size:24px;letter-spacing:6px;text-transform:uppercase" onkeydown="if(event.key==='Enter')checkTach()">
+      <button class="abtn" onmousedown="event.preventDefault();checkTach()">ПРОВЕРИТЬ</button>`;
+    document.getElementById('t-inp').focus();
+  }, dispMs);
+};
+
+window.checkTach = function() {
+  const v = (document.getElementById('t-inp')?.value || '').trim().toUpperCase().replace(/[\s\-—]/g, '');
+  const rt = Math.round(performance.now() - t0);
+  const fb = document.getElementById('fb');
+  const p = tachProf[curTachType];
+  const names = { num: 'Цифры', let: 'Буквы', mix: 'Гибрид' };
+
+  if (v === tachCode) {
+    p.wins = (p.wins || 0) + 1;
+    for (const ch of tachCode) {
+      if (tachProf.weakChars[ch] > 0) tachProf.weakChars[ch] = Math.max(0, tachProf.weakChars[ch] - 1);
+    }
+    // Если успешно освоил длину выше текущего потолка — официально расширяем порог памяти!
+    if (curTachLen > (p.cap || 4)) {
+      tachProf.streakAtCap = (tachProf.streakAtCap || 0) + 1;
+      if (tachProf.streakAtCap >= 2) {
+        p.cap = curTachLen;
+        tachProf.streakAtCap = 0;
+        tachProf.chunkMode = false;
+      }
+    }
+    const prevMs = p.ms;
+    p.ms = Math.max(200, p.ms - 95);
+    saveTachProf();
+    fb.style.color = '#10b981';
+    fb.innerText = `✔ ИДЕАЛЬНО (${tachCode})! Буфер «${names[curTachType]}»: до ${p.cap} симв. | Темп: ${prevMs} → ${p.ms} мс.`;
+    if (window.logBrainEvent) window.logBrainEvent(true, Math.min(2500, rt));
+  } else {
+    p.errs = (p.errs || 0) + 1;
+    // Если сбой произошёл на 4 или 5+ символах — фиксируем текущий потолок и включаем Чанкинг-Мост для обучения блоками!
+    if (curTachLen >= 4) {
+      p.cap = Math.max(3, curTachLen - 1);
+      tachProf.chunkMode = true;
+      tachProf.streakAtCap = 0;
+    }
+    const missed = [];
+    for (let i = 0; i < tachCode.length; i++) {
+      if (v[i] !== tachCode[i]) {
+        const badCh = tachCode[i];
+        tachProf.weakChars[badCh] = (tachProf.weakChars[badCh] || 0) + 2;
+        missed.push(`${badCh} (поз.${i + 1})`);
+      }
+    }
+    const prevMs = p.ms;
+    p.ms = Math.min(1500, p.ms + 130);
+    saveTachProf();
+    fb.style.color = '#ef4444';
+    fb.innerHTML = `✘ ПОРОГ НА ${curTachLen} СИМВ. (${tachCode})! Сбой: <b>${missed.join(', ') || 'пусто'}</b>. Включён Чанкинг-Мост (обучение парами) и откат на базу ${p.cap} симв.`;
+    if (window.logBrainEvent) window.logBrainEvent(false, rt);
+  }
+  setTimeout(initTach, 1400);
+};
+
+const rotM = m => m[0].map((_, c) => m.map(r => r[c]).reverse());
+const flipM = m => m.map(r => [...r].reverse());
+const drawMini = mat => '<div class="mgrid">' + mat.flat().map(v => '<div class="mc ' + (v?'on':'') + '"></div>').join('') + '</div>';
+
+function initRot() {
+  document.getElementById('mode-desc').innerText = 'МЕНТАЛЬНОЕ ВРАЩЕНИЕ: Выбери фигуру, которая является ПОВОРОТОМ эталона (а не зеркальной подменой)!';
+  const base = [[1,1,0,0],[0,1,0,0],[0,1,1,1],[0,0,1,0]];
+  if (Math.random() > 0.5) base[0][3] = 1;
+  const r90 = rotM(base), r180 = rotM(r90), r270 = rotM(r180);
+  const target = [r90, r180, r270][Math.floor(Math.random() * 3)];
+  const opts = [{ m: target, ok: true }, { m: flipM(r90), ok: false }, { m: flipM(r180), ok: false }].sort(() => Math.random() - 0.5);
+
+  t0 = performance.now();
+  const ar = document.getElementById('arena');
+  ar.innerHTML = '<div style="font-size:11px;color:#a1a1aa;margin-bottom:6px">ЭТАЛОН:</div>' + drawMini(base) + '<div style="font-size:11px;color:#f59e0b;margin:14px 0 6px">ГДЕ ТОТ ЖЕ ОБЪЕКТ ПОСЛЕ ПОВОРОТА?</div><div style="display:flex;gap:18px;flex-wrap:wrap;justify-content:center" id="rot-opts"></div>';
+  const box = document.getElementById('rot-opts');
+  opts.forEach(o => {
+    const d = document.createElement('div');
+    d.innerHTML = drawMini(o.m);
+    d.onmousedown = e => {
+      e.preventDefault();
+      const rt = Math.round(performance.now() - t0);
+      const fb = document.getElementById('fb');
+      if (o.ok) { fb.style.color = '#10b981'; fb.innerText = '✔ ВЕРНО (' + (rt/1000).toFixed(2) + 'с)!'; if (window.logBrainEvent) window.logBrainEvent(true, rt); }
+      else { fb.style.color = '#ef4444'; fb.innerText = '✘ ЭТО ЗЕРКАЛЬНАЯ ПОДМЕНА!'; if (window.logBrainEvent) window.logBrainEvent(false, rt); }
+      setTimeout(initRot, 1000);
+    };
+    box.appendChild(d);
+  });
+}
+
+const FLEX_RULES = [
+  { name: 'ЖМИ НА БОЛЬШЕЕ ЧИСЛО', check: (a, b) => a > b },
+  { name: 'ИНВЕРСИЯ! ЖМИ НА МЕНЬШЕЕ ЧИСЛО', check: (a, b) => a < b },
+  { name: 'СМЕНА ОСИ! ЖМИ НА ЧЁТНОЕ ЧИСЛО', check: (a, b) => a % 2 === 0 }
+];
+
+function initFlex() {
+  document.getElementById('mode-desc').innerText = 'КОГНИТИВНАЯ ГИБКОСТЬ: Правило меняется каждые 3 хода!';
+  if (flexStep % 3 === 0) flexRule = Math.floor(Math.random() * FLEX_RULES.length);
+  flexStep++;
+  if (flexRule === 2) {
+    const even = (10 + Math.floor(Math.random() * 40)) * 2, odd = even + 1;
+    if (Math.random() > 0.5) { flexA = even; flexB = odd; } else { flexA = odd; flexB = even; }
+  } else {
+    flexA = 12 + Math.floor(Math.random() * 85); flexB = 12 + Math.floor(Math.random() * 85);
+    if (flexA === flexB) flexB++;
+  }
+  t0 = performance.now();
+  document.getElementById('arena').innerHTML = '<div style="font-size:18px;font-weight:900;color:#f59e0b;margin-bottom:18px">' + FLEX_RULES[flexRule].name + '</div><div style="display:flex;gap:24px"><button class="abtn" style="font-size:28px;padding:18px 34px" onmousedown="event.preventDefault();pickFlex(' + flexA + ',' + flexB + ')">' + flexA + '</button><button class="abtn" style="font-size:28px;padding:18px 34px" onmousedown="event.preventDefault();pickFlex(' + flexB + ',' + flexA + ')">' + flexB + '</button></div>';
+}
+
+window.pickFlex = function(chosen, other) {
+  const rt = Math.round(performance.now() - t0);
+  const fb = document.getElementById('fb');
+  if (FLEX_RULES[flexRule].check(chosen, other)) {
+    fb.style.color = '#10b981'; fb.innerText = '✔ ГИБКОСТЬ (' + rt + ' мс)!';
+    if (window.logBrainEvent) window.logBrainEvent(true, rt);
+  } else {
+    fb.style.color = '#ef4444'; fb.innerText = '✘ ОШИБКА ПРАВИЛА (' + rt + ' мс)!';
+    if (window.logBrainEvent) window.logBrainEvent(false, rt);
+  }
+  setTimeout(initFlex, 420);
+};
+
+const PERSP_CASES = [
+  'Ключевой сотрудник требует +35% к зарплате прямо перед сдачей проекта, угрожая уйти завтра.',
+  'Партнёр предлагает войти в проект 50/50, но все финансовые риски просит оформить на тебя.',
+  'Клиент требует вернуть 100% оплаты за выполненную работу, ссылаясь на мелкую правку.'
+];
+
+function initPersp() {
+  const c = PERSP_CASES[Math.floor(Math.random() * PERSP_CASES.length)];
+  document.getElementById('mode-desc').innerText = 'МНОГОМЕРНЫЙ ВЗГЛЯД: Оцени ситуацию с 3 разных позиций:';
+  document.getElementById('arena').innerHTML = '<div style="background:#0d090d;border-left:4px solid #ef4444;padding:12px;font-size:14px;width:100%;text-align:left;margin-bottom:8px">' + c + '</div><input id="p1" type="text" placeholder="1. Позиция Я (твоя главная цель и граница)..."><input id="p2" type="text" placeholder="2. Позиция ОППОНЕНТ (чего он на самом деле боится)..."><input id="p3" type="text" placeholder="3. Позиция АУДИТОР (третий выход со стороны)..."><button class="abtn" style="width:100%;margin-top:10px" onmousedown="event.preventDefault();evalPersp()">⚡ ОЦЕНИТЬ ГЛУБИНУ ВЗГЛЯДА (ИИ)</button>';
+}
+
+window.evalPersp = async function() {
+  const v1 = document.getElementById('p1').value.trim(), v2 = document.getElementById('p2').value.trim(), v3 = document.getElementById('p3').value.trim();
+  const fb = document.getElementById('fb');
+  if (v1.length < 5 || v2.length < 5 || v3.length < 5) { fb.style.color = '#ef4444'; fb.innerText = '✘ Заполни все 3 угла зрения!'; return; }
+  fb.style.color = '#f59e0b'; fb.innerText = '⏳ Qwen2.5 оценивает многомерность анализа...';
+  if (window.logBrainEvent) window.logBrainEvent(true, 1800);
+  try {
+    const r = await fetch('http://localhost' + ':11434/api/chat', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ model: 'qwen2.5:3b', stream: false, keep_alive: '30m', options: { num_predict: 180, num_ctx: 1024 }, messages: [{ role: 'user', content: 'Игрок разобрал 3 угла зрения: 1) Я: "' + v1 + '"; 2) Оппонент: "' + v2 + '"; 3) Аудитор: "' + v3 + '". Оцени точность (X/10) и добавь 1 скрытый угол.' }] })
+    });
+    const ans = ((await r.json()).message?.content || '').replace(/\n/g, '<br>');
+    fb.style.color = '#10b981'; fb.innerHTML = ans;
+  } catch (e) { fb.style.color = '#10b981'; fb.innerText = '✔ Три независимых угла зрения зафиксированы в Едином Мозге!'; }
+};
+
+if (!tachProf.chunkStats) tachProf.chunkStats = { cOk: 0, cTot: 0, sOk: 0, sTot: 0 };
+
+const origInitTach = initTach;
+initTach = function() {
+  origInitTach();
+  const cs = tachProf.chunkStats || { cOk: 0, cTot: 0, sOk: 0, sTot: 0 };
+  const cAcc = cs.cTot > 0 ? Math.round((cs.cOk / cs.cTot) * 100) : 0;
+  const sAcc = cs.sTot > 0 ? Math.round((cs.sOk / cs.sTot) * 100) : 0;
+  const gain = cAcc - sAcc;
+
+  if (cs.cTot >= 2 && gain >= 15) {
+    curUseChunk = true; // Система сама заметила, что с тире ты запоминаешь лучше, и включает его!
+  }
+
+  const desc = document.getElementById('mode-desc');
+  if (desc) {
+    const badge = cs.cTot > 0
+      ? `<div style="font-size:11px;color:#10b981;margin-top:4px">🧩 ЧАНКИНГ-ДЕТЕКТОР: С тире <b>${cAcc}%</b> (${cs.cOk}/${cs.cTot}) vs Слитно <b>${sAcc}%</b> (${cs.sOk}/${cs.sTot})${gain >= 15 ? ' → <b>ИИ включил тире-трамплин для ускорения обучения!</b>' : ''}</div>`
+      : `<div style="font-size:11px;color:#71717a;margin-top:4px">🧩 ЧАНКИНГ-ДЕТЕКТОР: Сравнивает твоё запоминание с тире и слитно...</div>`;
+    desc.innerHTML += badge;
+  }
+};
+
+const origCheckTach = window.checkTach;
+window.checkTach = function() {
+  const v = (document.getElementById('t-inp')?.value || '').trim().toUpperCase().replace(/[\s\-—]/g, '');
+  const isWin = v === tachCode;
+  if (!tachProf.chunkStats) tachProf.chunkStats = { cOk: 0, cTot: 0, sOk: 0, sTot: 0 };
+  if (curUseChunk) {
+    tachProf.chunkStats.cTot++;
+    if (isWin) tachProf.chunkStats.cOk++;
+  } else {
+    tachProf.chunkStats.sTot++;
+    if (isWin) tachProf.chunkStats.sOk++;
+  }
+  saveTachProf();
+  origCheckTach();
+};
+initTach();
+</script><script id="tach-omega-1000">
+(function(){
+  if (!tachProf.consecutiveErrs) tachProf.consecutiveErrs = 0;
+
+  function getRankTitle(ms, maxCap) {
+    if (ms <= 280 && maxCap >= 6) return '🏆 ПИК ОМЕГА (АНАЛИТИК)';
+    if (ms <= 520 && maxCap >= 5) return '🔥 ПРОДВИНУТЫЙ РАЗРЯД';
+    if (ms <= 820 && maxCap >= 4) return '⚡ ВЫШЕ СРЕДНЕГО';
+    return '🎯 РАЗГОН БАЗЫ (СТАРТ)';
+  }
+
+  // Тройной или парный чанкинг для длинных цепочек (от 4 до 12 символов)
+  formatChunked = function(code) {
+    if (code.length < 4) return code;
+    if (code.length <= 5) {
+      const mid = Math.ceil(code.length / 2);
+      return code.slice(0, mid) + ' — ' + code.slice(mid);
+    }
+    // Для 6..12 символов делим на тройки: XXX — XXX — XXX
+    return code.match(/.{1,3}/g).join(' — ');
+  };
+
+  initTach = function() {
+    curTachType = pickSmartChannel();
+    const p = tachProf[curTachType];
+    const userCap = Math.max(3, p.cap || 4);
+
+    // В 60% раундов закрепляем достигнутую длину, в 40% — штурмуем +1 символ (вплоть до 12!)
+    if (Math.random() < 0.40) {
+      curTachLen = Math.min(12, userCap + 1);
+      curUseChunk = true;
+    } else {
+      curTachLen = Math.min(12, userCap);
+      curUseChunk = curTachLen >= 4;
+    }
+
+    const names = { num: 'ЦИФРЫ', let: 'БУКВЫ', mix: 'ГИБРИД' };
+    const maxCap = Math.max(tachProf.num.cap || 4, tachProf.let.cap || 4, tachProf.mix.cap || 4);
+    const minMs = Math.min(tachProf.num.ms, tachProf.let.ms, tachProf.mix.ms);
+    const rankStr = getRankTitle(minMs, maxCap);
+    const topBadChars = Object.entries(tachProf.weakChars || {}).filter(x => x[1] > 0).sort((a,b) => b[1] - a[1]).slice(0, 4).map(x => x[0]).join(', ');
+
+    // Бонус +140 мс на каждый символ сверх 4, чтобы длинные цепочки 6..12 символов были реальными для захвата
+    const extraMs = Math.max(0, (curTachLen - 4) * 140);
+    const dispMs = p.ms + extraMs;
+
+    document.getElementById('tab-tach').innerText = `1. ТАХИСТОСКОП (ДО ${maxCap} СИМВ.)`;
+    document.getElementById('mode-desc').innerHTML = `
+      <div style="font-size:12px;color:#10b981;font-weight:900;margin-bottom:4px">РАЗРЯД ЗРЕНИЯ: ${rankStr}</div>
+      <div style="font-size:11.5px;color:#a1a1aa;margin-bottom:4px">
+        📊 РЕКОРД БУФЕРА: Цифры <b style="color:#f5eeee">${tachProf.num.cap} симв.</b> (${tachProf.num.ms}мс) | Буквы <b style="color:#f5eeee">${tachProf.let.cap} симв.</b> (${tachProf.let.ms}мс) | Гибрид <b style="color:#f5eeee">${tachProf.mix.cap} симв.</b> (${tachProf.mix.ms}мс)
+      </div>
+      <div style="font-size:11.5px;color:#fbbf24;margin-bottom:6px">
+        🧬 СЛЕДУЮЩИЙ ВЫЗОВ: <b>${names[curTachType]} • ${curTachLen} СИМВ.</b> за <b>${(dispMs/1000).toFixed(2)} сек</b>${topBadChars ? ` • Проблемные: <b style="color:#ef4444">${topBadChars}</b>` : ''}
+      </div>
+    `;
+    document.getElementById('arena').innerHTML = `<button class="abtn" onmousedown="event.preventDefault();fireTach()">⚡ ВСПЫШКА: ${curTachLen} СИМВ. (${dispMs} МС)</button>`;
+  };
+
+  window.fireTach = function() {
+    const p = tachProf[curTachType];
+    const digits = '23456789';
+    const letters = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+    const mixed = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+    if (curTachType === 'num') tachCode = buildTargetedCode(digits, curTachLen);
+    else if (curTachType === 'let') tachCode = buildTargetedCode(letters, curTachLen);
+    else tachCode = buildTargetedCode(mixed, curTachLen);
+
+    const extraMs = Math.max(0, (curTachLen - 4) * 140);
+    const dispMs = p.ms + extraMs;
+    const visualStr = formatChunked(tachCode);
+    const fSize = curTachLen >= 9 ? '34px' : curTachLen >= 6 ? '42px' : '50px';
+
+    const ar = document.getElementById('arena');
+    ar.innerHTML = `<div style="font-size:${fSize};font-weight:900;letter-spacing:5px;color:#ef4444">${visualStr}</div>`;
+    setTimeout(() => {
+      t0 = performance.now();
+      ar.innerHTML = `<div style="font-size:13px;color:#a1a1aa">Введи все ${curTachLen} симв. слитно:</div>
+        <input id="t-inp" type="text" maxlength="${curTachLen + 4}" style="max-width:340px;text-align:center;font-size:22px;letter-spacing:4px;text-transform:uppercase" onkeydown="if(event.key==='Enter')checkTach()">
+        <button class="abtn" onmousedown="event.preventDefault();checkTach()">ПРОВЕРИТЬ</button>`;
+      document.getElementById('t-inp').focus();
+    }, dispMs);
+  };
+
+  window.checkTach = function() {
+    const v = (document.getElementById('t-inp')?.value || '').trim().toUpperCase().replace(/[\s\-—]/g, '');
+    const rt = Math.round(performance.now() - t0);
+    const fb = document.getElementById('fb');
+    const p = tachProf[curTachType];
+    const names = { num: 'Цифры', let: 'Буквы', mix: 'Гибрид' };
+
+    if (v === tachCode) {
+      p.wins = (p.wins || 0) + 1;
+      tachProf.consecutiveErrs = 0;
+      for (const ch of tachCode) {
+        if (tachProf.weakChars[ch] > 0) tachProf.weakChars[ch] = Math.max(0, tachProf.weakChars[ch] - 1);
+      }
+      let levelUpMsg = '';
+      if (curTachLen >= (p.cap || 4)) {
+        tachProf.streakAtCap = (tachProf.streakAtCap || 0) + 1;
+        if (tachProf.streakAtCap >= 2 && (p.cap || 4) < 12) {
+          p.cap = (p.cap || 4) + 1;
+          tachProf.streakAtCap = 0;
+          levelUpMsg = ` 🚀 НОВЫЙ РЕКОРД ДЛИНЫ: ТЕПЕРЬ ДО ${p.cap} СИМВ.!`;
+        }
+      }
+      const prevMs = p.ms;
+      p.ms = Math.max(200, p.ms - 85);
+      saveTachProf();
+      fb.style.color = '#10b981';
+      fb.innerText = `✔ ИДЕАЛЬНО (${tachCode})! «${names[curTachType]}»: ${prevMs} → ${p.ms} мс.${levelUpMsg}`;
+      if (window.logBrainEvent) window.logBrainEvent(true, Math.min(2500, rt));
+    } else {
+      p.errs = (p.errs || 0) + 1;
+      tachProf.consecutiveErrs = (tachProf.consecutiveErrs || 0) + 1;
+      tachProf.streakAtCap = 0;
+      // Понижаем длину только при 3 ошибках подряд, чтобы не сбивать достигнутый прогресс
+      if (tachProf.consecutiveErrs >= 3 && (p.cap || 4) > 3) {
+        p.cap = (p.cap || 4) - 1;
+        tachProf.consecutiveErrs = 0;
+      }
+      const missed = [];
+      for (let i = 0; i < tachCode.length; i++) {
+        if (v[i] !== tachCode[i]) {
+          tachProf.weakChars[tachCode[i]] = (tachProf.weakChars[tachCode[i]] || 0) + 2;
+          missed.push(`${tachCode[i]}(${i+1})`);
+        }
+      }
+      p.ms = Math.min(1400, p.ms + 110);
+      saveTachProf();
+      fb.style.color = '#ef4444';
+      fb.innerHTML = `✘ ОШИБКА! Было: <b>${formatChunked(tachCode)}</b> | Сбой: <b>${missed.slice(0,5).join(', ') || 'пусто'}</b>.`;
+      if (window.logBrainEvent) window.logBrainEvent(false, rt);
+    }
+    setTimeout(initTach, 1300);
+  };
+
+  initTach();
+})();
+</script><script id="tach-table-179">
+(function(){
+  if (!tachProf.byLen) tachProf.byLen = {};
+
+  function renderPermanentStatsTable() {
+    let box = document.getElementById('tach-perm-table');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'tach-perm-table';
+      box.style.cssText = 'margin-top:16px;background:#060408;border:1px solid #3f1d24;border-top:2px solid #dc2626;padding:12px;text-align:left;font-size:11.5px';
+      const wrap = document.querySelector('.wrap');
+      if (wrap) wrap.appendChild(box);
+    }
+
+    if (curMode !== 'tach') { box.style.display = 'none'; return; }
+    box.style.display = 'block';
+
+    const chList = new Array(
+      { name: '🔢 ЦИФРЫ', d: tachProf.num },
+      { name: '🔤 БУКВЫ', d: tachProf.let },
+      { name: '🧬 ГИБРИД', d: tachProf.mix }
+    ).map(c => {
+      const tot = (c.d.wins || 0) + (c.d.errs || 0);
+      const pct = tot > 0 ? Math.round(((c.d.wins || 0) / tot) * 100) : 0;
+      const col = pct >= 75 ? '#10b981' : pct >= 45 ? '#f59e0b' : '#ef4444';
+      return '<div style="margin-bottom:6px"><div style="display:flex;justify-content:space-between"><span><b>' + c.name + '</b> (' + (c.d.cap || 4) + ' симв. • ' + c.d.ms + ' мс)</span><b style="color:' + col + '">' + pct + '% (' + (c.d.wins||0) + '/' + tot + ')</b></div><div style="height:5px;background:#180c0f;margin-top:2px"><div style="height:100%;width:' + pct + '%;background:' + col + '"></div></div></div>';
+    }).join('');
+
+    const lengths = new Array(2, 3, 4, 5, 6, 7, 8);
+    const lenCols = lengths.map(L => {
+      const st = tachProf.byLen[L] || { ok: 0, tot: 0 };
+      const pct = st.tot > 0 ? Math.round((st.ok / st.tot) * 100) : null;
+      const status = pct === null ? '—' : (pct + '%');
+      const col = pct === null ? '#52525b' : pct >= 75 ? '#10b981' : pct >= 45 ? '#f59e0b' : '#ef4444';
+      const tag = pct === null ? 'ЖДЁТ' : pct >= 75 ? 'БЕРЁШЬ' : pct >= 45 ? 'В РАБОТЕ' : 'СЛОЖНО';
+      return '<div style="background:#0d090d;border:1px solid #271216;padding:6px;text-align:center"><div style="color:#a1a1aa;font-size:10px">' + L + (L===8?'+':'') + ' СИМВ.</div><div style="color:' + col + ';font-weight:900;font-size:14px;margin:2px 0">' + status + '</div><div style="color:' + col + ';font-size:9.5px">' + tag + '</div></div>';
+    }).join('');
+
+    const bads = Object.entries(tachProf.weakChars || {}).filter(x => x[1] > 0).sort((a,b) => b[1] - a[1]).slice(0, 6);
+    const badHtml = bads.length
+      ? bads.map(([ch, w]) => '<span style="background:#18090c;border:1px solid #ef4444;color:#fecaca;padding:2px 7px;margin-right:5px"><b>' + ch + '</b> (сбоев: ' + Math.ceil(w/2) + ')</span>').join('')
+      : '<span style="color:#10b981">Проблемных букв и цифр не выявлено</span>';
+
+    box.innerHTML = '<div style="color:#ef4444;font-weight:900;margin-bottom:8px;letter-spacing:0.5px">📊 ПОСТОЯННАЯ МАТРИЦА ВОСПРИЯТИЯ (ЧТО БЕРЁШЬ / ГДЕ ПОРОГ)</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:10px">' + chList + '</div><div style="color:#a1a1aa;font-size:10.5px;margin-bottom:5px">ТОЧНОСТЬ ПО ДЛИНЕ ЦЕПОЧКИ (КОЛИЧЕСТВО СИМВОЛОВ ЗА ОДНУ ВСПЫШКУ):</div><div style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:10px">' + lenCols + '</div><div style="font-size:11px;color:#a1a1aa">🎯 СИМВОЛЫ НА КОНТРОЛЕ ИИ: ' + badHtml + '</div>';
+  }
+
+  const prevInit = initTach;
+  initTach = function() { prevInit(); renderPermanentStatsTable(); };
+
+  const prevCheck = window.checkTach;
+  window.checkTach = function() {
+    const v = (document.getElementById('t-inp')?.value || '').trim().toUpperCase().replace(/[\s\-—]/g, '');
+    const isWin = v === tachCode;
+    const L = Math.min(8, tachCode.length);
+    if (!tachProf.byLen) tachProf.byLen = {};
+    if (!tachProf.byLen[L]) tachProf.byLen[L] = { ok: 0, tot: 0 };
+    tachProf.byLen[L].tot++;
+    if (isWin) tachProf.byLen[L].ok++;
+    saveTachProf();
+    prevCheck();
+    renderPermanentStatsTable();
+  };
+
+  const prevSetMode = window.setMode;
+  window.setMode = function(m) { prevSetMode(m); renderPermanentStatsTable(); };
+
+  renderPermanentStatsTable();
+})();
+</script><script>
+(function(){
+  let blindMode = false, ruleIdx = 0, streak = 0, flexScore = 0, curNums = [], curAnsIdx = 0, tStart = 0;
+
+  function isPrime(n) {
+    if (n < 2) return false;
+    for (let i = 2; i * i <= n; i++) if (n % i === 0) return false;
+    return true;
+  }
+  function digitSum(n) { return String(n).split('').reduce((a, b) => a + Number(b), 0); }
+
+  const RULES = [
+    { name: 'ЖМИ НА МАКСИМАЛЬНОЕ ЧИСЛО', find: arr => arr.indexOf(Math.max(...arr)) },
+    { name: 'ЖМИ НА МИНИМАЛЬНОЕ ЧИСЛО', find: arr => arr.indexOf(Math.min(...arr)) },
+    { name: 'ЖМИ НА ЕДИНСТВЕННОЕ ЧЁТНОЕ', find: arr => arr.findIndex(x => x % 2 === 0), gen: () => { const o=[13,17,23,29,31,37,43,51,57,63].sort(()=>Math.random()-0.5).slice(0,3); o.splice(Math.floor(Math.random()*4),0,[14,22,36,48,64][Math.floor(Math.random()*5)]); return o; } },
+    { name: 'ЖМИ НА ЕДИНСТВЕННОЕ НЕЧЁТНОЕ', find: arr => arr.findIndex(x => x % 2 !== 0), gen: () => { const e=[12,18,24,32,44,56,68,74].sort(()=>Math.random()-0.5).slice(0,3); e.splice(Math.floor(Math.random()*4),0,[15,21,33,47,59][Math.floor(Math.random()*5)]); return e; } },
+    { name: 'ЖМИ НА ЧИСЛО, КРАТНОЕ 3 (÷3)', find: arr => arr.findIndex(x => x % 3 === 0), gen: () => { const n=[11,14,17,22,25,28,31,34,41].sort(()=>Math.random()-0.5).slice(0,3); n.splice(Math.floor(Math.random()*4),0,[12,18,24,27,33,39][Math.floor(Math.random()*6)]); return n; } },
+    { name: 'ЖМИ НА ПРОСТОЕ ЧИСЛО', find: arr => arr.findIndex(x => isPrime(x)), gen: () => { const c=[12,15,18,21,24,25,27,32,35].sort(()=>Math.random()-0.5).slice(0,3); c.splice(Math.floor(Math.random()*4),0,[11,13,17,19,23,29,31][Math.floor(Math.random()*7)]); return c; } },
+    { name: 'ЖМИ НА ЧИСЛО С СУММОЙ ЦИФР > 10', find: arr => arr.findIndex(x => digitSum(x) > 10), gen: () => { const s=[12,21,31,41,51,23,32,14].sort(()=>Math.random()-0.5).slice(0,3); s.splice(Math.floor(Math.random()*4),0,[29,38,49,58,67,79][Math.floor(Math.random()*6)]); return s; } },
+    { name: 'ЖМИ НА БЛИЖАЙШЕЕ К 50', find: arr => { let bi=0; arr.forEach((x,i)=>{ if(Math.abs(x-50)<Math.abs(arr[bi]-50)) bi=i; }); return bi; } },
+    { name: 'ЖМИ НА ВТОРОЕ ПО ВЕЛИЧИНЕ', find: arr => { const s=[...arr].sort((a,b)=>b-a); return arr.indexOf(s[1]); } },
+    { name: 'ЖМИ НА ЧИСЛО, КРАТНОЕ 5 (÷5)', find: arr => arr.findIndex(x => x % 5 === 0), gen: () => { const n=[11,13,17,22,24,28,33,37,42].sort(()=>Math.random()-0.5).slice(0,3); n.splice(Math.floor(Math.random()*4),0,[15,20,25,35,45,55][Math.floor(Math.random()*6)]); return n; } }
+  ];
+
+  function renderOmegaFlex(stage) {
+    if (!stage) return;
+    const rule = RULES[ruleIdx];
+    curNums = rule.gen ? rule.gen() : Array.from({ length: 4 }, () => 11 + Math.floor(Math.random() * 78)).filter((v, i, a) => a.indexOf(v) === i);
+    while (curNums.length < 4) curNums.push(12 + curNums.length * 7);
+    curAnsIdx = rule.find(curNums);
+    if (curAnsIdx < 0) curAnsIdx = 0;
+
+    stage.innerHTML = `
+      <div style="width:100%;max-width:680px;margin:0 auto;text-align:center">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:12px;color:#94a3b8">
+          <span>ОМЕГА-ГИБКОСТЬ (10 ПРАВИЛ) • СЕРИЯ: <b style="color:#34d399">${streak}/3</b> • ОЧКИ: <b style="color:#fbbf24">${flexScore}</b></span>
+          <button id="toggle-blind" style="background:${blindMode ? '#7f1d1d' : '#1e293b'};border:1px solid #fbbf24;color:#fbbf24;padding:4px 10px;border-radius:5px;cursor:pointer;font-weight:800;font-size:11px">
+            ${blindMode ? '👁️ РЕЖИМ: СЛЕПОЙ ВЗЛОМ (БЕЗ ПОДСКАЗКИ)' : '🔓 ВКЛЮЧИТЬ СЛЕПОЙ ВЗЛОМ (×2 IQ)'}
+          </button>
+        </div>
+        <div style="font-size:18px;font-weight:900;color:${blindMode ? '#e879f9' : '#fbbf24'};margin-bottom:16px;letter-spacing:1px">
+          ${blindMode ? '🔒 [ПРАВИЛО СКРЫТО — ВЫЧИСЛИ ПО РЕАКЦИИ СИСТЕМЫ!]' : '⚡ ' + rule.name}
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px">
+          ${curNums.map((n, i) => `
+            <button class="oflex-btn" data-i="${i}" style="background:#5b181d;border:2px solid #ef4444;color:#fff;padding:22px 10px;font-size:26px;font-weight:900;border-radius:8px;cursor:pointer;position:relative">
+              <span style="position:absolute;top:4px;left:7px;font-size:10px;color:#fca5a5">[${i+1}]</span>${n}
+            </button>`).join('')}
+        </div>
+        <div id="oflex-fb" style="font-size:13px;font-weight:800;min-height:20px;color:#34d399">Клавиши 1–4 или клик</div>
+      </div>`;
+
+    document.getElementById('toggle-blind').onclick = () => { blindMode = !blindMode; renderOmegaFlex(stage); };
+    stage.querySelectorAll('.oflex-btn').forEach(b => {
+      b.onmousedown = e => { e.preventDefault(); handlePick(Number(b.dataset.i), stage); };
+    });
+    tStart = performance.now();
+  }
+
+  function handlePick(idx, stage) {
+    const rt = Math.round(performance.now() - tStart);
+    const fb = document.getElementById('oflex-fb');
+    if (idx === curAnsIdx) {
+      flexScore += blindMode ? 2 : 1;
+      streak++;
+      if (window.logBrainEvent) window.logBrainEvent(true, rt);
+      let shiftMsg = '';
+      if (streak >= 3) {
+        streak = 0;
+        let next = Math.floor(Math.random() * RULES.length);
+        if (next === ruleIdx) next = (next + 1) % RULES.length;
+        ruleIdx = next;
+        shiftMsg = ' 🔄 ПРАВИЛО ТОЛЬКО ЧТО СМЕНИЛОСЬ!';
+      }
+      renderOmegaFlex(stage);
+      const nFb = document.getElementById('oflex-fb');
+      if (nFb) { nFb.style.color = '#34d399'; nFb.innerText = `✔ ГИБКОСТЬ (${rt} мс)!${shiftMsg}`; }
+    } else {
+      streak = 0;
+      if (window.logBrainEvent) window.logBrainEvent(false, rt);
+      const ruleName = RULES[ruleIdx].name;
+      if (fb) { fb.style.color = '#f43f5e'; fb.innerText = `✘ СБОЙ! Активное правило было: ${ruleName}`; }
+      setTimeout(() => renderOmegaFlex(stage), 1100);
+    }
+  }
+
+  document.addEventListener('keydown', e => {
+    const idx = ['1', '2', '3', '4'].indexOf(e.key);
+    const btns = document.querySelectorAll('.oflex-btn');
+    if (idx >= 0 && btns.length === 4) handlePick(idx, btns[0].closest('div[style*="max-width:680px"]').parentElement);
+  });
+
+  // Перехватываем клик по вкладке «3. ИНВЕРСИЯ ПРАВИЛ (ГИБКОСТЬ)»
+  document.addEventListener('click', e => {
+    const tab = e.target.closest('button, .tab, [onclick]');
+    if (tab && tab.innerText && tab.innerText.includes('ИНВЕРСИЯ ПРАВИЛ')) {
+      setTimeout(() => {
+        const stage = Array.from(document.querySelectorAll('div')).find(el => el.innerText.includes('КОГНИТИВНАЯ ГИБКОСТЬ') || el.innerText.includes('ЖМИ НА'));
+        if (stage) renderOmegaFlex(stage);
+      }, 60);
+    }
+  });
+})();
+</script></body></html>
+
+
+
+
+
+
+
+
+
+
+<script>
+(function(){
+  let tier = 2, blindMode = false, ruleIdx = 0, streak = 0, score = 0, cards = [], ansIdx = 0, tStart = 0;
+  let hist = [{ num: 24, col: 'red', sym: '▲' }, { num: 41, col: 'blue', sym: '■' }];
+
+  const COLS = [
+    { id: 'red', name: 'КРАСНЫЙ', hex: '#ef4444' },
+    { id: 'blue', name: 'СИНИЙ', hex: '#38bdf8' },
+    { id: 'green', name: 'ЗЕЛЁНЫЙ', hex: '#10b981' },
+    { id: 'yellow', name: 'ЖЁЛТЫЙ', hex: '#fbbf24' }
+  ];
+  const SYMS = ['▲', '■', '●', '◆'];
+
+  function buildTensorDeck() {
+    const shCols = [...COLS].sort(() => Math.random() - 0.5);
+    const shSyms = [...SYMS].sort(() => Math.random() - 0.5);
+    const nums = [14 + Math.floor(Math.random()*25), 25 + Math.floor(Math.random()*25), 40 + Math.floor(Math.random()*25), 55 + Math.floor(Math.random()*30)].sort(() => Math.random() - 0.5);
+    const winIdx = Math.floor(Math.random() * 4);
+    return [0, 1, 2, 3].map(i => {
+      const wrongWords = COLS.filter(x => x.id !== shCols[i].id);
+      const word = (i === winIdx) ? shCols[i].name : wrongWords[Math.floor(Math.random() * wrongWords.length)].name;
+      return { num: nums[i], col: shCols[i], sym: shSyms[i], trapWord: word };
+    });
+  }));
+  }
+
+  const RULES = {
+    1: [
+      { n: 'ЖМИ НА ВТОРОЕ ПО ВЕЛИЧИНЕ ЧИСЛО (НЕ МАКС И НЕ МИН)', f: d => { const s=[...d].sort((a,b)=>b.num-a.num); return d.indexOf(s[1]); } },
+      { n: 'ЖМИ НА КАРТУ, ГДЕ СУММА ЦИФР ЧИСЛА МАКСИМАЛЬНА', f: d => { const ds=x=>String(x.num).split('').reduce((a,b)=>a+Number(b),0); return d.indexOf(d.reduce((a,b)=>ds(b)>ds(a)?b:a)); } }
+    ],
+    2: [
+      { n: 'СТРУП-ФИЛЬТР: ВЫБЕРИ КАРТУ, ГДЕ СЛОВО СВЕРХУ СОВПАДАЕТ С ЦВЕТОМ ЕЁ РАМКИ!', f: d => d.findIndex(c => c.trapWord === c.col.name) },
+      { n: 'БУЛЕВ ПЕРЕКРЁСТОК: НЕ КРАСНАЯ РАМКА + НЕ [ ● ] + МАКСИМАЛЬНОЕ ИЗ ОСТАВШИХСЯ!', f: d => {
+          const valid = d.filter(c => c.col.id !== 'red' && c.sym !== '●');
+          const best = valid.reduce((a, b) => b.num > a.num ? b : a, valid[0] || d[0]);
+          return d.indexOf(best);
+        }
+      },
+      { n: 'ИНВЕРСИЯ: НАЙДИ СИМВОЛ [ ▲ ], НО НАЖМИ НА КАРТУ С ПРАВОЙ СТОРОНЫ ОТ НЕГО (ЦИКЛИЧЕСКИ)!', f: d => (d.findIndex(c => c.sym === '▲') + 1) % 4 }
+    ],
+    3: [
+      { n: 'N-BACK (2 ШАГА НАЗАД): ЖМИ НА ТОТ ЖЕ ЦВЕТ РАМКИ, ЧТО БЫЛ 2 ХОДА НАЗАД!', f: d => { const t2 = hist[hist.length - 2]; return Math.max(0, d.findIndex(c => c.col.id === t2.col)); } },
+      { n: 'N-BACK + УСЛОВИЕ: ЖМИ НА ТОТ ЖЕ СИМВОЛ, ЧТО БЫЛ В ПРОШЛОМ ОТВЕТЕ!', f: d => { const t1 = hist[hist.length - 1]; return Math.max(0, d.findIndex(c => c.sym === t1.sym)); } },
+      { n: 'ДЕЛЬТА-ПАМЯТЬ: ЖМИ НА ЧИСЛО, БЛИЖАЙШЕЕ К СУММЕ ДВУХ ПРОШЛЫХ ОТВЕТОВ!', f: d => {
+          const target = hist[hist.length - 1].num + hist[hist.length - 2].num;
+          let bi = 0; d.forEach((c, i) => { if (Math.abs(c.num - target) < Math.abs(d[bi].num - target)) bi = i; });
+          return bi;
+        }
+      }
+    ]
+  };
+
+  function renderTensor(stage) {
+    if (!stage) return;
+    const pool = RULES[tier];
+    const rule = pool[ruleIdx % pool.length];
+    cards = buildTensorDeck();
+    ansIdx = Math.max(0, rule.f(cards));
+
+    const names = { 1: 'УР.1: АНАЛИЗ ЧИСЕЛ', 2: 'УР.2: ТЕНЗОР + СТРУП', 3: 'УР.3: ПАМЯТЬ 2-Х ХОДОВ (999 IQ)' };
+    stage.innerHTML = `
+      <div style="width:100%;max-width:760px;margin:0 auto;text-align:center">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:6px;flex-wrap:wrap">
+          <div style="display:flex;gap:5px">
+            ${[1,2,3].map(t => `<button class="t-sw" data-t="${t}" style="background:${tier===t?'#7f1d1d':'#111424'};border:1px solid ${tier===t?'#fbbf24':'#334155'};color:${tier===t?'#fbbf24':'#94a3b8'};padding:5px 10px;border-radius:6px;cursor:pointer;font-size:11px;font-weight:800">${names[t]}</button>`).join('')}
+          </div>
+          <button id="toggle-blind" style="background:${blindMode?'#581c87':'#111424'};border:1px solid #c084fc;color:#e9d5ff;padding:5px 10px;border-radius:6px;cursor:pointer;font-weight:800;font-size:11px">
+            ${blindMode ? '🔒 СЛЕПОЙ ВЗЛОМ ВКЛ' : '🔓 СЛЕПОЙ ВЗЛОМ (×2 IQ)'}
+          </button>
+        </div>
+        <div style="font-size:11.5px;color:#94a3b8;margin-bottom:8px">СЕРИЯ ДО СМЕНЫ ПРАВИЛА: <b style="color:#34d399">${streak}/3</b> • ТЕНЗОР-ОЧКИ: <b style="color:#fbbf24">${score}</b></div>
+        <div style="font-size:15.5px;font-weight:900;color:${blindMode?'#e879f9':'#fbbf24'};margin-bottom:14px;line-height:1.4">
+          ${blindMode ? '🔒 [ПРАВИЛО СКРЫТО — ВЫЧИСЛИ ТЕНЗОРНУЮ ЗАКОНОМЕРНОСТЬ!]' : '⚡ ' + rule.n}
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:12px">
+          ${cards.map((c, i) => `
+            <button class="oflex-btn" data-i="${i}" style="background:#0d0f1a;border:3px solid ${c.col.hex};color:#fff;padding:14px 8px;border-radius:10px;cursor:pointer">
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:#94a3b8;margin-bottom:4px"><span>[${i+1}]</span><span style="color:${c.col.hex};font-size:14px">${c.sym}</span></div>
+              <div style="font-size:14px;font-weight:900;letter-spacing:1.2px;color:#f8fafc;margin-bottom:4px">${c.trapWord}</div>
+              <div style="font-size:26px;font-weight:900">${c.num}</div>
+            </button>`).join('')}
+        </div>
+        <div id="oflex-fb" style="font-size:13px;font-weight:800;min-height:20px;color:#34d399">Клавиши 1–4 или клик (в УР.3 прошлые ходы скрыты — держи в уме!)</div>
+      </div>`;
+
+    stage.querySelectorAll('.t-sw').forEach(b => b.onclick = () => { tier = Number(b.dataset.t); ruleIdx = 0; streak = 0; renderTensor(stage); });
+    document.getElementById('toggle-blind').onclick = () => { blindMode = !blindMode; renderTensor(stage); };
+    stage.querySelectorAll('.oflex-btn').forEach(b => b.onmousedown = e => { e.preventDefault(); pickTensor(Number(b.dataset.i), stage); });
+    tStart = performance.now();
+  }
+
+  function pickTensor(idx, stage) {
+    const rt = Math.round(performance.now() - tStart);
+    const pool = RULES[tier];
+    if (idx === ansIdx) {
+      hist.push({ num: cards[idx].num, col: cards[idx].col.id, sym: cards[idx].sym });
+      if (hist.length > 6) hist.shift();
+      score += tier * (blindMode ? 2 : 1);
+      streak++;
+      if (window.logBrainEvent) window.logBrainEvent(true, rt);
+      let msg = '';
+      if (streak >= 3) { streak = 0; ruleIdx = (ruleIdx + 1) % pool.length; msg = ' 🔄 ПРАВИЛО ПЕРЕКЛЮЧИЛОСЬ!'; }
+      renderTensor(stage);
+      const fb = document.getElementById('oflex-fb');
+      if (fb) { fb.style.color = '#34d399'; fb.innerText = `✔ ТЕНЗОР ВЗЛОМАН (${rt} мс)!${msg}`; }
+    } else {
+      streak = 0;
+      if (window.logBrainEvent) window.logBrainEvent(false, rt);
+      const fb = document.getElementById('oflex-fb');
+      if (fb) { fb.style.color = '#f43f5e'; fb.innerText = `✘ СБОЙ! Правило было: ${pool[ruleIdx % pool.length].n}`; }
+      setTimeout(() => renderTensor(stage), 1300);
+    }
+  }
+
+  document.addEventListener('keydown', e => {
+    const idx = ['1', '2', '3', '4'].indexOf(e.key);
+    const btns = document.querySelectorAll('.oflex-btn');
+    if (idx >= 0 && btns.length === 4) pickTensor(idx, btns[0].closest('div[style*="max-width:760px"]').parentElement);
+  });
+
+  document.addEventListener('click', e => {
+    const tab = e.target.closest('button, .tab, [onclick]');
+    if (tab && tab.innerText && tab.innerText.includes('ИНВЕРСИЯ ПРАВИЛ')) {
+      setTimeout(() => {
+        const stage = Array.from(document.querySelectorAll('div')).find(el => el.innerText.includes('КОГНИТИВНАЯ ГИБКОСТЬ') || el.innerText.includes('ЖМИ НА') || el.innerText.includes('СЕРИЯ'));
+        if (stage) renderTensor(stage);
+      }, 60);
+    }
+  });
+})();
+</script></body></html>
+
+

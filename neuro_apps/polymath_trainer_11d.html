@@ -1,0 +1,307 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  body { background: #07070a; color: #f4f4f5; font-family: 'Segoe UI', system-ui, sans-serif; padding: 14px; display: flex; align-items: center; justify-content: center; height: 100vh; }
+  .box { max-width: 940px; width: 100%; background: #0e0e13; border: 1px solid #3f3f46; border-top: 3px solid #f59e0b; border-radius: 10px; padding: 18px 22px; box-shadow: 0 20px 55px rgba(0,0,0,0.88); }
+  .top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #27272a; padding-bottom: 10px; margin-bottom: 12px; }
+  .title { font-size: 14px; font-weight: 900; color: #fbbf24; letter-spacing: 0.5px; }
+  .stats { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; background: #14141a; border: 1px solid #27272a; border-radius: 8px; padding: 8px; margin-bottom: 12px; text-align: center; font-size: 10.5px; color: #a1a1aa; }
+  .s-val { font-size: 14.5px; font-weight: 900; margin-top: 2px; }
+  .tabs { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; }
+  .tab { padding: 9px 5px; background: #16161d; border: 1px solid #3f3f46; border-radius: 6px; color: #d4d4d8; font-size: 10.5px; font-weight: 800; cursor: pointer; text-align: center; }
+  .tab.active { background: #7f1d1d; border-color: #f59e0b; color: #fef3c7; }
+  .stage { background: #09090d; border: 1px solid #27272a; border-radius: 8px; padding: 18px; min-height: 235px; display: flex; flex-direction: column; align-items: center; justify-content: center; margin-bottom: 10px; text-align: center; }
+  .btn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; width: 100%; max-width: 640px; }
+  .act-btn { padding: 11px 10px; background: #18181f; border: 1px solid #3f3f46; border-radius: 7px; color: #fff; font-weight: 800; font-size: 12.5px; cursor: pointer; }
+  .act-btn:hover { border-color: #f59e0b; background: #262018; }
+  .inp-row { display: flex; gap: 8px; width: 100%; max-width: 460px; margin-top: 12px; }
+  .inp { flex: 1; background: #121217; border: 1px solid #3f3f46; border-radius: 6px; color: #fff; padding: 10px; font-size: 15px; text-align: center; user-select: text; }
+  .anom-grid { display: grid; gap: 4px; width: 100%; max-width: 520px; }
+  .anom-cell { padding: 7px 0; background: #14141b; border: 1px solid #27272a; border-radius: 4px; font-size: 15px; font-weight: bold; color: #e4e4e7; cursor: pointer; }
+  .anom-cell:hover { border-color: #f59e0b; }
+  #fb { font-size: 12.5px; font-weight: bold; color: #38bdf8; text-align: center; min-height: 22px; }
+</style>
+<style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head>
+<body>
+<div class="box">
+  <div class="top">
+    <span class="title">МОДУЛЬ #22 // АДАПТИВНЫЙ РЕАКТОР ПОЛИМАТА 400X (11-Е ИЗМЕРЕНИЕ 999 IQ)</span>
+    <span style="font-size:11.5px;color:#10b981;font-weight:bold;" id="lvl-lbl">РАНГ ПОЛИМАТА: 1</span>
+  </div>
+
+  <div class="stats">
+    <div>ТОЧНЫХ ОТВЕТОВ<div class="s-val" id="st-hits" style="color:#10b981;">0</div></div>
+    <div>СЕРИЯ ПОТОКА<div class="s-val" id="st-streak" style="color:#fbbf24;">0</div></div>
+    <div>РЕАКЦИЯ<div class="s-val" id="st-react" style="color:#a78bfa;">—</div></div>
+    <div>ТАЙМЕР<div class="s-val" id="st-tm" style="color:#ef4444;">15с</div></div>
+    <div>БОНУС S-IQ<div class="s-val" id="st-siq" style="color:#38bdf8;">0</div></div>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="setMode('STROOP', this)">1. СТРУП 400X</div>
+    <div class="tab" onclick="setMode('NOISE_MATH', this)">2. СЧЁТ В ШУМЕ</div>
+    <div class="tab" onclick="setMode('LOGIC', this)">3. ГЕНЕРАТОР ЛОГИКИ</div>
+    <div class="tab" onclick="setMode('ANOMALY', this)">4. МАТРИЦА 10×10</div>
+    <div class="tab" style="border-color:#d97706;color:#fde68a;" onclick="setMode('SYNTH_11D', this)">🌀 5. СИНТЕЗ 11D</div>
+  </div>
+
+  <div class="stage" id="stage-area"></div>
+  <div id="fb">Клавиши [1..6] работают для быстрого выбора ответа. Без 3D — только чистая тренировка нейронов!</div>
+</div>
+
+<script>
+let mode = 'STROOP', hits = 0, streak = 0, siq = 0, timeLeft = 15, tmInt = null, roundStartMs = 0;
+
+function setMode(m, btn) {
+  mode = m;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  nextRound();
+}
+
+function rewardSuccess(pts, text) {
+  clearInterval(tmInt);
+  const reactMs = Date.now() - roundStartMs;
+  document.getElementById('st-react').innerText = (reactMs / 1000).toFixed(2) + 'с';
+
+  hits++; streak++;
+  const speedBonus = reactMs < 3500 ? 40 : 0;
+  const totalPts = pts + speedBonus;
+  siq += totalPts;
+
+  document.getElementById('st-hits').innerText = hits;
+  document.getElementById('st-streak').innerText = streak;
+  document.getElementById('st-siq').innerText = siq;
+  document.getElementById('lvl-lbl').innerText = `РАНГ ПОЛИМАТА: ${Math.floor(hits / 5) + 1}`;
+
+  const curGlobal = Number(localStorage.getItem('singularity_iq_bonus') || 0) + totalPts;
+  localStorage.setItem('singularity_iq_bonus', curGlobal);
+  document.getElementById('fb').innerHTML = `<span style="color:#10b981;">✔ ${text} (+${totalPts} S-IQ${speedBonus ? ' • БОНУС СКОРОСТИ!' : ''})</span>`;
+  setTimeout(nextRound, 900);
+}
+
+function handleFail(text) {
+  clearInterval(tmInt);
+  streak = 0;
+  document.getElementById('st-streak').innerText = '0';
+  document.getElementById('fb').innerHTML = `<span style="color:#ef4444;">✘ ${text}</span>`;
+  setTimeout(nextRound, 1600);
+}
+
+function startTimer(sec) {
+  if (tmInt) clearInterval(tmInt);
+  roundStartMs = Date.now();
+  timeLeft = sec;
+  document.getElementById('st-tm').innerText = timeLeft + 'с';
+  tmInt = setInterval(() => {
+    timeLeft--;
+    document.getElementById('st-tm').innerText = Math.max(0, timeLeft) + 'с';
+    if (timeLeft <= 0) handleFail('Время вышло! Следующий импульс...');
+  }, 1000);
+}
+
+const colors6 = [
+  { name: 'КРАСНЫЙ', hex: '#ef4444' },
+  { name: 'СИНИЙ', hex: '#38bdf8' },
+  { name: 'ЗЕЛЁНЫЙ', hex: '#10b981' },
+  { name: 'ЖЁЛТЫЙ', hex: '#fbbf24' },
+  { name: 'БЕЛЫЙ', hex: '#f4f4f5' },
+  { name: 'ОРАНЖЕВЫЙ', hex: '#f97316' }
+];
+
+// Процедурный генератор тысяч логических силлогизмов (без повторений)
+function buildProceduralSyllogism() {
+  const groups = [
+    ["аналитики", "наблюдатели", "стратеги", "профайлеры", "исследователи"],
+    ["люди с железной выдержкой", "мастера паузы", "хранители фокуса", "архитекторы решений"],
+    ["импульсивные спорщики", "жертвы спешки", "любители оправданий", "паникёры"]
+  ];
+  const gA = groups[0][Math.floor(Math.random() * groups[0].length)];
+  const gB = groups[1][Math.floor(Math.random() * groups[1].length)];
+  const gC = groups[2][Math.floor(Math.random() * groups[2].length)];
+
+  const pattern = Math.floor(Math.random() * 3);
+  if (pattern === 0) {
+    return {
+      q: `1. Все ${gA} являются «${gB}».\n2. Ни один из «${gC}» не относится к «${gB}».\nКакой вывод логически безупречен?`,
+      ok: `Ни один из «${gC}» не является «${gA}»`,
+      wrongs: [`Некоторые «${gC}» являются «${gA}»`, `Все «${gB}» являются «${gC}»`]
+    };
+  } else if (pattern === 1) {
+    return {
+      q: `1. Если система перегружена шумом, точность падает.\n2. Точность в текущем секторе не упала.\nЧто следует из этих фактов?`,
+      ok: "Система не перегружена шумом",
+      wrongs: ["Система работает на 100% мощности", "Шум отсутствует полностью во всех секторах"]
+    };
+  } else {
+    const x = Math.floor(Math.random() * 20) + 10;
+    return {
+      q: `1. Объект А тяжелее Объекта Б на ${x} кг.\n2. Объект В легче Объекта Б на ${x} кг.\nНа сколько килограммов Объект А тяжелее Объекта В?`,
+      ok: `На ${x * 2} кг`,
+      wrongs: [`На ${x} кг`, "Они весят одинаково"]
+    };
+  }
+}
+
+const anomalyPairs = [
+  ['Ш', 'Щ'], ['О', '0'], ['З', '3'], ['Ь', 'Ъ'], ['И', 'Й'], ['Е', 'Ё'],
+  ['П', 'Н'], ['Р', 'Ь'], ['Б', '6'], ['В', '8'], ['Г', '7'], ['К', 'Ж']
+];
+
+function nextRound() {
+  const stage = document.getElementById('stage-area');
+  stage.innerHTML = '';
+
+  let activeMode = mode;
+  if (mode === 'SYNTH_11D') {
+    const cycle = ['STROOP', 'NOISE_MATH', 'LOGIC', 'ANOMALY'];
+    activeMode = cycle[hits % cycle.length];
+  }
+
+  if (activeMode === 'STROOP') {
+    startTimer(Math.max(7, 13 - Math.floor(streak / 3)));
+    const wordObj = colors6[Math.floor(Math.random() * colors6.length)];
+    const inkObj  = colors6[Math.floor(Math.random() * colors6.length)];
+    const ruleType = Math.floor(Math.random() * 3); // 0: ЦВЕТ БУКВ, 1: СМЫСЛ СЛОВА, 2: НЕ ЦВЕТ И НЕ СЛОВО!
+
+    let cmdText = '', isCorrectFn = null;
+    if (ruleType === 0) {
+      cmdText = 'ВЫБЕРИ <span style="color:#fbbf24;text-decoration:underline;">ЦВЕТ БУКВ</span>';
+      isCorrectFn = (c) => c === inkObj.name;
+    } else if (ruleType === 1) {
+      cmdText = 'ВЫБЕРИ <span style="color:#38bdf8;text-decoration:underline;">СМЫСЛ СЛОВА</span>';
+      isCorrectFn = (c) => c === wordObj.name;
+    } else {
+      cmdText = 'ИНВЕРСИЯ: ВЫБЕРИ ЛЮБОЙ, <span style="color:#ef4444;text-decoration:underline;">КРОМЕ ЦВЕТА И СЛОВА</span>!';
+      isCorrectFn = (c) => c !== inkObj.name && c !== wordObj.name;
+    }
+
+    window._stroopCheck = (picked) => {
+      if (isCorrectFn(picked)) rewardSuccess(100, 'Конфликт коры преодолён!');
+      else handleFail(`Ошибка инверсии! Слово: ${wordObj.name}, Цвет: ${inkObj.name}`);
+    };
+
+    stage.innerHTML = `
+      <div style="font-size:12px;font-weight:900;margin-bottom:10px;">КОМАНДА: ${cmdText}</div>
+      <div style="font-size:44px;font-weight:900;color:${inkObj.hex};margin-bottom:18px;letter-spacing:2px;">${wordObj.name}</div>
+      <div class="btn-grid">
+        ${colors6.map((c, idx) => `<button class="act-btn quick-opt" onclick="_stroopCheck('${c.name}')">[${idx+1}] ${c.name}</button>`).join('')}
+      </div>
+    `;
+  } else if (activeMode === 'NOISE_MATH') {
+    startTimer(15);
+    const kind = Math.floor(Math.random() * 3);
+    let eqText = '', ans = '';
+    if (kind === 0) {
+      const a = 13 + Math.floor(Math.random() * 22);
+      const b = 12 + Math.floor(Math.random() * 17);
+      eqText = `${a} × ${b} = ?`; ans = String(a * b);
+    } else if (kind === 1) {
+      const pct = [15, 20, 25, 35, 40, 75][Math.floor(Math.random() * 6)];
+      const base = (Math.floor(Math.random() * 16) + 4) * 20;
+      eqText = `${pct}% от числа ${base} = ?`; ans = String((base * pct) / 100);
+    } else {
+      const x = Math.floor(Math.random() * 18) + 4;
+      const k = Math.floor(Math.random() * 6) + 2;
+      const c = Math.floor(Math.random() * 30) + 5;
+      eqText = `${k}·X + ${c} = ${k * x + c}  →  X = ?`; ans = String(x);
+    }
+
+    const n1 = Math.floor(Math.random() * 899) + 100;
+    const n2 = Math.floor(Math.random() * 899) + 100;
+
+    stage.innerHTML = `
+      <div style="font-size:11.5px;color:#a1a1aa;margin-bottom:6px;">ОТБРОСЬ ИНФОРМАЦИОННЫЙ ШУМ И РЕШИ ТОЛЬКО ЦЕНТРАЛЬНУЮ ФОРМУЛУ:</div>
+      <div style="font-size:12.5px;color:#52525b;">[ПОМЕХА А: ${n1} × 19 − ${n2} = ???]</div>
+      <div style="font-size:30px;font-weight:900;color:#fbbf24;margin:8px 0;">${eqText}</div>
+      <div style="font-size:12.5px;color:#52525b;margin-bottom:8px;">[ПОМЕХА Б: 64% от ${n2} + 119]</div>
+      <div class="inp-row">
+        <input id="nm-inp" class="inp" placeholder="Впиши точное число...">
+        <button class="act-btn" style="background:#991b1b;border-color:#ef4444;" onclick="checkNoiseMath('${ans}')">OK</button>
+      </div>
+    `;
+    const inp = document.getElementById('nm-inp');
+    inp.focus();
+    inp.onkeydown = e => { if (e.key === 'Enter') checkNoiseMath(ans); };
+  } else if (activeMode === 'LOGIC') {
+    startTimer(20);
+    const item = buildProceduralSyllogism();
+    const opts = [{ t: item.ok, isOk: true }, ...item.wrongs.map(w => ({ t: w, isOk: false }))].sort(() => Math.random() - 0.5);
+
+    stage.innerHTML = `
+      <div style="font-size:15px;line-height:1.55;color:#f4f4f5;margin-bottom:14px;white-space:pre-line;">${item.q}</div>
+      <div style="display:flex;flex-direction:column;gap:8px;width:100%;max-width:600px;">
+        ${opts.map((o, idx) => `<button class="act-btn quick-opt" style="text-align:left;font-size:12.5px;" onclick="${o.isOk ? "rewardSuccess(130,'Дедуктивный вывод безупречен!')" : `handleFail('Ошибка логики! Верно: ${item.ok}')`}">[${idx+1}] ${o.t}</button>`).join('')}
+      </div>
+    `;
+  } else {
+    startTimer(12);
+    const cols = Math.min(10, 7 + Math.floor(hits / 6));
+    const rows = Math.min(8, 5 + Math.floor(hits / 8));
+    const total = cols * rows;
+    const pair = anomalyPairs[Math.floor(Math.random() * anomalyPairs.length)];
+    const oddIdx = Math.floor(Math.random() * total);
+
+    let cells = '';
+    for (let i = 0; i < total; i++) {
+      const isOdd = i === oddIdx;
+      cells += `<div class="anom-cell" onclick="${isOdd ? "rewardSuccess(110,'Аномалия вычислена мгновенно!')" : "handleFail('Мимо! Ищи отличающийся знак в матрице.')"}">${isOdd ? pair[1] : pair[0]}</div>`;
+    }
+    stage.innerHTML = `
+      <div style="font-size:12px;color:#fbbf24;font-weight:bold;margin-bottom:8px;">МАТРИЦА ${cols}×${rows}: НАЙДИ ОДИН ОТЛИЧАЮЩИЙСЯ СИМВОЛ!</div>
+      <div class="anom-grid" style="grid-template-columns:repeat(${cols}, 1fr);">${cells}</div>
+    `;
+  }
+}
+
+function checkNoiseMath(ans) {
+  const v = document.getElementById('nm-inp').value.trim();
+  if (v === ans) rewardSuccess(135, `Точный расчёт в потоке шума: ${ans}!`);
+  else handleFail(`Ошибка расчёта! Правильный ответ: ${ans}`);
+}
+
+document.addEventListener('keydown', e => {
+  if (document.activeElement && document.activeElement.tagName === 'INPUT') return;
+  if (['1', '2', '3', '4', '5', '6'].includes(e.key)) {
+    const btns = document.querySelectorAll('.quick-opt');
+    const idx = Number(e.key) - 1;
+    if (btns[idx]) btns[idx].click();
+  }
+});
+
+nextRound();
+</script>
+<script src="neuro_universal_boost.js"></script><button onclick="location.href='../neuro_dashboard_3d.html'" style="position:fixed;bottom:14px;right:14px;z-index:99999;background:#0369a1;color:#fff;border:1px solid #38bdf8;padding:8px 14px;font-weight:900;font-size:12px;cursor:pointer;border-radius:5px;box-shadow:0 4px 16px rgba(2,132,199,0.5)">🧬 3D-ЦЕНТР МОЗГА</button><script src="neuro_brain_engine_v125.js"></script><script src="neuro_curriculum_v141.js"></script><script>
+(function(){
+  let tabOrder=new Array(1,2,3,4,5),curIdx=0,streak10=0;
+  document.addEventListener('click',e=>{
+    if(!e.target.closest('button'))return;
+    setTimeout(()=>{
+      const txt=document.body.innerText;
+      if(txt.includes('преодолен')||txt.includes('преодолён')||txt.includes('ВЕРНО')||txt.includes('ТОЧНО')){
+        try{const b=JSON.parse(localStorage.getItem('abyss_unified_brain_v125')||'{}');b.chcGf=Math.min(99.9,Number(b.chcGf||38.2)+0.9);localStorage.setItem('abyss_unified_brain_v125',JSON.stringify(b));}catch(x){}
+        if(window.logBrainEvent)window.logBrainEvent(true,1100);
+        if(txt.includes('УР.10')){
+          streak10++;
+          if(streak10>=3){
+            streak10=0;curIdx=(curIdx+1)%5;const n=tabOrder[curIdx];
+            const t=Array.from(document.querySelectorAll('button')).find(b=>b.innerText.trim().startsWith(n+'.'));
+            if(t)t.click();
+          }
+        }
+      }
+    },120);
+  });
+})();
+</script></body>
+</html>
+
+
+
+
+
+
+

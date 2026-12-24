@@ -1,0 +1,80 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>DEEPWAY // ПЕРВЫЕ ПРИНЦИПЫ 9999 IQ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#05070f;color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}
+.top{max-width:860px;margin:14px auto 0;padding:10px 20px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:#0f1424;border:1px solid #1e293b;color:#e2e8f0;padding:8px 14px;border-radius:12px;font-weight:800;cursor:pointer;font-size:13px}
+.wrap{max-width:860px;margin:10px auto;background:#0b0f1d;border:1.5px solid #1e293b;border-top:3px solid #c084fc;border-radius:22px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,0.8)}
+.case-box{background:#090d18;border:1.5px solid #243052;border-radius:16px;padding:20px;margin:14px 0;font-size:17.5px;font-weight:700;line-height:1.5;color:#f1f5f9}
+.opts{display:grid;gap:10px;margin-top:14px}
+.obtn{background:#12192e;border:1.5px solid #243052;color:#fff;padding:15px 16px;border-radius:13px;font-weight:700;font-size:14.5px;cursor:pointer;text-align:left;transition:0.12s}
+.obtn:hover{border-color:#c084fc;background:#1a223f}
+</style></head><body>
+<div class="top"><button type="button" class="nbtn" onclick="location.href='home_999.html'">← На главную</button><div style="font-size:13px;font-weight:900;color:#c084fc" id="fp-hud">🏛️ Первые Принципы • Этап 1 из 5</div></div>
+<div class="wrap" id="fp-wrap">
+  <div style="font-size:11px;font-weight:900;color:#c084fc;letter-spacing:1.1px">🏛️ МЫШЛЕНИЕ ПЕРВЫХ ПРИНЦИПОВ • ВЫЯВЛЕНИЕ КОГНИТИВНЫХ ЛОВУШЕК</div>
+  <div class="case-box" id="fp-q">—</div>
+  <div class="opts" id="fp-opts"></div>
+  <div id="fp-fb" style="margin-top:14px;font-size:13.5px;font-weight:800;min-height:22px"></div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+const CASES = [
+  {
+    q: 'Аналитик изучил 100 успешных IT-компаний и обнаружил, что все их основатели рано вставали в 5:00 утра. Он сделал вывод: «Ранний подъём в 5:00 гарантирует успех бизнеса». В чём главная логическая ошибка?',
+    ok: 'Ошибка выжившего: не учтены тысячи людей, вставших в 5:00, но разорившихся',
+    w: ['Неверно посчитан средний возраст основателей', 'IT-компании не зависят от распорядка дня', 'Нужно вставать ещё раньше — в 4:00 утра'],
+    exp: 'Классическая «Ошибка выжившего»: анализ только победителей без контрольной группы проигравших искажает причинно-следственную связь.'
+  },
+  {
+    q: 'В городе выросли продажи мороженого, и в тот же месяц резко выросло число утонувших на пляжах. Что является истинной причиной с точки зрения первых принципов?',
+    ok: 'Скрытая третья переменная (жаркая погода вызывает оба события независимо)',
+    w: ['Мороженое вызывает судороги в воде', 'Пляжи нужно закрыть при продаже сладостей', 'Корреляция всегда доказывает прямую причину'],
+    exp: 'Корреляция ≠ причинность. Оба явления вызваны третьим фактором — летней жарой.'
+  },
+  {
+    q: 'Ты уже вложил 500 000 ₽ в проект, который оказался убыточным и не имеет шансов окупиться. Чтобы «не терять вложенное», партнёр предлагает вложить ещё 200 000 ₽. Как действовать рационально?',
+    ok: 'Остановить проект: 500 000 ₽ — невозвратные издержки (Sunk Cost), оценивать нужно только будущую отдачу',
+    w: ['Вложить 200 000 ₽, чтобы отбить прошлые потери', 'Взять кредит на спасение старых вложений', 'Ждать, пока рынок сам исправит убытки'],
+    exp: 'Ловушка невозвратных затрат (Sunk Cost Fallacy): прошлые деньги уже потеряны независимо от будущего решения.'
+  },
+  {
+    q: 'Тест на редкую болезнь (встречается у 1 из 1000 человек) имеет точность 99% (1% ложноположительных). Твой тест оказался положительным. Какова реальная вероятность, что ты болен?',
+    ok: 'Около 9% (из 1000 человек 1 болен и ~10 здоровых получат ложный плюс)',
+    w: ['Ровно 99%, как указано в точности теста', '50% — либо болен, либо нет', '99.9% при повторном взгляде на бланк'],
+    exp: 'Теорема Байеса: на 1 истинного больного приходится ~10 ложных срабатываний среди 999 здоровых (1 / 11 ≈ 9.1%).'
+  },
+  {
+    q: 'Два конкурента могут либо держать высокие цены (получат по +10 млн), либо демпинговать (демпингующий получит +15 млн, второй −5 млн; если демпингуют оба — по +2 млн). К чему приведёт эгоистичный расчёт без договора?',
+    ok: 'К равновесию Нэша: оба начнут демпинговать и получат только по +2 млн вместо +10 млн',
+    w: ['Оба молча удержат высокие цены навсегда', 'Один добровольно отдаст рынок другому', 'Прибыль обоих вырастет до +25 млн'],
+    exp: 'Дилемма заключённого: индивидуально выгодная стратегия для каждого приводит к худшему общему результату.'
+  }
+];
+let step=0,hits=0,curQ=null,curOpts=[],lk=false,t0=0;
+function drawCase(){
+  if(step>=CASES.length){
+    const rp=hits>=4?10:4;
+    const lg=JSON.parse(localStorage.getItem('abyss_leagues_ach_344')||'{"rp":0}');
+    lg.rp=(Number(lg.rp)||0)+rp;localStorage.setItem('abyss_leagues_ach_344',JSON.stringify(lg));
+    document.getElementById('fp-wrap').innerHTML=`<div style="text-align:center;padding:16px"><div style="font-size:44px">🏛️🧠</div><h2 style="margin:8px 0;color:#c084fc">АНАЛИЗ ПЕРВЫХ ПРИНЦИПОВ ЗАВЕРШЁН (+${rp} RP)</h2><p style="font-size:15px;color:#cbd5e1">Выявлено когнитивных ловушек: <b>${hits} из ${CASES.length}</b></p><button type="button" class="nbtn" style="background:linear-gradient(90deg,#c084fc,#38bdf8);border:none;color:#04060e;padding:12px 22px;font-size:14px;margin-top:10px" onclick="location.href='home_999.html'">🏠 Вернуться на Главную</button></div>`;
+    return;
+  }
+  lk=false;document.getElementById('fp-fb').innerText='';
+  document.getElementById('fp-hud').innerText=`🏛️ Первые Принципы • Этап ${step+1} из ${CASES.length}`;
+  curQ=CASES[step];
+  document.getElementById('fp-q').innerText=curQ.q;
+  curOpts=[curQ.ok,...curQ.w].sort(()=>Math.random()-0.5);
+  document.getElementById('fp-opts').innerHTML=curOpts.map((o,i)=>`<button type="button" class="obtn" onclick="ansFp(${i})">[${i+1}] ${o}</button>`).join('');
+  t0=performance.now();
+}
+window.ansFp=i=>{
+  if(lk)return;lk=true;
+  const rt=Math.max(400,Math.round(performance.now()-t0)),win=curOpts[i]===curQ.ok;
+  if(win)hits++;
+  try{if(window.logBrainEvent)window.logBrainEvent(win,rt);}catch(e){}
+  document.getElementById('fp-fb').innerHTML=win?`<span style="color:#34d399">✅ Безупречный вывод! ${curQ.exp}</span>`:`<span style="color:#f87171">✘ Когнитивная ловушка! ${curQ.exp}</span>`;
+  step++;setTimeout(drawCase,2400);
+};
+drawCase();
+</script></body></html>

@@ -1,0 +1,57 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>АУКЦИОН КРИЗИСОВ И КЕЛЛИ // 999 IQ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050406;color:#e5e7eb;font-family:Consolas,monospace}
+.top{background:#09070a;border-bottom:2px solid #ef4444;padding:10px 20px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:#18090c;border:1px solid #dc2626;color:#fecaca;padding:6px 14px;font-weight:800;cursor:pointer}
+.wrap{max-width:860px;margin:18px auto;background:#09070a;border:1px solid #3f1d24;border-top:3px solid #ef4444;padding:22px}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.hbox{background:#0e090d;border:1px solid #271216;padding:10px;text-align:center}
+.deal{background:#12080c;border-left:4px solid #fbbf24;padding:16px;margin-bottom:14px;line-height:1.5}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.obtn{background:#140d16;border:1px solid #3f1d24;color:#fff;padding:14px;font-weight:800;cursor:pointer;text-align:left;font-family:inherit}
+.obtn:hover{border-color:#ef4444;background:#221119}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top"><button class="nbtn" onclick="location.href='index.html?skipIntro=1'">← МЕНЮ [ESC]</button><b style="color:#ef4444">📈 БИРЖЕВОЙ АУКЦИОН И КРИТЕРИЙ КЕЛЛИ (999 IQ)</b></div>
+<div class="wrap">
+  <div class="hud">
+    <div class="hbox"><div style="font-size:10px;color:#a1a1aa">КАПИТАЛ</div><b id="cap" style="font-size:18px;color:#10b981">$10,000</b></div>
+    <div class="hbox"><div style="font-size:10px;color:#a1a1aa">РАУНД</div><b id="rnd" style="font-size:18px;color:#fbbf24">1 / 10</b></div>
+    <div class="hbox"><div style="font-size:10px;color:#a1a1aa">ЦЕЛЬ</div><b style="font-size:18px;color:#38bdf8">$100,000+</b></div>
+  </div>
+  <div class="deal" id="deal">—</div>
+  <div class="opts" id="opts"></div>
+  <div id="fb" style="margin-top:12px;font-weight:800;line-height:1.45"></div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+let bank=10000,step=1,t0=0;
+const DEALS=new Array(
+  {t:'Асимметричный венчур: шанс успеха 60%, при победе выплата 2 к 1 (+200% на ставку), при провале ставка сгорает.',p:0.6,b:2.0,best:0.4,exp:'Матожидание +80%! Оптимум по Келли: f* = (2×0.6 − 0.4)/2 = 40% капитала.'},
+  {t:'Токсичный актив с красивой рекламой: шанс успеха 30%, выплата 2 к 1 (+200% на ставку).',p:0.3,b:2.0,best:0.0,exp:'Матожидание отрицательное (−10%)! Любая ставка на дистанции ведёт к разорению — верный ход 0% (пропуск).'},
+  {t:'Инсайдерский арбитраж: шанс успеха 75%, выплата 1 к 1 (+100% на ставку).',p:0.75,b:1.0,best:0.5,exp:'Оптимум Келли: f* = 0.75 − 0.25 = 50% капитала.'},
+  {t:'Чёрный лебедь (опцион): шанс успеха всего 20%, но при срабатывании выплата 8 к 1 (+800%).',p:0.2,b:8.0,best:0.1,exp:'Положительная асимметрия (+80% EV)! Оптимум Келли: f* = (8×0.2 − 0.8)/8 = 10% капитала.'}
+);
+function next(){
+  if(step>10||bank<100){document.getElementById('deal').innerHTML=`<h3>ИТОГ СЕССИИ: $${Math.round(bank).toLocaleString()}</h3>`;document.getElementById('opts').innerHTML=`<button class="obtn" onclick="bank=10000;step=1;next()">🔄 НОВАЯ СЕССИЯ</button>`;return;}
+  document.getElementById('cap').innerText='$'+Math.round(bank).toLocaleString();
+  document.getElementById('rnd').innerText=step+' / 10';
+  document.getElementById('fb').innerText='';
+  const d=DEALS[Math.floor(Math.random()*DEALS.length)];
+  document.getElementById('deal').innerHTML=`<b style="color:#fbbf24">ИНВЕСТ-КЕЙС #${step}:</b><br>${d.t}`;
+  const box=document.getElementById('opts');box.innerHTML='';t0=performance.now();
+  new Array({l:'0% (Пропустить сделку)',f:0},{l:'10% капитала ($'+Math.round(bank*0.1)+')',f:0.1},{l:'40% капитала ($'+Math.round(bank*0.4)+')',f:0.4},{l:'100% ВА-БАНК ($'+Math.round(bank)+')',f:1.0}).forEach((o,i)=>{
+    const btn=document.createElement('button');btn.className='obtn';btn.innerText=(i+1)+'. '+o.l;
+    btn.onmousedown=e=>{
+      e.preventDefault();const rt=performance.now()-t0,win=Math.random()<d.p,stake=bank*o.f;
+      if(o.f>0)bank+=win?(stake*d.b):(-stake);
+      const isOptimal=Math.abs(o.f-d.best)<=0.1&&o.f<1.0;
+      const fb=document.getElementById('fb');
+      fb.style.color=isOptimal?'#10b981':'#ef4444';
+      fb.innerText=(isOptimal?'✔ ОПТИМАЛЬНЫЙ РАСЧЁТ! ':'⚠ РИСК-ОШИБКА! ')+(o.f===0?'Сделка пропущена. ':(win?'Сделка сыграла! ':'Сделка сгорела! '))+d.exp;
+      if(window.logBrainEvent)window.logBrainEvent(isOptimal,rt);
+      step++;setTimeout(next,2400);
+    };box.appendChild(btn);
+  });
+}
+next();
+</script></body></html>
+

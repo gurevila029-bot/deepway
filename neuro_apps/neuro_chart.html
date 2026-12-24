@@ -1,0 +1,102 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  body { background: #050508; color: #f3f4f6; font-family: 'Segoe UI', 'Consolas', sans-serif; padding: 16px; display: flex; align-items: center; justify-content: center; height: 100vh; }
+  .box { max-width: 780px; width: 100%; background: #0c0c13; border: 2px solid #fbbf24; padding: 18px; box-shadow: 0 0 45px rgba(251,191,36,0.2); }
+  .top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2e2e40; padding-bottom: 8px; margin-bottom: 12px; }
+  .title { font-size: 13.5px; font-weight: 900; color: #fbbf24; letter-spacing: 0.8px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; text-align: center; }
+  .kpi { background: #13131f; border: 1px solid #332238; padding: 10px; }
+  .k-val { font-size: 18px; font-weight: 900; color: #10b981; margin-top: 3px; }
+  canvas { width: 100%; height: 210px; background: #08080c; border: 1px solid #3f2247; display: block; margin-bottom: 12px; }
+  .sprint-btn { width: 100%; padding: 12px; background: linear-gradient(90deg, #991b1b, #6b21a8); border: 1px solid #ef4444; color: #fff; font-weight: 900; cursor: pointer; font-size: 13px; letter-spacing: 0.8px; }
+  .sprint-btn:hover { filter: brightness(1.15); }
+</style>
+<style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head>
+<body>
+<div class="box">
+  <div class="top">
+    <span class="title">НЕЙРО-МОДУЛЬ #09 // ТРЕКЕР ЭВОЛЮЦИИ МОЗГА (30 ДНЕЙ)</span>
+    <span style="font-size:11px;color:#38bdf8;font-weight:bold;">СИНХРОНИЗАЦИЯ: АКТИВНА</span>
+  </div>
+
+  <div class="kpis">
+    <div class="kpi"><div style="font-size:10px;color:#9ca3af;">ИНДЕКС S-IQ</div><div class="k-val" id="k-siq">100</div></div>
+    <div class="kpi"><div style="font-size:10px;color:#9ca3af;">РЕКОРД СТРУПА</div><div class="k-val" id="k-str" style="color:#ef4444;">0</div></div>
+    <div class="kpi"><div style="font-size:10px;color:#9ca3af;">ГЛУБИНА N-BACK</div><div class="k-val" id="k-nb" style="color:#c084fc;">2-BACK</div></div>
+    <div class="kpi"><div style="font-size:10px;color:#9ca3af;">ДОПУСК ЭКЗАМЕНА</div><div class="k-val" id="k-ex" style="color:#38bdf8;">1 / 10</div></div>
+  </div>
+
+  <canvas id="chart" width="740" height="210"></canvas>
+
+  <button class="sprint-btn" onclick="activateDailyBoost()">⚡ ЗАФИКСИРОВАТЬ ДНЕВНОЙ РЕЗУЛЬТАТ И АКТИВИРОВАТЬ МНОЖИТЕЛЬ ×2</button>
+  <div id="fb" style="margin-top:8px;font-size:12px;text-align:center;color:#10b981;font-weight:bold;"></div>
+</div>
+
+<script>
+const mainSt = JSON.parse(localStorage.getItem('psych_50funcs_v5') || '{"level":1}');
+const stroopBest = Number(localStorage.getItem('stroop_overdrive_best') || 0);
+const pentData = JSON.parse(localStorage.getItem('pent_singularity_999k') || '{"levelN":2,"iqScore":100}');
+const examData = JSON.parse(localStorage.getItem('singularity_9999999') || '{"unlockedLevel":1}');
+const megaBonus = Number(localStorage.getItem('singularity_iq_bonus') || 0);
+const totalSIQ = (pentData.iqScore || 100) + stroopBest * 12 + (examData.unlockedLevel - 1) * 120 + megaBonus + (mainSt.level || 1) * 5;
+
+document.getElementById('k-siq').innerText = totalSIQ;
+document.getElementById('k-str').innerText = stroopBest;
+document.getElementById('k-nb').innerText = (pentData.levelN || 2) + '-BACK';
+document.getElementById('k-ex').innerText = (examData.unlockedLevel || 1) + ' / 10';
+
+let historyLog = JSON.parse(localStorage.getItem('siq_30day_log') || '[]');
+if (historyLog.length === 0) {
+  historyLog = [100, Math.max(115, totalSIQ - 80), Math.max(130, totalSIQ - 35), totalSIQ];
+  localStorage.setItem('siq_30day_log', JSON.stringify(historyLog));
+}
+
+function drawChart() {
+  const c = document.getElementById('chart').getContext('2d');
+  c.clearRect(0, 0, 740, 210);
+  c.strokeStyle = 'rgba(168,85,247,0.18)';
+  for (let y = 30; y < 200; y += 40) { c.beginPath(); c.moveTo(20, y); c.lineTo(720, y); c.stroke(); }
+
+  const maxV = Math.max(...historyLog, 200);
+  const minV = Math.min(...historyLog, 80);
+  const stepX = 680 / Math.max(1, historyLog.length - 1);
+
+  c.strokeStyle = '#ef4444'; c.lineWidth = 3; c.beginPath();
+  historyLog.forEach((v, i) => {
+    const x = 30 + i * stepX;
+    const y = 180 - ((v - minV) / Math.max(1, maxV - minV)) * 140;
+    if (i === 0) c.moveTo(x, y); else c.lineTo(x, y);
+  });
+  c.stroke();
+
+  historyLog.forEach((v, i) => {
+    const x = 30 + i * stepX;
+    const y = 180 - ((v - minV) / Math.max(1, maxV - minV)) * 140;
+    c.fillStyle = '#fbbf24'; c.beginPath(); c.arc(x, y, 4, 0, Math.PI * 2); c.fill();
+    c.fillStyle = '#e5e7eb'; c.font = '10px Consolas'; c.fillText(v, x - 10, y - 8);
+  });
+}
+
+function activateDailyBoost() {
+  historyLog.push(totalSIQ);
+  if (historyLog.length > 30) historyLog.shift();
+  localStorage.setItem('siq_30day_log', JSON.stringify(historyLog));
+  localStorage.setItem('daily_neuro_boost_x2', 'true');
+  drawChart();
+  document.getElementById('fb').innerText = '✔ СРЕЗ ДНЯ ЗАПИСАН В ГРАФИК! Множитель ×2 к прокачке навыков активирован на текущую сессию!';
+}
+
+drawChart();
+</script>
+<script src="neuro_universal_boost.js"></script><button onclick="location.href='../neuro_dashboard_3d.html'" style="position:fixed;bottom:14px;right:14px;z-index:99999;background:#0369a1;color:#fff;border:1px solid #38bdf8;padding:8px 14px;font-weight:900;font-size:12px;cursor:pointer;border-radius:5px;box-shadow:0 4px 16px rgba(2,132,199,0.5)">🧬 3D-ЦЕНТР МОЗГА</button><script src="neuro_brain_engine_v125.js"></script><script src="neuro_curriculum_v141.js"></script></body>
+</html>
+
+
+
+
+
+

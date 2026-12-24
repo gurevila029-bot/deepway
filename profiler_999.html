@@ -1,0 +1,60 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>DEEPWAY // ОМЕГА-ПРОФАЙЛЕР 9999 IQ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#02040a;color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}
+.top{max-width:900px;margin:14px auto 0;padding:10px 20px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:#0e1324;border:1px solid #1e293b;color:#e2e8f0;padding:8px 14px;border-radius:12px;font-weight:800;cursor:pointer;font-size:13px}
+.wrap{max-width:900px;margin:10px auto;background:#0a0e1c;border:1.5px solid #1e293b;border-top:3px solid #f43f5e;border-radius:22px;padding:24px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 14px}
+.tbtn{background:#131a31;border:1.5px solid #243052;color:#cbd5e1;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer}
+.tbtn.act{background:#f43f5e;color:#fff;border-color:#f43f5e}
+.sig-card{background:#070b15;border:1.5px solid #243052;border-left:4px solid #f43f5e;border-radius:15px;padding:18px;margin:10px 0;line-height:1.5}
+.opts{display:grid;gap:9px;margin-top:12px}
+.obtn{background:#12192e;border:1.5px solid #243052;color:#fff;padding:14px 16px;border-radius:13px;font-weight:700;font-size:14px;cursor:pointer;text-align:left}
+.obtn:hover{border-color:#f43f5e;background:#1f1629}
+</style></head><body>
+<div class="top"><button type="button" class="nbtn" onclick="location.href='home_999.html'">← На главную</button><div style="font-size:13px;font-weight:900;color:#fda4af" id="pf-hud">🕵️ Профайлер • Точность: 100%</div></div>
+<div class="wrap">
+  <div style="font-size:11px;font-weight:900;color:#f43f5e;letter-spacing:1.1px">🕵️ ОМЕГА-ПРОФАЙЛЕР 9999 IQ • МАТЕМАТИКА + ПСИХОЛОГИЯ ПОВЕДЕНИЯ</div>
+  <div class="tabs">
+    <button type="button" class="tbtn act" id="pt-mot" onclick="setPfTab('mot')">🎭 Вычисление мотивов</button>
+    <button type="button" class="tbtn" id="pt-fat" onclick="setPfTab('fat')">🔋 Усталость и ресурс</button>
+    <button type="button" class="tbtn" id="pt-traj" onclick="setPfTab('traj')">🧭 Прогноз шага (Байес)</button>
+    <button type="button" class="tbtn" id="pt-mat" onclick="setPfTab('mat')">📚 Матрица факторов</button>
+  </div>
+  <div id="pf-body"></div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>const SCENARIOS={
+  mot:[
+    {sig:'Наблюдение: Собеседник говорит спокойно, но при вопросе о конкретном сроке внезапно начинает хвалить твои успехи, меняет тему и торопит с решением «прямо сейчас».',q:'Вычисли скрытый мотив по отклонению от базовой линии:',ok:'Маскировка слабого места в сроках/условиях через лесть и искусственный дефицит времени',w:['Искреннее восхищение без всякого расчёта','Случайная забывчивость','Желание сэкономить твоё время из альтруизма'],exp:'Увод от фактов в эмоции и спешку строго на одном вопросе указывает на главную уязвимость сделки.'},
+    {sig:'Наблюдение: В споре оппонент не отвечает на твой главный аргумент, а цепляется к оговорке и обвиняет тебя в неуважении, переводя разговор на твою личность.',q:'Какой психологический приём и мотив за этим стоят?',ok:'Перехват инициативы через инверсию вины (DARVO), чтобы уйти от поражения по фактам',w:['Забота о чистоте твоей речи','Попытка помочь тебе сформулировать мысль','Полное согласие с твоими аргументами'],exp:'Переход на личность в ответ на факты — математический маркер отсутствия аргументов по существу.'}
+  ],
+  fat:[
+    {sig:'Наблюдение: Человек работает 6-й час подряд. За 30 минут время ответа выросло с 2 до 5 секунд, появились переспросы простых деталей, а решения стали шаблонными.',q:'Вычисли состояние и остаток ресурса префронтальной коры:',ok:'Острое когнитивное истощение (ресурс < 20%): мозг на автопилоте, риск ошибки вырос в 4 раза',w:['Пик сверхпродуктивности и концентрации','Прилив свежих сил перед рывком','Абсолютное спокойствие и точность'],exp:'Замедление реакции в 2.5 раза + потеря деталей = точный индикатор истощения рабочей памяти.'},
+    {sig:'Наблюдение: После конфликта человек внешне улыбается, но отвечает односложно («Да», «Нормально»), избегает взгляда и сжимает челюсти.',q:'Вычисли реальное внутреннее состояние:',ok:'Высокий подавленный стресс/гнев (неконгруэнтность) — высокий риск срыва или саботажа',w:['Полное расслабление и радость','Глубокий сон на ходу','Абсолютное согласие'],exp:'Несовпадение вежливых слов и зажатого тела указывает на подавленное напряжение.'}
+  ],
+  traj:[
+    {sig:'Вводные Байеса: Базовый риск ухода клиента = 20%. Он перестал открывать уведомления и сократил визиты до 30 сек (вероятность сигнала при уходе = 80%, при лояльности = 10%).',q:'Куда движется человек и какова вероятность ухода (по Байесу)?',ok:'Высокий риск ухода (~67%): снижение частоты и глубины контакта — предвестник разрыва',w:['Риск упал до 5% — он стесняется','Он готовится купить самый дорогой тариф','Поведение не связано с намерениями'],exp:'По Байесу: (0.20×0.80)/(0.20×0.80+0.80×0.10) = 66.7%. Траектория направлена на выход.'},
+    {sig:'Наблюдение: Сотрудник перестал спорить на планёрках, забрал личные вещи со стола и запросил справку о доходах.',q:'Куда идёт человек и какой его следующий шаг?',ok:'Решение об уходе уже принято (фаза тихой подготовки) — заявление появится в ближайшие дни',w:['Готовится попросить прибавку и остаться','Просто решил навести порядок на столе','Собирается работать в два раза больше'],exp:'Эмоциональное отключение (прекращение споров) + сбор документов = завершённое решение об уходе.'}
+  ]
+};
+const FACTORS=[
+  {t:'1. Базовая линия (Baseline)',d:'Сначала 2 минуты наблюдай за спокойным темпом речи и мимикой человека — истинный сигнал только в резком отклонении от его нормы.'},
+  {t:'2. Конгруэнтность (Слова × Тело × Действия)',d:'Истина всегда в совпадении трёх каналов. Если слова говорят «да», а действия тянут время — реальный ответ «нет».'},
+  {t:'3. Когнитивная нагрузка',d:'Когда человек скрывает мотив, растёт пауза перед ответом и исчезают мелкие детали.'},
+  {t:'4. Индикаторы усталости',d:'Падение темпа реакции на 30%+ и повторные переспросы — знак истощения ресурса префронтальной коры.'},
+  {t:'5. Байесовский прогноз',d:'Смотри на вектор действий за последние 72 часа: куда человек вкладывает внимание, туда он и придёт.'}
+];
+let pTab='mot',idx=0,hits=0,total=0,lk=false,t0=0;
+window.setPfTab=t=>{pTab=t;idx=0;['mot','fat','traj','mat'].forEach(x=>document.getElementById('pt-'+x).classList.toggle('act',x===t));renderPf();};
+function renderPf(){
+  if(pTab==='mat'){document.getElementById('pf-body').innerHTML=FACTORS.map(f=>'<div class="sig-card" style="border-left-color:#38bdf8"><b style="color:#fde047;font-size:15px">'+f.t+'</b><div style="font-size:13.5px;color:#cbd5e1;margin-top:4px">'+f.d+'</div></div>').join('');return;}
+  lk=false;const list=SCENARIOS[pTab],sc=list[idx%list.length],opts=[sc.ok,...sc.w].sort(()=>Math.random()-0.5);
+  window._pfSc=sc;window._pfOpts=opts;
+  document.getElementById('pf-body').innerHTML='<div class="sig-card"><div style="font-size:11.5px;font-weight:900;color:#f43f5e;margin-bottom:6px">🔍 ВХОДНЫЕ ДАННЫЕ НАБЛЮДЕНИЯ:</div><div style="font-size:15px;color:#f1f5f9">'+sc.sig+'</div></div><div style="font-size:15.5px;font-weight:800;margin:10px 0;color:#fde047">'+sc.q+'</div><div class="opts">'+opts.map((o,i)=>'<button type="button" class="obtn" onclick="ansPf('+i+')">['+(i+1)+'] '+o+'</button>').join('')+'</div><div id="pf-fb" style="margin-top:12px;font-size:13.5px;font-weight:800"></div>';
+  t0=performance.now();
+}
+window.ansPf=i=>{if(lk)return;lk=true;total++;const sc=window._pfSc,win=window._pfOpts[i]===sc.ok;if(win)hits++;document.getElementById('pf-hud').innerText='🕵️ Профайлер • Точность: '+Math.round((hits/total)*100)+'%';try{if(window.logBrainEvent)window.logBrainEvent(win,Math.max(500,Math.round(performance.now()-t0)));}catch(e){}document.getElementById('pf-fb').innerHTML=win?'<span style="color:#34d399">✅ Точный расчёт! '+sc.exp+'</span>':'<span style="color:#f87171">✘ Ошибка калибровки. '+sc.exp+'</span>';idx++;setTimeout(renderPf,2600);};
+renderPf();
+</script></body></html>

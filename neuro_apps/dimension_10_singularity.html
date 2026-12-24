@@ -1,0 +1,133 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  body { background: #020205; color: #f3f4f6; font-family: 'Segoe UI', system-ui, sans-serif; padding: 12px; display: flex; align-items: center; justify-content: center; height: 100vh; }
+  .box { max-width: 900px; width: 100%; background: #090912; border: 2px solid #e879f9; padding: 18px; box-shadow: 0 0 65px rgba(232,121,249,0.32); }
+  .top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #4c1d95; padding-bottom: 8px; margin-bottom: 12px; }
+  .title { font-size: 14px; font-weight: 900; color: #e879f9; letter-spacing: 0.8px; }
+  .stage { display: grid; grid-template-columns: 220px 1fr; gap: 16px; background: #11101d; border: 1px solid #6b21a8; padding: 14px; margin-bottom: 12px; align-items: center; }
+  canvas { background: #05050a; border: 1px solid #a855f7; border-radius: 6px; display: block; margin: 0 auto; }
+  .q-txt { font-size: 14px; line-height: 1.55; color: #f8fafc; user-select: text; }
+  .opts { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .btn { padding: 12px 14px; background: #161426; border: 1px solid #6b21a8; color: #f3e8ff; font-weight: bold; font-size: 12.5px; cursor: pointer; text-align: left; }
+  .btn:hover { border-color: #ef4444; background: #261218; }
+  #fb { margin-top: 10px; font-size: 12.5px; font-weight: bold; color: #38bdf8; text-align: center; }
+</style>
+<style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head>
+<body>
+<div class="box">
+  <div class="top">
+    <span class="title">МОДУЛЬ #18 // 10-Е ИЗМЕРЕНИЕ РАЗУМА (ТЕССЕРАКТ И ЭФФЕКТ БАБОЧКИ)</span>
+    <span style="font-size:11px;color:#fbbf24;font-weight:bold;" id="d10-pts">КВАНТОВЫЙ СЧЁТ: 0</span>
+  </div>
+  <div class="stage">
+    <canvas id="tess" width="190" height="190"></canvas>
+    <div class="q-txt" id="d10-q">Загрузка задачи 10-го измерения...</div>
+  </div>
+  <div class="opts" id="d10-opts"></div>
+  <div id="fb">Просчитывай многомерные связи, последствия 4-го порядка и скрытые симметрии!</div>
+</div>
+
+<script>
+// Вращающийся 4D-Тессеракт на Canvas
+const ctx = document.getElementById('tess').getContext('2d');
+let angle = 0;
+const pts4D = [];
+for (let i = 0; i < 16; i++) {
+  pts4D.push([(i & 1) ? 1 : -1, (i & 2) ? 1 : -1, (i & 4) ? 1 : -1, (i & 8) ? 1 : -1]);
+}
+function drawTesseract() {
+  ctx.clearRect(0, 0, 190, 190);
+  angle += 0.02;
+  const proj = pts4D.map(p => {
+    let [x, y, z, w] = p;
+    const xw = x * Math.cos(angle) - w * Math.sin(angle);
+    const ww = x * Math.sin(angle) + w * Math.cos(angle);
+    const yz = y * Math.cos(angle * 0.7) - z * Math.sin(angle * 0.7);
+    const zz = y * Math.sin(angle * 0.7) + z * Math.cos(angle * 0.7);
+    const dist = 3 / (3.2 - ww);
+    return [95 + xw * dist * 42, 95 + yz * dist * 42];
+  });
+  ctx.strokeStyle = '#e879f9'; ctx.lineWidth = 1.3;
+  for (let i = 0; i < 16; i++) {
+    for (let j = i + 1; j < 16; j++) {
+      const diff = i ^ j;
+      if (diff === 1 || diff === 2 || diff === 4 || diff === 8) {
+        ctx.beginPath(); ctx.moveTo(proj[i][0], proj[i][1]); ctx.lineTo(proj[j][0], proj[j][1]); ctx.stroke();
+      }
+    }
+  }
+  requestAnimationFrame(drawTesseract);
+}
+drawTesseract();
+
+const tasks10D = [
+  {
+    q: "ЭФФЕКТ БАБОЧКИ (4-Й ПОРЯДОК): Ты публично унизил слабого соперника при свидетелях (Шаг 1). Он затаил обиду (Шаг 2), объединился с твоим конкурентом (Шаг 3) и слил твои планы в решающий момент (Шаг 4). Как нужно было действовать на Шаге 1?",
+    ok: 0,
+    opts: [
+      "Сохранить лицо оппоненту при людях, обозначив границу спокойно — не создавать скрытых врагов на 4 шага вперёд",
+      "Добить его ещё сильнее при всех, чтобы боялся",
+      "Сразу извиниться перед ним за свою правоту"
+    ]
+  },
+  {
+    q: "ГЕОМЕТРИЯ 4D (ТЕССЕРАКТ): У 1D-отрезка 2 вершины, у 2D-квадрата 4 вершины, у 3D-куба 8 вершин. Сколько вершин и трёхмерных кубических граней у 4D-гиперкуба (Тессеракта)?",
+    ok: 1,
+    opts: ["12 вершин и 6 граней", "16 вершин и 8 кубических ячеек", "32 вершины и 16 граней"]
+  },
+  {
+    q: "ЗАЗЕРКАЛЬЕ ВРЕМЕНИ (РЕТРОСПЕКТИВНЫЙ АНАЛИЗ): Ты знаешь, что через 10 минут твой собеседник попытается надавить на твою жалость, чтобы забрать ресурс. Какой превентивный шаг полностью обезвредит его ход ещё до начала?",
+    ok: 2,
+    opts: [
+      "Первым начать жаловаться на свои проблемы",
+      "Отменить встречу и убежать",
+      "В самом начале разговора вслух озвучить рамку: «Сегодня мы обсуждаем только факты, без эмоциональных просьб» (Вакцинация от манипуляции)"
+    ]
+  },
+  {
+    q: "ПАРАДОКС СИНГУЛЯРНОСТИ: Два идеальных логика играют в игру с поочерёдным ходом. Победит тот, кто назовёт число 100. За ход можно прибавить от 1 до 10. Какое число нужно назвать на первом ходу, чтобы гарантированно выиграть при любой игре соперника?",
+    ok: 0,
+    opts: [
+      "Назвать 1 (и далее дополнять каждый ход соперника до 11: 1, 12, 23, 34, 45, 56, 67, 78, 89, 100)",
+      "Назвать 10, чтобы быстрее приблизиться к 100",
+      "Назвать 5, чтобы занять середину"
+    ]
+  }
+];
+
+let tIdx = 0, pts = 0;
+function load10D() {
+  const t = tasks10D[tIdx % tasks10D.length];
+  document.getElementById('d10-q').innerText = t.q;
+  const box = document.getElementById('d10-opts'); box.innerHTML = '';
+  const shuf = t.opts.map((txt, i) => ({ txt, isOk: i === t.ok })).sort(() => Math.random() - 0.5);
+  shuf.forEach(o => {
+    const b = document.createElement('button'); b.className = 'btn'; b.innerText = o.txt;
+    b.onclick = () => {
+      if (o.isOk) {
+        pts += 200; document.getElementById('d10-pts').innerText = `КВАНТОВЫЙ СЧЁТ: ${pts}`;
+        const curSIQ = Number(localStorage.getItem('singularity_iq_bonus') || 0) + 200;
+        localStorage.setItem('singularity_iq_bonus', curSIQ);
+        document.getElementById('fb').innerHTML = '<span style="color:#10b981;">✔ СИНГУЛЯРНОСТЬ 10D ПОКОРЕНА! (+200 S-IQ)</span>';
+      } else {
+        document.getElementById('fb').innerHTML = '<span style="color:#ef4444;">✘ ЛОВУШКА 3-ГО ИЗМЕРЕНИЯ! Просчитай глубже!</span>';
+      }
+      tIdx++; setTimeout(load10D, 1500);
+    };
+    box.appendChild(b);
+  });
+}
+load10D();
+</script>
+<script src="neuro_universal_boost.js"></script><button onclick="location.href='../neuro_dashboard_3d.html'" style="position:fixed;bottom:14px;right:14px;z-index:99999;background:#0369a1;color:#fff;border:1px solid #38bdf8;padding:8px 14px;font-weight:900;font-size:12px;cursor:pointer;border-radius:5px;box-shadow:0 4px 16px rgba(2,132,199,0.5)">🧬 3D-ЦЕНТР МОЗГА</button><script src="neuro_brain_engine_v125.js"></script><script src="neuro_curriculum_v141.js"></script></body>
+</html>
+
+
+
+
+
+

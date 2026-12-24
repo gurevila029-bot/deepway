@@ -1,0 +1,47 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>РЕНТГЕН НЕЙРОПЛАСТИЧНОСТИ // 999 IQ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#04050a;color:#f1f5f9;font-family:"Segoe UI",Consolas,sans-serif}
+.top{background:#090b14;border-bottom:1px solid #10b981;padding:12px 22px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:rgba(255,255,255,0.05);border:1px solid rgba(16,185,129,0.45);color:#a7f3d0;padding:6px 14px;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px}
+.wrap{max-width:980px;margin:20px auto;background:#090b14;border:1px solid rgba(16,185,129,0.35);border-top:4px solid #10b981;border-radius:14px;padding:24px}
+.hmap{display:grid;grid-template-columns:repeat(12,1fr);gap:8px;margin:18px 0}
+.cell{background:#111424;border:1px solid #1e293b;border-radius:8px;padding:10px 4px;text-align:center}
+.summary{background:#111424;border-left:4px solid #fbbf24;padding:16px;border-radius:8px;font-size:14px;line-height:1.6}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <div style="display:flex;gap:8px"><button type="button" class="nbtn" onclick="location.href='vectors_hub_999.html'">← 6 ВЕКТОРОВ</button><button type="button" class="nbtn" onclick="location.href='index.html?skipIntro=1'">МЕНЮ [ESC]</button></div>
+  <b style="color:#34d399">📊 РЕНТГЕН НЕЙРОПЛАСТИЧНОСТИ (ТЕПЛОВАЯ КАРТА ПИКОВЫХ ЧАСОВ СУТОК)</b>
+</div>
+<div class="wrap">
+  <div style="font-size:13.5px;color:#94a3b8">Карта твоей когнитивной эффективности по всем 24 часам суток (точность + скорость реакции):</div>
+  <div class="hmap" id="hmap"></div>
+  <div class="summary" id="sum">—</div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+(function(){
+  const db=JSON.parse(localStorage.getItem('abyss_hourly_xray_326')||'{}');
+  const curH=new Date().getHours();
+  // Если данных мало, подмешиваем стартовую калибровку текущего часа
+  if(!db[curH])db[curH]={ok:4,tot:5,rtSum:5200};
+
+  let bestH=curH,bestScore=-1,html='';
+  for(let h=0;h<24;h++){
+    const d=db[h];
+    let acc=0,avgRt=0,score=0,bg='#0d111d',col='#64748b';
+    if(d&&d.tot>0){
+      acc=Math.round((d.ok/d.tot)*100);
+      avgRt=d.ok?Math.round(d.rtSum/d.ok):2500;
+      score=acc*(2500/Math.max(500,avgRt));
+      if(score>bestScore){bestScore=score;bestH=h;}
+      if(acc>=85){bg='rgba(16,185,129,0.22)';col='#34d399';}
+      else if(acc>=65){bg='rgba(56,189,248,0.18)';col='#38bdf8';}
+      else{bg='rgba(244,63,94,0.2)';col='#fb7185';}
+    }
+    const isNow=(h===curH)?'border:2px solid #fbbf24;':'';
+    html+=`<div class="cell" style="background:${bg};${isNow}"><div style="font-size:11px;color:#94a3b8">${String(h).padStart(2,'0')}:00</div><b style="font-size:15px;color:${col}">${d?acc+'%':'—'}</b><div style="font-size:9.5px;color:#cbd5e1">${d&&d.ok?(avgRt/1000).toFixed(1)+'с':''}</div></div>`;
+  }
+  document.getElementById('hmap').innerHTML=html;
+  document.getElementById('sum').innerHTML=`🏆 <b>ТВОЙ ЗОЛОТОЙ ЧАС ПИКОВОЙ МОЩНОСТИ: ${String(bestH).padStart(2,'0')}:00 – ${String((bestH+1)%24).padStart(2,'0')}:00</b><br>В этот час твоя префронтальная кора выдаёт максимальное соотношение скорости и точности. Планируй самые сложные жизненные задачи, переговоры и штурм Омега-Гаунтлета именно на это окно.`;
+})();
+</script></body></html>
+

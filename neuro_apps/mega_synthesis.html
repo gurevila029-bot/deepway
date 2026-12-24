@@ -1,0 +1,105 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  body { background: #040407; color: #f3f4f6; font-family: 'Segoe UI', 'Consolas', sans-serif; height: 100vh; display: flex; align-items: center; justify-content: center; padding: 14px; }
+  .box { max-width: 780px; width: 100%; background: #0b0b12; border: 2px solid #a855f7; padding: 18px; box-shadow: 0 0 50px rgba(168,85,247,0.3); }
+  .top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2e2e40; padding-bottom: 8px; margin-bottom: 12px; }
+  .title { font-size: 13px; font-weight: 900; color: #e879f9; letter-spacing: 0.8px; }
+  .timer { font-family: 'Consolas', monospace; font-size: 24px; font-weight: 900; color: #ef4444; }
+  .stream-card { background: #12121c; border-left: 3px solid #ef4444; padding: 10px 12px; margin-bottom: 10px; text-align: left; }
+  .s-lbl { font-size: 10px; font-weight: 900; color: #fbbf24; margin-bottom: 4px; }
+  .s-txt { font-size: 13.5px; color: #fff; }
+  .grid-ans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
+  .ans-btn { padding: 12px; background: #181624; border: 1px solid #6b21a8; color: #fff; font-weight: bold; cursor: pointer; font-size: 12.5px; }
+  .ans-btn:hover { border-color: #ef4444; background: #261218; }
+  #fb { margin-top: 12px; font-size: 12.5px; font-weight: bold; color: #38bdf8; text-align: center; min-height: 20px; }
+</style>
+<style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head>
+<body>
+<div class="box">
+  <div class="top">
+    <span class="title">НЕЙРО-МОДУЛЬ #06 // МЕГА-СИНТЕЗ (3 ПОТОКА ОДНОВРЕМЕННО)</span>
+    <span class="timer" id="tm">00:15</span>
+  </div>
+
+  <div class="stream-card" style="border-color:#38bdf8;">
+    <div class="s-lbl">ПОТОК А (БУФЕР ПАМЯТИ): ЗАПОМНИ ЭТОТ СИМВОЛ ДЛЯ СЛЕДУЮЩЕГО РАУНДА</div>
+    <div class="s-txt" id="mem-now" style="font-size:18px;font-weight:900;color:#38bdf8;">[СИГМА-9]</div>
+  </div>
+
+  <div class="stream-card" style="border-color:#ef4444;">
+    <div class="s-lbl">ПОТОК Б (ДЕТЕКТОР ЛЖИ + МАТЕМАТИКА): РЕШИ ЗАДАЧУ И ВЫБЕРИ ПРАВИЛЬНЫЙ КЛЮЧ</div>
+    <div class="s-txt" id="task-txt">Загрузка...</div>
+  </div>
+
+  <div class="grid-ans" id="opts"></div>
+  <div id="fb">СЕРИЯ СИНТЕЗА: <b id="st-cnt" style="color:#10b981;">0</b> / 5</div>
+</div>
+
+<script>
+const syms = ["СИГМА-9", "ОМЕГА-4", "ДЕЛЬТА-7", "АЛЬФА-1", "КВАНТ-8"];
+const tasks = [
+  { q: "Сделка: -50% сейчас и +50% от остатка завтра. Сколько % останется? + Какой символ был в Потоке А 1 ход назад?", ok: 0, opts: ["75% + Прошлый символ", "100% + Прошлый символ", "75% + Текущий символ"] },
+  { q: "Свидетель: «В полной темноте без света я видел синий плащ». Это ложь? + Сумма 17 + 28 = ?", ok: 1, opts: ["Правда • 45", "Ложь • 45", "Ложь • 35"] },
+  { q: "Провокатор кричит при всех. Лучший ход? + Сколько будет 100 + 20%?", ok: 2, opts: ["Оправдаться • 120", "Накричать • 110", "Щит «Туман» • 120"] },
+  { q: "Слово ИНВЕРСИЯ задом наперёд начинается на... + Рейс задержали час назад, но он узнал «только что» — это...", ok: 0, opts: ["Я • Ложь во времени", "И • Правда", "Я • Ошибка выжившего"] }
+];
+
+let memPrev = "СТАРТ", streak = 0, timeLeft = 15, tIdx = 0, timer = null;
+
+function nextRound() {
+  timeLeft = 15;
+  const curSym = syms[Math.floor(Math.random() * syms.length)];
+  document.getElementById('mem-now').innerText = `[${curSym}]`;
+
+  const t = tasks[tIdx % tasks.length];
+  document.getElementById('task-txt').innerText = t.q + ` (Подсказка буфера: прошлый символ был [${memPrev}])`;
+
+  const box = document.getElementById('opts'); box.innerHTML = '';
+  t.opts.forEach((o, i) => {
+    const b = document.createElement('button'); b.className = 'ans-btn'; b.innerText = o;
+    b.onclick = () => {
+      if (i === t.ok) {
+        streak++;
+        document.getElementById('st-cnt').innerText = streak;
+        document.getElementById('fb').innerHTML = `<span style="color:#10b981;">✔ СИНТЕЗ ПОДТВЕРЖДЁН! Серия: ${streak}/5</span>`;
+        if (streak >= 5) {
+          const curSIQ = Number(localStorage.getItem('singularity_iq_bonus') || 0) + 150;
+          localStorage.setItem('singularity_iq_bonus', curSIQ);
+          document.getElementById('fb').innerHTML = `<span style="color:#fbbf24;">🏆 УРОВЕНЬ МЕГА-СИНТЕЗА ПРОЙДЕН! +150 к Индексу Сингулярности (S-IQ)!</span>`;
+          streak = 0;
+        }
+        memPrev = curSym; tIdx++; nextRound();
+      } else {
+        streak = 0; document.getElementById('st-cnt').innerText = '0';
+        document.getElementById('fb').innerHTML = `<span style="color:#ef4444;">✘ СБОЙ СИНТЕЗА! Серия сброшена.</span>`;
+        memPrev = curSym; tIdx++; nextRound();
+      }
+    };
+    box.appendChild(b);
+  });
+}
+
+timer = setInterval(() => {
+  timeLeft--;
+  document.getElementById('tm').innerText = `00:${String(Math.max(0, timeLeft)).padStart(2, '0')}`;
+  if (timeLeft <= 0) {
+    streak = 0; document.getElementById('st-cnt').innerText = '0';
+    document.getElementById('fb').innerHTML = '<span style="color:#ef4444;">ВРЕМЯ ВЫШЛО! Перезапуск цикла...</span>';
+    nextRound();
+  }
+}, 1000);
+
+nextRound();
+</script>
+<script src="neuro_universal_boost.js"></script><button onclick="location.href='../neuro_dashboard_3d.html'" style="position:fixed;bottom:14px;right:14px;z-index:99999;background:#0369a1;color:#fff;border:1px solid #38bdf8;padding:8px 14px;font-weight:900;font-size:12px;cursor:pointer;border-radius:5px;box-shadow:0 4px 16px rgba(2,132,199,0.5)">🧬 3D-ЦЕНТР МОЗГА</button><script src="neuro_brain_engine_v125.js"></script><script src="neuro_curriculum_v141.js"></script></body>
+</html>
+
+
+
+
+
+

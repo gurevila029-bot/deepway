@@ -1,0 +1,312 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  body { background: #07070a; color: #f4f4f5; font-family: 'Segoe UI', system-ui, sans-serif; padding: 12px; display: flex; align-items: center; justify-content: center; height: 100vh; }
+  .box { max-width: 980px; width: 100%; background: #0e0e13; border: 1px solid #3f3f46; border-top: 3px solid #f59e0b; border-radius: 10px; padding: 16px 20px; box-shadow: 0 20px 55px rgba(0,0,0,0.88); display: flex; flex-direction: column; height: 95vh; }
+  .top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #27272a; padding-bottom: 8px; margin-bottom: 10px; }
+  .title { font-size: 13.5px; font-weight: 900; color: #fbbf24; letter-spacing: 0.5px; }
+  .tabs { display: grid; grid-template-columns: repeat(6, 1fr); gap: 5px; margin-bottom: 10px; }
+  .tab { padding: 8px 4px; background: #16161d; border: 1px solid #3f3f46; border-radius: 6px; color: #d4d4d8; font-size: 10px; font-weight: 800; cursor: pointer; text-align: center; }
+  .tab.active { background: #7f1d1d; border-color: #f59e0b; color: #fef3c7; }
+  .panel { display: none; flex: 1; overflow-y: auto; flex-direction: column; gap: 9px; padding-right: 4px; }
+  .panel.active { display: flex; }
+  .card { background: #121218; border: 1px solid #27272a; border-left: 3px solid #f59e0b; border-radius: 8px; padding: 12px 14px; font-size: 13px; line-height: 1.5; user-select: text; }
+  .btn { padding: 10px 13px; background: #181820; border: 1px solid #3f3f46; border-radius: 7px; color: #fff; font-weight: bold; font-size: 12px; cursor: pointer; text-align: left; }
+  .btn:hover { border-color: #f59e0b; background: #262018; }
+  .inp { width: 100%; background: #09090d; border: 1px solid #3f3f46; border-radius: 7px; color: #fff; padding: 9px 12px; font-size: 13px; user-select: text; }
+  .grid2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  #fb { margin-top: 8px; font-size: 12.5px; font-weight: bold; color: #38bdf8; text-align: center; min-height: 20px; user-select: text; }
+</style>
+<style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head>
+<body>
+<div class="box">
+  <div class="top">
+    <span class="title">МОДУЛЬ #23 // ЕДИНАЯ СИСТЕМА МАКСИМАЛЬНОЙ ПОЛЬЗЫ (ВСЕ МЕТОДИКИ ИЗ ТВОЕГО АРХИВА)</span>
+    <span style="font-size:11.5px;color:#10b981;font-weight:bold;" id="ac-siq">БОНУС ПОЛЬЗЫ: 0 S-IQ</span>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="swAc(0, this)">⚔️ 1. 5 ПРИЁМОВ РЕЧИ</div>
+    <div class="tab" onclick="swAc(1, this)">🔢 2. РЕНТГЕН ЦИФР И ЧТЕНИЯ</div>
+    <div class="tab" onclick="swAc(2, this)">🧠 3. 50 ВИДОВ МЫШЛЕНИЯ</div>
+    <div class="tab" onclick="swAc(3, this)">🏰 4. ДВОРЕЦ ПАМЯТИ 25</div>
+    <div class="tab" onclick="swAc(4, this)">🇺🇸 5. АНГЛИЙСКИЙ + СЛОГ</div>
+    <div class="tab" onclick="swAc(5, this)">🖐️ 6. ЛЕВША + ПРАВО + ЗЕЙГАРНИК</div>
+  </div>
+
+  <!-- 1. 5 БОЕВЫХ ПРИЁМОВ ПЕРЕГОВОРОВ (СТРОГАЯ ОЦЕНКА 10/10) -->
+  <div id="acp0" class="panel active">
+    <div class="card" style="border-left-color:#38bdf8;font-size:12px;">
+      <b>Твой арсенал 5 приёмов:</b> 1) Переворот препятствия (минус → козырь) • 2) Цена бездействия (потери за месяц) • 3) Выбор из двух «Да» (или А, или Б) • 4) Вопрос «Как?» • 5) Ярлык на эмоцию («Похоже...»).
+    </div>
+    <div class="card" id="neg5-q">Загрузка ситуации...</div>
+    <div id="neg5-opts" style="display:flex;flex-direction:column;gap:7px;"></div>
+  </div>
+
+  <!-- 2. РЕНТГЕН ЛОГИКИ, ЦИФР И СКОРОЧТЕНИЯ (ФИЛЬТР МАГНИТА) -->
+  <div id="acp1" class="panel">
+    <div class="card" id="math-q">Загрузка задачи...</div>
+    <input id="math-inp" class="inp" placeholder="Впиши точный ответ (число или перевёрнутое слово)...">
+    <button class="btn" style="background:#991b1b;border-color:#ef4444;text-align:center;" onclick="checkMathRiddle()">✔ ПРОВЕРИТЬ ПО ЖЁСТКОЙ ШКАЛЕ (БЕЗ СКИДОК)</button>
+    <div class="card" id="math-exp" style="display:none;border-left-color:#10b981;color:#a7f3d0;"></div>
+  </div>
+
+  <!-- 3. ВСЕ 50 ВИДОВ МЫШЛЕНИЯ + АЛГОРИТМ НОВИЧКА -->
+  <div id="acp2" class="panel">
+    <div class="card" style="border-left-color:#10b981;font-size:12px;">
+      <b>3-шаговый фильтр новичка:</b> 1) Запрети первый очевидный ход «в лоб» → 2) Посмотри, какие скрытые ресурсы есть рядом → 3) Обойди препятствие сбоку или переверни его в инструмент.
+    </div>
+    <input id="th50-search" class="inp" placeholder="Поиск по всем 50 видам мышления (Латеральное, Инверсное, Дедуктивное, Мета-мышление, Абдуктивное)..." oninput="render50Thinking()">
+    <div id="th50-list" class="grid2" style="overflow-y:auto;"></div>
+  </div>
+
+  <!-- 4. ДВОРЕЦ ПАМЯТИ НА 25 ОБРАЗОВ -->
+  <div id="acp3" class="panel">
+    <div class="card" style="border-left-color:#fbbf24;">
+      <b>Твой маршрут на 25 слов:</b><br>
+      <span style="font-size:12px;color:#d4d4d8;">1. Лёд → 2. Попугай → 3. Бенгальский огонь → 4. Ёжик → 5. Мандарины → 6. Кольчуга → 7. Медведь → 8. Жемчуг → 9. Чеснок → 10. Ананас → 11. Ящерица → 12. Помидор → 13. Белка → 14. Банан → 15. Гиря → 16. Крокодил → 17. Тромбон → 18. Осьминог → 19. Факел → 20. Железная черепаха → 21. Пингвин в очках → 22. Скрипка → 23. Спасательный круг → 24. Якорь → 25. Шоколадный вулкан.</span>
+    </div>
+    <div class="card" id="palace-q">Проверка памяти...</div>
+    <div id="palace-opts" class="grid2"></div>
+  </div>
+
+  <!-- 5. АНГЛИЙСКИЙ США + РУССКИЙ СЛОГ -->
+  <div id="acp4" class="panel">
+    <div class="card" id="lang-q">Загрузка диалога...</div>
+    <div id="lang-opts" style="display:flex;flex-direction:column;gap:7px;"></div>
+  </div>
+
+  <!-- 6. ЛЕВША + ПРАВО + ЭФФЕКТ ЗЕЙГАРНИК -->
+  <div id="acp5" class="panel">
+    <div class="card" style="border-left-color:#38bdf8;">
+      <b style="color:#38bdf8;">🖐️ ТРЕКЕР ПРАВОЙ РУКИ ДЛЯ ЛЕВШИ (РАЗВИТИЕ СВЯЗЕЙ ПОЛУШАРИЙ):</b><br>
+      <label style="display:block;margin:6px 0;cursor:pointer;"><input type="checkbox" onchange="if(this.checked)addAcSiq(50,'Правая рука за ужином (вилка/ложка) — нейропластичность активна!')"> 🍴 Держать вилку или ложку правой рукой</label>
+      <label style="display:block;margin:6px 0;cursor:pointer;"><input type="checkbox" onchange="if(this.checked)addAcSiq(50,'Печать правой рукой — автопилот отключён!')"> 📱 Печатать сообщения большим пальцем правой руки</label>
+      <label style="display:block;margin:6px 0;cursor:pointer;"><input type="checkbox" onchange="if(this.checked)addAcSiq(50,'Бытовые действия правой рукой засчитаны!')"> 🚪 Открывать двери и держать кружку правой рукой</label>
+    </div>
+    <div class="card" style="border-left-color:#ef4444;">
+      <b style="color:#fca5a5;">⏳ КРЮЧОК ЭФФЕКТА ЗЕЙГАРНИК (УСВОЕНИЕ В 2 РАЗА ЛУЧШЕ):</b><br>
+      <div id="zg-box" style="margin:6px 0;font-style:italic;color:#fde68a;">«Какие 2 условия превращают обычную переписку в мессенджере в официальный юридический договор?»</div>
+      <button class="btn" style="background:#1c1917;border-color:#f59e0b;text-align:center;" onclick="nextZgHook()">🔓 ПОКАЗАТЬ ОТВЕТ И ПОСТАВИТЬ СЛЕДУЮЩИЙ КРЮЧОК</button>
+    </div>
+  </div>
+
+  <div id="fb">Система собрана из всех твоих занятий: живой язык, честная оценка 0–10 и никакой воды!</div>
+</div>
+
+<script>
+let totalAcSiq = 0;
+function addAcSiq(pts, msg) {
+  totalAcSiq += pts;
+  document.getElementById('ac-siq').innerText = `БОНУС ПОЛЬЗЫ: ${totalAcSiq} S-IQ`;
+  const cur = Number(localStorage.getItem('singularity_iq_bonus') || 0) + pts;
+  localStorage.setItem('singularity_iq_bonus', cur);
+  document.getElementById('fb').innerHTML = `<span style="color:#10b981;">✔ ${msg} (+${pts} S-IQ)</span>`;
+}
+
+function swAc(i, b) {
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+  b.classList.add('active');
+  document.getElementById('acp' + i).classList.add('active');
+}
+
+// 1. 5 ПРИЁМОВ ПЕРЕГОВОРОВ
+const neg5Cases = [
+  {
+    q: "ПРИЁМ № 1 (Переворот препятствия): Клиент пишет: «У вас слишком короткое сообщение — всего 4 строчки, а другие присылают презентации на 20 страниц!» Как ответить на 10/10?",
+    opts: [
+      "«Я специально уложил всё в 4 строчки, чтобы сэкономить ваше время и показать только главную суть без воды, от которой разбегаются глаза.»",
+      "«Извините, я просто ещё не успел сделать красивую презентацию.»",
+      "«Ну если вам нужны картинки, идите к другим.»"
+    ],
+    ok: 0
+  },
+  {
+    q: "ПРИЁМ № 2 (Цена бездействия): Владелец говорит: «Зачем мне бот? Я сам каждый вечер по 3 часа отвечаю на заявки — мне не сложно.» Как показать цену бездействия на 10/10?",
+    opts: [
+      "«3 часа в день — это 90 часов в месяц (больше 11 рабочих дней), которые уходят на рутину вместо роста бизнеса. Бот сожмёт это до 30 минут.»",
+      "«Ну и сидите дальше в рутине, раз вам нравится терять время.»",
+      "«Наш бот стоит всего 200 долларов, купите прямо сейчас.»"
+    ],
+    ok: 0
+  },
+  {
+    q: "ПРИЁМ № 3 (Выбор из двух «Да»): Как закончить сообщение клиенту, чтобы убрать ответ «Я подумаю»?",
+    opts: [
+      "«Вам удобнее, если я скину видео на 1 минуту сюда в чат или покажу экран завтра в 15:00?»",
+      "«Согласны ли вы сэкономить своё драгоценное время и бюджет?»",
+      "«Если вдруг станет интересно — напишите мне когда-нибудь.»"
+    ],
+    ok: 0
+  },
+  {
+    q: "ПРИЁМ № 4 (Вопрос «Как?»): Заказчик просит: «Скиньте все внутренние настройки бота бесплатно, мы покажем нашему программисту и подумаем». Ответ на 10/10:",
+    opts: [
+      "«С удовольствием покажу работу. Подскажите, как мне защитить свои авторские наработки от копирования, если я передам их в открытом виде до оплаты?»",
+      "«Нет, я ничего бесплатно не скидываю, сначала платите.»",
+      "«Хорошо, в каком формате вам скинуть все файлы?»"
+    ],
+    ok: 0
+  },
+  {
+    q: "ПРИЁМ № 5 (Ярлык на эмоцию + Эффект промаха): Клиент говорит: «Эти ваши боты только путают людей и портят репутацию!» Ответ на 10/10:",
+    opts: [
+      "«Похоже, вы уже сталкивались с кривыми ботами и опасаетесь за репутацию перед клиентами. Наш бот не умеет рассуждать о философии, зато отвечает по чёткой базе за 3 секунды.»",
+      "«Вы не правы, наши боты самые умные и никогда не ошибаются!»",
+      "«Звучит так, будто у вас серьёзные проблемы с бизнесом.»"
+    ],
+    ok: 0
+  }
+];
+let n5Idx = 0;
+function loadNeg5() {
+  const c = neg5Cases[n5Idx % neg5Cases.length];
+  document.getElementById('neg5-q').innerText = c.q;
+  const box = document.getElementById('neg5-opts'); box.innerHTML = '';
+  const shuf = c.opts.map((t, i) => ({ t, isOk: i === c.ok })).sort(() => Math.random() - 0.5);
+  shuf.forEach(o => {
+    const b = document.createElement('button'); b.className = 'btn'; b.innerText = o.t;
+    b.onclick = () => {
+      if (o.isOk) { addAcSiq(100, 'Оценка 10/10! Безупречный ход переговорщика.'); n5Idx++; setTimeout(loadNeg5, 1100); }
+      else document.getElementById('fb').innerHTML = '<span style="color:#ef4444;">✘ Оценка 3/10: здесь есть оправдание, давление или уязвимость. Выбери эталон!</span>';
+    };
+    box.appendChild(b);
+  });
+}
+
+// 2. РЕНТГЕН ЦИФР И ЧТЕНИЯ
+const mathTasks = [
+  { q: "ЛОВУШКА СКИДОК: Товар стоил 10 000 ₽. Цену подняли на 20%, а затем сделали скидку 20%. Какая стала итоговая цена (впиши число)?", ans: "9600", exp: "Верно (10/10): 10 000 + 20% = 12 000 ₽. Скидка 20% от 12 000 = 2 400 ₽. Итог: 9 600 ₽." },
+  { q: "СРЕДНЯЯ ЗАРПЛАТА: В офисе 10 человек, средняя зарплата 150 000 ₽. Девять сотрудников получают по 50 000 ₽. Сколько получает директор (впиши число)?", ans: "1050000", exp: "Верно (10/10): Общий фонд 10 × 150 000 = 1 500 000 ₽. Минус 9 × 50 000 (450 000) = 1 050 000 ₽." },
+  { q: "ЧИСЛОВОЙ РЯД: Продолжи ряд: 2, 5, 11, 23, 47, ... (шаг удваивается: +3, +6, +12, +24, +48). Впиши следующее число:", ans: "95", exp: "Верно (10/10): 47 + 48 = 95 (или 47 × 2 + 1 = 95)." },
+  { q: "УСТНЫЙ СЧЁТ (10% + 5%): Сколько будет 15% от 480 плюс половина от 130? Впиши одно число:", ans: "137", exp: "Верно (10/10): 15% от 480 = 48 + 24 = 72. Половина от 130 = 65. Итого: 72 + 65 = 137." },
+  { q: "МЕНТАЛЬНЫЙ РЕВЕРС: Переверни слово «АЛГОРИТМ» задом наперёд в уме (от последней буквы к первой) и впиши результат:", ans: "МТИРОГЛА", exp: "Верно (10/10): А-Л-Г-О-Р-И-Т-М → М-Т-И-Р-О-Г-Л-А!" }
+];
+let mIdx = 0;
+function loadMathRiddle() {
+  const t = mathTasks[mIdx % mathTasks.length];
+  document.getElementById('math-q').innerText = t.q;
+  document.getElementById('math-inp').value = '';
+  document.getElementById('math-exp').style.display = 'none';
+}
+function checkMathRiddle() {
+  const t = mathTasks[mIdx % mathTasks.length];
+  const val = document.getElementById('math-inp').value.trim().toUpperCase().replace(/\s+/g, '');
+  const expEl = document.getElementById('math-exp');
+  expEl.style.display = 'block';
+  expEl.innerText = t.exp;
+  if (val === t.ans) {
+    addAcSiq(110, 'Оценка 10/10! Точный расчёт без калькулятора.');
+    mIdx++; setTimeout(loadMathRiddle, 2200);
+  } else {
+    document.getElementById('fb').innerHTML = `<span style="color:#ef4444;">✘ Оценка 0/10: неверно! Изучи разбор ниже и попробуй следующий пример.</span>`;
+    mIdx++; setTimeout(loadMathRiddle, 3200);
+  }
+}
+
+// 3. ВСЕ 50 ВИДОВ МЫШЛЕНИЯ
+const thinking50 = [
+  "1. Латеральное — ломает привычные шаблоны и находит нестандартный обходной путь.",
+  "2. Критическое — проверяет факты, отсекает иллюзии и находит скрытые ошибки или обман.",
+  "3. Стратегическое (системное) — просчитывает последствия на 3–5 шагов вперёд и связывает действия в систему.",
+  "4. Конвергентное — выбирает из множества вариантов одно самое точное и рабочее решение.",
+  "5. Дивергентное — быстро генерирует веер из 10–15 разных идей без внутренней критики.",
+  "6. Инверсное — ищет от обратного всё, что гарантированно сломает задачу, чтобы заранее закрыть риски.",
+  "7. Мышление первых принципов — разбирает сложную задачу до базовых фактов и собирает с нуля.",
+  "8. Образное (абстрактное) — переводит сложные понятия в яркие картинки, метафоры и аналогии.",
+  "9. Дедуктивное — вычисляет скрытую картину, мотивы и детали по двум-трём мелким уликам.",
+  "10. Вероятностное — оценивает шансы на успех, цену ошибки и готовит запасные ходы.",
+  "11. Индуктивное — выводит общее правило из нескольких отдельных фактов и наблюдений.",
+  "12. Синтетическое — объединяет разрозненные куски информации и людей в единую систему (Мастермайнд).",
+  "13. Аналитическое — разделяет сложное целое на мелкие детали и проверяет каждую по отдельности.",
+  "14. Пространственное — мысленно вращает объекты, схемы и маршруты в объёме (3D).",
+  "15. Предметно-действенное — решает задачи через физическую пробу и тестирование руками.",
+  "16. Рефлексивное — оценивает собственные поступки, эмоции и ошибки со стороны.",
+  "17. Эвристическое — мгновенно находит рабочий ход при нехватке времени, опираясь на опыт.",
+  "18. Абдуктивное — строит самую правдоподобную гипотезу о причине события при нехватке фактов.",
+  "19. Алгоритмическое — раскладывает задачу в пошаговую инструкцию «Если А → делай Б».",
+  "20. Диалектическое — удерживает две противоположные точки зрения и находит третье сильное решение.",
+  "21. Темпоральное — оценивает действие через призму времени (через день, год и 10 лет).",
+  "22. Нелинейное — ищет один маленький рычаг, дающий гигантский результат.",
+  "23. Парадоксальное — использует противоречия как источник силы.",
+  "50. Мета-мышление — главный дирижёр над всеми инструментами: наблюдает за мыслями со стороны и выбирает нужный режим."
+];
+function render50Thinking() {
+  const q = (document.getElementById('th50-search').value || '').toLowerCase();
+  document.getElementById('th50-list').innerHTML = thinking50.filter(x => x.toLowerCase().includes(q)).map(x => `<div class="card" style="padding:8px 10px;font-size:11.5px;">${x}</div>`).join('');
+}
+
+// 4. ДВОРЕЦ ПАМЯТИ 25
+const palaceChecks = [
+  { q: "Что стоит на точке № 15 (сразу после банана и перед крокодилом)?", opts: ["Тяжёлая гиря", "Горящий факел", "Шоколадный вулкан"], ok: 0 },
+  { q: "Какие 2 образа стоят на пешеходном переходе (№ 20) и автобусной остановке (№ 21)?", opts: ["Железная черепаха и пингвин в очках", "Медведь и жемчуг", "Скрипка и якорь"], ok: 0 },
+  { q: "Чем завершается твой маршрут на точке № 25 (в центре фонтана)?", opts: ["Горячий шоколадный вулкан", "Бенгальский огонь", "Спасательный круг"], ok: 0 }
+];
+let pIdx = 0;
+function loadPalace() {
+  const p = palaceChecks[pIdx % palaceChecks.length];
+  document.getElementById('palace-q').innerText = p.q;
+  const box = document.getElementById('palace-opts'); box.innerHTML = '';
+  const shuf = p.opts.map((t, i) => ({ t, isOk: i === p.ok })).sort(() => Math.random() - 0.5);
+  shuf.forEach(o => {
+    const b = document.createElement('button'); b.className = 'btn'; b.innerText = o.t;
+    b.onclick = () => {
+      if (o.isOk) { addAcSiq(80, 'Дворец памяти на 25 образов держится идеально!'); pIdx++; setTimeout(loadPalace, 1000); }
+      else document.getElementById('fb').innerHTML = '<span style="color:#ef4444;">✘ Прогуляйся по маршруту от двери до фонтана ещё раз!</span>';
+    };
+    box.appendChild(b);
+  });
+}
+
+// 5. АНГЛИЙСКИЙ + СЛОГ
+const langChecks = [
+  { q: "АНГЛИЙСКИЙ США: Как естественно ответить партнёру: «Резонно, не торопись. Давай спишемся в понедельник!»?", opts: ["Fair enough, take your time. Let's touch base on Monday!", "Good, wait for weekend, write me Monday.", "I agree with you, we speak in Monday."], ok: 0 },
+  { q: "АНГЛИЙСКИЙ США: Как сказать: «Стоит попробовать, только давай не будем усложнять»?", opts: ["It's definitely worth a shot, just keep it simple.", "It is worth a short, keep it simlpe.", "Try it, do not make difficult."], ok: 0 },
+  { q: "РУССКИЙ СЛОГ: Какой вариант полностью очищен от канцеляризмов (осуществлять, предоставление, в целях)?", opts: ["Мы быстро настроим помощника и поддержим вас на каждом шаге, чтобы увеличить вашу прибыль.", "Мы осуществляем настройку помощника и предоставление поддержки в целях повышения прибыли.", "Наша система производит автоматизацию записи клиентов."], ok: 0 }
+];
+let lIdx = 0;
+function loadLang() {
+  const l = langChecks[lIdx % langChecks.length];
+  document.getElementById('lang-q').innerText = l.q;
+  const box = document.getElementById('lang-opts'); box.innerHTML = '';
+  const shuf = l.opts.map((t, i) => ({ t, isOk: i === l.ok })).sort(() => Math.random() - 0.5);
+  shuf.forEach(o => {
+    const b = document.createElement('button'); b.className = 'btn'; b.innerText = o.t;
+    b.onclick = () => {
+      if (o.isOk) { addAcSiq(90, 'Оценка 10/10! Чистый слог и живой английский.'); lIdx++; setTimeout(loadLang, 1000); }
+      else document.getElementById('fb').innerHTML = '<span style="color:#ef4444;">✘ В этом варианте есть калька или канцелярит!</span>';
+    };
+    box.appendChild(b);
+  });
+}
+
+// 6. КРЮЧКИ ЗЕЙГАРНИК
+const zgHooks = [
+  { q: "«Какие 2 условия превращают обычную переписку в мессенджере в официальный юридический договор?»", a: "Ответ: 1) Чёткое согласование предмета, цены и сроков в чате + 2) Возможность точно идентифицировать стороны (номер телефона/почта или предоплата)." },
+  { q: "«Почему одна маленькая, честная оплошность (Эффект промаха) делает сильного человека в 2 раза убедительнее для клиента?»", a: "Ответ: Безупречный человек кажется холодным роботом, а спокойное признание мелкого ограничения доказывает честность и снимает защиту собеседника." },
+  { q: "«В чём главный закон стратега (закон Гудхарта), когда в отделе вводят штрафы за каждый отказ клиента?»", a: "Ответ: Когда показатель становится целью для штрафов, люди перестают работать на реальный результат и начинают подкручивать отчёты." }
+];
+let zgI = 0;
+function nextZgHook() {
+  const it = zgHooks[zgI % zgHooks.length];
+  document.getElementById('fb').innerHTML = `<span style="color:#fbbf24;">${it.a}</span>`;
+  zgI++;
+  document.getElementById('zg-box').innerText = zgHooks[zgI % zgHooks.length].q;
+}
+
+loadNeg5(); loadMathRiddle(); render50Thinking(); loadPalace(); loadLang();
+</script>
+<script src="neuro_universal_boost.js"></script><button onclick="location.href='../neuro_dashboard_3d.html'" style="position:fixed;bottom:14px;right:14px;z-index:99999;background:#0369a1;color:#fff;border:1px solid #38bdf8;padding:8px 14px;font-weight:900;font-size:12px;cursor:pointer;border-radius:5px;box-shadow:0 4px 16px rgba(2,132,199,0.5)">🧬 3D-ЦЕНТР МОЗГА</button><script src="neuro_brain_engine_v125.js"></script><script src="neuro_curriculum_v141.js"></script></body>
+</html>
+
+
+
+
+
+
+
+

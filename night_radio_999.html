@@ -1,0 +1,134 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>DEEPWAY // НОЧНОЙ ЭФИР 88.4 FM</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0%,#160b18 0%,#040306 78%);color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}
+.top{max-width:960px;margin:14px auto 0;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.nbtn{background:#120d18;border:1px solid #2e1d3b;color:#e2e8f0;padding:8px 14px;border-radius:12px;font-weight:800;cursor:pointer;font-size:13px}
+.nbtn:hover{border-color:#f59e0b}
+.wrap{max-width:960px;margin:10px auto;padding:0 20px}
+.radio-hud{background:linear-gradient(135deg,#180c1c,#0b0710);border:1.5px solid #b45309;border-top:3px solid #f59e0b;border-radius:20px;padding:16px 22px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;box-shadow:0 12px 35px rgba(245,158,11,0.16)}
+.studio-grid{display:grid;grid-template-columns:1.15fr 0.85fr;gap:16px}
+.call-box{background:#0d0912;border:1.5px solid #2e1d3b;border-radius:20px;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.manual-box{background:#0a0e17;border:1.5px solid #1e293b;border-radius:20px;padding:18px}
+.wave-bar{display:flex;align-items:center;gap:3px;height:22px;margin-bottom:10px}
+.w-stick{width:4px;background:#f59e0b;border-radius:2px;animation:eq 0.7s infinite alternate}
+@keyframes eq{0%{height:5px;opacity:0.4}100%{height:22px;opacity:1}}
+.caller-msg{background:#150f1f;border-left:4px solid #f59e0b;border-radius:12px;padding:15px;font-size:15px;line-height:1.5;color:#fef3c7;margin-bottom:14px}
+.opts{display:grid;grid-template-columns:1fr;gap:9px}
+.obtn{background:#161122;border:1.5px solid #352447;color:#fff;padding:13px 15px;border-radius:12px;font-weight:800;font-size:13.5px;cursor:pointer;text-align:left;transition:0.14s}
+.obtn:hover{border-color:#f59e0b;background:#241936}
+.man-row{background:#111827;border:1px solid #1f2937;border-radius:10px;padding:9px 11px;margin-bottom:7px;font-size:12px;line-height:1.4;color:#cbd5e1}
+@media(max-width:780px){.studio-grid{grid-template-columns:1fr}}
+</style></head><body>
+<div class="top"><button type="button" class="nbtn" onclick="location.href='home_999.html'">← На главную</button><div style="font-size:13.5px;font-weight:900;color:#fbbf24" id="nr-hud">📻 Спасено: 0 • В эфире: 88.4 FM</div></div>
+<div class="wrap">
+  <div class="radio-hud">
+    <div><div style="font-size:11px;font-weight:900;color:#f59e0b;letter-spacing:1.2px">🔴 ПРЯМОЙ ЭФИР • НОЧНАЯ СТУДИЯ ПЕРЕХВАТА</div><h2 style="margin:3px 0 0;font-size:19px">Сопоставь улики звонящего со Справочником и спаси его!</h2></div>
+    <div id="nr-timer" style="background:#1c1008;border:1.5px solid #f59e0b;color:#fde047;padding:8px 14px;border-radius:12px;font-weight:900;font-size:14px">⏳ 40.0с</div>
+  </div>
+  <div class="studio-grid">
+    <div class="call-box">
+      <div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><span style="font-size:12px;font-weight:900;color:#f59e0b" id="caller-id">ЗВОНОК #1</span><div class="wave-bar"><div class="w-stick" style="animation-delay:0s"></div><div class="w-stick" style="animation-delay:0.2s"></div><div class="w-stick" style="animation-delay:0.4s"></div><div class="w-stick" style="animation-delay:0.1s"></div><div class="w-stick" style="animation-delay:0.3s"></div></div></div>
+        <div class="caller-msg" id="caller-msg">—</div>
+      </div>
+      <div>
+        <div style="font-size:11.5px;font-weight:800;color:#94a3b8;margin-bottom:8px">🎙️ Твой приказ в микрофон (выбери точную инструкцию):</div>
+        <div class="opts" id="nr-opts"></div>
+        <div id="nr-fb" style="margin-top:12px;font-size:13px;font-weight:800;min-height:20px"></div>
+      </div>
+    </div>
+    <div class="manual-box">
+      <div style="font-size:12px;font-weight:900;color:#38bdf8;letter-spacing:0.8px;margin-bottom:10px;text-transform:uppercase">📒 Секретный справочник студии</div>
+      <div id="manual-list"></div>
+    </div>
+  </div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+const CALLS = [
+  {
+    src: 'Линия 1 • Крио-отсек «Сигнал-9»',
+    msg: '«Студия, приём! За мной идёт Шагоход по коридору C! Вентили заклинило, на термометре −18°C, а на панели мигает жёлтый символ треугольника. Какую частоту маяка вбить для аварийного шлюза?!»',
+    manual: ['📡 Частота 104.2 FM — открывает шлюз при температуре выше 0°C.', '📡 Частота 142.8 FM — аварийный сброс при морозе (ниже −10°C) и жёлтом треугольнике.', '📡 Частота 188.0 FM — блокирует все двери, если мигает красный круг.', '⚠️ Внимание: в коридоре C запрещено включать сирену.'],
+    ok: '«Вбивай 142.8 FM на панели и ныряй в шлюз без сирены!»',
+    w: ['«Срочно ставь 104.2 FM и включай сирену!»', '«Набирай 188.0 FM — это откроет центральный выход!»', '«Беги обратно в коридор C к красной панели!»']
+  },
+  {
+    src: 'Линия 2 • Лесопилка «Блэквуд»',
+    msg: '«Он уже у главного входа! Я спрятался в диспетчерской, вижу три щитка: Синий, Зелёный и Белый. На стене висит схема: напряжение в сети 380 Вольт, а на улице идёт ливень. Какой рубильник обесточит ворота?»',
+    manual: ['⚡ Синий щиток — только для освещения 220В в сухую погоду.', '⚡ Зелёный щиток — силовая линия ворот (380В), работает в дождь.', '⚡ Белый щиток — резервный генератор (при ливне вызывает короткое замыкание).', '🚪 После отключения ворот код замка: 49-12.'],
+    ok: '«Дёргай Зелёный щиток на 380В и вводи код ворот 49-12!»',
+    w: ['«Врубай Белый щиток генератора и беги к воротам!»', '«Тяни Синий щиток на 220В, пока он не вошёл!»', '«Не трогай щитки, код ворот 12-49!»']
+  },
+  {
+    src: 'Линия 3 • Подземная станция «Аркадия»',
+    msg: '«Я в вагоне №4, состав катится в тупик! В кабине машиниста есть красный стоп-кран, рычаг реверса и кнопка сброса давления. Датчик давления показывает 9 атмосфер (красная зона). Что нажать первым?!»',
+    manual: ['🚆 При давлении выше 8 атмосфер стоп-кран заблокирован.', '🔧 Сначала нужно нажать кнопку сброса давления до 4 атмосфер.', '🔄 Рычаг реверса переводится только после полной остановки вагона.', '🛑 После сброса давления тяните красный стоп-кран.'],
+    ok: '«Сначала жми сброс давления, а через 2 секунды тяни красный стоп-кран!»',
+    w: ['«Сразу дёргай красный стоп-кран изо всех сил!»', '«Переводи рычаг реверса на полном ходу!»', '«Ничего не нажимай, прыгай в соседний вагон!»']
+  },
+  {
+    src: 'Линия 4 • Старый Маяк «Мыс Теней»',
+    msg: '«Внизу ломают дверь! Я наверху у прожектора. В журнале смотрителя написано: чтобы подать сигнал SOS береговой охране, нужно дать серию вспышек. Сколько коротких и длинных вспышек давать в тумане?»',
+    manual: ['🔦 Ясная погода: стандартный сигнал (3 коротких, 3 длинных, 3 коротких).', '🌫️ Густой туман: длинные вспышки рассеиваются — давать 6 коротких вспышек подряд.', '⚠️ Красный фильтр надевать только при шторме свыше 7 баллов.', '📻 После сигнала перейти на резервный канал 88.4 FM.'],
+    ok: '«В тумане давай 6 коротких вспышек подряд без фильтра и жди на 88.4 FM!»',
+    w: ['«Надевай красный фильтр и давай 3 длинных вспышки!»', '«Выключи прожектор, чтобы тебя не заметили!»', '«Свети непрерывно 30 секунд!»']
+  },
+  {
+    src: 'Линия 5 • Архив больницы «Сент-Мэри»',
+    msg: '«Я заперт в процедурной! На двери кодовый замок с символами: Луна, Ключ, Часы, Глаз. На столе записка главврача: “Время лечит, но лишь после того, как откроешь тайну ночи”. В каком порядке нажать кнопки?!»',
+    manual: ['📜 Шифр главврача: “Ночь” = Луна, “Откроешь” = Ключ, “Время” = Часы.', '👁️ Символ “Глаз” — ловушка (активирует блокировку на 10 минут).', '🔑 Правильная комбинация состоит ровно из 3 символов.', '🚪 Дверь открывается наружу, толкать от себя.'],
+    ok: '«Жми Луна → Ключ → Часы, не трогай Глаз и толкай дверь от себя!»',
+    w: ['«Нажимай Часы → Глаз → Луна и тяни дверь на себя!»', '«Жми все четыре символа по порядку!»', '«Нажми Глаз → Ключ → Часы!»']
+  }
+];
+
+let idx = 0, savedCnt = 0, lk = false, t0 = 0, tmr = null, curC = null, curOpts = [];
+
+function startCall(){
+  clearInterval(tmr); lk = false;
+  document.getElementById('nr-fb').innerText = '';
+  curC = CALLS[idx % CALLS.length]; idx++;
+  document.getElementById('caller-id').innerText = `🔴 ${curC.src}`;
+  document.getElementById('caller-msg').innerText = curC.msg;
+  document.getElementById('manual-list').innerHTML = curC.manual.map(m => `<div class="man-row">${m}</div>`).join('');
+
+  curOpts = [curC.ok, ...curC.w].sort(() => Math.random() - 0.5);
+  document.getElementById('nr-opts').innerHTML = curOpts.map((tx, i) => `<button type="button" class="obtn" onclick="replyRadio(${i})">[${i + 1}] ${tx}</button>`).join('');
+
+  t0 = performance.now();
+  const limit = 40000, tEl = document.getElementById('nr-timer');
+  tmr = setInterval(() => {
+    const rem = Math.max(0, limit - (performance.now() - t0));
+    tEl.innerText = `⏳ ${(rem / 1000).toFixed(1)}с`;
+    if (rem <= 0 && !lk) {
+      lk = true; clearInterval(tmr);
+      try { if (window.logBrainEvent) window.logBrainEvent(false, limit); } catch (e) {}
+      document.getElementById('nr-fb').innerHTML = `<span style="color:#f43f5e">📵 Связь оборвалась! Верный приказ был: ${curC.ok}</span>`;
+      setTimeout(startCall, 3200);
+    }
+  }, 100);
+}
+
+window.replyRadio = i => {
+  if (lk) return; lk = true; clearInterval(tmr);
+  const rt = Math.max(250, Math.round(performance.now() - t0));
+  const win = curOpts[i] === curC.ok, bs = document.querySelectorAll('.obtn'), fb = document.getElementById('nr-fb');
+  try { if (window.logBrainEvent) window.logBrainEvent(win, rt); } catch (e) {}
+  if (win) {
+    bs[i].style.borderColor = '#34d399'; bs[i].style.background = 'rgba(16,185,129,0.2)';
+    savedCnt++;
+    fb.innerHTML = `<span style="color:#34d399">✅ Выживший спасён за ${(rt/1000).toFixed(1)}с! (+1 RP)</span>`;
+  } else {
+    bs[i].style.borderColor = '#f43f5e';
+    bs.forEach((b, k) => { if (curOpts[k] === curC.ok) b.style.borderColor = '#34d399'; });
+    fb.innerHTML = `<span style="color:#f43f5e">❌ Ошибка в эфире (-1 RP)! Верный приказ: ${curC.ok}</span>`;
+  }
+  document.getElementById('nr-hud').innerText = `📻 Спасено: ${savedCnt} • В эфире: 88.4 FM`;
+  setTimeout(startCall, 3000);
+};
+
+CALLS.sort(() => Math.random() - 0.5);
+startCall();
+</script></body></html>

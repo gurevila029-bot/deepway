@@ -1,0 +1,109 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>DEEPWAY // ЭКЗАМЕН-КАЛИБРОВКА 999 IQ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0%,#0f1b38 0%,#060811 72%);color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}
+.top{max-width:880px;margin:14px auto 0;padding:10px 20px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:#111629;border:1px solid #1e293b;color:#e2e8f0;padding:8px 14px;border-radius:12px;font-weight:800;cursor:pointer;font-size:13px}
+.nbtn:hover{border-color:#38bdf8}
+.wrap{max-width:880px;margin:10px auto;background:#0e1324;border:1px solid #1e293b;border-top:3px solid #38bdf8;border-radius:24px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,0.6)}
+.prog-bar{height:6px;background:#131a31;border-radius:99px;overflow:hidden;margin:12px 0 18px}
+.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#818cf8);transition:width 0.3s ease}
+.stage{background:#131a31;border:2px solid #243052;border-radius:18px;padding:28px 22px;text-align:center;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.q-txt{font-size:20.5px;font-weight:800;line-height:1.42;max-width:720px}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:16px}
+.obtn{background:#151d36;border:2px solid #243052;color:#fff;padding:15px 16px;border-radius:14px;font-weight:800;font-size:15px;cursor:pointer;text-align:left;transition:0.14s}
+.obtn:hover{border-color:#38bdf8;background:#1c2747}
+.passport{background:linear-gradient(145deg,#101933,#090d1a);border:2px solid #38bdf8;border-radius:20px;padding:24px;text-align:center;box-shadow:0 0 35px rgba(56,189,248,0.22)}
+.p-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+.p-cell{background:#131a31;border:1px solid #243052;border-radius:12px;padding:12px}
+@media(max-width:680px){.opts,.p-grid{grid-template-columns:1fr}}
+</style></head><body>
+<div class="top"><button type="button" class="nbtn" onclick="location.href='home_999.html'">← На главную</button><div style="font-size:13.5px;font-weight:900;color:#38bdf8" id="ex-hud">🎓 Экзамен 999 IQ • Вопрос 1 / 15</div></div>
+<div class="wrap" id="ex-wrap">
+  <div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800;color:#94a3b8"><span id="ex-sec">Этап 1: Логика и последовательности</span><span id="ex-rt">⏱ 0.0с</span></div>
+  <div class="prog-bar"><div class="prog-fill" id="ex-prog"></div></div>
+  <div class="stage" id="ex-stage"><div class="q-txt">—</div></div>
+  <div class="opts" id="ex-opts"></div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+const EXAM_QS = [
+  { s:'Этап 1: Логика (Gf)', v:'gf', q:'Продолжи числовой ряд:  3  →  7  →  15  →  31  →  ?', ok:'63', w:['47','62','59'] },
+  { s:'Этап 1: Логика (Gf)', v:'gf', q:'Все альфы — беты. Некоторые беты — гаммы. Какой вывод 100% верен?', ok:'Ни один из вариантов ниже не гарантирован', w:['Все альфы — гаммы','Ни одна альфа не гамма','Все гаммы — альфы'] },
+  { s:'Этап 1: Логика (Gf)', v:'gf', q:'Аналогия:  Аксиома : Теорема  =  Фундамент : ?', ok:'Здание', w:['Кирпич','Чертёж','Крыша'] },
+  { s:'Этап 2: Скорость вычислений (Gs)', v:'gs', q:'Вычисли в уме:  (18 + 27) × 4 − 35 = ?', ok:'145', w:['155','135','165'] },
+  { s:'Этап 2: Скорость вычислений (Gs)', v:'gs', q:'Чему равны 35% от числа 240?', ok:'84', w:['72','96','80'] },
+  { s:'Этап 2: Скорость вычислений (Gs)', v:'gs', q:'Если 5 машин производят 5 деталей за 5 минут, за сколько минут 100 машин сделают 100 деталей?', ok:'5 минут', w:['100 минут','20 минут','1 минута'] },
+  { s:'Этап 3: Рабочая память (Gwm)', v:'gwm', q:'Запомни код:  8 — 3 — 9 — 4 — 7. Чему равна сумма второго и четвёртого числа?', ok:'7', w:['11','12','10'] },
+  { s:'Этап 3: Рабочая память (Gwm)', v:'gwm', q:'Слово «КРАСНЫЙ» написано СИНИМ цветом. Назови ЦВЕТ букв:', ok:'СИНИЙ', w:['КРАСНЫЙ','ЗЕЛЁНЫЙ','ЖЁЛТЫЙ'] },
+  { s:'Этап 3: Рабочая память (Gwm)', v:'gwm', q:'Переверни слово «ИНТЕЛЛЕКТ» задом наперёд. Какая 3-я буква с начала перевёрнутого слова?', ok:'Е', w:['Л','Т','К'] },
+  { s:'Этап 4: Стратегия и Байес (Gc)', v:'gc', q:'В парадоксе Монти Холла смена выбранной двери после подсказки ведущего даёт шанс победы:', ok:'66.7% (2/3)', w:['50% (1/2)','33.3% (1/3)','100%'] },
+  { s:'Этап 4: Стратегия и Байес (Gc)', v:'gc', q:'Ситуация в Теории игр, когда никому не выгодно менять стратегию в одиночку:', ok:'Равновесие Нэша', w:['Дилемма заключённого','Игра с нулевой суммой','Парето-сбой'] },
+  { s:'Этап 4: Стратегия и Байес (Gc)', v:'gc', q:'Принцип «Не следует множить сущности без необходимости» называется:', ok:'Бритва Оккама', w:['Ошибка выжившего','Бритва Хэнлона','Эффект Даннинга-Крюгера'] },
+  { s:'Этап 5: Высший синтез 999 IQ', v:'gf', q:'Переведи двоичное число  101101  в десятичную систему:', ok:'45', w:['43','47','37'] },
+  { s:'Этап 5: Высший синтез 999 IQ', v:'gc', q:'Капитал 100 000 ₽ вырос на 20%, а затем упал на 20%. Итоговая сумма:', ok:'96 000 ₽', w:['100 000 ₽','98 000 ₽','95 000 ₽'] },
+  { s:'Этап 5: Высший синтез 999 IQ', v:'gf', q:'Найди скрытый закон:  2 → 6,  3 → 12,  4 → 20,  6 → ?', ok:'42', w:['36','30','48'] }
+];
+
+let idx = 0, hits = 0, rtList = [], vecHits = { gf:0, gs:0, gwm:0, gc:0 }, t0 = 0, clk = null, curOpts = [];
+
+function showQ(){
+  clearInterval(clk);
+  if (idx >= EXAM_QS.length) { finishExam(); return; }
+  const q = EXAM_QS[idx];
+  document.getElementById('ex-hud').innerText = `🎓 Экзамен 999 IQ • Вопрос ${idx + 1} / ${EXAM_QS.length}`;
+  document.getElementById('ex-sec').innerText = q.s;
+  document.getElementById('ex-prog').style.width = `${Math.round((idx / EXAM_QS.length) * 100)}%`;
+  document.getElementById('ex-stage').innerHTML = `<div class="q-txt">${q.q}</div>`;
+
+  curOpts = [q.ok, ...q.w].sort(() => Math.random() - 0.5);
+  document.getElementById('ex-opts').innerHTML = curOpts.map((tx, i) => `<button type="button" class="obtn" onclick="ansEx(${i})">[${i + 1}] ${tx}</button>`).join('');
+
+  t0 = performance.now();
+  clk = setInterval(() => { document.getElementById('ex-rt').innerText = `⏱ ${((performance.now() - t0) / 1000).toFixed(1)}с`; }, 100);
+}
+
+window.ansEx = i => {
+  clearInterval(clk);
+  const rt = Math.max(250, Math.round(performance.now() - t0));
+  rtList.push(rt);
+  const q = EXAM_QS[idx], win = curOpts[i] === q.ok;
+  try { if (window.logBrainEvent) window.logBrainEvent(win, rt); } catch (e) {}
+  if (win) { hits++; vecHits[q.v] = (vecHits[q.v] || 0) + 1; }
+  idx++; showQ();
+};
+
+function finishExam(){
+  const avgSec = (rtList.reduce((a, b) => a + b, 0) / rtList.length / 1000).toFixed(2);
+  const accPct = Math.round((hits / EXAM_QS.length) * 100);
+  const speedBonus = Math.max(0, Math.round((12 - Number(avgSec)) * 1.4));
+  const finalIq = Math.min(168, Math.max(85, Number((88 + hits * 3.8 + speedBonus).toFixed(2))));
+  const percentile = Math.min(99.9, Math.max(15, Number((50 + (finalIq - 100) * 1.35).toFixed(1))));
+
+  localStorage.setItem('abyss_live_iq_435', finalIq.toFixed(2));
+  if (window.getPrecisionTelemetry) {
+    const t = window.getPrecisionTelemetry();
+    t.iq = finalIq;
+    localStorage.setItem('abyss_realistic_tele_449', JSON.stringify(t));
+  }
+
+  document.getElementById('ex-wrap').innerHTML = `
+    <div class="passport">
+      <div style="font-size:11.5px;font-weight:900;color:#38bdf8;letter-spacing:1.4px">DEEPWAY • ОФИЦИАЛЬНЫЙ ПАСПОРТ ИНТЕЛЛЕКТА</div>
+      <div style="font-size:46px;font-weight:900;color:#f8fafc;margin:8px 0 2px">${finalIq.toFixed(2)} IQ</div>
+      <div style="font-size:14px;font-weight:800;color:#34d399;margin-bottom:14px">Выше ${percentile}% населения • Точность: ${accPct}% (${hits} из 15)</div>
+      <div class="p-grid">
+        <div class="p-cell"><div style="font-size:11px;color:#94a3b8">Средняя реакция</div><b style="font-size:16px;color:#38bdf8">${avgSec} сек</b></div>
+        <div class="p-cell"><div style="font-size:11px;color:#94a3b8">Логика (Gf)</div><b style="font-size:16px;color:#fbbf24">${vecHits.gf} / 5</b></div>
+        <div class="p-cell"><div style="font-size:11px;color:#94a3b8">Память и Скорость</div><b style="font-size:16px;color:#c084fc">${vecHits.gs + vecHits.gwm} / 6</b></div>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px">
+        <button type="button" class="nbtn" style="border-color:#38bdf8;color:#7dd3fc" onclick="location.href='vectors_hub_999.html'">📊 Открыть 4 Вектора</button>
+        <button type="button" class="nbtn" onclick="location.href='home_999.html'">🏠 На главную</button>
+      </div>
+    </div>
+  `;
+}
+
+showQ();
+</script></body></html>

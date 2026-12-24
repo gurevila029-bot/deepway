@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>КАЛИБРОВКА МОЗГА ЗА 60 СЕКУНД // OMEGA 999</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#04050a;color:#f1f5f9;font-family:"Segoe UI",Consolas,sans-serif}
+.wrap{max-width:780px;margin:28px auto;background:#090b14;border:1px solid rgba(56,189,248,0.4);border-top:4px solid #38bdf8;border-radius:16px;padding:28px;text-align:center;box-shadow:0 20px 50px rgba(0,0,0,0.7)}
+.badge{display:inline-block;background:rgba(56,189,248,0.15);color:#38bdf8;padding:4px 12px;border-radius:20px;font-size:11px;font-weight:800;margin-bottom:10px}
+.stage{background:#111424;border:1px solid #1e293b;border-radius:12px;padding:26px;margin:18px 0;min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.obtn{background:#14192d;border:2px solid #334155;color:#fff;padding:15px;border-radius:10px;font-weight:800;font-size:15px;cursor:pointer;transition:0.15s}
+.obtn:hover{border-color:#38bdf8;background:#1e293b}
+.sbtn{background:linear-gradient(90deg,#0284c7,#7e22ce);border:none;color:#fff;padding:14px 28px;border-radius:10px;font-weight:900;font-size:15px;cursor:pointer;margin-top:10px}
+.card-share{background:linear-gradient(135deg,#0f172a,#1e1b4b);border:2px solid #fbbf24;border-radius:14px;padding:20px;margin:16px auto;max-width:520px;text-align:left}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="wrap" id="app">
+  <div class="badge">⚡ БЫСТРЫЙ СТАРТ • 4 ТЕСТА • 60 СЕКУНД</div>
+  <h1 style="margin:6px 0 10px;font-size:24px">УЗНАЙ РЕАЛЬНЫЙ ПРОФИЛЬ СВОЕГО МОЗГА</h1>
+  <p style="color:#94a3b8;font-size:14px;line-height:1.5;max-width:580px;margin:0 auto">Пройди 4 коротких испытания на скорость реакции, оперативную память, логику и защиту от уловок, чтобы получить свой персональный план прокачки.</p>
+  <div class="stage"><div style="font-size:42px">🧠</div><div style="color:#cbd5e1;margin-top:8px;font-size:14px">Без регистрации и сложных настроек</div></div>
+  <button class="sbtn" onclick="startTest()">🚀 НАЧАТЬ КАЛИБРОВКУ (60 СЕК)</button>
+  <div style="margin-top:14px"><button onclick="location.href='vectors_hub_999.html?pro=1'" style="background:none;border:none;color:#64748b;cursor:pointer;font-size:12px;text-decoration:underline">Войти сразу в режим Архитектора (Профи) →</button></div>
+</div>
+<script>
+let step=0,scores={gs:0,gwm:0,gf:0,gc:0},t0=0,ansIdx=0;
+const seed=1000+Math.floor(Math.random()*8999);
+
+const TESTS=[
+  {key:'gs',title:'ТЕСТ 1 / 4: СКОРОСТЬ И КОНТРОЛЬ ВНИМАНИЯ',q:'На экране слово <span style="color:#ef4444;font-size:32px;font-weight:900">СИНИЙ</span>. Какого цвета сами буквы?',o:['Красного','Синего','Зелёного','Жёлтого'],a:0},
+  {key:'gwm',title:'ТЕСТ 2 / 4: ОПЕРАТИВНАЯ ПАМЯТЬ',q:'Быстро удержи и посчитай в уме: <b>27 + 18 − 12 = ?</b>',o:['33','35','31','37'],a:0},
+  {key:'gf',title:'ТЕСТ 3 / 4: ПОИСК ЗАКОНОМЕРНОСТИ',q:'Продолжи числовой ряд: <b>3 → 7 → 15 → 31 → ?</b>',o:['63','47','62','55'],a:0},
+  {key:'gc',title:'ТЕСТ 4 / 4: ДЕТЕКТОР ЛОВУШЕК',q:'Опрос 100 оставшихся клиентов показал 99% восторга, но компания разоряется. Почему?',o:['Не опрошены те, кто ушёл (Ошибка выжившего)','Клиенты соврали в анкете','Слишком мало вопросов','Нужно было дать скидку'],a:0}
+];
+
+window.startTest=function(){step=0;scores={gs:0,gwm:0,gf:0,gc:0};renderQ();};
+
+function renderQ(){
+  if(step>=TESTS.length){showResult();return;}
+  const t=TESTS[step];
+  const okTxt=t.o[t.a],sh=[...t.o].sort(()=>Math.random()-0.5);ansIdx=sh.indexOf(okTxt);
+  document.getElementById('app').innerHTML=`
+    <div class="badge">${t.title}</div>
+    <div class="stage"><div style="font-size:19px;line-height:1.5">${t.q}</div></div>
+    <div class="grid">${sh.map((tx,i)=>`<button class="obtn" onclick="pick(${i})">[${i+1}] ${tx}</button>`).join('')}</div>`;
+  t0=performance.now();
+}
+
+window.pick=function(i){
+  const rt=performance.now()-t0,t=TESTS[step];
+  if(i===ansIdx){
+    const spdBonus=rt<3500?92:rt<6000?78:65;
+    scores[t.key]=spdBonus;
+  }else{scores[t.key]=35;}
+  step++;renderQ();
+};
+
+function showResult(){
+  const avg=Math.round((scores.gs+scores.gwm+scores.gf+scores.gc)/4);
+  const weakMap=[{n:'Скорость реакции',v:scores.gs},{n:'Оперативная память',v:scores.gwm},{n:'Логика и закономерности',v:scores.gf},{n:'Защита от манипуляций',v:scores.gc}].sort((a,b)=>a.v-b.v);
+  const archetype=avg>=80?'СТРАТЕГ-АНАЛИТИК':avg>=60?'ТАКТИК БЫСТРОГО РЕАГИРОВАНИЯ':'ИССЛЕДОВАТЕЛЬ ПОТЕНЦИАЛА';
+
+  // Если это новый пользователь (нет старого профиля) — сохраняем его стартовую калибровку
+  if(!localStorage.getItem('abyss_unified_brain_v125')){
+    localStorage.setItem('abyss_unified_brain_v125',JSON.stringify({realIq:95+Math.round(avg*0.25),chcGf:1.0,chcGs:1.0,chcGwm:1.0,chcGc:1.0}));
+  }
+
+  document.getElementById('app').innerHTML=`
+    <div class="badge">✔ КАЛИБРОВКА ЗАВЕРШЕНА</div>
+    <h2 style="margin:4px 0;color:#34d399">ТВОЙ ТИП: ${archetype}</h2>
+    <div class="card-share" id="share-txt">
+      <div style="font-size:11px;color:#fbbf24;font-weight:900">🏆 КАРТОЧКА ПРОФИЛЯ • OMEGA 999 IQ</div>
+      <div style="font-size:18px;font-weight:900;margin:6px 0">Индекс Мощности: ${avg} / 100</div>
+      <div style="font-size:13px;color:#cbd5e1;line-height:1.6">
+        ⚡ Скорость: <b>${scores.gs}%</b> &nbsp;|&nbsp; 🧠 Память: <b>${scores.gwm}%</b><br>
+        🔐 Логика: <b>${scores.gf}%</b> &nbsp;|&nbsp; ♟ Анти-манипуляция: <b>${scores.gc}%</b><br>
+        🎯 Главная точка роста: <b style="color:#fb7185">${weakMap[0].n}</b><br>
+        ⚔️ Код вызова (SEED): <b style="color:#38bdf8">#${seed}</b>
+      </div>
+    </div>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button class="sbtn" style="background:#059669" onclick="copyChallenge()">📋 СКОПИРОВАТЬ ВЫЗОВ ДЛЯ TELEGRAM</button>
+      <button class="sbtn" onclick="location.href='vectors_hub_999.html?novice=1'">🚀 ПЕРЕЙТИ К ТРЕНИРОВКАМ</button>
+    </div>`;
+}
+
+window.copyChallenge=function(){
+  const txt=document.getElementById('share-txt').innerText+'\nПопробуй побить мой результат в OMEGA 999 IQ!';
+  navigator.clipboard.writeText(txt);
+  alert('✔ Карточка результата скопирована! Вставь её в Telegram или любой чат.');
+};
+</script><script src="neuro_apps/neuro_brain_engine_v125.js"></script></body></html>
+
+

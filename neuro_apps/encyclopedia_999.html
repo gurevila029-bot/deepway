@@ -1,0 +1,135 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  body { background: #040407; color: #f3f4f6; font-family: 'Segoe UI', system-ui, sans-serif; padding: 14px; display: flex; flex-direction: column; height: 100vh; }
+  .top { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #a855f7; padding-bottom: 8px; margin-bottom: 10px; }
+  .title { font-size: 14px; font-weight: 900; color: #e879f9; }
+  .search-row { display: flex; gap: 8px; margin-bottom: 10px; }
+  .inp { flex: 1; background: #0c0c14; border: 1px solid #6b21a8; color: #fff; padding: 9px 12px; font-size: 13.5px; user-select: text; }
+  .cat-btn { padding: 8px 12px; background: #161524; border: 1px solid #4c1d95; color: #c4b5fd; font-size: 11px; font-weight: bold; cursor: pointer; }
+  .cat-btn.active { background: #6b21a8; color: #fff; border-color: #e879f9; }
+  .grid { flex: 1; overflow-y: auto; display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; padding-right: 6px; user-select: text; }
+  .art { background: #0e0e17; border: 1px solid #332238; border-left: 4px solid #38bdf8; padding: 12px; }
+  .art-tag { font-size: 10px; font-weight: 900; color: #fbbf24; margin-bottom: 4px; }
+  .art-h { font-size: 14px; font-weight: 900; color: #fff; margin-bottom: 6px; }
+  .art-p { font-size: 12.5px; color: #d1d5db; line-height: 1.5; }
+  .art-ex { margin-top: 6px; font-size: 11.5px; color: #6ee7b7; background: #081814; padding: 6px 8px; }
+</style>
+<style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head>
+<body>
+<div class="top">
+  <span class="title">МОДУЛЬ #15 // ЭНЦИКЛОПЕДИЯ РАЗУМА 999 IQ (ПСИХОЛОГИЯ • ЛОГИКА • ФИЗИКА • МАТЕМАТИКА)</span>
+  <span style="font-size:11px;color:#38bdf8;" id="cnt-lbl">СТАТЕЙ: 0</span>
+</div>
+<div class="search-row">
+  <input id="q-inp" class="inp" placeholder="Поиск по базе знаний (например: газлайтинг, туман, рычаг, проценты, память, инерция)..." oninput="renderArticles()">
+  <button class="cat-btn active" onclick="setCat('ALL', this)">ВСЕ</button>
+  <button class="cat-btn" onclick="setCat('ПСИХОЛОГИЯ', this)">ПСИХОЛОГИЯ</button>
+  <button class="cat-btn" onclick="setCat('ЛОГИКА', this)">ЛОГИКА</button>
+  <button class="cat-btn" onclick="setCat('НАУКА', this)">ФИЗИКА И МАТЕМАТИКА</button>
+</div>
+<div class="grid" id="art-grid"></div>
+
+<script>
+let curCat = 'ALL';
+const articles = [
+  { cat: "ПСИХОЛОГИЯ", t: "Щит «Туман» (Fogging)", p: "Техника психологической самообороны при критике и провокациях. Вы соглашаетесь с тем, что в словах оппонента может быть доля истины или вероятности, но не спорите и не меняете своё решение.", ex: "Пример: «Возможно, со стороны это действительно выглядит так. Тем не менее я поступлю по-своему.»" },
+  { cat: "ПСИХОЛОГИЯ", t: "Калиброванный вопрос «Как?»", p: "Мягкий способ сказать «нет» и переложить ответственность за решение проблемы на собеседника. Вопрос «Как?» заставляет манипулятора самому искать выход из его же невыполнимого требования.", ex: "Пример: «Как я могу сделать это за 5 минут, если сама проверка занимает полчаса?»" },
+  { cat: "ПСИХОЛОГИЯ", t: "Тактическая эмпатия и Ярлыки", p: "Называние эмоции собеседника вслух без оценки («Похоже, тебя это сильно тревожит», «Вижу, ты сейчас на взводе»). Снижает активность миндалевидного тела мозга и гасит агрессию.", ex: "Пример: «Похоже, для тебя принципиально закрыть этот вопрос именно сегодня.»" },
+  { cat: "ПСИХОЛОГИЯ", t: "Газлайтинг и якорение фактов", p: "Форма психологического давления, при которой вас заставляют сомневаться в собственной памяти и адекватности. Защита — спокойная опора на зафиксированные факты без эмоционального спора.", ex: "Пример: «У меня записано иначе. Давай сверимся с фактами.»" },
+  { cat: "ПСИХОЛОГИЯ", t: "Эффект Бенджамина Франклина", p: "Люди начинают относиться к вам лучше после того, как сами оказали вам небольшую услугу. Мозг оправдывает своё действие тем, что вы ему симпатичны.", ex: "Пример: Попросить упрямого человека о мелкой экспертной подсказке." },
+  { cat: "ЛОГИКА", t: "Бритва Хэнлона", p: "Никогда не приписывайте злому умыслу то, что вполне объясняется обычной человеческой невнимательностью, усталостью или ошибкой.", ex: "Пример: Прежде чем обвинять друга в предательстве, проверь, не забыл ли он просто ответить." },
+  { cat: "ЛОГИКА", t: "Ошибка выжившего", p: "Систематическая ошибка отбора, когда мы анализируем только тех, кто добился успеха («выжил»), и не видим тысяч людей, которые действовали так же и потерпели крах.", ex: "Пример: Истории бросивших учёбу миллиардеров не учитывают миллионы тех, кто остался без профессии." },
+  { cat: "ЛОГИКА", t: "Ловушка невозвратных затрат", p: "Склонность продолжать вкладывать силы, время или деньги в безнадёжное дело только потому, что вы уже много в него вложили. Прошлые траты не вернуть — оценивайте только будущую выгоду.", ex: "Пример: Выйти из плохих отношений или убыточной затеи сразу, как только поняли тупик." },
+  { cat: "ЛОГИКА", t: "Инверсия Якоби", p: "Вместо поиска способа гарантированно победить спросите себя: «Что гарантированно приведёт меня к провалу?» — и последовательно уберите эти действия.", ex: "Пример: Чтобы не проиграть спор, убери спешку, крик и оправдания." },
+  { cat: "ЛОГИКА", t: "Закон Гудхарта", p: "Когда количественный показатель становится главной целью, он перестаёт быть хорошим показателем, так как люди начинают накручивать цифры в ущерб смыслу.", ex: "Пример: Оплата за число закрытых жалоб приводит к созданию фиктивных жалоб." },
+  { cat: "НАУКА", t: "Ловушка симметричных процентов (-50% и +50%)", p: "Уменьшение величины на X% и последующее увеличение на те же X% никогда не возвращает исходное число, так как процент берётся от уменьшенной базы.", ex: "Пример: 100 − 50% = 50. Затем 50 + 50% (от 50 это 25) = 75. Потеря составила 25%." },
+  { cat: "НАУКА", t: "Квадратичная зависимость тормозного пути (E = mv²/2)", p: "Кинетическая энергия тела пропорциональна квадрату его скорости. При увеличении скорости в 2 раза тормозной путь возрастает в 4 раза, а при росте в 3 раза — в 9 раз.", ex: "Пример: На скорости 100 км/ч тормозной путь в 4 раза длиннее, чем на 50 км/ч." },
+  { cat: "НАУКА", t: "Правило рычага Архимеда (F1·L1 = F2·L2)", p: "Во сколько раз длиннее плечо рычага, к которому вы прикладываете усилие, во столько же раз меньше силы требуется для подъёма груза.", ex: "Пример: Лом длиной 2 метра с точкой опоры в 20 см от груза увеличивает вашу силу в 9 раз." },
+  { cat: "НАУКА", t: "Закон Архимеда и таяние льда", p: "На тело, погружённое в жидкость, действует выталкивающая сила, равная весу вытесненной жидкости. Плавающий лёд вытесняет ровно столько воды, сколько весит сам, поэтому при таянии уровень воды не меняется.", ex: "Пример: Таяние айсбергов в океане не поднимает уровень воды, в отличие от таяния ледников на суше." },
+  { cat: "НАУКА", t: "Параллельное сопротивление и нагрузка сети", p: "При параллельном подключении потребителей в розетку общее сопротивление цепи падает, а суммарная сила тока возрастает (I = U/R), вызывая нагрев проводов.", ex: "Пример: Два одинаковых обогревателя по 10 Ом вместе дают сопротивление 5 Ом и удваивают ток." }
+];
+
+function setCat(c, btn) {
+  curCat = c;
+  document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderArticles();
+}
+
+function renderArticles() {
+  const q = document.getElementById('q-inp').value.trim().toLowerCase();
+  const grid = document.getElementById('art-grid');
+  grid.innerHTML = '';
+  const list = articles.filter(a => (curCat === 'ALL' || a.cat === curCat) && (!q || (a.t + a.p + a.ex).toLowerCase().includes(q)));
+  document.getElementById('cnt-lbl').innerText = `СТАТЕЙ: ${list.length}`;
+  list.forEach(a => {
+    const d = document.createElement('div'); d.className = 'art';
+    d.innerHTML = `<div class="art-tag">${a.cat}</div><div class="art-h">${a.t}</div><div class="art-p">${a.p}</div><div class="art-ex">${a.ex}</div>`;
+    grid.appendChild(d);
+  });
+}
+renderArticles();
+</script>
+<script src="neuro_universal_boost.js"></script><button onclick="location.href='../neuro_dashboard_3d.html'" style="position:fixed;bottom:14px;right:14px;z-index:99999;background:#0369a1;color:#fff;border:1px solid #38bdf8;padding:8px 14px;font-weight:900;font-size:12px;cursor:pointer;border-radius:5px;box-shadow:0 4px 16px rgba(2,132,199,0.5)">🧬 3D-ЦЕНТР МОЗГА</button><script src="neuro_brain_engine_v125.js"></script><script src="neuro_curriculum_v141.js"></script></body>
+</html>
+
+<script>
+// Интерактивный экзамен по статьям Энциклопедии 999 IQ
+(function addQuizBtn() {
+  const topBar = document.querySelector('.top');
+  if (!topBar) return;
+  const qBtn = document.createElement('button');
+  qBtn.innerText = '⚡ СДАТЬ ЗАЧЁТ ПО БАЗЕ ЗНАНИЙ (+120 S-IQ)';
+  qBtn.style.cssText = 'background:#991b1b;color:#fff;border:1px solid #ef4444;padding:5px 12px;font-size:11px;font-weight:900;cursor:pointer;';
+  qBtn.onclick = startEncyclopediaQuiz;
+  topBar.appendChild(qBtn);
+})();
+
+let qScore = 0, qStep = 0;
+function startEncyclopediaQuiz() {
+  qScore = 0; qStep = 0;
+  renderQuizQuestion();
+}
+
+function renderQuizQuestion() {
+  const grid = document.getElementById('art-grid');
+  if (qStep >= 5) {
+    if (qScore >= 4) {
+      const curSIQ = Number(localStorage.getItem('singularity_iq_bonus') || 0) + 120;
+      localStorage.setItem('singularity_iq_bonus', curSIQ);
+      grid.innerHTML = `<div style="grid-column:span 2;text-align:center;padding:30px;background:#0d1f18;border:2px solid #10b981;"><h2 style="color:#10b981;">🏆 ЗАЧЁТ СДАН (${qScore}/5)! +120 S-IQ</h2><br><button onclick="renderArticles()" style="padding:10px 20px;background:#10b981;color:#000;font-weight:bold;border:none;cursor:pointer;">ВЕРНУТЬСЯ К СТАТЬЯМ</button></div>`;
+    } else {
+      grid.innerHTML = `<div style="grid-column:span 2;text-align:center;padding:30px;background:#1f0d12;border:2px solid #ef4444;"><h2 style="color:#ef4444;">✘ НЕДОСТАТОЧНО (${qScore}/5). Изучи статьи и попробуй снова!</h2><br><button onclick="renderArticles()" style="padding:10px 20px;background:#ef4444;color:#fff;font-weight:bold;border:none;cursor:pointer;">ВЕРНУТЬСЯ К СТАТЬЯМ</button></div>`;
+    }
+    return;
+  }
+  const target = articles[(qStep * 3 + Math.floor(Math.random() * 3)) % articles.length];
+  const wrong1 = articles[(qStep + 4) % articles.length];
+  const wrong2 = articles[(qStep + 8) % articles.length];
+  const opts = [target, wrong1, wrong2].sort(() => Math.random() - 0.5);
+
+  grid.innerHTML = `<div style="grid-column:span 2;background:#12121d;border:1px solid #a855f7;padding:18px;">
+    <div style="color:#fbbf24;font-weight:900;margin-bottom:8px;">ВОПРОС ${qStep+1} / 5 (СЧЁТ: ${qScore})</div>
+    <div style="font-size:15px;margin-bottom:14px;line-height:1.5;">О каком законе или приёме идёт речь:<br>«${target.p}»</div>
+    <div style="display:flex;flex-direction:column;gap:8px;">
+      ${opts.map(o => `<button onclick="answerEncQuiz('${o.t === target.t ? '1' : '0'}')" style="padding:12px;background:#181626;border:1px solid #4c1d95;color:#fff;font-weight:bold;text-align:left;cursor:pointer;">${o.t}</button>`).join('')}
+    </div>
+  </div>`;
+}
+
+function answerEncQuiz(ok) {
+  if (ok === '1') qScore++;
+  qStep++;
+  renderQuizQuestion();
+}
+</script>
+
+
+
+
+
+

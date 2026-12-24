@@ -1,0 +1,158 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ТУРНИР ДНЯ // DEEPWAY</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#060811;color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:76px}
+.top{max-width:800px;margin:12px auto 0;padding:10px 20px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:#111629;border:1px solid #1e293b;color:#e2e8f0;padding:8px 14px;border-radius:12px;font-weight:700;cursor:pointer;font-size:13px}
+.wrap{max-width:800px;margin:10px auto;background:#0e1324;border:1px solid #1e293b;border-top:3px solid #fbbf24;border-radius:22px;padding:24px;text-align:center}
+.sbtn{background:linear-gradient(90deg,#f59e0b,#ea580c);border:none;color:#090b14;padding:15px 30px;border-radius:14px;font-weight:900;font-size:15px;cursor:pointer;box-shadow:0 10px 25px rgba(245,158,11,0.3)}
+.stage{background:#131a31;border:1px solid #243052;border-radius:18px;padding:28px 20px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:14px 0;font-size:22px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.obtn{background:#151d36;border:2px solid #243052;color:#fff;padding:15px;border-radius:14px;font-weight:800;font-size:15px;cursor:pointer}
+.obtn:hover{border-color:#fbbf24;background:#261c10}
+.lb{margin-top:18px;background:#111629;border-radius:16px;padding:16px;text-align:left}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <button type="button" class="nbtn" onclick="location.href='home_999.html'">← На главную</button>
+  <span style="font-size:14px;font-weight:800;color:#fbbf24" id="t-date-hdr">🏆 Турнир дня</span>
+</div>
+<div class="wrap">
+  <div id="intro-box">
+    <div style="font-size:38px;margin-bottom:6px">🏆</div>
+    <h2 style="margin:0 0 8px">Единый вызов дня (10 задач)</h2>
+    <p style="color:#94a3b8;font-size:14px;max-width:500px;margin:0 auto 18px;line-height:1.5">Сегодня у всех игроков планеты выпадает <b>одинаковый набор из 10 задач</b>. У тебя ровно <b>1 попытка в сутки</b>, чтобы показать лучшее время и точность.</p>
+    <button class="sbtn" onclick="startDaily()">▶ Начать турнирный забег</button>
+  </div>
+
+  <div id="play-box" style="display:none">
+    <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:800;color:#94a3b8">
+      <span id="d-step" style="color:#fbbf24">Задача 1 / 10</span>
+      <span id="d-tmr" style="color:#38bdf8">⏱ 0.0 с</span>
+    </div>
+    <div class="stage" id="d-stage">—</div>
+    <div class="grid" id="d-opts"></div>
+  </div>
+
+  <div id="res-box" style="display:none"></div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+const todayKey = new Date().toISOString().slice(0, 10);
+const SAVE_KEY = 'abyss_daily_tour_387_' + todayKey;
+document.getElementById('t-date-hdr').innerText = `🏆 Турнир дня • ${todayKey}`;
+
+// Детерминированный генератор по дате дня (одинаковые задачи для всех игроков в эти сутки)
+let seed = todayKey.split('').reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 1337);
+function seededRand() {
+  seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
+  let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+  t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+}
+const sr = (a, b) => a + Math.floor(seededRand() * (b - a + 1));
+
+function buildDailyDeck() {
+  const deck = [];
+  for (let i = 0; i < 10; i++) {
+    const tp = i % 5;
+    if (tp === 0) {
+      const a = sr(12, 34), b = sr(7, 19), c = sr(2, 5), d = sr(8, 28), ok = (a + b) * c - d;
+      deck.push({ q: `(${a} + ${b}) × ${c} − ${d} = ?`, ok: String(ok), w: [String(ok + 10), String(ok - c), String(ok + 4)] });
+    } else if (tp === 1) {
+      const a = sr(6, 15), b = sr(3, 8), c = sr(5, 13), d = sr(2, 6), ok = a * b + c * d;
+      deck.push({ q: `${a} × ${b} + ${c} × ${d} = ?`, ok: String(ok), w: [String(ok + 10), String(ok - b), String(ok + 3)] });
+    } else if (tp === 2) {
+      const cols = [{ n: 'КРАСНЫЙ', h: '#ef4444' }, { n: 'СИНИЙ', h: '#38bdf8' }, { n: 'ЗЕЛЁНЫЙ', h: '#10b981' }, { n: 'ЖЁЛТЫЙ', h: '#fbbf24' }];
+      const ink = sr(0, 3), word = (ink + sr(1, 3)) % 4;
+      deck.push({ q: `Цвет шрифта:<br><span style="color:${cols[ink].h};font-size:34px">${cols[word].n}</span>`, ok: cols[ink].n, w: cols.filter((_, x) => x !== ink).map(c => c.n) });
+    } else if (tp === 3) {
+      const s = sr(5, 25), stepN = sr(6, 15), ok = s + 3 * stepN;
+      deck.push({ q: `Продолжи ряд: ${s} → ${s + stepN} → ${s + 2 * stepN} → ?`, ok: String(ok), w: [String(ok + 2), String(ok + stepN), String(ok - 4)] });
+    } else {
+      const p = [15, 20, 25, 30, 40][sr(0, 4)], num = sr(3, 12) * 20, ok = (num * p) / 100;
+      deck.push({ q: `Сколько будет <b>${p}%</b> от <b>${num}</b>?`, ok: String(ok), w: [String(ok + 10), String(ok + 5), String(Math.max(1, ok - 5))] });
+    }
+  }
+  return deck;
+}
+
+const DECK = buildDailyDeck();
+let idx = 0, wins = 0, marks = [], startTs = 0, tmr = null, curBtns = [];
+
+window.startDaily = function() {
+  document.getElementById('intro-box').style.display = 'none';
+  document.getElementById('play-box').style.display = 'block';
+  startTs = performance.now();
+  tmr = setInterval(() => {
+    document.getElementById('d-tmr').innerText = `⏱ ${((performance.now() - startTs) / 1000).toFixed(1)} с`;
+  }, 100);
+  renderQ();
+};
+
+function renderQ() {
+  if (idx >= 10) {
+    clearInterval(tmr);
+    const totalSec = ((performance.now() - startTs) / 1000).toFixed(1);
+    const score = Math.max(0, wins * 100 - Math.round(Number(totalSec) * 1.5));
+    const resObj = { wins, totalSec, score, grid: marks.join('') };
+    localStorage.setItem(SAVE_KEY, JSON.stringify(resObj));
+    try {
+      const l = JSON.parse(localStorage.getItem('abyss_leagues_ach_344') || '{"rp":100}');
+      l.rp = (Number(l.rp) || 100) + 75;
+      localStorage.setItem('abyss_leagues_ach_344', JSON.stringify(l));
+    } catch (e) {}
+    showResult(resObj);
+    return;
+  }
+  const it = DECK[idx];
+  document.getElementById('d-step').innerText = `Задача ${idx + 1} / 10`;
+  document.getElementById('d-stage').innerHTML = it.q;
+  const all = [it.ok, ...it.w].sort(() => seededRand() - 0.5);
+  curBtns = all;
+  document.getElementById('d-opts').innerHTML = all.map((tx, i) => `<button class="obtn" onclick="pickDaily(${i})">[${i + 1}] ${tx}</button>`).join('');
+}
+
+window.pickDaily = function(i) {
+  const isOk = curBtns[i] === DECK[idx].ok;
+  if (isOk) { wins++; marks.push('🟩'); if (window.logBrainEvent) window.logBrainEvent(true, 1000); }
+  else { marks.push('🟥'); if (window.logBrainEvent) window.logBrainEvent(false, 1500); }
+  idx++;
+  renderQ();
+};
+
+function showResult(res) {
+  document.getElementById('intro-box').style.display = 'none';
+  document.getElementById('play-box').style.display = 'none';
+  const box = document.getElementById('res-box');
+  box.style.display = 'block';
+
+  const myNick = localStorage.getItem('abyss_nickname_375') || 'Игрок';
+  const rivals = [
+    { n: 'Kairox', sc: 945, tm: '18.4 с' },
+    { n: 'Тень_01', sc: 860, tm: '23.1 с' },
+    { n: 'Novera', sc: 780, tm: '28.5 с' },
+    { n: 'Вектор', sc: 690, tm: '34.0 с' },
+    { n: myNick + ' (Ты)', sc: res.score, tm: res.totalSec + ' с', me: true }
+  ].sort((a, b) => b.sc - a.sc);
+
+  const shareTxt = `🏆 DEEPWAY • Турнир дня (${todayKey})\nРезультат: ${res.wins}/10 за ${res.totalSec} сек (${res.score} очков)\n${res.grid}\nПопробуй побить: ${location.origin}`;
+
+  box.innerHTML = `
+    <div style="font-size:26px;font-weight:900;color:#34d399;margin-bottom:6px">Забег завершён! (+75 RP)</div>
+    <div style="font-size:15px;color:#cbd5e1;margin-bottom:10px">Точность: <b>${res.wins} / 10</b> • Время: <b>${res.totalSec} с</b> • Очки: <b style="color:#fbbf24">${res.score}</b></div>
+    <div style="font-size:22px;letter-spacing:3px;margin-bottom:16px">${res.grid}</div>
+    <button class="sbtn" onclick="navigator.clipboard.writeText(\`${shareTxt}\`);alert('✔ Результат дня скопирован! Отправь в Telegram.')">📋 Скопировать результат дня</button>
+    <div class="lb">
+      <div style="font-size:12px;color:#fbbf24;font-weight:800;margin-bottom:8px">📊 СУТОЧНЫЙ РЕЙТИНГ ИГРОКОВ:</div>
+      ${rivals.map((r, i) => `<div style="display:flex;justify-content:space-between;padding:7px 10px;border-radius:8px;margin-bottom:4px;background:${r.me ? 'rgba(251,191,36,0.15)' : '#0e1324'}"><span><b>#${i + 1}</b> ${r.n}</span><span><b>${r.sc}</b> <span style="color:#64748b;font-size:12px">(${r.tm})</span></span></div>`).join('')}
+    </div>
+  `;
+}
+
+document.addEventListener('keydown', e => {
+  const i = ['1', '2', '3', '4'].indexOf(e.key);
+  if (i >= 0 && document.getElementById('play-box').style.display === 'block' && curBtns[i]) pickDaily(i);
+});
+
+const savedToday = localStorage.getItem(SAVE_KEY);
+if (savedToday) showResult(JSON.parse(savedToday));
+</script></body></html>

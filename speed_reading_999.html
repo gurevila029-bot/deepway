@@ -1,0 +1,317 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>СКОРОЧТЕНИЕ 999 // DEEPWAY</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#060811;color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:78px}
+#unified-brain-bar-125, body > button:first-of-type {display:none!important}
+.top{max-width:840px;margin:14px auto 0;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.nbtn{background:#111629;border:1px solid #1e293b;color:#e2e8f0;padding:9px 15px;border-radius:12px;font-weight:700;cursor:pointer;font-size:13px;transition:0.15s}
+.nbtn:hover{border-color:#38bdf8;background:#17203b}
+.nbtn.act{border-color:#38bdf8;color:#38bdf8;background:rgba(56,189,248,0.1)}
+.wrap{max-width:840px;margin:10px auto;background:linear-gradient(180deg,#0f162b 0%,#0b0f1e 100%);border:1px solid #1e293b;border-top:3px solid #38bdf8;border-radius:24px;padding:28px;box-shadow:0 24px 50px rgba(0,0,0,0.5)}
+.hud-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;background:#090d1a;border:1px solid #1e293b;border-radius:16px;padding:12px 18px;margin-bottom:18px}
+.slider-wrap{display:flex;align-items:center;gap:10px;flex:1;min-width:220px}
+input[type=range]{flex:1;accent-color:#38bdf8;cursor:pointer}
+.stage{background:#070a14;border:2px solid #1e293b;border-radius:20px;height:185px;display:flex;align-items:center;justify-content:center;margin:16px 0;position:relative;overflow:hidden;box-shadow:inset 0 0 40px rgba(0,0,0,0.8)}
+.reticle-top,.reticle-bot{position:absolute;left:50%;transform:translateX(-50%);width:2px;height:24px;background:linear-gradient(180deg,#38bdf8,transparent)}
+.reticle-top{top:10px}.reticle-bot{bottom:10px;transform:translateX(-50%) rotate(180deg)}
+.reticle-line{position:absolute;left:50%;top:0;bottom:0;width:1px;background:rgba(56,189,248,0.08);pointer-events:none}
+.orp-grid{display:grid;grid-template-columns:1fr 1ch 1fr;width:100%;align-items:center;font-family:"Consolas","JetBrains Mono","Courier New",monospace;font-size:38px;font-weight:900;letter-spacing:0.5px}
+.orp-l{text-align:right;color:#e2e8f0;white-space:pre}
+.orp-c{text-align:center;color:#f43f5e;text-shadow:0 0 18px rgba(244,63,94,0.75)}
+.orp-r{text-align:left;color:#e2e8f0;white-space:pre}
+.prog-track{height:5px;background:#131a31;border-radius:6px;overflow:hidden;margin-bottom:8px}
+.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#818cf8);transition:width 0.12s linear}
+.ans-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:16px}
+.obtn{background:#131a31;border:2px solid #243052;color:#f8fafc;padding:16px;border-radius:14px;font-weight:800;font-size:15px;cursor:pointer;text-align:left;transition:0.15s}
+.obtn:hover{border-color:#38bdf8;background:#1b2647;transform:translateY(-1px)}
+.start-btn{background:linear-gradient(90deg,#38bdf8,#818cf8);color:#04060e;border:none;padding:16px 36px;border-radius:16px;font-size:16px;font-weight:900;cursor:pointer;box-shadow:0 10px 25px rgba(56,189,248,0.3);transition:0.15s}
+.start-btn:hover{transform:translateY(-2px)}
+@media(max-width:600px){.ans-grid{grid-template-columns:1fr}.orp-grid{font-size:26px}}
+</style></head><body>
+
+<div class="top">
+  <button type="button" class="nbtn" onclick="location.href='home_999.html'">← На главную</button>
+  <div style="display:flex;gap:6px">
+    <button type="button" id="c-1" class="nbtn act" onclick="setChunk(1)">1 слово</button>
+    <button type="button" id="c-2" class="nbtn" onclick="setChunk(2)">2 слова</button>
+    <button type="button" id="c-3" class="nbtn" onclick="setChunk(3)">Фраза (3)</button>
+  </div>
+  <button type="button" id="book-btn" class="nbtn" style="border-color:#fbbf24;color:#fde047" onclick="toggleBook()">📚 Книга фактов (0/24)</button><div style="font-size:13px;font-weight:800;color:#fbbf24" id="rank-badge">🏅 Уровень: Базовый</div>
+</div>
+
+<div class="wrap">
+  <div class="hud-row">
+    <div class="slider-wrap">
+      <span style="font-size:12px;color:#94a3b8;font-weight:800">ТЕМП:</span>
+      <input id="wpm-slider" type="range" min="200" max="1200" step="20" value="320" oninput="onSlideWpm(this.value)">
+      <b id="wpm-val" style="color:#38bdf8;min-width:95px;text-align:right;font-size:14px">320 сл/мин</b>
+    </div>
+    <div style="font-size:12.5px;color:#34d399;font-weight:800" id="best-lbl">Рекорд: 320 сл/мин</div>
+  </div>
+
+  <div id="view-intro" style="text-align:center;padding:18px 0">
+    <h2 style="margin:0 0 10px;font-size:23px">Оптическое скорочтение с захватом смысла</h2>
+    <p style="color:#94a3b8;font-size:14.5px;max-width:540px;margin:0 auto 22px;line-height:1.55">Смотри строго на <b>красную букву по центру прицела</b>. Не проговаривай слова про себя — считывай образ целиком, затем ответь на контрольный вопрос.</p>
+    <button type="button" class="start-btn" onclick="launchStream()">▶ Запустить поток</button>
+  </div>
+
+  <div id="view-stream" style="display:none">
+    <div class="prog-track"><div class="prog-fill" id="p-bar"></div></div>
+    <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#64748b;font-weight:800">
+      <span>ФИКСИРУЙ ВЗГЛЯД В ЦЕНТРЕ</span>
+      <span id="word-counter">0 / 0</span>
+    </div>
+    <div class="stage">
+      <div class="reticle-line"></div>
+      <div class="reticle-top"></div>
+      <div class="reticle-bot"></div>
+      <div id="stage-slot" style="width:100%;text-align:center">—</div>
+    </div>
+  </div>
+
+  <div id="view-quiz" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+      <span style="font-size:12px;color:#38bdf8;font-weight:800">КОНТРОЛЬ ПОНИМАНИЯ ТЕКСТА:</span>
+      <button type="button" class="nbtn" style="padding:5px 10px;font-size:11.5px" onclick="replayCurrent()">🔄 Повторить текст</button>
+    </div>
+    <div style="font-size:19px;font-weight:800;line-height:1.4" id="q-title">—</div>
+    <div class="ans-grid" id="q-grid"></div>
+    <div id="q-feedback" style="margin-top:14px;font-size:14.5px;font-weight:800;text-align:center"></div>
+  </div>
+</div>
+
+<div id="book-modal" style="display:none;max-width:840px;margin:10px auto;background:#0e1324;border:1px solid #fbbf24;border-radius:24px;padding:24px">
+  <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px">
+    <div>
+      <h3 style="margin:0;color:#fbbf24;font-size:19px">📚 Книга открытых фактов (По алфавиту А → Я)</h3>
+      <div style="font-size:12.5px;color:#94a3b8;margin-top:3px">Новые знания открываются только после того, как ты прочитал их в потоке и верно ответил на вопрос.</div>
+    </div>
+    <button type="button" class="nbtn" onclick="toggleBook()">✕ Закрыть книгу</button>
+  </div>
+  <input id="book-search" type="text" placeholder="🔍 Поиск по открытым фактам или букве..." oninput="renderBook(this.value)" style="width:100%;background:#090d1a;border:1px solid #243052;color:#fff;padding:10px 14px;border-radius:12px;font-size:13.5px;margin-bottom:12px">
+  <div id="book-list" style="display:flex;flex-direction:column;gap:8px;max-height:420px;overflow-y:auto"></div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+let wpm = Number(localStorage.getItem('abyss_rsvp_wpm_405') || 320);
+let bestWpm = Number(localStorage.getItem('abyss_rsvp_best_406') || wpm);
+let chunk = 1, curData = null, tmr = null, curOptions = [];
+const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+
+function syncStats(){
+  document.getElementById('wpm-slider').value = wpm;
+  document.getElementById('wpm-val').innerText = `${wpm} сл/мин`;
+  document.getElementById('best-lbl').innerText = `Рекорд: ${bestWpm} сл/мин`;
+  let rank = '🥉 Читатель';
+  if (bestWpm >= 900) rank = '🌌 Сверхсознание 999';
+  else if (bestWpm >= 650) rank = '👑 Мастер потока';
+  else if (bestWpm >= 450) rank = '⚡ Аналитик';
+  document.getElementById('rank-badge').innerText = `🏅 ${rank}`;
+}
+syncStats();
+
+window.onSlideWpm = val => {
+  wpm = Number(val);
+  localStorage.setItem('abyss_rsvp_wpm_405', String(wpm));
+  syncStats();
+};
+
+window.setChunk = n => {
+  chunk = n;
+  [1, 2, 3].forEach(x => document.getElementById('c-' + x).classList.toggle('act', x === n));
+};
+
+const BOOK_KEY = 'abyss_fact_book_408';
+const ENCYCLOPEDIA = [
+  { id: 'f01', title: 'Абсолютный ноль', t: 'Абсолютный ноль температуры равен минус двести семьдесят три градуса по Цельсию — в этой точке тепловое движение атомов полностью прекращается.', q: 'Чему равен абсолютный ноль по Цельсию?', ok: 'Минус 273 градуса', w: ['Минус 100 градусов', 'Ноль градусов', 'Минус 500 градусов'] },
+  { id: 'f02', title: 'Байкал и пресная вода', t: 'Озеро Байкал содержит около двадцати процентов всех мировых запасов жидкой пресной воды на поверхности нашей планеты.', q: 'Сколько процентов мировой жидкой пресной воды хранит Байкал?', ok: 'Около 20%', w: ['Около 5%', 'Ровно 50%', 'Менее 1%'] },
+  { id: 'f03', title: 'Венера и вращение', t: 'Венера вращается вокруг своей оси в обратную сторону по сравнению с большинством планет, поэтому Солнце там восходит на западе.', q: 'Где восходит Солнце на Венере?', ok: 'На западе', w: ['На востоке', 'На севере', 'На юге'] },
+  { id: 'f04', title: 'Графен и прочность', t: 'Графен представляет собой слой углерода толщиной всего в один атом, но при этом он в двести раз прочнее самой качественной стали.', q: 'Во сколько раз графен прочнее стали?', ok: 'В 200 раз', w: ['В 10 раз', 'В 2 раза', 'В 1000 раз'] },
+  { id: 'f05', title: 'Дельфины и сон', t: 'Дельфины никогда не засыпают полностью — их полушария мозга отдыхают по очереди, чтобы животное могло всплывать для вдоха.', q: 'Как спят дельфины?', ok: 'Полушария отдыхают по очереди', w: ['Спят по 12 часов на дне', 'Вообще не спят', 'Спят только зимой'] },
+  { id: 'f06', title: 'Евклид и геометрия', t: 'Древнегреческий математик Евклид систематизировал геометрию в труде Начала, который оставался главным учебником мира более двух тысяч лет.', q: 'Как назывался главный труд Евклида по геометрии?', ok: 'Начала', w: ['Арифметика', 'Космос', 'Логика'] },
+  { id: 'f07', title: 'Золотое сечение', t: 'Золотое сечение равно примерно одной целой шестидесяти двум сотым и встречается в пропорциях раковин наутилуса, галактик и шедеврах архитектуры.', q: 'Чему примерно равно число золотого сечения?', ok: '1.62', w: ['3.14', '2.71', '0.50'] },
+  { id: 'f08', title: 'Инерция и закон Ньютона', t: 'Первый закон Ньютона утверждает, что любое тело сохраняет состояние покоя или равномерного движения, пока на него не подействует внешняя сила.', q: 'Какой закон Ньютона описывает явление инерции?', ok: 'Первый закон', w: ['Третий закон', 'Закон всемирного тяготения', 'Четвёртый закон'] },
+  { id: 'f09', title: 'Квантовая запутанность', t: 'Квантовая запутанность связывает две частицы так, что изменение состояния одной мгновенно отражается на другой на любом расстоянии во Вселенной.', q: 'Что происходит со второй запутанной частицей при изменении первой?', ok: 'Мгновенно меняет состояние', w: ['Исчезает', 'Замедляется вдвое', 'Нагревается'] },
+  { id: 'f10', title: 'Лимбическая система', t: 'Лимбическая система мозга отвечает за эмоции и мгновенные реакции, поэтому при сильном стрессе она временно блокирует холодный логический анализ.', q: 'Что блокирует лимбическая система при сильном стрессе?', ok: 'Холодный логический анализ', w: ['Зрение', 'Слух', 'Дыхание'] },
+  { id: 'f11', title: 'Миелинизация нейронов', t: 'При регулярной тренировке навыка миелиновая оболочка нервных волокон утолщается, ускоряя передачу электрического импульса почти в десять раз.', q: 'Во сколько раз миелинизация ускоряет сигнал между нейронами?', ok: 'Почти в 10 раз', w: ['В 2 раза', 'В 100 раз', 'Не ускоряет'] },
+  { id: 'f12', title: 'Нейропластичность мозга', t: 'Нейропластичность позволяет мозгу создавать новые связи между нейронами в любом возрасте, если человек регулярно решает непривычные задачи.', q: 'В каком возрасте работает нейропластичность мозга?', ok: 'В любом возрасте', w: ['Только до 15 лет', 'Только до 30 лет', 'Только во сне'] },
+  { id: 'f13', title: 'Оперативная память', t: 'Оперативная память удерживает новую информацию около двадцати секунд, если человек не связывает её со смысловыми образами или логикой.', q: 'Сколько секунд оперативная память хранит данные без связывания?', ok: 'Около 20 секунд', w: ['Ровно 10 минут', 'Целый час', '2 секунды'] },
+  { id: 'f14', title: 'Парадокс Монти Холла', t: 'В парадоксе Монти Холла смена первоначально выбранной двери после подсказки ведущего удваивает шансы на выигрыш с трети до двух третей.', q: 'Как меняются шансы на выигрыш при смене двери в задаче Монти Холла?', ok: 'Удваиваются до двух третей', w: ['Не меняются', 'Падают до нуля', 'Становятся равны 50%'] },
+  { id: 'f15', title: 'Рефракция света', t: 'Рефракция — это преломление лучей света на границе двух сред, из-за которого опущенная в стакан с водой ложка кажется надломленной.', q: 'Как называется преломление света на границе воды и воздуха?', ok: 'Рефракция', w: ['Диффузия', 'Конвекция', 'Резонанс'] },
+  { id: 'f16', title: 'Скорость света от Солнца', t: 'Свет от Солнца преодолевает сто пятьдесят миллионов километров и достигает поверхности Земли ровно за восемь минут и двадцать секунд.', q: 'За какое время свет Солнца долетает до Земли?', ok: 'За 8 минут 20 секунд', w: ['За 1 секунду', 'За 2 часа', 'За 45 минут'] },
+  { id: 'f17', title: 'Теория игр и равновесие Нэша', t: 'Равновесие Нэша возникает в ситуации, когда ни один игрок не может увеличить свой выигрыш, изменив стратегию в одностороннем порядке.', q: 'Когда возникает равновесие Нэша в теории игр?', ok: 'Когда односторонняя смена хода не даёт выгоды', w: ['Когда все проиграли', 'Только в шахматах', 'При случайном выборе'] },
+  { id: 'f18', title: 'Углеродные нанотрубки', t: 'Углеродные нанотрубки обладают уникальной электропроводностью и выдерживают нагрузку на разрыв в десятки раз выше легированной стали.', q: 'Каким свойством обладают углеродные нанотрубки?', ok: 'Высочайшей прочностью на разрыв', w: ['Тяжелее свинца', 'Плавится при 30 градусах', 'Не проводят ток'] },
+  { id: 'f19', title: 'Фибоначчи и числа природы', t: 'В последовательности Фибоначчи каждое следующее число равно сумме двух предыдущих, а отношение соседних чисел стремится к золотому сечению.', q: 'Чему равно каждое следующее число в ряду Фибоначчи?', ok: 'Сумме двух предыдущих', w: ['Произведению двух предыдущих', 'Квадрату предыдущего', 'Половине следующего'] },
+  { id: 'f20', title: 'Холодный синтез и термояд', t: 'В недрах Солнца каждую секунду шестьсот миллионов тонн водорода превращаются в гелий, высвобождая колоссальную термоядерную энергию.', q: 'Какой газ превращается в гелий в недрах Солнца?', ok: 'Водород', w: ['Кислород', 'Азот', 'Углекислый газ'] },
+  { id: 'f21', title: 'Центробежная сила', t: 'При движении по кругу тело стремится сохранить прямолинейную траекторию по инерции, что воспринимается как центробежная сила от центра.', q: 'Куда стремится тело при движении по окружности по инерции?', ok: 'По касательной от центра', w: ['Строго в центр', 'Вертикально вверх', 'Назад'] },
+  { id: 'f22', title: 'Число Пи и бесконечность', t: 'Число Пи является иррациональным, поэтому его десятичная запись никогда не заканчивается и не имеет повторяющихся циклов.', q: 'Почему десятичная запись числа Пи бесконечна без повторов?', ok: 'Оно иррациональное', w: ['Оно чётное', 'Оно отрицательное', 'Оно простое'] },
+  { id: 'f23', title: 'Энергия мозга в покое', t: 'Человеческий мозг весит около полутора килограммов, но потребляет почти двадцать процентов всей энергии организма даже в состоянии полного покоя.', q: 'Сколько процентов энергии организма потребляет мозг?', ok: 'Около 20%', w: ['Около 5%', 'Ровно 50%', 'Менее 2%'] },
+  { id: 'f24', title: 'Эффект Зейгарник', t: 'Эффект Зейгарник состоит в том, что наша память удерживает незавершённые задачи намного дольше, чем дела, которые уже доведены до финала.', q: 'Какие задачи память удерживает дольше по эффекту Зейгарник?', ok: 'Незавершённые задачи', w: ['Давно завершённые', 'Самые простые', 'Только утренние'] }
+];
+
+const seenFactIds = new Set();
+function getUnlockedIds(){ return new Set(JSON.parse(localStorage.getItem(BOOK_KEY) || '[]')); }
+function saveUnlockedId(id){
+  const s = getUnlockedIds();
+  const isNew = !s.has(id);
+  s.add(id);
+  localStorage.setItem(BOOK_KEY, JSON.stringify([...s]));
+  updBookCounter();
+  return isNew;
+}
+function updBookCounter(){
+  const btn = document.getElementById('book-btn');
+  if (btn) btn.innerText = `📚 Книга фактов (${getUnlockedIds().size}/${ENCYCLOPEDIA.length})`;
+}
+updBookCounter();
+
+window.toggleBook = () => {
+  const m = document.getElementById('book-modal');
+  const w = document.querySelector('.wrap');
+  const open = m.style.display === 'none';
+  m.style.display = open ? 'block' : 'none';
+  w.style.display = open ? 'none' : 'block';
+  if (open) renderBook('');
+};
+
+window.renderBook = q => {
+  const box = document.getElementById('book-list');
+  if (!box) return;
+  const unlocked = getUnlockedIds();
+  const term = (q || '').trim().toLowerCase();
+  const sorted = [...ENCYCLOPEDIA].sort((a, b) => a.title.localeCompare(b.title, 'ru'));
+
+  box.innerHTML = sorted.map(item => {
+    const isOpen = unlocked.has(item.id);
+    const letter = item.title[0].toUpperCase();
+    if (term && isOpen && !item.title.toLowerCase().includes(term) && !item.t.toLowerCase().includes(term)) return '';
+    if (term && !isOpen && letter.toLowerCase() !== term) return '';
+
+    if (isOpen) {
+      return `<div style="background:#131a31;border:1px solid #243052;border-left:4px solid #34d399;border-radius:12px;padding:12px 16px"><div style="font-size:13.5px;font-weight:900;color:#34d399;margin-bottom:4px">[${letter}] ${item.title}</div><div style="font-size:13.5px;color:#e2e8f0;line-height:1.45">${item.t}</div></div>`;
+    } else {
+      return `<div style="background:#090d1a;border:1px solid #1e293b;border-radius:12px;padding:10px 16px;opacity:0.55;display:flex;justify-content:space-between;align-items:center"><span style="font-size:13px;color:#64748b">🔒 <b>[${letter}]</b> Секретный факт — прочитай в потоке скорочтения, чтобы открыть</span></div>`;
+    }
+  }).join('');
+};
+
+function generateText(){
+  const unlocked = getUnlockedIds();
+  let pool = ENCYCLOPEDIA.filter(x => !seenFactIds.has(x.id) && !unlocked.has(x.id));
+  if (!pool.length) pool = ENCYCLOPEDIA.filter(x => !seenFactIds.has(x.id));
+  if (!pool.length) { seenFactIds.clear(); pool = ENCYCLOPEDIA; }
+  const pick = pool[r(0, pool.length - 1)];
+  seenFactIds.add(pick.id);
+  return pick;
+}
+
+function buildOrpHtml(txt){
+  const len = txt.length;
+  const piv = len <= 1 ? 0 : Math.min(len - 1, Math.floor(len * 0.36));
+  return `<div class="orp-grid"><span class="orp-l">${txt.slice(0, piv)}</span><span class="orp-c">${txt[piv]}</span><span class="orp-r">${txt.slice(piv + 1)}</span></div>`;
+}
+
+function playData(item){
+  clearTimeout(tmr);
+  curData = item;
+  const words = item.t.split(' ');
+  const frames = [];
+  for (let i = 0; i < words.length; i += chunk) frames.push(words.slice(i, i + chunk).join(' '));
+
+  document.getElementById('view-intro').style.display = 'none';
+  document.getElementById('view-quiz').style.display = 'none';
+  document.getElementById('view-stream').style.display = 'block';
+
+  const slot = document.getElementById('stage-slot');
+  const pBar = document.getElementById('p-bar');
+  const cnt = document.getElementById('word-counter');
+  pBar.style.width = '0%';
+  cnt.innerText = `0 / ${frames.length}`;
+  slot.innerHTML = `<span style="color:#38bdf8;font-size:24px;font-weight:800">Приготовься...</span>`;
+
+  let idx = 0;
+  const baseDelay = Math.round((60000 / wpm) * chunk);
+
+  function tick(){
+    if (idx >= frames.length) {
+      pBar.style.width = '100%';
+      setTimeout(() => {
+        document.getElementById('view-stream').style.display = 'none';
+        openQuiz();
+      }, 240);
+      return;
+    }
+    const f = frames[idx];
+    slot.innerHTML = buildOrpHtml(f);
+    pBar.style.width = Math.round(((idx + 1) / frames.length) * 100) + '%';
+    cnt.innerText = `${idx + 1} / ${frames.length}`;
+
+    let mult = 1.0;
+    if (/[,;:—]$/.test(f)) mult = 1.45;
+    else if (/[.!?]$/.test(f)) mult = 1.85;
+    else if (f.length > 9 * chunk) mult = 1.25;
+
+    idx++;
+    tmr = setTimeout(tick, Math.round(baseDelay * mult));
+  }
+  tmr = setTimeout(tick, 600);
+}
+
+window.launchStream = () => playData(generateText());
+window.replayCurrent = () => { if (curData) playData(curData); };
+
+function openQuiz(){
+  document.getElementById('view-quiz').style.display = 'block';
+  document.getElementById('q-feedback').innerText = '';
+  document.getElementById('q-title').innerText = curData.q;
+  const all = [curData.ok, ...curData.w].sort(() => Math.random() - 0.5);
+  curOptions = all;
+  document.getElementById('q-grid').innerHTML = all.map((tx, i) => `<button type="button" class="obtn" onclick="pickAns(${i})">[${i + 1}] ${tx}</button>`).join('');
+}
+
+window.pickAns = i => {
+  if (!curOptions[i]) return;
+  const fb = document.getElementById('q-feedback');
+  if (curOptions[i] === curData.ok) {
+    wpm = Math.min(1200, wpm + 40);
+    if (wpm > bestWpm) { bestWpm = wpm; localStorage.setItem('abyss_rsvp_best_406', String(bestWpm)); }
+    localStorage.setItem('abyss_rsvp_wpm_405', String(wpm));
+    syncStats();
+    fb.style.color = '#34d399'; const addedNew = saveUnlockedId(curData.id); fb.innerText = addedNew ? `✔ Верно! Факт «${curData.title}» записан в Книгу по алфавиту! (${wpm} сл/мин)` : `✔ Верно! Скорость увеличена до ${wpm} сл/мин`;
+    if (window.logBrainEvent) window.logBrainEvent(true, 850);
+  } else {
+    wpm = Math.max(200, wpm - 40);
+    localStorage.setItem('abyss_rsvp_wpm_405', String(wpm));
+    syncStats();
+    fb.style.color = '#f43f5e'; fb.innerText = `✘ Ошибка! Правильный ответ: ${curData.ok}. Темп снижен до ${wpm} сл/мин`;
+    if (window.logBrainEvent) window.logBrainEvent(false, 1400);
+  }
+  curOptions = [];
+  setTimeout(launchStream, 1300);
+};
+
+document.addEventListener('keydown', e => {
+  const i = ['1', '2', '3', '4'].indexOf(e.key);
+  if (i >= 0 && document.getElementById('view-quiz').style.display === 'block' && curOptions[i]) pickAns(i);
+});
+</script><script>
+(function(){
+  const origLogRsvp = window.logBrainEvent;
+  window.logBrainEvent = function(isWin, rtMs) {
+    try { if (typeof origLogRsvp === "function") origLogRsvp.call(this, isWin, rtMs); } catch (e) {}
+    const curWpm = Number(localStorage.getItem('abyss_rsvp_wpm_406') || 320);
+    const nextWpm = isWin ? Math.min(1400, curWpm + 45) : Math.max(200, curWpm - 30);
+    localStorage.setItem('abyss_rsvp_wpm_406', String(nextWpm));
+    let pill = document.getElementById('rsvp-pace-pill');
+    if (!pill) {
+      pill = document.createElement('div');
+      pill.id = 'rsvp-pace-pill';
+      pill.style.cssText = 'position:fixed;top:14px;right:18px;background:#111629;border:1.5px solid #38bdf8;color:#7dd3fc;padding:6px 13px;border-radius:11px;font-size:12px;font-weight:900;z-index:99999;';
+      document.body.appendChild(pill);
+    }
+    pill.innerText = isWin ? `⚡ Авто-разгон темпа: ${nextWpm} сл/мин (+45)` : `🎯 Закрепление смысла: ${nextWpm} сл/мин (-30)`;
+  };
+})();
+</script></body></html>
+
+
+

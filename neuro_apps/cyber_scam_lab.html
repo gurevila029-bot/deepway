@@ -1,0 +1,166 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  body { background: #040407; color: #f3f4f6; font-family: 'Segoe UI', system-ui, sans-serif; padding: 14px; display: flex; align-items: center; justify-content: center; height: 100vh; }
+  .box { max-width: 920px; width: 100%; background: #0b0b12; border: 2px solid #ef4444; padding: 18px; box-shadow: 0 0 60px rgba(239,68,68,0.3); }
+  .top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2b2b3d; padding-bottom: 8px; margin-bottom: 10px; }
+  .title { font-size: 13.5px; font-weight: 900; color: #ef4444; }
+  .guide-btn { background: #3b0764; color: #e9d5ff; border: 1px solid #a855f7; padding: 5px 12px; font-size: 11px; font-weight: bold; cursor: pointer; }
+  .guide-box { display: none; background: #131122; border: 1px solid #a855f7; padding: 12px; margin-bottom: 10px; font-size: 12px; line-height: 1.5; color: #e9d5ff; user-select: text; }
+  .telemetry { display: flex; justify-content: space-between; background: #12121d; border: 1px solid #2e2e40; padding: 6px 12px; margin-bottom: 10px; font-size: 11.5px; font-weight: bold; }
+  .msg-box { background: #12121d; border-left: 4px solid #fbbf24; padding: 14px; font-size: 15px; line-height: 1.65; margin-bottom: 12px; user-select: text; }
+  .xray-word { cursor: pointer; padding: 2px 4px; border-radius: 3px; transition: 0.12s; }
+  .xray-word:hover { background: rgba(239, 68, 68, 0.35); color: #fff; }
+  .opts { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .btn { padding: 12px 14px; background: #161524; border: 1px solid #4c1d95; color: #fff; font-weight: bold; font-size: 12.5px; cursor: pointer; text-align: left; }
+  .btn:hover { border-color: #ef4444; background: #261218; }
+  #fb { margin-top: 10px; font-size: 12.5px; font-weight: bold; color: #38bdf8; text-align: center; min-height: 22px; user-select: text; }
+</style>
+<style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head>
+<body>
+<div class="box">
+  <div class="top">
+    <span class="title">МОДУЛЬ #19 // АНТИ-СКАМ 5X (РЕНТГЕН СКРЫТЫХ ЛОВУШЕК В ТЕКСТЕ И РЕЧИ)</span>
+    <button class="guide-btn" onclick="toggleGuide()">📖 ПРОТОКОЛ 999 IQ: 8 ЗАКОНОВ ЗАЩИТЫ</button>
+  </div>
+
+  <div class="guide-box" id="guide-box">
+    <b style="color:#fbbf24;">8 ЗАКОНОВ АБСОЛЮТНОЙ ЗАЩИТЫ (ИНСТРУКЦИЯ 999 IQ):</b><br>
+    1. <b>Закон Срочности:</b> Любое требование «решить за 5 минут / прямо сейчас» — искусственное отключение критического мышления.<br>
+    2. <b>Закон Изоляции:</b> Фраза «Никому не говори, это секретно» — попытка лишить тебя взгляда со стороны.<br>
+    3. <b>Закон Обратного Канала:</b> Просьбу о деньгах или кодах от имени друга/банка всегда проверяй звонком по старому номеру.<br>
+    4. <b>Закон Мелкого Шрифта:</b> В любом предложении ищи слова-ловушки: «автоматически», «подписка», «невозвратный», «аванс на карту частного лица», «.apk».<br>
+    5. <b>Закон Транзита:</b> Чужие «ошибочные» переводы возвращаются только через официальную кнопку отмены в твоём банке, а не переводом на левый номер.
+  </div>
+
+  <div class="telemetry">
+    <span>УРОВЕНЬ ЗАЩИТЫ: <b id="sc-lvl" style="color:#fbbf24;">1</b></span>
+    <span>ОТРАЖЕНО АТАК: <b id="sc-cnt" style="color:#10b981;">0</b></span>
+    <span>ТАЙМЕР: <b id="sc-tm" style="color:#ef4444;">18с</b></span>
+  </div>
+
+  <div class="msg-box" id="scam-text">Загрузка кейса...</div>
+  <div class="opts" id="scam-opts"></div>
+  <div id="fb">Анализируй текст: в режимах «РЕНТГЕН» кликни мышкой прямо по слову-ловушке в сообщении!</div>
+</div>
+
+<script>
+function toggleGuide() {
+  const g = document.getElementById('guide-box');
+  g.style.display = g.style.display === 'block' ? 'none' : 'block';
+}
+
+const scamCases = [
+  {
+    type: "xray",
+    q: "РЕНТГЕН СООБЩЕНИЯ (КЛИКНИ ПО ОПАСНОМУ СЛОВУ В ТЕКСТЕ): «Привет! Скидываю тебе обещанные фотографии со вчерашней встречи, вот архив Фото_архив.apk — скачай и установи, там отличные кадры!»",
+    trapWord: "фото_архив.apk",
+    exp: "Расширение .apk — это программа-вирус для Android, а не фото. Нажав на неё, злоумышленник получает доступ к СМС и банкам."
+  },
+  {
+    type: "choice",
+    q: "ГОЛОСОВОЕ ОТ «ДРУГА»: «Слушай, телефон разбит, пишу с чужого номера, срочно переведи 15 000 на эту карту до вечера, только не звони!»",
+    ok: 0,
+    opts: [
+      "Сбросить и позвонить другу на его обычный номер или задать контрольный вопрос из личной жизни (защита от взлома и дипфейка голоса)",
+      "Сразу перевести деньги, ведь голос похож",
+      "Спросить в чате «А это точно ты?» (взломщик ответит «Да, конечно!»)"
+    ],
+    exp: "Спрашивать в том же чате «Это точно ты?» бесполезно — взломщик подтвердит. Проверка идёт только по другому каналу связи."
+  },
+  {
+    type: "xray",
+    q: "РЕНТГЕН УСЛОВИЙ (КЛИКНИ ПО СЛОВУ-ЛОВУШКЕ): «Доступ к закрытому курсу стоит всего 1 рубль за первый день, далее подписка продлевается автоматически с вашей карты по 4900 рублей каждые три дня.»",
+    trapWord: "автоматически",
+    exp: "Классическая подписка-ловушка: за символическую плату в 1 рубль привязывается карта для регулярных скрытых списаний."
+  },
+  {
+    type: "choice",
+    q: "ОШИБОЧНЫЙ ПЕРЕВОД: На карту пришли 7 000 руб., тут же звонит женщина в слезах: «Я ошиблась цифрой, верните на другой номер СБП, это деньги на операцию!»",
+    ok: 1,
+    opts: [
+      "Сразу перевести 7 000 руб. на продиктованный номер из жалости",
+      "Ничего не переводить на сторонние номера: обратиться в поддержку своего банка для официального возврата средств отправителю",
+      "Оставить деньги себе и заблокировать номер"
+    ],
+    exp: "Мошенники используют твою карту как прокладку для отмывания украденных средств, а затем жертва подаёт заявление в полицию на тебя."
+  },
+  {
+    type: "xray",
+    q: "РЕНТГЕН ОБЪЯВЛЕНИЯ (КЛИКНИ ПО СЛОВУ-ЛОВУШКЕ): «Сдаётся отличная квартира в центре в два раза дешевле рынка! Желающих много, поэтому чтобы я придержал её для вас до вечера, скиньте задаток на карту прямо сейчас.»",
+    trapWord: "задаток",
+    exp: "Никаких предоплат и задатков до личного осмотра квартиры и проверки паспорта собственника с выпиской ЕГРН."
+  }
+];
+
+let idx = 0, wins = 0, tm = 18, tmInt = null;
+
+function loadScam() {
+  if (tmInt) clearInterval(tmInt);
+  tm = 18; document.getElementById('sc-tm').innerText = tm + 'с';
+  document.getElementById('sc-lvl').innerText = Math.floor(wins / 2) + 1;
+
+  tmInt = setInterval(() => {
+    tm--; document.getElementById('sc-tm').innerText = Math.max(0, tm) + 'с';
+    if (tm <= 0) {
+      clearInterval(tmInt);
+      document.getElementById('fb').innerHTML = '<span style="color:#ef4444;">⏰ ВРЕМЯ ВЫШЛО! Спешка — главный союзник афериста.</span>';
+      idx++; setTimeout(loadScam, 1800);
+    }
+  }, 1000);
+
+  const c = scamCases[idx % scamCases.length];
+  const msgBox = document.getElementById('scam-text');
+  const optsBox = document.getElementById('scam-opts');
+  optsBox.innerHTML = '';
+
+  if (c.type === "xray") {
+    msgBox.innerHTML = c.q.split(' ').map(w => `<span class="xray-word" onclick="checkXrayWord('${w.replace(/[«».,!?—]/g,'').toLowerCase()}')">${w}</span>`).join(' ');
+    optsBox.innerHTML = '<div style="font-size:12px;color:#fbbf24;text-align:center;padding:8px;">👆 Кликни мышкой прямо по слову-улике в тексте выше!</div>';
+  } else {
+    msgBox.innerText = c.q;
+    const shuf = c.opts.map((t, i) => ({ t, isOk: i === c.ok })).sort(() => Math.random() - 0.5);
+    shuf.forEach(o => {
+      const b = document.createElement('button'); b.className = 'btn'; b.innerText = o.t;
+      b.onclick = () => finishScamStep(o.isOk, c.exp);
+      optsBox.appendChild(b);
+    });
+  }
+}
+
+function checkXrayWord(cleanW) {
+  const c = scamCases[idx % scamCases.length];
+  if (c.type !== "xray") return;
+  if (cleanW.includes(c.trapWord)) {
+    finishScamStep(true, c.exp);
+  } else {
+    document.getElementById('fb').innerHTML = `<span style="color:#ef4444;">✘ Слово «${cleanW}» безопасно. Ищи техническую или финансовую ловушку!</span>`;
+  }
+}
+
+function finishScamStep(isOk, exp) {
+  clearInterval(tmInt);
+  if (isOk) {
+    wins++; document.getElementById('sc-cnt').innerText = wins;
+    const curSIQ = Number(localStorage.getItem('singularity_iq_bonus') || 0) + 130;
+    localStorage.setItem('singularity_iq_bonus', curSIQ);
+    document.getElementById('fb').innerHTML = `<span style="color:#10b981;">✔ АТАКА ВСКРЫТА! ${exp} (+130 S-IQ)</span>`;
+  } else {
+    document.getElementById('fb').innerHTML = `<span style="color:#ef4444;">✘ ПРОМАХ! ${exp}</span>`;
+  }
+  idx++; setTimeout(loadScam, 2400);
+}
+
+loadScam();
+</script>
+<script src="neuro_universal_boost.js"></script><button onclick="location.href='../neuro_dashboard_3d.html'" style="position:fixed;bottom:14px;right:14px;z-index:99999;background:#0369a1;color:#fff;border:1px solid #38bdf8;padding:8px 14px;font-weight:900;font-size:12px;cursor:pointer;border-radius:5px;box-shadow:0 4px 16px rgba(2,132,199,0.5)">🧬 3D-ЦЕНТР МОЗГА</button><script src="neuro_brain_engine_v125.js"></script><script src="neuro_curriculum_v141.js"></script></body>
+</html>
+
+
+
+
+
+

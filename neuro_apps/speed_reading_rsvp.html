@@ -1,0 +1,154 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>МОДУЛЬ #09 // ДЕДЛАЙН-СКОРОЧТЕНИЕ ОМЕГА-10X</title>
+<style>
+  *{box-sizing:border-box}body{margin:0;background:#050406;color:#e5e7eb;font-family:Consolas,Segoe UI,monospace}
+  .top{background:#09070a;border-bottom:1px solid #3f1d24;padding:8px 16px;display:flex;justify-content:space-between;align-items:center}
+  .nbtn{background:#18090c;border:1px solid #dc2626;color:#fecaca;padding:5px 12px;font-family:inherit;font-weight:800;font-size:12px;cursor:pointer}
+  .wrap{max-width:840px;margin:16px auto;background:#09070a;border-top:3px solid #dc2626;border:1px solid #3f1d24;padding:22px;width:95%}
+  .tbar{height:8px;background:#180c0f;margin:10px 0}.tfill{height:100%;background:#ef4444;width:100%;transition:width 0.05s linear}
+  .tbox-wrap{position:relative;background:#0d090d;border:1px solid #3f1d24;border-left:4px solid #ef4444;margin:12px 0;min-height:145px;overflow:hidden}
+  .tbox{padding:18px;font-size:16px;line-height:1.65;color:#f5eeee}
+  .curtain{position:absolute;top:0;left:0;right:0;height:0%;background:rgba(5,4,6,0.96);border-bottom:2px solid #ef4444;pointer-events:none;transition:height 0.08s linear}
+  textarea{width:100%;height:110px;background:#0d090d;border:1px solid #dc2626;color:#fff;padding:12px;font-family:inherit;font-size:14px;margin-top:8px}
+  .abtn{width:100%;background:#7f1d1d;border:1px solid #ef4444;color:#fff;padding:12px;font-family:inherit;font-weight:900;font-size:13.5px;cursor:pointer;margin-top:10px}
+  .abtn:hover{background:#991b1b}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <div style="display:flex;gap:8px">
+    <button class="nbtn" onclick="location.href='../index.html?skipIntro=1'">← МЕНЮ</button>
+    <button class="nbtn" onclick="location.href='../neuro_dashboard_3d.html'">🧬 3D-ПРОФИЛЬ</button>
+  </div>
+  <div style="font-size:12px;color:#f59e0b;font-weight:800">МОДУЛЬ #09 // ДЕДЛАЙН-СКОРОЧТЕНИЕ ОМЕГА-10X (Gs)</div>
+</div>
+<div class="wrap">
+  <div style="display:flex;justify-content:space-between;border-bottom:1px solid #3f1d24;padding-bottom:8px;font-size:12px;flex-wrap:wrap;gap:6px">
+    <span>ДЕДЛАЙН: <b id="wpm-lbl" style="color:#ef4444">240 СЛ/МИН</b></span>
+    <span>РЕКОРД: <b id="best-lbl" style="color:#10b981">0 СЛ/МИН</b></span>
+    <span>ТАЙМЕР: <b id="tm-lbl" style="color:#f59e0b">—</b></span>
+  </div>
+  <div class="tbar"><div class="tfill" id="tfill"></div></div>
+  <div id="read-zone">
+    <div class="tbox-wrap"><div class="curtain" id="curtain"></div><div class="tbox" id="txt-box">Нажми «ЗАПУСТИТЬ ДЕДЛАЙН-ЧТЕНИЕ» — верхние строки будут закрываться шторкой анти-регрессии по мере бега таймера.</div></div>
+    <button type="button" class="abtn" id="btn-start" onmousedown="event.preventDefault();startDeadlineRead(false)">⚡ ЗАПУСТИТЬ ДЕДЛАЙН-ЧТЕНИЕ</button>
+    <button type="button" class="abtn" id="btn-early" style="display:none;background:#064e3b;border-color:#10b981" onmousedown="event.preventDefault();hideTextNow()">✔ ПРОЧИТАЛ РАНЬШЕ (К ПЕРЕСКАЗУ)</button>
+  </div>
+  <div id="recall-zone" style="display:none">
+    <div style="font-size:13px;color:#fbbf24;font-weight:800">⏳ ТЕКСТ СКРЫТ! Перескажи главную мысль, точные цифры и логику своими словами:</div>
+    <textarea id="retell-inp" placeholder="Напиши ключевые факты и цифры своими словами..."></textarea>
+    <button type="button" class="abtn" onmousedown="event.preventDefault();checkRetell()">⚡ ПРОВЕРИТЬ ПОНИМАНИЕ И РАЗОБРАТЬ ПРОБЕЛЫ</button>
+  </div>
+  <div id="fb" style="margin-top:12px;font-size:13px;font-weight:800;line-height:1.55"></div>
+</div>
+<script src="neuro_brain_engine_v125.js"></script>
+<script>
+const TEXTS = [
+  { t: 'В жёстких переговорах тот, кто первым называет цену без предварительной оценки потребностей оппонента, теряет до 30 процентов маржи. Вместо оправданий сильный переговорщик задаёт калиброванный вопрос со слова «Как» и выдерживает паузу ровно 4 секунды.', clusters: [{ label: 'Потеря до 30% маржи при первой цене', syns: ['30','треть','марж','потер','цен','перв'] }, { label: 'Вопрос со слова «Как» вместо оправданий', syns: ['вопрос','как','оправд','спрос'] }, { label: 'Выдержка паузы ровно 4 секунды', syns: ['4','четыр','пауз','молч','тишин'] }] },
+  { t: 'Эффект Струпа доказывает, что автоматизм чтения подавляет восприятие цвета. Чтобы ускорить работу префронтальной коры, нужно отключить внутреннее проговаривание и считывать блоки периферическим зрением с фиксацией не дольше 200 миллисекунд.', clusters: [{ label: 'Автоматизм чтения подавляет цвет (Эффект Струпа)', syns: ['струп','чтен','цвет','подавл','автомат'] }, { label: 'Отключение внутреннего проговаривания слов', syns: ['проговар','внутрен','субвокал','вслух','про себя'] }, { label: 'Периферическое зрение и фиксация до 200 мс', syns: ['200','перифер','блок','фиксац','глаз'] }] },
+  { t: 'При падении капитала на 50 процентов последующий рост на 50 процентов оставляет итоговый убыток в 25 процентов. Профессионалы ограничивают размер позиции по критерию Келли и фиксируют лимит потерь заранее.', clusters: [{ label: 'Асимметрия: -50% и +50% дают убыток 25%', syns: ['25','четверт','убыт','минус','потер'] }, { label: 'Расчёт доли капитала по критерию Келли', syns: ['келли','дол','размер','ставк','позиц'] }, { label: 'Фиксация лимита потерь заранее', syns: ['лимит','стоп','заран','огранич'] }] },
+  { t: 'Рабочая память человека без смысловой группировки удерживает от 4 до 5 элементов. Объединение разрозненных символов в смысловые чанки увеличивает пропускную способность зрительного канала в 3 раза.', clusters: [{ label: 'Порог рабочей памяти: 4–5 элементов', syns: ['4','5','четыр','пят','память','элемент'] }, { label: 'Объединение символов в смысловые чанки', syns: ['чанк','групп','блок','объедин'] }, { label: 'Рост пропускной способности в 3 раза', syns: ['3','три','трое','увелич','пропуск'] }] }
+];
+let targetWpm = Number(localStorage.getItem('abyss_rsvp_wpm') || '240'), bestWpm = Number(localStorage.getItem('abyss_rsvp_best') || '0');
+let curItem = null, iv = null, t0 = 0, readDurationMs = 0, fbIdx = 0;
+document.getElementById('wpm-lbl').innerText = targetWpm + ' СЛ/МИН';
+document.getElementById('best-lbl').innerText = bestWpm + ' СЛ/МИН';
+
+window.startDeadlineRead = async function(repeatSame) {
+  clearInterval(iv);
+  document.getElementById('fb').innerText = '';
+  document.getElementById('btn-start').style.display = 'none';
+  document.getElementById('curtain').style.height = '0%';
+  if (!repeatSame || !curItem) {
+    document.getElementById('txt-box').innerText = '⏳ Подготовка блока...';
+    let picked = null;
+    const ctrl = new AbortController(), toId = setTimeout(() => ctrl.abort(), 3000);
+    try {
+      const r = await fetch('http://localhost' + ':11434/api/chat', { method: 'POST', signal: ctrl.signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: 'qwen2.5:3b', stream: false, keep_alive: '30m', format: 'json', options: { num_predict: 220, num_ctx: 1024, temperature: 0.85 }, messages: [{ role: 'user', content: 'Напиши 1 плотный научно-практический абзац (35-45 слов) на тему нейробиологии, теории игр, влияния или физики с 2 точными цифрами и разбей на 3 факта. Верни JSON: {"t":"текст","clusters":[{"label":"факт 1","syns":["слово1","цифра1"]},{"label":"факт 2","syns":["слово2","цифра2"]},{"label":"факт 3","syns":["слово3"]}]}' }] }) });
+      clearTimeout(toId);
+      const j = JSON.parse((await r.json()).message?.content || 'null');
+      if (j && j.t && j.t.length > 45 && Array.isArray(j.clusters) && j.clusters.length >= 2) picked = j;
+    } catch (e) { clearTimeout(toId); }
+    if (!picked) { picked = TEXTS[fbIdx % TEXTS.length]; fbIdx++; }
+    curItem = picked;
+  }
+  const wordsCount = curItem.t.split(/\s+/).length;
+  const limitMs = Math.max(3200, Math.round((wordsCount / targetWpm) * 60000));
+  document.getElementById('recall-zone').style.display = 'none';
+  document.getElementById('read-zone').style.display = 'block';
+  document.getElementById('btn-early').style.display = 'block';
+  document.getElementById('txt-box').innerText = curItem.t;
+  t0 = performance.now();
+  iv = setInterval(() => {
+    const el = performance.now() - t0, ratio = Math.min(1, el / limitMs), left = Math.max(0, limitMs - el);
+    document.getElementById('tfill').style.width = ((1 - ratio) * 100) + '%';
+    document.getElementById('curtain').style.height = (ratio * 85) + '%';
+    document.getElementById('tm-lbl').innerText = (left / 1000).toFixed(1) + 'с';
+    if (left <= 0) hideTextNow();
+  }, 40);
+};
+
+window.hideTextNow = function() {
+  clearInterval(iv);
+  readDurationMs = Math.max(1000, Math.round(performance.now() - t0));
+  document.getElementById('tfill').style.width = '0%';
+  document.getElementById('curtain').style.height = '100%';
+  document.getElementById('tm-lbl').innerText = 'СКРЫТО';
+  document.getElementById('read-zone').style.display = 'none';
+  document.getElementById('recall-zone').style.display = 'block';
+  const inp = document.getElementById('retell-inp'); inp.value = ''; inp.focus();
+};
+
+window.checkRetell = async function() {
+  const ans = document.getElementById('retell-inp').value.trim();
+  if (ans.length < 4) return;
+  const wordsCount = curItem.t.split(/\s+/).length;
+  const actualWpm = Math.round((wordsCount / (readDurationMs / 1000)) * 60);
+  const low = ans.toLowerCase();
+  const rightList = [], missedList = [];
+  (curItem.clusters || []).forEach(cl => {
+    if ((cl.syns || []).some(s => low.includes(String(s).toLowerCase()))) rightList.push(cl.label);
+    else missedList.push(cl.label);
+  });
+  let compPct = Math.round((rightList.length / Math.max(1, (curItem.clusters || []).length)) * 100);
+  let aiExtra = '';
+  const fb = document.getElementById('fb');
+  document.getElementById('recall-zone').style.display = 'none';
+  document.getElementById('read-zone').style.display = 'block';
+  document.getElementById('curtain').style.height = '0%';
+  document.getElementById('txt-box').innerText = 'Готов к следующему раунду.';
+  document.getElementById('btn-start').style.display = 'block';
+  document.getElementById('btn-early').style.display = 'none';
+  fb.style.color = '#f59e0b'; fb.innerText = '⏳ Семантический разбор смысла...';
+
+  const ctrl = new AbortController(), toId = setTimeout(() => ctrl.abort(), 3000);
+  try {
+    const r = await fetch('http://localhost' + ':11434/api/chat', { method: 'POST', signal: ctrl.signal, headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: 'qwen2.5:3b', stream: false, keep_alive: '30m', format: 'json', options: { num_predict: 140, num_ctx: 1024, temperature: 0.2 }, messages: [{ role: 'user', content: 'Оригинал: "' + curItem.t + '". Пересказ: "' + ans + '". Оцени смысл 0-100 и кратко скажи, что недоговорено. Верни JSON: {"pct":число,"missed":"1 короткая фраза"}' }] }) });
+    clearTimeout(toId);
+    const j = JSON.parse((await r.json()).message?.content || 'null');
+    if (j && typeof j.pct === 'number') {
+      compPct = Math.max(compPct, Math.round((compPct + Math.min(100, Math.max(0, j.pct))) / 2));
+      if (j.missed) aiExtra = '<br>🤖 <b>Замечание ИИ:</b> ' + j.missed;
+    }
+  } catch (e) { clearTimeout(toId); }
+
+  const effWpm = Math.round(actualWpm * (compPct / 100));
+  const levelPassed = compPct >= 75;
+  const rightHtml = rightList.length ? '✔ <b>Сказано верно:</b> ' + rightList.join('; ') + '.<br>' : '';
+  const missedHtml = missedList.length ? '⚠ <b>Что ты НЕ договорил:</b> ' + missedList.join('; ') + '.' : '✔ Все смысловые блоки удержаны полностью!';
+  const retryBtn = !levelPassed ? '<button type="button" class="abtn" style="margin-top:8px;padding:8px;background:#18090c" onmousedown="event.preventDefault();startDeadlineRead(true)">🔄 ДОБИТЬ ЭТОТ ЖЕ ТЕКСТ ЕЩЁ РАЗ</button>' : '';
+
+  if (levelPassed) {
+    targetWpm = Math.min(900, targetWpm + 40);
+    localStorage.setItem('abyss_rsvp_wpm', String(targetWpm));
+    document.getElementById('wpm-lbl').innerText = targetWpm + ' СЛ/МИН';
+    if (effWpm > bestWpm) { bestWpm = effWpm; localStorage.setItem('abyss_rsvp_best', String(bestWpm)); document.getElementById('best-lbl').innerText = bestWpm + ' СЛ/МИН'; }
+    fb.style.color = '#10b981';
+    fb.innerHTML = '✔ УРОВЕНЬ ПРОЙДЕН (Понимание: <b>' + compPct + '%</b> • Чистый темп: <b>' + effWpm + ' сл/мин</b>) → НОВЫЙ ДЕДЛАЙН: <b>' + targetWpm + ' СЛ/МИН</b>!<div style="margin-top:8px;padding:10px;background:#0d090d;border:1px solid #3f1d24;color:#e5e7eb;font-size:12.5px">' + rightHtml + missedHtml + aiExtra + '<br><span style="color:#71717a;font-size:11.5px">Оригинал: «' + curItem.t + '»</span></div>';
+  } else {
+    fb.style.color = '#f59e0b';
+    fb.innerHTML = '⚖️ ОСТАЁМСЯ НА УРОВНЕ <b>' + targetWpm + ' СЛ/МИН</b> (Захвачено <b>' + compPct + '%</b>, нужно ≥ 75%).<div style="margin-top:8px;padding:10px;background:#0d090d;border:1px solid #3f1d24;color:#e5e7eb;font-size:12.5px">' + rightHtml + missedHtml + aiExtra + '<br><span style="color:#71717a;font-size:11.5px">Оригинал: «' + curItem.t + '»</span>' + retryBtn + '</div>';
+  }
+  if (window.logBrainEvent) window.logBrainEvent(levelPassed, Math.max(260, Math.round(1800 * (240 / Math.max(120, effWpm)))));
+};
+</script></body></html>
+
+
+

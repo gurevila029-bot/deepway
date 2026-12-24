@@ -1,0 +1,116 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>DEEPWAY // ОМЕГА ДВОРЕЦ ПАМЯТИ 5X</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#03050c;color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}
+.top{max-width:880px;margin:14px auto 0;padding:10px 20px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:#0e1324;border:1px solid #1e293b;color:#e2e8f0;padding:8px 14px;border-radius:12px;font-weight:800;cursor:pointer;font-size:13px}
+.wrap{max-width:880px;margin:10px auto;background:#0b0f1d;border:1.5px solid #1e293b;border-top:3px solid #fbbf24;border-radius:22px;padding:24px;text-align:center}
+.modes{display:flex;gap:7px;justify-content:center;flex-wrap:wrap;margin:10px 0 14px}
+.mbtn{background:#131a31;border:1.5px solid #243052;color:#cbd5e1;padding:7px 12px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer}
+.mbtn.act{background:#fbbf24;color:#04060e;border-color:#fbbf24}
+.locus-card{background:#090d18;border:2px solid #fbbf24;border-radius:18px;padding:24px 18px;margin:14px 0}
+input,textarea{background:#090d1a;border:2px solid #fbbf24;color:#fff;padding:12px 15px;border-radius:12px;font-size:15.5px;font-weight:800;text-align:center;width:100%;max-width:380px;outline:none}
+</style></head><body>
+<div class="top"><button type="button" class="nbtn" onclick="location.href='home_999.html'">← На главную</button><div style="font-size:13px;font-weight:900;color:#fbbf24" id="mp-hud">🏛️ Дворец Памяти • Объём: 6</div></div>
+<div class="wrap">
+  <div style="font-size:11px;font-weight:900;color:#fbbf24;letter-spacing:1.1px">🏛️ ЧЕМПИОНСКИЙ ДВОРЕЦ ПАМЯТИ 5X • СЛОВА, СЮЖЕТЫ И ЧИСЛА PAO</div>
+  <div class="modes">
+    <button type="button" class="mbtn act" id="pm-seq" onclick="setPMode('seq')">🔢 Слова (1 → N)</button>
+    <button type="button" class="mbtn" id="pm-tri" onclick="setPMode('tri')">🎬 Тройки (3x плотность)</button>
+    <button type="button" class="mbtn" id="pm-num" onclick="setPMode('num')">🎰 Числа (Система PAO)</button>
+    <button type="button" class="mbtn" id="pm-snp" onclick="setPMode('snp')">🎯 Снайпер</button>
+    <button type="button" class="mbtn" id="pm-rev" onclick="setPMode('rev')">🔄 С конца</button>
+    <button type="button" class="mbtn" onclick="editCustomLoci()" style="border-color:#38bdf8;color:#7dd3fc">✏️ Мои места</button>
+  </div>
+  <div id="mp-stage">
+    <p style="font-size:13.5px;color:#94a3b8;margin:8px 0 16px">Используй свои реальные комнаты, сюжетные тройки или кодирование чисел PAO. Забытые места автоматически повторяются в конце!</p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap">
+      <button type="button" onclick="startPalace(false)" style="background:linear-gradient(90deg,#fbbf24,#f59e0b);border:none;color:#04060e;padding:13px 22px;border-radius:12px;font-weight:900;font-size:14.5px;cursor:pointer">🏛️ Обычный темп ▶</button>
+      <button type="button" onclick="startPalace(true)" style="background:linear-gradient(90deg,#38bdf8,#818cf8);border:none;color:#04060e;padding:13px 22px;border-radius:12px;font-weight:900;font-size:14.5px;cursor:pointer">⏱️ Турнирный авто-спринт (3.5с) ▶</button>
+    </div>
+  </div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+const DEF_LOCI=['Входная дверь','Зеркало в прихожей','Холодильник','Микроволновка','Кухонный стол','Диван в зале','Телевизор','Большое окно','Книжная полка','Кровать','Шкаф-купе','Ванна','Стиральная машина','Балкон','Лифт в подъезде','Лавочка у дома','Светофор','Фонтан в парке','Мост через реку','Станция метро'];
+const WORDS=['Якорь','Кактус','Телескоп','Компас','Ананас','Дракон','Маятник','Скрипка','Вулкан','Акваланг','Кристалл','Паровоз','Молния','Сфинкс','Батут','Песочные часы','Дирижабль','Магнит','Фонарь','Осьминог','Глобус','Трамплин','Капсула','Мельница','Самурай','Фейерверк','Пингвин','Лабиринт','Скафандр','Арбалет','Карамель','Маяк','Черепаха','Граммофон','Робот','Водопад','Корона','Штурвал','Малахит','Зеркало'];
+const PAO_HINTS={0:'Шар',1:'Свеча',2:'Лебедь',3:'Трезубец',4:'Стул',5:'Крюк',6:'Замок',7:'Топор',8:'Матрёшка',9:'Воздушный шар'};
+let count=Number(localStorage.getItem('abyss_palace_cap_571')||6),pMode='seq',chain=[],idx=0,testOrder=[],tIdx=0,hits=0,missed=[],autoTimer=null,t0=0;
+function getLoci(){const s=localStorage.getItem('abyss_custom_loci_573');return s?s.split(',').map(x=>x.trim()).filter(Boolean):DEF_LOCI;}
+document.getElementById('mp-hud').innerText='🏛️ Дворец Памяти • Объём: ' + count + ' мест';
+
+window.editCustomLoci=()=>{
+  const cur=getLoci().slice(0,10).join(', ');
+  const val=prompt('Впиши через запятую свои реальные места (комнаты, предметы или маршрут по городу):',cur);
+  if(val&&val.includes(',')){localStorage.setItem('abyss_custom_loci_573',val);alert('✔ Твой личный маршрут Дворца Памяти сохранён!');}
+};
+window.setPMode=m=>{pMode=m;['seq','tri','num','snp','rev'].forEach(x=>document.getElementById('pm-'+x).classList.toggle('act',x===m));};
+
+window.startPalace=(isAuto)=>{
+  clearInterval(autoTimer);
+  const loci=getLoci(),pool=[...WORDS].sort(()=>Math.random()-0.5);
+  chain=[];missed=[];
+  for(let i=0;i<count;i++){
+    const stepDiv=pMode==='tri'?3:1,lIdx=Math.floor(i/stepDiv);
+    const baseLoc=loci[lIdx%loci.length]+(lIdx>=loci.length?' (Этаж '+(Math.floor(lIdx/loci.length)+1)+')':'');
+    const loc=pMode==='tri'?baseLoc+' [Сюжет '+((i%3)+1)+'/3]':baseLoc;
+    if(pMode==='num'){
+      const numStr=String(10+Math.floor(Math.random()*89));
+      const hint='Образ цифр: '+PAO_HINTS[numStr[0]]+' + '+PAO_HINTS[numStr[1]];
+      chain.push({num:i+1,loc,word:numStr,hint});
+    }else{
+      const w=pool[i%pool.length];
+      chain.push({num:i+1,loc,word:w,hint:'Огромный <b>'+w.toLowerCase()+'</b> со звуком и движением врезается в «'+baseLoc+'»!'});
+    }
+  }
+  idx=0;renderMemoStep(isAuto);
+  if(isAuto) autoTimer=setInterval(()=>{idx++;if(idx>=chain.length){clearInterval(autoTimer);startRecall(chain.map((_,i)=>i));}else renderMemoStep(true);},3500);
+};
+
+function renderMemoStep(isAuto){
+  if(idx>=chain.length){clearInterval(autoTimer);startRecall(chain.map((_,i)=>i));return;}
+  const it=chain[idx];
+  document.getElementById('mp-stage').innerHTML='<div class="locus-card">' +
+    '<div style="font-size:12px;color:#38bdf8;font-weight:900">ЛОКАЦИЯ №'+it.num+' из '+chain.length+': '+it.loc.toUpperCase()+'</div>' +
+    '<div style="font-size:34px;font-weight:900;color:#fde047;margin:12px 0">'+it.word+'</div>' +
+    '<div style="font-size:13px;color:#cbd5e1">'+it.hint+'</div></div>' +
+    (isAuto?'<div style="font-size:12px;color:#38bdf8;font-weight:800">⏱️ Авто-переход каждые 3.5 сек...</div>':'<button type="button" onclick="idx++;renderMemoStep(false)" style="background:linear-gradient(90deg,#38bdf8,#818cf8);border:none;color:#04060e;padding:12px 26px;border-radius:12px;font-weight:900;font-size:14.5px;cursor:pointer">'+(idx+1<chain.length?'Следующая локация ▶':'Начать проверку 🧠')+'</button>');
+}
+
+function startRecall(orderArr){
+  hits=0;tIdx=0;testOrder=[...orderArr];
+  if(pMode==='rev') testOrder.reverse();
+  else if(pMode==='snp') testOrder.sort(()=>Math.random()-0.5);
+  renderTestStep();
+}
+
+function renderTestStep(){
+  if(tIdx>=testOrder.length){finishPalace();return;}
+  const it=chain[testOrder[tIdx]];
+  document.getElementById('mp-stage').innerHTML='<div class="locus-card" style="border-color:#38bdf8">' +
+    '<div style="font-size:12px;color:#94a3b8;font-weight:800">ПРОВЕРКА ('+(tIdx+1)+'/'+testOrder.length+')</div>' +
+    '<div style="font-size:21px;font-weight:900;color:#f8fafc;margin:10px 0">Локация №'+it.num+': <span style="color:#38bdf8">'+it.loc+'</span></div>' +
+    '<input type="text" id="mp-ans" placeholder="'+(pMode==='num'?'Вспомни 2 цифры...':'Вспомни слово...')+'" autocomplete="off">' +
+    '<div style="margin-top:12px"><button type="button" onclick="checkPalaceAns()" style="background:linear-gradient(90deg,#34d399,#10b981);border:none;color:#04060e;padding:11px 24px;border-radius:11px;font-weight:900;cursor:pointer">Подтвердить ▶</button></div>' +
+    '<div id="mp-fb" style="margin-top:10px;font-size:13px;font-weight:800"></div></div>';
+  const inp=document.getElementById('mp-ans');inp.focus();inp.onkeydown=e=>{if(e.key==='Enter')checkPalaceAns();};t0=performance.now();
+}
+
+window.checkPalaceAns=()=>{
+  const inp=document.getElementById('mp-ans');if(!inp||inp.disabled)return;
+  const val=(inp.value||'').trim().toLowerCase();if(!val)return;inp.disabled=true;
+  const realIdx=testOrder[tIdx],it=chain[realIdx],ok=val===it.word.toLowerCase(),rt=Math.max(400,Math.round(performance.now()-t0));
+  if(ok)hits++; else missed.push(realIdx);
+  try{if(window.logBrainEvent)window.logBrainEvent(ok,rt);}catch(e){}
+  document.getElementById('mp-fb').innerHTML=ok?'<span style="color:#34d399">✅ Точно!</span>':'<span style="color:#f87171">✘ Там было: <b>'+it.word+'</b></span>';
+  tIdx++;setTimeout(renderTestStep,850);
+};
+
+function finishPalace(){
+  const pct=Math.round((hits/testOrder.length)*100);
+  if(pct>=80 && count<100 && testOrder.length===chain.length){count=Math.min(100,count+2);localStorage.setItem('abyss_palace_cap_571',String(count));}
+  document.getElementById('mp-hud').innerText='🏛️ Дворец Памяти • Объём: ' + count + ' мест';
+  const retryBtn=missed.length?'<button type="button" onclick="startRecall(['+missed.join(',')+'])" style="background:#ef4444;border:none;color:#fff;padding:12px 18px;border-radius:11px;font-weight:900;cursor:pointer;margin-right:8px">🎯 Добить забытые ('+missed.length+')</button>':'';
+  document.getElementById('mp-stage').innerHTML='<div class="locus-card" style="border-color:#34d399"><div style="font-size:38px">🏛️🧠</div><h3 style="margin:6px 0;color:#34d399">ИТОГ МАРШРУТА: '+hits+' ИЗ '+testOrder.length+' ('+pct+'%)</h3><p style="font-size:13.5px;color:#cbd5e1">Следующий объём Дворца: <b>'+count+' мест</b> (цель: 100)</p><div>'+retryBtn+'<button type="button" onclick="startPalace(false)" style="background:linear-gradient(90deg,#fbbf24,#f59e0b);border:none;color:#04060e;padding:12px 24px;border-radius:11px;font-weight:900;cursor:pointer">Новый маршрут ('+count+') ▶</button></div></div>';
+}
+</script></body></html>

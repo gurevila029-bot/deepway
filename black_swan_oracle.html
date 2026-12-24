@@ -1,0 +1,47 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>АНТИХРУПКОСТЬ И ЧЁРНЫЕ ЛЕБЕДИ // 999 IQ</title>
+<style>
+  *{box-sizing:border-box}body{margin:0;background:#050406;color:#e5e7eb;font-family:Consolas,Segoe UI,monospace}
+  .top{background:#09070a;border-bottom:1px solid #3f1d24;padding:8px 16px;display:flex;justify-content:space-between;align-items:center}
+  .nbtn{background:#18090c;border:1px solid #dc2626;color:#fecaca;padding:5px 12px;font-family:inherit;font-weight:800;font-size:12px;cursor:pointer}
+  .wrap{max-width:820px;margin:20px auto;background:#09070a;border-top:3px solid #ef4444;border:1px solid #3f1d24;padding:22px;width:95%}
+  .qbox{background:#0d090d;border-left:4px solid #f59e0b;padding:16px;font-size:14.5px;line-height:1.6;margin:14px 0}
+  .obtn{width:100%;background:#120d14;border:1px solid #3f1d24;color:#f5eeee;padding:12px 15px;text-align:left;font-family:inherit;font-size:13.5px;cursor:pointer;margin-bottom:8px;font-weight:700}
+  .obtn:hover{border-color:#f59e0b;background:#1f160a}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <button class="nbtn" onclick="location.href='index.html?skipIntro=1'">← ГЛАВНОЕ МЕНЮ</button>
+  <b style="color:#f59e0b">🔮 АУДИТ ЧЁРНЫХ ЛЕБЕДЕЙ И АНТИХРУПКОСТИ (Талеб)</b>
+</div>
+<div class="wrap">
+  <div class="qbox" id="q"></div>
+  <div id="opts"></div>
+  <div id="fb" style="margin-top:12px;font-size:13.5px;font-weight:800"></div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script>
+<script>
+const SWANS = [
+  { q: '[ХРУПКОСТЬ СИСТЕМЫ]: Бизнес приносит стабильные +15% в месяц, но 95% выручки завязано на одного крупного заказчика без предоплаты. Где скрытый «Чёрный лебедь»?', opts: ['Низкая маржинальность 15%.', 'Критическая точка отказа (Single Point of Failure): уход или задержка платежа одного клиента мгновенно обнуляет систему.', 'Слишком медленный рост.'], ok: 1, exp: 'Система с одной точкой отказа хрупка: высокая стабильность в прошлом маскирует катастрофический риск в будущем.' },
+  { q: '[СТРАТЕГИЯ ШТАНГИ ТАЛЕБА]: Как сделать личные финансы или карьеру антихрупкими в период нестабильности?', opts: ['Вложить 100% ресурсов в один «самый надёжный» проект со средней доходностью.', '90% держать в сверхнадёжном защищённом резерве, а 10% направлять в высокорискованные эксперименты с неограниченным потолком роста.', 'Взять кредит на масштабирование текущей модели.'], ok: 1, exp: 'Штанга отсекает риск разорения (90% защиты) и оставляет открытым окно для положительных Чёрных лебедей (10% венчура).' },
+  { q: '[ОШИБКА ВЫЖИВШЕГО]: Спикер на конференции заявляет: «Я бросил институт, вложил последние деньги в стартап и стал миллионером — делайте так же!». В чём логический дефект?', opts: ['В институте дают полезные знания.', 'Мы видим 1 выжившего победителя и не видим 9 999 человек, сделавших то же самое и разорившихся.', 'Стартапы требуют больших вложений.'], ok: 1, exp: 'Оценка вероятности только по видимым успехам без учёта кладбища провалов — главная когнитивная ловушка.' }
+];
+let i = 0, t0 = 0;
+function nextS() {
+  const s = SWANS[i % SWANS.length]; i++; t0 = performance.now();
+  document.getElementById('q').innerText = s.q;
+  document.getElementById('fb').innerText = '';
+  const box = document.getElementById('opts'); box.innerHTML = '';
+  s.opts.forEach((o, idx) => {
+    const b = document.createElement('button'); b.className = 'obtn'; b.innerText = `${idx+1}. ${o}`;
+    b.onmousedown = e => {
+      e.preventDefault(); const rt = Math.round(performance.now() - t0);
+      const fb = document.getElementById('fb');
+      if (idx === s.ok) { fb.style.color = '#10b981'; fb.innerText = '✔ АНТИХРУПКИЙ ВЫБОР! ' + s.exp; if (window.logBrainEvent) window.logBrainEvent(true, rt); }
+      else { fb.style.color = '#ef4444'; fb.innerText = '✘ ХРУПКОЕ РЕШЕНИЕ! ' + s.exp; if (window.logBrainEvent) window.logBrainEvent(false, rt); }
+      setTimeout(nextS, 2800);
+    };
+    box.appendChild(b);
+  });
+}
+nextS();
+</script></body></html>
+

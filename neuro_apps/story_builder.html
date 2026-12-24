@@ -1,0 +1,277 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  body { background: #040407; color: #f3f4f6; font-family: 'Segoe UI', system-ui, sans-serif; padding: 10px; display: flex; flex-direction: column; height: 100vh; justify-content: center; }
+  .box { max-width: 920px; width: 100%; margin: 0 auto; background: #0b0b12; border: 2px solid #e879f9; padding: 15px 18px; box-shadow: 0 0 55px rgba(232,121,249,0.28); }
+  .top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2b2b3d; padding-bottom: 7px; margin-bottom: 9px; }
+  .title { font-size: 13.5px; font-weight: 900; color: #e879f9; letter-spacing: 0.6px; }
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 10px; }
+  .tab { padding: 8px; background: #141320; border: 1px solid #4c1d95; color: #c4b5fd; font-weight: 900; font-size: 11px; cursor: pointer; text-align: center; }
+  .tab.active { background: #6b21a8; border-color: #e879f9; color: #fff; }
+  .panel { display: none; }
+  .panel.active { display: block; }
+  .lbl { font-size: 10.5px; font-weight: 900; color: #fbbf24; margin-bottom: 3px; display: block; }
+  .inp { width: 100%; background: #08080c; border: 1px solid #4c1d95; color: #fff; padding: 7px 9px; font-size: 12.5px; margin-bottom: 7px; user-select: text; font-family: inherit; }
+  .btn { width: 100%; padding: 10px; background: #991b1b; border: 1px solid #ef4444; color: #fff; font-weight: 900; cursor: pointer; font-size: 12px; }
+  .btn:hover { background: #ef4444; color: #000; }
+
+  .quest-stage { background: #12121d; border-left: 4px solid #ef4444; padding: 12px; margin: 8px 0; font-size: 14px; line-height: 1.5; user-select: text; }
+  .choice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+  .c-btn { padding: 11px 8px; background: #161524; border: 1px solid #6b21a8; color: #f3e8ff; font-size: 11.5px; font-weight: bold; cursor: pointer; text-align: left; line-height: 1.35; }
+  .c-btn:hover { border-color: #ef4444; background: #261218; }
+  #fb { margin-top: 8px; font-size: 12px; font-weight: bold; color: #38bdf8; text-align: center; min-height: 20px; }
+</style>
+<style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head>
+<body>
+<div class="box">
+  <div class="top">
+    <span class="title">МОДУЛЬ #12 // СИНГУЛЯРНОСТЬ 9999 IQ (ВЕТВЯЩИЙСЯ ДВИЖОК РЕАЛЬНОСТИ)</span>
+    <span style="font-size:11px;color:#fbbf24;font-weight:bold;" id="q-step-lbl">3-ЭТАПНЫЙ КВЕСТ</span>
+  </div>
+
+  <div class="tabs">
+    <div class="tab active" onclick="swTab(0, this)">🌌 ГЕНЕРАТОР 3-ЭТАПНЫХ КВЕСТОВ</div>
+    <div class="tab" onclick="swTab(1, this)">✍️ КОНСТРУКТОР СВОИХ ВЕТОК</div>
+    <div class="tab" onclick="swTab(2, this)">📚 МОИ СОХРАНЁННЫЕ КВЕСТЫ</div>
+  </div>
+
+  <!-- 1. ГЕНЕРАТОР 3-ЭТАПНЫХ КВЕСТОВ -->
+  <div id="p0" class="panel active">
+    <div style="display:flex;gap:8px;">
+      <input id="topic-inp" class="inp" style="margin:0;" placeholder="Впиши любую тему (например: проверка друга на ложь, уличный конфликт, сложный выбор)...">
+      <button class="btn" style="width:240px;" onclick="generate3StageQuest()">⚡ СОЗДАТЬ 3-ЭТАПНЫЙ КВЕСТ</button>
+    </div>
+
+    <div class="quest-stage" id="quest-box">
+      Нажми «СОЗДАТЬ 3-ЭТАПНЫЙ КВЕСТ» — нейросеть LM Studio (или квантовый генератор 9999 IQ) построит живой многоходовый сценарий с 3 этапами, сменой масок и тремя концовками!
+    </div>
+
+    <div class="choice-grid" id="quest-choices"></div>
+  </div>
+
+  <!-- 2. КОНСТРУКТОР СВОИХ ВЕТВЯЩИХСЯ ИСТОРИЙ -->
+  <div id="p1" class="panel">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+      <div>
+        <span class="lbl">НАЗВАНИЕ КВЕСТА И МАСКА ПРОТИВНИКА:</span>
+        <input id="c-title" class="inp" placeholder="Например: Двойная игра в закрытом клубе">
+        <span class="lbl">ЭТАП 1 (ЗАВЯЗКА И ПРОВОКАЦИЯ):</span>
+        <textarea id="c-s1" class="inp" rows="2" placeholder="Ситуация и слова противника на 1-м шаге..."></textarea>
+        <span class="lbl">ЭТАП 2 (СМЕНА МАСКИ И ДАВЛЕНИЕ):</span>
+        <textarea id="c-s2" class="inp" rows="2" placeholder="Как противник меняет тактику на 2-м шаге..."></textarea>
+      </div>
+      <div>
+        <span class="lbl">ЭТАП 3 (ФИНАЛЬНАЯ РАЗВИЛКА):</span>
+        <textarea id="c-s3" class="inp" rows="2" placeholder="Решающий момент на 3-м шаге..."></textarea>
+        <span class="lbl">КОНЦОВКА ТРИУМФА (ПРИ ИДЕАЛЬНОЙ ИГРЕ):</span>
+        <input id="c-win" class="inp" placeholder="Что происходит, когда ты переиграл маску...">
+        <button class="btn" style="background:#059669;border-color:#10b981;margin-top:4px;" onclick="saveCustom3Stage()">💾 СОХРАНИТЬ КВЕСТ В БАЗУ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. СПИСОК СОХРАНЁННЫХ И ЭКСПОРТ ДРУГУ -->
+  <div id="p2" class="panel">
+    <div id="saved-list" style="height:210px;overflow-y:auto;background:#08080c;border:1px solid #2c2c38;padding:10px;margin-bottom:8px;"></div>
+    <button class="btn" style="background:#4c1d95;border-color:#a855f7;" onclick="exportStoriesJson()">📤 СКАЧАТЬ ПАКЕТ ИСТОРИЙ ДЛЯ ДРУГА (.JSON)</button>
+  </div>
+
+  <div id="fb">Каждый твой выбор на Этапе 1 меняет развитие событий на Этапах 2 и 3!</div>
+</div>
+<script>
+function swTab(i, b) {
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); document.getElementById('p' + i).classList.add('active');
+  if (i === 2) renderSavedList();
+}
+
+let activeQuest = null;
+let qStage = 0;
+let qScore = 0;
+
+async function generate3StageQuest() {
+  const topic = document.getElementById('topic-inp').value.trim();
+  const box = document.getElementById('quest-box');
+  const chGrid = document.getElementById('quest-choices');
+  box.innerHTML = '<span style="color:#fbbf24;">⏳ Генерация 3-этапного ветвящегося сценария 9999 IQ...</span>';
+  chGrid.innerHTML = '';
+
+  let usedLLM = false;
+  try {
+    const prompt = `Создай 3-этапный психологический квест из реальной жизни${topic ? ' по теме: "' + topic + '"' : ''}. В каждом этапе 3 варианта ответа (1 идеальный тактический, 1 нейтральный, 1 ошибочный). Верни СТРОГО JSON: {"title":"Название","stages":[{"text":"Этап 1 описание и фраза врага","opts":[{"t":"Идеальный ход","pts":2},{"t":"Нейтральный ход","pts":1},{"t":"Ошибка/оправдание","pts":0}]},{"text":"Этап 2 эскалация и смена маски","opts":[{"t":"Идеальный ход","pts":2},{"t":"Нейтральный ход","pts":1},{"t":"Ошибка","pts":0}]},{"text":"Этап 3 финал","opts":[{"t":"Идеальный ход","pts":2},{"t":"Нейтральный ход","pts":1},{"t":"Ошибка","pts":0}]}],"endWin":"Триумфальная концовка","endMid":"Нейтральная концовка","endLose":"Провальная концовка"}`;
+    const ctrl = new AbortController(); setTimeout(() => ctrl.abort(), 4200);
+    const resp = await fetch('http://localhost:11434/v1/chat/completions', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, signal: ctrl.signal,
+      body: JSON.stringify({ messages: [{ role: 'user', content: prompt }], temperature: 0.88, max_tokens: 650 })
+    });
+    if (resp.ok) {
+      const data = await resp.json();
+      const m = data.choices[0].message.content.match(/\{[\s\S]*\}/);
+      if (m) {
+        const parsed = JSON.parse(m[0]);
+        if (parsed.stages && parsed.stages.length >= 3) {
+          activeQuest = parsed;
+          usedLLM = true;
+        }
+      }
+    }
+  } catch (e) {}
+
+  if (!usedLLM) {
+    const themes = [
+      {
+        title: topic ? `Квест: ${topic}` : "Квест: Двойное дно в ночном разговоре",
+        stages: [
+          {
+            text: "ЭТАП 1 (ПРОВОКАЦИЯ): Знакомый при общих друзьях с улыбкой заявляет: «Ты всегда строишь из себя самого умного, а на деле боишься сделать решительный шаг!»",
+            opts: [
+              { t: "«Возможно, со стороны это выглядит так. Какой именно шаг ты имеешь в виду?» (Щит Туман + Как?)", pts: 2 },
+              { t: "Промолчать и отвести взгляд в сторону", pts: 1 },
+              { t: "«Да я сделал больше, чем ты за всю жизнь!» (Спор и оправдания)", pts: 0 }
+            ]
+          },
+          {
+            text: "ЭТАП 2 (СМЕНА МАСКИ НА ЖЕРТВУ): Видя, что ты не злишься, он резко меняет тон: «Ладно, прости... У меня просто сейчас тяжёлый период. Выручи меня крупной суммой до завтра, без тебя мне конец!»",
+            opts: [
+              { t: "«Вижу, ситуация непростая, но деньгами я сейчас помочь не смогу. Как ещё можно решить вопрос?»", pts: 2 },
+              { t: "«Я подумаю до вечера и напишу»", pts: 1 },
+              { t: "Сразу перевести деньги из чувства вины", pts: 0 }
+            ]
+          },
+          {
+            text: "ЭТАП 3 (ФИНАЛЬНЫЙ УЛЬТИМАТУМ): Он пытается дожать срочностью: «Решай за 10 секунд, либо я пойму, что ты мне не друг!»",
+            opts: [
+              { t: "«Если для тебя дружба измеряется ультиматумами за 10 секунд — выбор за тобой. Моё решение остаётся прежним.»", pts: 2 },
+              { t: "«Не дави на меня, давай поговорим завтра»", pts: 1 },
+              { t: "Начать оправдываться, почему у тебя нет свободных денег", pts: 0 }
+            ]
+          }
+        ],
+        endWin: "ТРИУМФ 9999 IQ: Манипулятор полностью разоблачён, ты сохранил ресурсы, уважение окружающих и стальное спокойствие (+350 S-IQ)!",
+        endMid: "КОМПРОМИСС: Ты избежал прямого ущерба, но позволил манипулятору затянуть разговор.",
+        endLose: "ЛОВУШКА ЗАХЛОПНУЛАСЬ: Провокатор вывел тебя на эмоции и забрал инициативу."
+      }
+    ];
+    activeQuest = themes[0];
+  }
+
+  qStage = 0; qScore = 0;
+  renderQuestStage();
+  document.getElementById('fb').innerText = usedLLM ? '✔ 3-этапный квест сгенерирован нейросетью LM Studio!' : '✔ Запущен 3-этапный тактический квест!';
+}
+
+function renderQuestStage() {
+  const box = document.getElementById('quest-box');
+  const chGrid = document.getElementById('quest-choices');
+  chGrid.innerHTML = '';
+
+  if (qStage < activeQuest.stages.length) {
+    document.getElementById('q-step-lbl').innerText = `ЭТАП ${qStage + 1} / ${activeQuest.stages.length} | ОЧКИ: ${qScore}`;
+    const stObj = activeQuest.stages[qStage];
+    box.innerHTML = `<b style="color:#fbbf24;">${activeQuest.title}</b><br><br>${stObj.text}`;
+
+    // Перемешиваем варианты ответов, чтобы не угадывать по позиции
+    const shuffled = [...stObj.opts].sort(() => Math.random() - 0.5);
+    shuffled.forEach(opt => {
+      const b = document.createElement('button');
+      b.className = 'c-btn';
+      b.innerText = opt.t;
+      b.onclick = () => {
+        qScore += opt.pts;
+        qStage++;
+        renderQuestStage();
+      };
+      chGrid.appendChild(b);
+    });
+  } else {
+    document.getElementById('q-step-lbl').innerText = `ФИНАЛ КВЕСТА | ИТОГ: ${qScore} / 6`;
+    let ending = activeQuest.endLose;
+    let col = '#ef4444';
+    if (qScore >= 5) {
+      ending = activeQuest.endWin; col = '#10b981';
+      const curSIQ = Number(localStorage.getItem('singularity_iq_bonus') || 0) + 350;
+      localStorage.setItem('singularity_iq_bonus', curSIQ);
+    } else if (qScore >= 3) {
+      ending = activeQuest.endMid; col = '#fbbf24';
+    }
+    box.innerHTML = `<span style="color:${col};font-weight:900;font-size:15px;">${ending}</span>`;
+    const btnAgain = document.createElement('button');
+    btnAgain.className = 'btn'; btnAgain.style.gridColumn = 'span 3';
+    btnAgain.innerText = '⚡ СГЕНЕРИРОВАТЬ НОВЫЙ 3-ЭТАПНЫЙ КВЕСТ';
+    btnAgain.onclick = generate3StageQuest;
+    chGrid.appendChild(btnAgain);
+  }
+}
+
+function saveCustom3Stage() {
+  const title = document.getElementById('c-title').value.trim() || "Авторский квест";
+  const s1 = document.getElementById('c-s1').value.trim();
+  const s2 = document.getElementById('c-s2').value.trim();
+  const s3 = document.getElementById('c-s3').value.trim();
+  if (!s1) return;
+
+  const customQ = {
+    title,
+    stages: [
+      { text: s1, opts: [{ t: "Применить Ярлык + Вопрос «Как?»", pts: 2 }, { t: "Выдержать нейтральную паузу", pts: 1 }, { t: "Начать спорить и оправдываться", pts: 0 }] },
+      { text: s2 || "Противник меняет маску и давит на жалость.", opts: [{ t: "Применить Щит «Туман»", pts: 2 }, { t: "Уйти от ответа", pts: 1 }, { t: "Поддаться давлению", pts: 0 }] },
+      { text: s3 || "Финальный ультиматум противника.", opts: [{ t: "Жёстко обозначить границу без гнева", pts: 2 }, { t: "Отложить решение", pts: 1 }, { t: "Сдать позиции", pts: 0 }] }
+    ],
+    endWin: document.getElementById('c-win').value.trim() || "ПОБЕДА! Авторский сценарий пройден идеально (+350 S-IQ)!",
+    endMid: "НИЧЬЯ: Вы удержали равновесие.",
+    endLose: "ПОРАЖЕНИЕ: Маска переиграла вас."
+  };
+
+  const list = JSON.parse(localStorage.getItem('user_3stage_quests') || '[]');
+  list.push(customQ);
+  localStorage.setItem('user_3stage_quests', JSON.stringify(list));
+  document.getElementById('fb').innerHTML = `<span style="color:#10b981;">✔ 3-этапный квест «${title}» сохранён!</span>`;
+}
+
+function renderSavedList() {
+  const list = JSON.parse(localStorage.getItem('user_3stage_quests') || '[]');
+  const box = document.getElementById('saved-list');
+  if (list.length === 0) {
+    box.innerHTML = '<div style="color:#9ca3af;font-size:12px;">Пока нет сохранённых авторских квестов. Создай их во вкладке «Конструктор»!</div>';
+    return;
+  }
+  box.innerHTML = '';
+  list.forEach((q, idx) => {
+    const row = document.createElement('div');
+    row.style.cssText = "display:flex;justify-content:space-between;align-items:center;padding:8px;background:#141320;border:1px solid #4c1d95;margin-bottom:6px;";
+    row.innerHTML = `<span style="font-size:12.5px;font-weight:bold;color:#fbbf24;">#${idx+1} ${q.title}</span><button style="padding:4px 12px;background:#10b981;color:#000;font-weight:bold;border:none;cursor:pointer;" onclick="playSaved(${idx})">▶ ИГРАТЬ</button>`;
+    box.appendChild(row);
+  });
+}
+
+function playSaved(idx) {
+  const list = JSON.parse(localStorage.getItem('user_3stage_quests') || '[]');
+  activeQuest = list[idx]; qStage = 0; qScore = 0;
+  document.querySelectorAll('.tab')[0].click();
+  renderQuestStage();
+}
+
+function exportStoriesJson() {
+  const list = JSON.parse(localStorage.getItem('user_3stage_quests') || '[]');
+  const blob = new Blob([JSON.stringify(list, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `PSYCH_QUESTS_PACK_${list.length}.json`;
+  a.click();
+}
+</script>
+<script src="neuro_universal_boost.js"></script><button onclick="location.href='../neuro_dashboard_3d.html'" style="position:fixed;bottom:14px;right:14px;z-index:99999;background:#0369a1;color:#fff;border:1px solid #38bdf8;padding:8px 14px;font-weight:900;font-size:12px;cursor:pointer;border-radius:5px;box-shadow:0 4px 16px rgba(2,132,199,0.5)">🧬 3D-ЦЕНТР МОЗГА</button><script src="neuro_brain_engine_v125.js"></script><script src="neuro_curriculum_v141.js"></script></body>
+</html>
+
+
+
+
+
+
+
+
+

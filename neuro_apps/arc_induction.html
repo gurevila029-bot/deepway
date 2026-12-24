@@ -1,0 +1,198 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>МОДУЛЬ #26 // МАТРИЦЫ ARC-AGI 100X (Gf)</title>
+<style>
+  *{box-sizing:border-box}body{margin:0;background:#050406;color:#e5e7eb;font-family:Consolas,Segoe UI,monospace}
+  .top{background:#09070a;border-bottom:1px solid #3f1d24;padding:8px 16px;display:flex;justify-content:space-between;align-items:center}
+  .nbtn{background:#18090c;border:1px solid #dc2626;color:#fecaca;padding:5px 12px;font-family:inherit;font-weight:800;font-size:12px;cursor:pointer}
+  .wrap{max-width:920px;margin:14px auto;background:#09070a;border-top:3px solid #dc2626;border:1px solid #3f1d24;padding:18px;width:96%}
+  .examples{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:12px 0}
+  .ex-card{background:#0d090d;border:1px solid #271216;padding:10px;display:flex;align-items:center;justify-content:center;gap:12px}
+  .test-zone{background:#0d090d;border:1px solid #dc2626;padding:14px;display:flex;align-items:center;justify-content:center;gap:20px;flex-wrap:wrap}
+  .mgrid{display:grid;gap:3px;background:#180c0f;padding:4px;border:1px solid #3f1d24}
+  .cell{width:26px;height:26px;background:#09070a;border:1px solid #1f1218;cursor:default}
+  .cell.on{background:#ef4444;box-shadow:inset 0 0 6px rgba(255,255,255,0.35)}
+  .cell.edit{cursor:pointer}.cell.edit:hover{outline:1px solid #fbbf24}
+  .abtn{background:#7f1d1d;border:1px solid #ef4444;color:#fff;padding:11px 22px;font-family:inherit;font-weight:900;font-size:13.5px;cursor:pointer;margin-top:12px;width:100%}
+  .abtn:hover{background:#991b1b}
+  @media(max-width:720px){.examples{grid-template-columns:1fr}}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <div style="display:flex;gap:8px">
+    <button class="nbtn" onclick="location.href='../index.html?skipIntro=1'">← МЕНЮ</button>
+    <button class="nbtn" onclick="location.href='../neuro_dashboard_3d.html'">🧬 3D-ПРОФИЛЬ</button>
+  </div>
+  <div style="font-size:12px;color:#f59e0b;font-weight:800">МОДУЛЬ #26 // ПОДВИЖНЫЙ ИНТЕЛЛЕКТ ARC-AGI (Gf)</div>
+</div>
+<div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #3f1d24;padding-bottom:8px;font-size:12px;flex-wrap:wrap;gap:6px">
+    <span id="rank-lbl" style="color:#ef4444;font-weight:900">РАНГ 1 (СЕТКА 3×3) • СЕРИЯ: 0/3</span>
+    <span id="tm-lbl" style="color:#f59e0b;font-weight:900">0.0с</span>
+  </div>
+  <div style="font-size:12px;color:#a1a1aa;margin-top:8px;text-align:center">Вычисли скрытый закон перехода <b>БЫЛО → СТАЛО</b> на двух примерах и воссоздай результат справа:</div>
+  <div class="examples" id="ex-box"></div>
+  <div class="test-zone">
+    <div style="text-align:center"><div style="font-size:11px;color:#a1a1aa;margin-bottom:4px">ТЕСТ: БЫЛО</div><div id="test-in"></div></div>
+    <div style="font-size:24px;color:#ef4444;font-weight:900">→</div>
+    <div style="text-align:center"><div style="font-size:11px;color:#fbbf24;margin-bottom:4px">ТВОЙ ОТВЕТ (КЛИКАЙ)</div><div id="test-out"></div></div>
+  </div>
+  <div style="display:flex;gap:10px">
+    <button type="button" class="abtn" onmousedown="event.preventDefault();checkArc()">⚡ ПРОВЕРИТЬ ЗАКОН МАТРИЦЫ</button>
+    <button type="button" class="abtn" style="width:auto;background:#18090c" onmousedown="event.preventDefault();clearAns()">ОЧИСТИТЬ</button>
+  </div>
+  <div id="fb" style="margin-top:10px;font-size:13px;font-weight:800;text-align:center;min-height:22px"></div>
+</div>
+<script src="neuro_brain_engine_v125.js"></script>
+<script>
+let rank = Number(localStorage.getItem('abyss_arc_rank') || '1');
+if (rank < 1 || rank > 4) rank = 1;
+let streak = 0, solvedTotal = 0, targetMat = [], userMat = [], t0 = 0, iv = null, curRuleName = '';
+
+const cloneM = m => m.map(r => [...r]);
+const rot90 = m => m[0].map((_, c) => m.map(r => r[c]).reverse());
+const flipH = m => m.map(r => [...r].reverse());
+const flipV = m => [...m].reverse().map(r => [...r]);
+const invertM = m => m.map(r => r.map(v => v ? 0 : 1));
+const gravDown = m => {
+  const N = m.length, out = Array.from({length: N}, () => Array(N).fill(0));
+  for (let c = 0; c < N; c++) {
+    let writeR = N - 1;
+    for (let r = N - 1; r >= 0; r--) if (m[r][c]) { out[writeR][c] = 1; writeR--; }
+  }
+  return out;
+};
+const xorMirror = m => {
+  const N = m.length;
+  return m.map((r, ri) => r.map((v, ci) => (v ^ m[ri][N - 1 - ci])));
+};
+const shiftRight = m => m.map(r => [r[r.length - 1], ...r.slice(0, -1)]);
+
+const RULES_BY_RANK = {
+  1: [
+    { name: 'Отражение по горизонтали', fn: flipH },
+    { name: 'Поворот на 90° по часовой', fn: rot90 },
+    { name: 'Инверсия активных клеток', fn: invertM }
+  ],
+  2: [
+    { name: 'Физическая гравитация блоков вниз', fn: gravDown },
+    { name: 'Циклический сдвиг вправо', fn: shiftRight },
+    { name: 'Отражение по вертикали + Инверсия', fn: m => invertM(flipV(m)) }
+  ],
+  3: [
+    { name: 'Булево исключающее ИЛИ (XOR с зеркалом)', fn: xorMirror },
+    { name: 'Поворот 90° + Гравитация вниз', fn: m => gravDown(rot90(m)) },
+    { name: 'Двойной поворот (180°) + Сдвиг', fn: m => shiftRight(rot90(rot90(m))) }
+  ],
+  4: [
+    { name: 'Композиция: Поворот 90° → Инверсия → Гравитация', fn: m => gravDown(invertM(rot90(m))) },
+    { name: 'Композиция: XOR-симметрия → Поворот 90°', fn: m => rot90(xorMirror(m)) }
+  ]
+};
+
+function genRandomGrid(N) {
+  const g = Array.from({length: N}, () => Array(N).fill(0));
+  const fillTarget = Math.max(3, Math.round(N * N * 0.36));
+  let cnt = 0;
+  while (cnt < fillTarget) {
+    const r = Math.floor(Math.random() * N), c = Math.floor(Math.random() * N);
+    if (!g[r][c]) { g[r][c] = 1; cnt++; }
+  }
+  return g;
+}
+
+function renderGrid(el, mat, editable = false) {
+  const N = mat.length;
+  const sz = N >= 6 ? '22px' : N === 5 ? '25px' : '30px';
+  el.innerHTML = '';
+  const box = document.createElement('div');
+  box.className = 'mgrid';
+  box.style.gridTemplateColumns = `repeat(${N}, ${sz})`;
+  mat.forEach((row, r) => row.forEach((val, c) => {
+    const d = document.createElement('div');
+    d.className = 'cell' + (val ? ' on' : '') + (editable ? ' edit' : '');
+    d.style.width = sz; d.style.height = sz;
+    if (editable) {
+      d.onmousedown = e => {
+        e.preventDefault();
+        userMat[r][c] = userMat[r][c] ? 0 : 1;
+        d.classList.toggle('on', Boolean(userMat[r][c]));
+      };
+    }
+    box.appendChild(d);
+  }));
+  el.appendChild(box);
+}
+
+function nextArc() {
+  if (iv) clearInterval(iv);
+  const N = rank === 1 ? 3 : rank === 2 ? 4 : rank === 3 ? 5 : 6;
+  const pool = RULES_BY_RANK[rank] || RULES_BY_RANK[1];
+  const rule = pool[Math.floor(Math.random() * pool.length)];
+  curRuleName = rule.name;
+
+  document.getElementById('rank-lbl').innerText = `РАНГ ${rank}/4 (СЕТКА ${N}×${N}) • СЕРИЯ ДО ПОВЫШЕНИЯ: ${streak}/3 • РЕШЕНО: ${solvedTotal}`;
+  document.getElementById('fb').innerText = '';
+
+  const exBox = document.getElementById('ex-box');
+  exBox.innerHTML = '';
+  for (let i = 0; i < 2; i++) {
+    const gIn = genRandomGrid(N);
+    const gOut = rule.fn(gIn);
+    const card = document.createElement('div');
+    card.className = 'ex-card';
+    const d1 = document.createElement('div'), d2 = document.createElement('div');
+    renderGrid(d1, gIn, false); renderGrid(d2, gOut, false);
+    const arr = document.createElement('div'); arr.innerHTML = '<b style="color:#ef4444;font-size:18px">→</b>';
+    card.appendChild(d1); card.appendChild(arr); card.appendChild(d2);
+    exBox.appendChild(card);
+  }
+
+  const testIn = genRandomGrid(N);
+  targetMat = rule.fn(testIn);
+  userMat = Array.from({length: N}, () => Array(N).fill(0));
+  renderGrid(document.getElementById('test-in'), testIn, false);
+  renderGrid(document.getElementById('test-out'), userMat, true);
+
+  t0 = performance.now();
+  iv = setInterval(() => {
+    document.getElementById('tm-lbl').innerText = ((performance.now() - t0) / 1000).toFixed(1) + 'с';
+  }, 100);
+}
+
+window.clearAns = function() {
+  userMat = userMat.map(r => r.map(() => 0));
+  renderGrid(document.getElementById('test-out'), userMat, true);
+};
+
+window.checkArc = function() {
+  const N = targetMat.length;
+  let ok = true;
+  for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (userMat[r][c] !== targetMat[r][c]) ok = false;
+
+  const rt = Math.round(performance.now() - t0);
+  const fb = document.getElementById('fb');
+
+  if (ok) {
+    clearInterval(iv);
+    solvedTotal++;
+    streak++;
+    if (streak >= 3 && rank < 4) {
+      rank++; streak = 0;
+      localStorage.setItem('abyss_arc_rank', String(rank));
+      fb.style.color = '#10b981';
+      fb.innerText = `✔ ЗАКОН ВСКРЫТ («${curRuleName}» за ${(rt/1000).toFixed(1)}с)! ПОВЫШЕНИЕ ДО РАНГА ${rank} (${rank+2}×${rank+2})!`;
+    } else {
+      fb.style.color = '#10b981';
+      fb.innerText = `✔ ТОЧНО («${curRuleName}» за ${(rt/1000).toFixed(1)}с)! Шкала Gf (Подвижный интеллект) усилена.`;
+    }
+    if (window.logBrainEvent) window.logBrainEvent(true, rt);
+    setTimeout(nextArc, 1700);
+  } else {
+    streak = 0;
+    fb.style.color = '#ef4444';
+    fb.innerText = '✘ НЕСОВПАДЕНИЕ! Проверь правило перехода ещё раз (серия сброшена).';
+    if (window.logBrainEvent) window.logBrainEvent(false, rt);
+  }
+};
+
+nextArc();
+</script></body></html>
+

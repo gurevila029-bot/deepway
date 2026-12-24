@@ -1,0 +1,94 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>DEEPWAY // ШАНСЫ И РИСК 999 IQ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0%,#0f2922 0%,#060811 74%);color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}
+.top{max-width:880px;margin:14px auto 0;padding:10px 20px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:#111629;border:1px solid #1e293b;color:#e2e8f0;padding:8px 14px;border-radius:12px;font-weight:800;cursor:pointer;font-size:13px}
+.nbtn:hover{border-color:#10b981}
+.wrap{max-width:880px;margin:10px auto;background:#0e1324;border:1.5px solid #1e293b;border-top:3px solid #10b981;border-radius:24px;padding:24px;box-shadow:0 24px 60px rgba(0,0,0,0.65)}
+.prog-track{height:6px;background:#131a31;border-radius:99px;overflow:hidden;margin:10px 0 14px}
+.prog-fill{height:100%;width:0%;background:linear-gradient(90deg,#10b981,#38bdf8);transition:width 0.3s ease}
+.cat-bar{background:#091518;border:1px solid #134e4a;border-radius:12px;padding:9px 14px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;font-size:12.5px}
+.table-felt{background:radial-gradient(circle,#11382d,#091f19);border:2px solid #10b981;border-radius:18px;padding:24px 20px;text-align:center;margin:12px 0}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}
+.obtn{background:#151d36;border:2px solid #243052;color:#fff;padding:15px;border-radius:14px;font-weight:800;font-size:14.5px;cursor:pointer;text-align:left}
+.obtn:hover{border-color:#10b981;background:#1a2b3c}
+@media(max-width:680px){.opts{grid-template-columns:1fr}}
+</style></head><body>
+<div class="top"><button type="button" class="nbtn" onclick="location.href='home_999.html'">← На главную</button><div style="font-size:13.5px;font-weight:900;color:#34d399" id="ev-hud">🎲 Сессия: Этап 1 из 7 • Точных: 0</div></div>
+<div class="wrap" id="ev-wrap">
+  <div class="cat-bar"><span id="cat-tier-lbl" style="font-weight:900;color:#34d399">Ступень 1: Интуиция и базовые шансы</span><span id="cat-info-lbl" style="color:#94a3b8">Серия без ошибок: 0</span></div>
+  <div class="prog-track"><div class="prog-fill" id="ev-prog"></div></div>
+  <div class="table-felt"><div id="ev-q" style="font-size:18.5px;font-weight:800;line-height:1.45">—</div></div>
+  <div class="opts" id="ev-opts"></div>
+  <div id="ev-fb" style="margin-top:14px;font-size:13.5px;font-weight:800;text-align:center;min-height:22px"></div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const TOTAL_STEPS=7;
+let step=0,hits=0,streak=0,tier=1,rtSum=0,curQ=null,curOpts=[],lk=false,t0=0;
+const TIER_NAMES={1:'Ступень 1: Интуиция и базовые шансы',2:'Ступень 2: Тактический расчёт выгоды',3:'Ступень 3: Стратегия Грандмастера'};
+
+function buildEvTask(){
+  if(step>=TOTAL_STEPS){finishEvSession();return;}
+  lk=false;document.getElementById('ev-fb').innerText='';
+  document.getElementById('ev-hud').innerText=`🎲 Сессия: Этап ${step+1} из ${TOTAL_STEPS} • Точных: ${hits}`;
+  document.getElementById('ev-prog').style.width=`${Math.round((step/TOTAL_STEPS)*100)}%`;
+  document.getElementById('cat-tier-lbl').innerText=`🎯 ${TIER_NAMES[tier]}`;
+  document.getElementById('cat-info-lbl').innerText=`Серия точных оценок: ${streak}`;
+
+  if(tier===1){
+    const boxes=r(4,10),winB=r(1,boxes-1),pct=Math.round((winB/boxes)*100);
+    curQ={q:`Перед тобой <b>${boxes} закрытых сундуков</b>, и только в <b>${winB}</b> из них лежит золотой приз. Каков шанс открыть сундук с призом с первой попытки?`,ok:`${pct}%`,w:[`${Math.min(95,pct+15)}%`,`${Math.max(5,pct-12)}%`,`${Math.round(100/boxes)}%`],exp:`Делим выигрышные сундуки на общее число: ${winB} / ${boxes} = ${pct}%.`};
+  }else if(tier===2){
+    const bank=r(2,5)*100,cost=Math.round(bank*0.5),need=Math.round((cost/(bank+cost*2))*100);
+    curQ={q:`В общем призовом фонде <b>${bank} монет</b>. Чтобы побороться за него, нужно внести <b>${cost} монет</b> (и соперник добавит столько же). Какой минимальный шанс победы нужен, чтобы участие окупалось?`,ok:`${need}%`,w:[`${need+12}%`,`${Math.max(10,need-9)}%`,`50%`],exp:`Доля твоего взноса в общем фонде: ${cost} / (${bank} + ${cost} + ${cost}) = ${need}%.`};
+  }else{
+    const winP=r(3,6)*10,winAmt=r(3,6)*100,loseAmt=r(1,3)*100;
+    const ev=Math.round((winP/100)*winAmt - ((100-winP)/100)*loseAmt);
+    curQ={q:`Сделка на риск: с вероятностью <b>${winP}%</b> ты заработаешь <b>+${winAmt} ₽</b>, а с вероятностью <b>${100-winP}%</b> потеряешь <b>−${loseAmt} ₽</b>. Какова средняя выгода с одной такой сделки?`,ok:(ev>=0?'+':'')+ev+' ₽',w:[`${ev>=0?'+':''}${ev+80} ₽`,`${ev>=0?'+':''}${ev-70} ₽`,'0 ₽'],exp:`Средняя выгода = ${(winP/100).toFixed(1)}×${winAmt} − ${((100-winP)/100).toFixed(1)}×${loseAmt} = ${(ev>=0?'+':'')+ev} ₽.`};
+  }
+  document.getElementById('ev-q').innerHTML=curQ.q;
+  curOpts=[curQ.ok,...curQ.w].sort(()=>Math.random()-0.5);
+  document.getElementById('ev-opts').innerHTML=curOpts.map((o,i)=>`<button type="button" class="obtn" onclick="ansEv(${i})">[${i+1}] ${o}</button>`).join('');
+  t0=performance.now();
+}
+
+window.ansEv=i=>{
+  if(lk)return;lk=true;
+  const rt=Math.max(300,Math.round(performance.now()-t0));rtSum+=rt;
+  const win=curOpts[i]===curQ.ok;
+  try{if(window.logBrainEvent)window.logBrainEvent(win,rt);}catch(e){}
+  if(win){
+    hits++;streak++;
+    if(streak>=2&&tier<3){tier++;streak=0;}
+    document.getElementById('ev-fb').innerHTML=`<span style="color:#34d399">✅ Точный расчёт! ${curQ.exp}</span>`;
+  }else{
+    streak=0;if(tier>1)tier--;
+    document.getElementById('ev-fb').innerHTML=`<span style="color:#f87171">✘ Ошибка оценки. ${curQ.exp}</span>`;
+  }
+  step++;
+  setTimeout(buildEvTask,1800);
+};
+
+function finishEvSession(){
+  const avgSec=(rtSum/TOTAL_STEPS/1000).toFixed(2);
+  const acc=Math.round((hits/TOTAL_STEPS)*100);
+  const bonusRp=hits>=6?8:(hits>=4?4:1);
+  const lg=JSON.parse(localStorage.getItem('abyss_leagues_ach_344')||'{"rp":0}');
+  lg.rp=(Number(lg.rp)||0)+bonusRp;
+  localStorage.setItem('abyss_leagues_ach_344',JSON.stringify(lg));
+  document.getElementById('ev-hud').innerText=`🎲 Сессия завершена • Итог: ${hits} из ${TOTAL_STEPS}`;
+  document.getElementById('ev-wrap').innerHTML=`<div style="text-align:center;padding:12px">
+    <div style="font-size:44px">🎲🏆</div>
+    <h2 style="margin:8px 0;color:#34d399">АНАЛИЗ РИСКА ЗАВЕРШЁН (+${bonusRp} RP)</h2>
+    <p style="font-size:15px;color:#cbd5e1">Точность решений: <b>${acc}% (${hits} из ${TOTAL_STEPS})</b> • Средняя скорость: <b>${avgSec} сек</b> • Достигнута: <b>${TIER_NAMES[tier]}</b></p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:16px">
+      <button type="button" class="nbtn" style="background:linear-gradient(90deg,#10b981,#38bdf8);border:none;color:#04060e;padding:12px 20px;font-size:14px" onclick="location.reload()">🔄 Новый раунд (7 этапов) ▶</button>
+      <button type="button" class="nbtn" onclick="location.href='home_999.html'">🏠 На главную</button>
+    </div>
+  </div>`;
+}
+buildEvTask();
+</script></body></html>

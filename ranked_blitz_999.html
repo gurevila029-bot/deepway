@@ -1,0 +1,56 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>DEEPWAY // РАНКЕД-СПРИНТ 60 СЕК 999 IQ</title><style>*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0%,#16214e 0%,#060811 74%);color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:84px;transition:0.35s}body.fever-mode{background:radial-gradient(circle at 50% 0%,#3b1708 0%,#060811 78%)!important;box-shadow:inset 0 0 90px rgba(251,191,36,0.22)}#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}@keyframes popHit{0%{transform:scale(1)}45%{transform:scale(1.03);filter:brightness(1.25)}100%{transform:scale(1)}}.pop-hit{animation:popHit 0.24s ease}.top{max-width:920px;margin:14px auto 0;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.nbtn{background:#111629;border:1px solid #1e293b;color:#e2e8f0;padding:8px 14px;border-radius:12px;font-weight:800;cursor:pointer;font-size:13px}.wrap{max-width:920px;margin:10px auto;background:#0e1324;border:1.5px solid #243052;border-top:3px solid #38bdf8;border-radius:24px;padding:22px;box-shadow:0 24px 60px rgba(0,0,0,0.65)}.race-box{background:#090d1a;border:1px solid #1e293b;border-radius:16px;padding:14px;margin-bottom:14px}.track{height:12px;background:#1e293b;border-radius:99px;overflow:hidden;margin:5px 0 10px}.fill-me{height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#34d399);transition:width 0.25s ease}.fill-foe{height:100%;width:0%;background:linear-gradient(90deg,#f43f5e,#fb923c);transition:width 0.4s ease}.fever-badge{padding:5px 12px;border-radius:99px;font-size:12px;font-weight:900;background:#131c36;border:1px solid #38bdf8;color:#7dd3fc}.stage{background:linear-gradient(165deg,#131a31,#0d1224);border:2px solid #243052;border-radius:18px;padding:26px 20px;text-align:center;min-height:125px;display:flex;align-items:center;justify-content:center}.q-txt{font-size:21px;font-weight:900;line-height:1.35}.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:14px}.obtn{background:#151d36;border:2px solid #243052;color:#fff;padding:15px;border-radius:14px;font-weight:800;font-size:15px;cursor:pointer;text-align:left;transition:0.12s}.obtn:hover{border-color:#38bdf8;background:#1e294a}@media(max-width:680px){.opts{grid-template-columns:1fr}}</style></head><body><div class="top"><button type="button" class="nbtn" onclick="location.href='home_999.html'">← На главную</button><div id="rb-clock" style="background:#111629;border:1.5px solid #fbbf24;color:#fde047;padding:7px 15px;border-radius:12px;font-weight:900;font-size:16px">⏳ 60.0с</div></div><div class="wrap" id="rb-wrap"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;flex-wrap:wrap;gap:8px"><div style="font-size:13px;font-weight:900;color:#38bdf8">⚡ РАНКЕД-СПРИНТ 999 IQ</div><div class="fever-badge" id="fever-badge">МНОЖИТЕЛЬ: ×1</div><div style="font-size:14.5px;font-weight:900;color:#34d399" id="rb-pts">Очки: 0</div></div><div class="race-box"><div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:800"><span id="me-name" style="color:#38bdf8">🛀 ТЫ</span><span id="me-score">0 очков</span></div><div class="track"><div class="fill-me" id="bar-me"></div></div><div style="display:flex;justify-content:space-between;font-size:12.5px;font-weight:800"><span id="foe-name" style="color:#fb7185">👻 Призрак: Квантовый Снайпер</span><span id="foe-score">0 очков</span></div><div class="track" style="margin-bottom:0"><div class="fill-foe" id="bar-foe"></div></div></div><div class="stage" id="rb-stage"><div class="q-txt" id="rb-q">—</div></div><div class="opts" id="rb-opts"></div></div><script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+setInterval(()=>{const o=document.getElementById('unified-brain-bar-125');if(o)o.remove();},250);
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const QIQ_POOL=[
+  ()=>{const a=r(14,29),b=r(12,24),c=r(3,5);return{q:`[Счёт] (${a} + ${b}) × ${c} = ?`,ok:String((a+b)*c),w:[String((a+b)*c+10),String(a+b*c),String((a+b)*c-c)]};},
+  ()=>{const a=r(3,7),d=r(4,9),s1=a,s2=s1*d+2,s3=s2*d+2;return{q:`[Ряд] ${s1} → ${s2} → ${s3} → ?`,ok:String(s3*d+2),w:[String(s3*d+3),String(s3+d),String(s3*d)]};},
+  ()=>{const cs=[{w:'КРАСНЫЙ',ok:'СИНИЙ'},{w:'ЗЕЛЁНЫЙ',ok:'КРАСНЫЙ'},{w:'СИНИЙ',ok:'ЖЁЛТЫЙ'},{w:'ЖЁЛТЫЙ',ok:'ЗЕЛЁНЫЙ'}],it=cs[r(0,3)];return{q:`[Цвет] Слово «${it.w}» — назови противоположный по Струпу:`,ok:it.ok,w:['КРАСНЫЙ','СИНИЙ','ЗЕЛЁНЫЙ','ЖЁЛТЫЙ'].filter(x=>x!==it.ok)};},
+  ()=>{const n=r(19,63);return{q:`[Код] Двоичное ${n.toString(2)} = ?`,ok:String(n),w:[String(n+2),String(n-1),String(n+4)]};},
+  ()=>{const bs=[{q:'[Стратегия] Ход ухудшает позицию, но шаха нет:',ok:'Цугцванг',w:['Пат','Гамбит','Вилка']},{q:'[Мозг] Нейромедиатор мотивации и награды:',ok:'Дофамин',w:['Мелатонин','Кортизол','Инсулин']},{q:'[Логика] Принцип «Не множить сущности»:',ok:'Бритва Оккама',w:['Ошибка выжившего','Эффект якоря','Бритва Хэнлона']}];return bs[r(0,2)];}
+];
+const FOES=['⚡ Квантовый Снайпер','🧠 Архитектор Логики','🚀 Скоростной Мозг','🔥 Максимизатор IQ'];
+document.getElementById('me-name').innerText='👤 '+(localStorage.getItem('abyss_nickname_375')||'Ты');
+document.getElementById('foe-name').innerText='🤖 Призрак: '+FOES[r(0,3)];
+let mePts=0,foePts=0,streak=0,timeLeft=60.0,curQ=null,curOpts=[],ended=false,tmrMain=null,tmrFoe=null;
+function updRace(){
+  document.getElementById('me-score').innerText=mePts+' очков';
+  document.getElementById('foe-score').innerText=foePts+' очков';
+  document.getElementById('bar-me').style.width=Math.min(100,(mePts/3000)*100)+'%';
+  document.getElementById('bar-foe').style.width=Math.min(100,(foePts/3000)*100)+'%';
+  const mult=streak>=5?5:(streak>=3?3:(streak>=2?2:1));
+  document.body.classList.toggle('fever-mode',mult>=3);
+  const fb=document.getElementById('fever-badge');
+  fb.innerText=mult>=5?'🔥 TSUNAMI FEVER ×5':(mult>=3?'🔥 FEVER MODE ×3':(mult===2?'⚡ СЕРИЯ ×2':'МНОЖИТЕЛЬ: ×1'));
+  fb.style.background=mult>=3?'linear-gradient(90deg,#f59e0b,#ef4444)':'#131c36';
+  fb.style.color=mult>=3?'#fff':'#7dd3fc';
+  document.getElementById('rb-pts').innerText='Очки: '+mePts;
+}
+function nextQiq(){
+  if(ended)return;
+  curQ=QIQ_POOL[r(0,QIQ_POOL.length-1)]();
+  document.getElementById('rb-q').innerText=curQ.q;
+  curOpts=[curQ.ok,...curQ.w].sort(()=>Math.random()-0.5);
+  document.getElementById('rb-opts').innerHTML=curOpts.map((o,i)=>`<button type="button" class="obtn" onclick="hitRank(${i})">[${i+1}] ${o}</button>`).join('');
+}
+window.hitRank=i=>{
+  if(ended)return;
+  const win=curOpts[i]===curQ.ok;
+  try{if(window.logBrainEvent)window.logBrainEvent(win,1100);}catch(e){}
+  if(win){
+    streak++;const mult=streak>=5?5:(streak>=3?3:(streak>=2?2:1));mePts+=120*mult;
+    const wr=document.getElementById('rb-wrap');wr.classList.remove('pop-hit');void wr.offsetWidth;wr.classList.add('pop-hit');
+  }else{streak=0;mePts=Math.max(0,mePts-100);}
+  updRace();nextQiq();
+};
+function finishRanked(){
+  ended=true;clearInterval(tmrMain);clearInterval(tmrFoe);document.body.classList.remove('fever-mode');
+  const won=mePts>=foePts;
+  const loots=['💎 Джекпот +10 RP','⚡ Бустер IQ +0.50','👑 Титул: Мастер Цунами','🔥 Крит-разряд Бездны'];
+  const drop=loots[r(0,loots.length-1)];
+  if(won){const lg=JSON.parse(localStorage.getItem('abyss_leagues_ach_344')||'{"rp":0}');lg.rp=(Number(lg.rp)||0)+(streak>=3?10:5);localStorage.setItem('abyss_leagues_ach_344',JSON.stringify(lg));}
+  document.getElementById('rb-wrap').innerHTML=`<div style="text-align:center;padding:16px"><div style="font-size:46px">${won?'🏆🔥':'🛡️'}</div><h2 style="margin:8px 0;color:${won?'#34d399':'#fbbf24'}">${won?'СКОРОСТНАЯ ПОБЕДА! (+10 RP)':'ДОСТОЙНЫЙ СПРИНТ!'}</h2><p style="font-size:15px;color:#cbd5e1">Твои очки: <b>${mePts}</b> • Соперник: <b>${foePts}</b></p><div style="background:#131c36;border:1.5px solid #fbbf24;border-radius:14px;padding:14px;margin:14px auto;max-width:420px;font-weight:900;color:#fde047">🎁 [Нейро-Кейс] Награда: ${drop}</div><button type="button" class="nbtn" style="background:linear-gradient(90deg,#38bdf8,#818cf8);color:#04060e;padding:12px 22px;font-size:14.5px" onclick="location.reload()">⚡ Ещё один матч 60с ▶</button></div>`;
+}
+tmrMain=setInterval(()=>{timeLeft=Math.max(0,timeLeft-0.1);document.getElementById('rb-clock').innerText='⏳ '+timeLeft.toFixed(1)+'с';if(timeLeft<=0.09)finishRanked();},100);
+tmrFoe=setInterval(()=>{if(!ended){foePts+=r(70,135);updRace();}},2600);
+updRace();nextQiq();
+</script></body></html>

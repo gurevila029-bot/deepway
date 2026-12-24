@@ -1,0 +1,90 @@
+﻿<!DOCTYPE html><html lang="ru"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="theme-color" content="#090305">
+<link rel="manifest" href="manifest.json">
+<title>БЕЗДНА ЧУМЫ // 999 IQ</title>
+<style>
+  @keyframes pulseBg { 0%,100%{box-shadow:inset 0 0 35px rgba(153,27,27,0.45)} 50%{box-shadow:inset 0 0 65px rgba(220,38,38,0.8)} }
+  @keyframes skullBeat { 0%,100%{transform:scale(1);filter:drop-shadow(0 0 6px #ef4444)} 50%{transform:scale(1.08);filter:drop-shadow(0 0 18px #dc2626)} }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;user-select:none}
+  body{margin:0;background:#050204;color:#f5eeee;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:78px;overflow-x:hidden}
+  body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:999;animation:pulseBg 3.5s infinite ease-in-out}
+  .hdr{position:sticky;top:0;z-index:50;background:linear-gradient(180deg,#1f050a,#090305);border-bottom:2px solid #991b1b;padding:12px 16px;display:flex;justify-content:space-between;align-items:center}
+  .brand{display:flex;align-items:center;font-weight:900;font-size:15px;letter-spacing:0.8px;color:#ef4444}
+  .iq-pill{background:#24080e;border:1px solid #ef4444;color:#fbbf24;padding:5px 12px;border-radius:20px;font-weight:900;font-size:13px}
+  .card{margin:12px 14px;background:linear-gradient(160deg,#110508,#070305);border:1px solid #450a0a;border-top:2px solid #dc2626;border-radius:14px;padding:16px;box-shadow:0 8px 24px rgba(0,0,0,0.8)}
+  .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .stat-box{background:#16080c;border:1px solid #2e0d14;border-radius:10px;padding:10px}
+  .bar{height:6px;background:#260c12;border-radius:3px;margin-top:6px;overflow:hidden}.bfill{height:100%;border-radius:3px}
+  .big-btn{width:100%;background:linear-gradient(90deg,#991b1b,#dc2626);border:1px solid #ef4444;color:#fff;padding:15px;border-radius:12px;font-size:15px;font-weight:900;margin-top:12px;box-shadow:0 4px 16px rgba(220,38,38,0.45)}
+  .big-btn:active{transform:scale(0.97)}
+  .tile{background:#12060a;border:1px solid #450a0a;border-left:4px solid #ef4444;border-radius:12px;padding:14px;display:flex;flex-direction:column;justify-content:space-between;min-height:102px}
+  .tile:active{background:#290911;transform:scale(0.96)}
+  .nav{position:fixed;bottom:0;left:0;right:0;height:66px;background:#080204;border-top:2px solid #dc2626;display:grid;grid-template-columns:repeat(4,1fr);z-index:100}
+  .nitem{background:none;border:none;color:#9ca3af;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;font-weight:800;gap:3px}
+  .nitem.act{color:#ef4444}.nitem span{font-size:21px}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+
+<div class="hdr">
+  <div class="brand">
+    <svg style="width:26px;height:26px;margin-right:8px;animation:skullBeat 2s infinite" viewBox="0 0 32 32" fill="none">
+      <path d="M16 3C9.4 3 4 8.1 4 14.4C4 18.2 6 21.6 9 23.6V28H13V25H15V28H17V25H19V28H23V23.6C26 21.6 28 18.2 28 14.4C28 8.1 22.6 3 16 3Z" fill="#1f070c" stroke="#ef4444" stroke-width="1.8"/>
+      <circle cx="11.5" cy="15" r="2.6" fill="#ef4444"/><circle cx="20.5" cy="15" r="2.6" fill="#ef4444"/>
+      <path d="M16 18L14.5 21H17.5L16 18Z" fill="#dc2626"/>
+    </svg>
+    БЕЗДНА 999 IQ
+  </div>
+  <div class="iq-pill" id="iq-lbl">113.8 IQ</div>
+</div>
+
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+    <span style="font-size:12px;font-weight:900;color:#fca5a5">4D-ТЕНЗОР МОЗГА</span>
+    <span style="font-size:11px;color:#10b981;font-weight:800" id="elo-lbl">Эло: 1000</span>
+  </div>
+  <div class="g2" id="bars"></div>
+  <button class="big-btn" id="weak-btn">⚡ КАЧАТЬ СЛАБЫЙ ВЕКТОР</button>
+</div>
+
+<div style="margin:14px 16px 8px;font-size:11.5px;font-weight:900;color:#fca5a5;letter-spacing:1px">БОЕВЫЕ ОТДЕЛЫ РАЗГОНА</div>
+<div class="g2" style="padding:0 14px">
+  <div class="tile" style="border-color:#fbbf24" onclick="go('omega_gym.html')"><div style="font-size:26px">⚡</div><div><b style="font-size:14px">Омега-Цех</b><div style="font-size:11px;color:#9ca3af">Тахистоскоп</div></div></div>
+  <div class="tile" onclick="go('crypto_breaker_999.html')"><div style="font-size:26px">🔐</div><div><b style="font-size:14px">Крипто-Взлом</b><div style="font-size:11px;color:#9ca3af">Индукция Gf-IQ</div></div></div>
+  <div class="tile" onclick="go('vocab_vault.html')"><div style="font-size:26px">📖</div><div><b style="font-size:14px">Словарь Слов</b><div style="font-size:11px;color:#9ca3af">База понятий</div></div></div>
+  <div class="tile" onclick="go('neuro_apps/sherlock_board.html')"><div style="font-size:26px">🕵️</div><div><b style="font-size:14px">Доска Шерлока</b><div style="font-size:11px;color:#9ca3af">Поиск лжи</div></div></div>
+  <div class="tile" onclick="go('combo_reactor_999.html')"><div style="font-size:26px">⚛️</div><div><b style="font-size:14px">Комбо-Реактор</b><div style="font-size:11px;color:#9ca3af">Поток 4 систем</div></div></div>
+  <div class="tile" onclick="go('council_5_agents.html')"><div style="font-size:26px">🧠</div><div><b style="font-size:14px">Совет 5 ИИ</b><div style="font-size:11px;color:#9ca3af">Разбор ситуаций</div></div></div>
+  <div class="tile" onclick="go('game_theory_arena.html')"><div style="font-size:26px">♟️</div><div><b style="font-size:14px">Теория Игр</b><div style="font-size:11px;color:#9ca3af">Матрица Нэша</div></div></div>
+  <div class="tile" onclick="go('counter_frame_lab.html')"><div style="font-size:26px">🛡️</div><div><b style="font-size:14px">Контр-Манёвр</b><div style="font-size:11px;color:#9ca3af">Защита границ</div></div></div>
+  <div class="tile" onclick="go('logic_verifier_999.html')"><div style="font-size:26px">🔬</div><div><b style="font-size:14px">Верификатор</b><div style="font-size:11px;color:#9ca3af">Аудит планов</div></div></div>
+  <div class="tile" onclick="go('neuro_apps/speed_reading_rsvp.html')"><div style="font-size:26px">👁️</div><div><b style="font-size:14px">Скорочтение</b><div style="font-size:11px;color:#9ca3af">Дедлайн-шторка</div></div></div>
+</div>
+
+<div class="tile" onclick="go('tesseract_3d_999.html')"><div style="font-size:26px">🧊</div><div><b style="font-size:14px">3D-Тессеракт</b><div style="font-size:11px;color:#9ca3af">4D-вращение</div></div></div><div class="nav">
+  <button class="nitem act" onclick="go('index.html')"><span>⚔️</span>Арена</button>
+  <button class="nitem" onclick="go('omega_gym.html')"><span>⚡</span>Омега</button>
+  <button class="nitem" onclick="go('neuro_dashboard_3d.html')"><span>🧬</span>3D-IQ</button>
+  <button class="nitem" onclick="go('daily_protocol.html')"><span>💾</span>Сейф</button>
+</div>
+
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script>
+<script>
+  function go(u) { if (navigator.vibrate) navigator.vibrate(25); location.href = u; }
+  const s = window.getRealBrainStats ? window.getRealBrainStats() : {};
+  document.getElementById('iq-lbl').innerText = s.iqDisplay || '113.8 IQ';
+  document.getElementById('elo-lbl').innerText = 'Эло: ' + (s.avgElo || '1000');
+
+  const axes = [
+    { n: 'Gf Логика', v: Number(s.chcGf || 38.2), c: '#38bdf8', u: 'crypto_breaker_999.html' },
+    { n: 'Gs Скорость', v: Number(s.chcGs || 69.6), c: '#10b981', u: 'neuro_apps/speed_reading_rsvp.html' },
+    { n: 'Gwm Память', v: Math.max(Number(s.chcGwm || 0), ((s.nbackN || 1) - 1) * 18.5), c: '#fbbf24', u: 'omega_gym.html' },
+    { n: 'Gc Стратегия', v: Number(s.chcGc || 13.2), c: '#ef4444', u: 'neuro_apps/sherlock_board.html' }
+  ];
+  document.getElementById('bars').innerHTML = axes.map(a => `<div class="stat-box"><div style="display:flex;justify-content:space-between;font-size:11px"><span>${a.n}</span><b style="color:${a.c}">${a.v.toFixed(0)}%</b></div><div class="bar"><div class="bfill" style="width:${Math.min(100,a.v)}%;background:${a.c}"></div></div></div>`).join('');
+  const w = [...axes].sort((a,b) => a.v - b.v)[0];
+  document.getElementById('weak-btn').innerText = `⚡ ПРОКАЧАТЬ: ${w.n.toUpperCase()} (${w.v.toFixed(0)}%)`;
+  document.getElementById('weak-btn').onclick = () => go(w.u);
+</script></body></html>
+

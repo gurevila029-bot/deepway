@@ -1,0 +1,259 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>МОДУЛЬ #17 // ТАБЛИЦЫ ГОРБОВА-ШУЛЬТЕ ОМЕГА</title>
+<style>
+  *{box-sizing:border-box}body{margin:0;background:#050406;color:#e5e7eb;font-family:Consolas,Segoe UI,monospace}
+  .top-nav{background:#09070a;border-bottom:1px solid #3f1d24;padding:8px 16px;display:flex;justify-content:space-between;align-items:center}
+  .nbtn{background:#18090c;border:1px solid #dc2626;color:#fecaca;padding:5px 12px;font-family:inherit;font-weight:800;font-size:12px;cursor:pointer}
+  .nbtn:hover{background:#7f1d1d;color:#fff}
+  .wrap{max-width:760px;margin:12px auto;background:#09070a;border-top:3px solid #dc2626;border:1px solid #3f1d24;padding:16px;width:95%;text-align:center}
+  .hud-target{background:#12080b;border:2px solid #dc2626;padding:8px;margin:8px auto;max-width:480px;font-size:21px;font-weight:900;letter-spacing:1px}
+  .grid{display:grid;gap:6px;max-width:480px;margin:10px auto}
+  .cell{display:flex;align-items:center;justify-content:center;font-weight:900;cursor:pointer;border:1px solid #3f1d24;user-select:none;transition:transform 0.05s}
+  .cell:active{transform:scale(0.95)}
+  .blk{background:#121016;color:#f5eeee}.red{background:#7f1d1d;color:#fecaca;border-color:#ef4444}
+  .err-flash{outline:3px solid #fbbf24;background:#450a0a !important}
+  .done{opacity:0.12;pointer-events:none}
+  .abtn{display:inline-block;background:#7f1d1d;border:1px solid #ef4444;color:#fff;padding:10px 18px;font-family:inherit;font-weight:900;cursor:pointer;margin:6px 4px;user-select:none}
+  .abtn:hover{background:#991b1b}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top-nav">
+  <div style="display:flex;gap:8px">
+    <button class="nbtn" onclick="location.href='../index.html?skipIntro=1'">← МЕНЮ</button>
+    <button class="nbtn" onclick="location.href='../neuro_dashboard_3d.html'">🧬 3D-ПРОФИЛЬ</button>
+  </div>
+  <div style="font-size:12px;color:#f59e0b;font-weight:800">МОДУЛЬ #17 // СКОРОСТЬ ПЕРЕКЛЮЧЕНИЯ КОРЫ (Gs)</div>
+</div>
+<div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #3f1d24;padding-bottom:8px;font-size:12.5px;flex-wrap:wrap;gap:6px">
+    <span id="lvl-title" style="color:#ef4444;font-weight:900">УРОВЕНЬ 1 (4×4) • НОРМАТИВ: ≤ 24.0с</span>
+    <span id="tm" style="color:#f59e0b;font-weight:900;font-size:16px">0.0с</span>
+  </div>
+  <div class="hud-target" id="target-hint">ИЩИ: ЧЁРНАЯ 1</div>
+  <div class="grid" id="board"></div>
+  <div class="hud-target" id="target-bot" style="font-size:18px;padding:6px">ИЩИ: ЧЁРНАЯ 1</div>
+  <div>
+    <button type="button" class="abtn" id="btn-new">↻ НОВАЯ ТАБЛИЦА [ПРОБЕЛ]</button>
+    <button type="button" class="abtn" id="btn-prev" style="background:#18090c;border-color:#7f1d1d">◀ УР-</button>
+    <button type="button" class="abtn" id="btn-next" style="background:#18090c;border-color:#7f1d1d">УР+ ▶</button>
+  </div>
+  <div id="fb" style="margin-top:8px;font-size:13px;font-weight:800;min-height:22px;line-height:1.45"></div>
+</div>
+<script src="neuro_brain_engine_v125.js"></script>
+<script>
+const RUS_ALPHA = ['А','Б','В','Г','Д','Е','Ж','З','И','К','Л','М','Н','О','П','Р','С','Т'];
+const LEVELS = [
+  { cols: 4, blkCount: 8, redCount: 8, useLetters: false, targetSec: 24.0, desc: 'УР. 1 (4×4) • ЧЁРН 1→8 / КРАСН 8→1' },
+  { cols: 5, blkCount: 13, redCount: 12, useLetters: false, targetSec: 38.0, desc: 'УР. 2 (5×5) • ЧЁРН 1→13 / КРАСН 12→1' },
+  { cols: 5, blkCount: 13, redCount: 12, useLetters: true, targetSec: 45.0, desc: 'УР. 3 (5×5 БУКВЫ) • ЧЁРН 1→13 / КРАСН М→А' },
+  { cols: 6, blkCount: 18, redCount: 18, useLetters: false, targetSec: 58.0, desc: 'УР. 4 (6×6) • ЧЁРН 1→18 / КРАСН 18→1' },
+  { cols: 6, blkCount: 18, redCount: 18, useLetters: true, targetSec: 65.0, desc: 'УР. 5 (6×6 БУКВЫ ХАРДКОР) • ЧЁРН 1→18 / КРАСН Т→А' }
+];
+
+let gLvl = Number(localStorage.getItem('abyss_gorbov_lvl') || '0');
+if (isNaN(gLvl) || gLvl < 0 || gLvl >= LEVELS.length) gLvl = 0;
+
+let seq = [], curIdx = 0, t0 = 0, iv = null, mistakes = 0, autoNextTimer = null;
+
+function fisherYates(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function setTargetUI(c, val) {
+  const html = c === 'blk'
+    ? `ИЩИ: <span style="color:#ffffff;background:#27272a;padding:2px 12px">ЧЁРНАЯ ${val}</span>`
+    : `ИЩИ: <span style="color:#fecaca;background:#991b1b;padding:2px 12px">КРАСНАЯ ${val}</span>`;
+  document.getElementById('target-hint').innerHTML = html;
+  document.getElementById('target-bot').innerHTML = html;
+}
+
+function buildBoard() {
+  if (iv) clearInterval(iv);
+  if (autoNextTimer) clearTimeout(autoNextTimer);
+
+  const cfg = LEVELS[gLvl];
+  document.getElementById('lvl-title').innerText = `${cfg.desc} • НОРМАТИВ: ≤ ${cfg.targetSec.toFixed(1)}с`;
+
+  const items = [], blkSeq = [], redSeq = [];
+  for (let i = 1; i <= cfg.blkCount; i++) {
+    const lbl = String(i);
+    items.push({ c: 'blk', v: lbl });
+    blkSeq.push({ c: 'blk', v: lbl });
+  }
+  for (let i = 0; i < cfg.redCount; i++) {
+    const lbl = cfg.useLetters ? RUS_ALPHA[i] : String(i + 1);
+    items.push({ c: 'red', v: lbl });
+    redSeq.unshift({ c: 'red', v: lbl });
+  }
+
+  seq = [];
+  const maxLen = Math.max(blkSeq.length, redSeq.length);
+  for (let i = 0; i < maxLen; i++) {
+    if (blkSeq[i]) seq.push(blkSeq[i]);
+    if (redSeq[i]) seq.push(redSeq[i]);
+  }
+
+  curIdx = 0;
+  mistakes = 0;
+  t0 = performance.now();
+  document.getElementById('tm').innerText = '0.0с';
+  document.getElementById('fb').innerText = '';
+  setTargetUI(seq[0].c, seq[0].v);
+
+  const board = document.getElementById('board');
+  board.style.gridTemplateColumns = `repeat(${cfg.cols}, 1fr)`;
+  board.innerHTML = '';
+
+  const cellH = cfg.cols === 6 ? '54px' : cfg.cols === 5 ? '64px' : '76px';
+  const fontSz = cfg.cols === 6 ? '20px' : cfg.cols === 5 ? '23px' : '27px';
+
+  fisherYates(items).forEach(it => {
+    const d = document.createElement('div');
+    d.className = 'cell ' + it.c;
+    d.style.height = cellH;
+    d.style.fontSize = fontSz;
+    d.innerText = it.v;
+
+    d.onmousedown = function(e) {
+      e.preventDefault();
+      if (curIdx >= seq.length) return;
+      const curTarget = seq[curIdx];
+
+      if (it.c === curTarget.c && it.v === curTarget.v) {
+        d.classList.add('done');
+        curIdx++;
+        if (curIdx >= seq.length) {
+          clearInterval(iv);
+          const rawMs = Math.round(performance.now() - t0);
+          const penaltyMs = mistakes * 1000; // +1 сек штрафа за случайный промах
+          const totalSec = Number(((rawMs + penaltyMs) / 1000).toFixed(2));
+          const fb = document.getElementById('fb');
+
+          document.getElementById('target-hint').innerHTML = '<span style="color:#10b981">✔ ТАБЛИЦА ПРОЙДЕНА!</span>';
+          document.getElementById('target-bot').innerHTML = `ИТОГ: ${totalSec} СЕК (ПРОМАХОВ: ${mistakes})`;
+
+          if (window.logBrainEvent) {
+            const perClickMs = Math.round((rawMs + penaltyMs) / seq.length);
+            window.logBrainEvent(totalSec <= cfg.targetSec, perClickMs);
+          }
+
+          const stNow = window.getRealBrainStats ? window.getRealBrainStats() : null;
+          const statsLine = stNow ? `<br><span style="color:#fecaca;font-size:12px">📊 Шкала Gs (Скорость коры): <b>${stNow.chcGs}%</b> | На 1 клик: <b>${Math.round((rawMs + penaltyMs)/seq.length)} мс</b> | Мозг: <b>${stNow.iqDisplay}</b></span>` : '';
+
+          if (totalSec <= cfg.targetSec) {
+            if (gLvl < LEVELS.length - 1) {
+              gLvl++;
+              localStorage.setItem('abyss_gorbov_lvl', String(gLvl));
+              fb.style.color = '#10b981';
+              fb.innerHTML = `✔ НОРМАТИВ ВЫПОЛНЕН (${totalSec}с ≤ ${cfg.targetSec}с)! ПЕРЕХОД НА УР.${gLvl + 1} (${LEVELS[gLvl].cols}×${LEVELS[gLvl].cols}) ЧЕРЕЗ 2 СЕК...` + statsLine;
+              autoNextTimer = setTimeout(buildBoard, 2000);
+            } else {
+              fb.style.color = '#10b981';
+              fb.innerHTML = `✔ МАКСИМАЛЬНЫЙ УРОВЕНЬ 5 (6×6 БУКВЫ) ЗАКРЫТ ЗА ${totalSec}с!` + statsLine;
+            }
+          } else {
+            fb.style.color = '#f59e0b';
+            fb.innerHTML = `⚖️ ВРЕМЯ ${totalSec}с (НУЖНО ≤ ${cfg.targetSec}с ДЛЯ УР.${gLvl + 2}). ОСТАЁМСЯ НА УР.${gLvl + 1} ДЛЯ РАЗГОНА.` + statsLine;
+          }
+        } else {
+          setTargetUI(seq[curIdx].c, seq[curIdx].v);
+        }
+      } else {
+        mistakes++;
+        d.classList.add('err-flash');
+        setTimeout(() => d.classList.remove('err-flash'), 220);
+        const fb = document.getElementById('fb');
+        fb.style.color = '#ef4444';
+        fb.innerText = `⚠ ПРОМАХ (${mistakes} • штраф +1.0с)! Нужна: ${curTarget.c === 'blk' ? 'ЧЁРНАЯ' : 'КРАСНАЯ'} ${curTarget.v}`;
+      }
+    };
+    board.appendChild(d);
+  });
+
+  iv = setInterval(() => {
+    const curSec = ((performance.now() - t0 + mistakes * 1000) / 1000).toFixed(1);
+    document.getElementById('tm').innerText = curSec + 'с';
+  }, 100);
+}
+
+document.getElementById('btn-new').onclick = buildBoard;
+document.getElementById('btn-prev').onclick = () => { gLvl = Math.max(0, gLvl - 1); localStorage.setItem('abyss_gorbov_lvl', String(gLvl)); buildBoard(); };
+document.getElementById('btn-next').onclick = () => { gLvl = Math.min(LEVELS.length - 1, gLvl + 1); localStorage.setItem('abyss_gorbov_lvl', String(gLvl)); buildBoard(); };
+
+document.addEventListener('keydown', e => { if (e.code === 'Space') { e.preventDefault(); buildBoard(); } });
+
+buildBoard();
+</script><script id="gorbov-omega-152">
+(function(){
+  let clickIntervals = [], blkToRedMs = [], redToBlkMs = [], lastClickTs = 0, lastColor = null;
+
+  const origBuild = window.buildBoard;
+  window.buildBoard = function() {
+    clickIntervals = []; blkToRedMs = []; redToBlkMs = []; lastColor = null;
+    if (origBuild) origBuild();
+    lastClickTs = performance.now();
+
+    const board = document.getElementById('board');
+    if (!board) return;
+    board.addEventListener('mousedown', function(e) {
+      const cell = e.target.closest('.cell');
+      if (!cell || cell.classList.contains('done')) return;
+      const now = performance.now();
+      const dt = Math.round(now - lastClickTs);
+      const curCol = cell.classList.contains('blk') ? 'blk' : 'red';
+
+      // Фиксируем интервал после срабатывания основной логики
+      setTimeout(() => {
+        if (cell.classList.contains('done')) {
+          if (dt > 140 && dt < 15000) {
+            clickIntervals.push(dt);
+            if (lastColor === 'blk' && curCol === 'red') blkToRedMs.push(dt);
+            if (lastColor === 'red' && curCol === 'blk') redToBlkMs.push(dt);
+            if (window.logBrainEvent) window.logBrainEvent(true, dt);
+          }
+          lastClickTs = performance.now();
+          lastColor = curCol;
+
+          // Динамический сдвиг 2 случайных клеток на Уровне 3+
+          const lvl = Number(localStorage.getItem('abyss_gorbov_lvl') || '0');
+          if (lvl >= 2) {
+            const rem = [...board.querySelectorAll('.cell:not(.done)')];
+            if (rem.length >= 4) {
+              const i1 = Math.floor(Math.random() * rem.length);
+              let i2 = Math.floor(Math.random() * rem.length);
+              if (i1 !== i2) {
+                const tmpTxt = rem[i1].innerText, tmpCls = rem[i1].className;
+                rem[i1].innerText = rem[i2].innerText; rem[i1].className = rem[i2].className;
+                rem[i2].innerText = tmpTxt; rem[i2].className = tmpCls;
+              }
+            }
+          }
+
+          // Когда таблица закрыта — выводим клинический срез точности
+          if (board.querySelectorAll('.cell:not(.done)').length === 0 && clickIntervals.length >= 4) {
+            const half = Math.floor(clickIntervals.length / 2);
+            const firstHalf = clickIntervals.slice(0, half).reduce((a,b)=>a+b,0) / half;
+            const secondHalf = clickIntervals.slice(half).reduce((a,b)=>a+b,0) / (clickIntervals.length - half);
+            const driftPct = (((firstHalf - secondHalf) / firstHalf) * 100).toFixed(2);
+            const avgB2R = blkToRedMs.length ? Math.round(blkToRedMs.reduce((a,b)=>a+b,0)/blkToRedMs.length) : 0;
+            const avgR2B = redToBlkMs.length ? Math.round(redToBlkMs.reduce((a,b)=>a+b,0)/redToBlkMs.length) : 0;
+            const switchCost = Math.abs(avgB2R - avgR2B);
+
+            const fb = document.getElementById('fb');
+            if (fb) {
+              const driftTag = Number(driftPct) >= 0 ? `РАЗГОН +${driftPct}%` : `УТОМЛЕНИЕ ${driftPct}%`;
+              fb.innerHTML += `<div style="margin-top:6px;padding:7px;background:#12080b;border:1px solid #3f1d24;font-size:11.5px;color:#e5e7eb">🔬 <b>МИКРО-ТЕЛЕМЕТРИЯ:</b> Лаг переключения (Switch Cost): <b style="color:#ef4444">${switchCost} мс</b> (Ч→К: ${avgB2R}мс / К→Ч: ${avgR2B}мс) | Динамика к финишу: <b style="color:#f59e0b">${driftTag}</b></div>`;
+            }
+          }
+        }
+      }, 10);
+    }, true);
+  };
+  window.buildBoard();
+})();
+</script></body></html>
+
+

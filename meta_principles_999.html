@@ -1,0 +1,184 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>РЕАКТОР МЕТА-ПРИНЦИПОВ 1000X // 999 IQ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#04050a;color:#f1f5f9;font-family:"Segoe UI",Consolas,sans-serif}
+.top{background:#090b14;border-bottom:1px solid #a855f7;padding:12px 22px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:rgba(255,255,255,0.05);border:1px solid rgba(168,85,247,0.4);color:#e9d5ff;padding:6px 14px;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px}
+.wrap{max-width:980px;margin:20px auto;background:#090b14;border:1px solid rgba(168,85,247,0.35);border-top:4px solid #a855f7;border-radius:14px;padding:24px}
+.rings{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}
+.tab{background:#111424;border:1px solid rgba(255,255,255,0.1);color:#94a3b8;padding:11px 8px;border-radius:8px;font-weight:800;cursor:pointer;font-size:12px}
+.tab.act{background:#581c87;border-color:#c084fc;color:#fff}
+.card{background:#111424;border-left:4px solid #38bdf8;padding:18px;border-radius:8px;font-size:15px;line-height:1.55;margin-bottom:16px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.obtn{background:#15192e;border:1px solid rgba(255,255,255,0.12);color:#fff;padding:14px;border-radius:8px;text-align:left;font-weight:700;cursor:pointer;font-size:13.5px}
+.obtn:hover{border-color:#c084fc;background:#231942}
+textarea{width:100%;background:#111424;border:1px solid #a855f7;color:#fff;padding:13px;border-radius:8px;font-family:inherit;font-size:14px;min-height:80px;margin-bottom:10px}
+.sbtn{width:100%;background:linear-gradient(90deg,#7e22ce,#ec4899);border:none;color:#fff;padding:13px;border-radius:8px;font-weight:800;cursor:pointer;font-size:14px}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <div style="display:flex;gap:8px"><button type="button" class="nbtn" onclick="location.href='vectors_hub_999.html'">← 4 ВЕКТОРА</button><button type="button" class="nbtn" onclick="location.href='index.html?skipIntro=1'">МЕНЮ [ESC]</button></div>
+  <b style="color:#c084fc">🧬 РЕАКТОР МЕТА-ПРИНЦИПОВ 1000X (БЕЗ КОСТЫЛЕЙ)</b>
+</div>
+<div class="wrap">
+  <div class="rings" id="rings-bar"></div>
+  <div class="tabs">
+    <button type="button" class="tab act" id="m0" onclick="setM(0)">1. ИЗОМОРФИЗМ (СВОЙ ОТВЕТ)</button>
+    <button type="button" class="tab" id="m1" onclick="setM(1)">2. ДОПУЩЕНИЯ (СВОЙ ОТВЕТ)</button>
+    <button type="button" class="tab" id="m2" onclick="setM(2)">3. СМЕНА ПРАВИЛ (ХАРД)</button>
+    <button type="button" class="tab" id="m3" onclick="setM(3)">4. ПРЕМОРТЕМ И ШУМ</button>
+  </div>
+  <div style="display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;margin-bottom:10px"><span>СИНТЕЗИРОВАНО МОДЕЛЕЙ: <b id="wn" style="color:#34d399">0</b></span><span id="hint">—</span></div>
+  <div class="card" id="qt">—</div>
+  <div class="opts" id="qo"></div>
+  <div id="gen-box"><textarea id="ginp" placeholder="Напиши суть своими словами без подсказок (Ctrl+Enter — проверить)..."></textarea><button type="button" class="sbtn" onclick="evalGen()">⚡ ПРОВЕРИТЬ МОЙ СИНТЕЗ</button></div>
+  <div id="fb" style="margin-top:14px;font-size:14px;font-weight:800;line-height:1.5"></div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+const R_KEY='abyss_meta_rings_273';
+let rXP=JSON.parse(localStorage.getItem(R_KEY)||'[0,0,0,0]');
+let mode=0,wins=0,ans='',exp='',tmr=null,wRule=0,wStreak=0,curItem=null,lastI=-1;
+
+function xpToPct(xp){return Math.min(99.00,1+98*(1-Math.exp(-xp/160)));}
+function drawRings(){
+  const names=['1. Изоморфизм','2. Допущения','3. Смена правил','4. Премортем'],cols=['#38bdf8','#a855f7','#fbbf24','#ec4899'],circ=2*Math.PI*22;
+  document.getElementById('rings-bar').innerHTML=rXP.map((xp,i)=>{
+    const pct=xpToPct(xp),off=circ-(pct/100)*circ;
+    return `<div style="background:#111424;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:10px;display:flex;align-items:center;gap:10px"><div style="position:relative;width:52px;height:52px;flex-shrink:0"><svg width="52" height="52" style="transform:rotate(-90deg)"><circle cx="26" cy="26" r="22" stroke="rgba(255,255,255,0.08)" stroke-width="5" fill="none"/><circle cx="26" cy="26" r="22" stroke="${cols[i]}" stroke-width="5" fill="none" stroke-dasharray="${circ}" stroke-dashoffset="${off}" stroke-linecap="round"/></svg><div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:900;color:${cols[i]}">${pct.toFixed(2)}%</div></div><div><div style="font-size:11.5px;font-weight:800;color:#fff">${names[i]}</div><div style="font-size:10px;color:#94a3b8">${xp.toFixed(1)} XP</div></div></div>`;
+  }).join('');
+}
+function addXp(m,ok){rXP[m]=Math.max(0,(rXP[m]||0)+(ok?1.0:-0.4));localStorage.setItem(R_KEY,JSON.stringify(rXP));drawRings();}
+
+const DB={
+  0:[
+    {q:'<b>Ситуация А:</b> Рост продаж на 40% загнал компанию в убыток из-за высокой цены привлечения каждого клиента.<br><b>Ситуация Б:</b> Армия захватывает города, растягивая снабжение быстрее, чем успевает их защищать.<br><b>Задача:</b> Сформулируй единый системный принцип своими словами:',keys:['растяж','снабж','затрат','убыт','цен','превыш','ресурс','марж','масштаб','рост'],ideal:'Экстенсивный рост с отрицательной предельной маржой: цена захвата новой единицы превышает ресурс, который она даёт.'},
+    {q:'<b>Ситуация А:</b> Врач сбивает температуру, не леча инфекцию, и болезнь возвращается сильнее.<br><b>Ситуация Б:</b> Штрафы за срыв сроков без устранения хаоса в постановке задач.<br><b>Задача:</b> Какой общий системный сбой объединяет оба случая?',keys:['симптом','причин','корен','источник','следств','обратн','контур','подавлен'],ideal:'Борьба со следствием (симптомом) вместо устранения корневого генератора проблемы.'}
+  ],
+  1:[
+    {q:'<b>Тезис:</b> «Победители в 500 лучших переговорах начинали с жёсткого ультиматума. Значит, ультиматум — лучшая стратегия».<br><b>Задача:</b> Вскрой главную логическую дыру этого вывода:',keys:['проигр','выборк','выживш','неучт','остальн','провал','статист','контрольн','ошибк'],ideal:'Ошибка выборки: не учтены тысячи переговоров, где точно такой же ультиматум привёл к полному провалу.'},
+    {q:'<b>Тезис:</b> «Наша защита заблокировала 100% известных вирусов за 5 лет — сервер полностью неуязвим».<br><b>Задача:</b> Какое скрытое допущение делает прогноз ложным?',keys:['нов','неизвест','будущ','прошл','измен','вектор','уязвим','лебед','0-day'],ideal:'Допущение, что будущие атаки повторят прошлую базу, а не применят принципиально новые векторы (0-day).'}
+  ],
+  3:[
+    {q:'<b>ПРЕМОРТЕМ:</b> Вы с другом запускаете прибыльный проект «на честном слове» без фиксации долей и правил выхода. Через год проект развалился со скандалом.<br><b>Задача:</b> Напиши конкретную норму для договора до старта:',keys:['выход','раздел','доли','срок','услов','письм','фикс','критер','ответств','развод'],ideal:'Письменная фиксация долей, зон ответственности и чёткого протокола выхода («развода») на берегу.'},
+    {q:'<b>ШУМ И КОНТР-УДАР:</b> Оппонент давит: <i>«Вы задержали отчёт на 10 минут, шрифт мелкий, рынок падает, поэтому срезаем оплату на 30%!»</i><br><b>Задача:</b> Напиши жёсткий контр-ответ без оправданий:',keys:['объем','объём','состав','оплат','факт','договор','смет','работ','услов','результат'],ideal:'Отделить шум от договора: «10 минут не меняют результат. Либо оплата 100% по договору, либо сокращаем объём работ на 30%».'}
+  ]
+};
+
+window.setM=m=>{mode=m;[0,1,2,3].forEach(i=>document.getElementById('m'+i).classList.toggle('act',i===m));gen();};
+
+function gen(){
+  clearTimeout(tmr);document.getElementById('fb').innerText='';const box=document.getElementById('qo');box.innerHTML='';
+  const isHard=(mode===2);document.getElementById('gen-box').style.display=isHard?'none':'block';
+  if(!isHard){
+    document.getElementById('hint').innerHTML='<span style="color:#e879f9">КНОПКИ ВЫБОРА УДАЛЕНЫ: сформулируй суть самостоятельно!</span>';
+    const arr=DB[mode];let idx=Math.floor(Math.random()*arr.length);if(idx===lastI)idx=(idx+1)%arr.length;lastI=idx;
+    curItem=arr[idx];document.getElementById('qt').innerHTML=curItem.q;document.getElementById('ginp').value='';document.getElementById('ginp').focus();
+  }else{
+    document.getElementById('hint').innerHTML='<span style="color:#fbbf24">СКРЫТАЯ СМЕНА ПРАВИЛ (5 законов без подсказок каждые 3 хода):</span>';
+    const nums=[3,4,6,7,8,9,11,12,14,15].sort(()=>Math.random()-0.5).slice(0,4),cards=nums.map(n=>`Карта [ ${n} ]`);
+    document.getElementById('qt').innerHTML='Вычисли <b>активное скрытое правило матрицы</b> и выбери верную карту:';
+    if(wRule===0){ans=`Карта [ ${Math.max(...nums)} ]`;exp='Правило: МАКСИМАЛЬНОЕ значение.';}
+    else if(wRule===1){ans=`Карта [ ${Math.min(...nums)} ]`;exp='Правило: МИНИМАЛЬНОЕ значение.';}
+    else if(wRule===2){const d3=nums.find(x=>x%3===0)||nums[0];ans=`Карта [ ${d3} ]`;exp='Правило: КРАТНОЕ 3.';}
+    else if(wRule===3){const ev=nums.find(x=>x%2===0)||nums[0];ans=`Карта [ ${ev} ]`;exp='Правило: ПЕРВОЕ ЧЁТНОЕ.';}
+    else{const od=nums.find(x=>x%2!==0)||nums[0];ans=`Карта [ ${od} ]`;exp='Правило: ПЕРВОЕ НЕЧЁТНОЕ.';}
+    cards.forEach((tx,i)=>{const b=document.createElement('button');b.className='obtn';b.innerText=(i+1)+'. '+tx;b.onmousedown=e=>{e.preventDefault();pickCard(tx);};box.appendChild(b);});
+  }
+}
+
+function pickCard(tx){
+  const fb=document.getElementById('fb');
+
+  if(tx===ans){wins++;document.getElementById('wn').innerText=wins;addXp(mode,true);fb.style.color='#34d399';fb.innerText='✔ ТОЧНО! '+exp;wStreak++;if(wStreak>=3){wStreak=0;wRule=(wRule+1)%5;fb.innerText+=' ⚡ ПРАВИЛО ТОЛЬКО ЧТО СМЕНИЛОСЬ!';}if(window.logBrainEvent)window.logBrainEvent(true,1200);tmr=setTimeout(gen,2000);}
+  else{addXp(mode,false);fb.style.color='#f43f5e';fb.innerText='✘ ОШИБКА! '+exp;if(window.logBrainEvent)window.logBrainEvent(false,1500);tmr=setTimeout(gen,2300);}
+}
+
+window.evalGen=function(){
+  const txt=document.getElementById('ginp').value.trim(),fb=document.getElementById('fb');
+  if(txt.length<10){fb.style.color='#fbbf24';fb.innerText='⚠ Напиши развёрнутую мысль (минимум 10 символов)!';return;}
+  const low=txt.toLowerCase(),hits=curItem.keys.filter(k=>low.includes(k)).length,pct=Math.min(100,Math.round((hits/2)*100));
+  if(hits>=1){wins++;document.getElementById('wn').innerText=wins;addXp(mode,true);fb.style.color='#34d399';fb.innerHTML=`✔ ТОЧНОСТЬ СИНТЕЗА: ${Math.max(70,pct)}%!<br><span style="color:#c084fc">Эталон 999 IQ: ${curItem.ideal}</span>`;if(window.logBrainEvent)window.logBrainEvent(true,1200);tmr=setTimeout(gen,3500);}
+  else{addXp(mode,false);fb.style.color='#f43f5e';fb.innerHTML=`✘ СЛИШКОМ ПОВЕРХНОСТНО — не задет корневой механизм.<br><span style="color:#c084fc">Эталон 999 IQ: ${curItem.ideal}</span>`;if(window.logBrainEvent)window.logBrainEvent(false,1500);}
+};
+
+document.getElementById('ginp').addEventListener('keydown',e=>{if(e.ctrlKey&&e.key==='Enter')evalGen();});
+drawRings();const tb=new URLSearchParams(location.search).get("tab");if(tb!==null)setM(Number(tb));else gen();
+</script>
+<script>
+(function(){
+  const STOP = new Set(['что','как','это','для','или','при','без','над','под','все','всё','его','она','они','быть','если','через','после','более','менее','эталон','задача','ситуация']);
+
+  function getWords(text) {
+    return Array.from(new Set(
+      text.toLowerCase().replace(/[^а-яёa-z0-9\s-]/g, ' ').split(/\s+/)
+        .filter(w => w.length >= 4 && !STOP.has(w))
+    ));
+  }
+
+  function omegaAnalyze(userTxt, taskTxt, idealTxt) {
+    const uStems = getWords(userTxt);
+    const targetStems = getWords(idealTxt + ' ' + taskTxt);
+    const idealOnly = getWords(idealTxt);
+
+    const matched = idealOnly.filter(s => uStems.some(u => u.startsWith(s.slice(0, Math.min(5, s.length - 1))) || s.startsWith(u.slice(0, Math.min(5, u.length - 1)))));
+    const missed = idealOnly.filter(s => !matched.includes(s)).slice(0, 4);
+
+    // Проверка причинно-следственной связки (почему/когда/если/цена/ресурс/быстрее/больше)
+    const hasCausal = /(потому|так как|если|когда|чем|тем|превыш|быстре|больше|меньше|цен|ресурс|убыт|риск|баланс|услов|фикс)/i.test(userTxt);
+
+    const ratio = idealOnly.length ? (matched.length / Math.min(idealOnly.length, 5)) : 0.5;
+    let pct = Math.round(ratio * 75) + (hasCausal ? 20 : 0) + (userTxt.length >= 25 ? 5 : 0);
+    if (matched.length === 0 && !hasCausal) pct = 15;
+    pct = Math.max(5, Math.min(100, pct));
+
+    const col = pct >= 80 ? '#34d399' : (pct >= 55 ? '#38bdf8' : '#f43f5e');
+    const title = pct >= 55 ? '✔ ОМЕГА-СИНТЕЗ ЗАСЧИТАН' : '⚠ СЛИШКОМ ОБЩАЯ ФРАЗА (ПОРОГ: 55%)';
+
+    const okStr = matched.length ? `<div style="color:#34d399;margin-top:6px">✔ ТОЧНЫЕ СМЫСЛОВЫЕ УЗЛЫ: ${matched.join(', ')}</div>` : '';
+    const missStr = missed.length ? `<div style="color:#fbbf24;margin-top:4px">✘ КЛЮЧЕВЫЕ ОРИЕНТИРЫ ЗАДАЧИ: ${missed.join(', ')}</div>` : '';
+
+    return {
+      pct, ok: pct >= 55,
+      html: `<div style="font-size:16px;color:${col};font-weight:900">${title} — ТОЧНОСТЬ: ${pct}% / 100%</div>${okStr}${missStr}`
+    };
+  }
+
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if (!btn || !btn.innerText.includes('ПРОВЕРИТЬ')) return;
+    setTimeout(async () => {
+      const ta = document.querySelector('textarea, input[type="text"]');
+      const fb = document.getElementById('fb') || Array.from(document.querySelectorAll('div')).find(el => el.innerText.includes('Эталон 999 IQ'));
+      const qBox = Array.from(document.querySelectorAll('div')).find(el => el.innerText.includes('Задача:') && el.innerText.length < 600);
+      if (!ta || !fb || ta.value.trim().length < 6) return;
+
+      const userAns = ta.value.trim();
+      const rawIdeal = (fb.innerText.match(/Эталон 999 IQ:\s*(.*)/i) || ['', ''])[1];
+      const taskBody = qBox ? qBox.innerText : '';
+
+      const res = omegaAnalyze(userAns, taskBody, rawIdeal);
+      fb.innerHTML = res.html + (rawIdeal ? `<div style="color:#94a3b8;font-size:12.5px;margin-top:6px">Эталон 999 IQ: ${rawIdeal}</div>` : '');
+
+      if (res.ok && window.logBrainEvent) {
+        window.logBrainEvent(true, 1100);
+        const synEl = Array.from(document.querySelectorAll('div, span')).find(el => el.innerText.includes('СИНТЕЗИРОВАНО МОДЕЛЕЙ:'));
+        if (synEl) {
+          const curN = Number((synEl.innerText.match(/\d+/) || [0])[0]);
+          synEl.innerText = `СИНТЕЗИРОВАНО МОДЕЛЕЙ: ${curN + 1}`;
+        }
+      }
+
+      // Если запущена локальная Qwen2.5-3B — добавляем живой вердикт нейросети
+      try {
+        const r = await fetch('http://127.0.0', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ model: 'qwen2.5:3b', prompt: `Оцени от 1 до 100% ответ "${userAns}" на задачу "${taskBody}" (эталон: "${rawIdeal}"). Ответь в 1 коротком предложении.`, stream: false })
+        });
+        const d = await r.json();
+        if (d && d.response) fb.innerHTML += `<div style="color:#c084fc;font-size:12.5px;margin-top:6px">🤖 Вердикт Qwen2.5: ${d.response.trim()}</div>`;
+      } catch (err) {}
+    }, 45);
+  }, true);
+})();
+</script></body></html>
+
+

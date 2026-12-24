@@ -1,0 +1,85 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  body { background: #040407; color: #f3f4f6; font-family: 'Segoe UI', 'Consolas', sans-serif; padding: 14px; display: flex; align-items: center; justify-content: center; height: 100vh; }
+  .box { max-width: 820px; width: 100%; background: #0b0b12; border: 2px solid #e879f9; padding: 18px; box-shadow: 0 0 50px rgba(232,121,249,0.25); }
+  .top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2e2e40; padding-bottom: 8px; margin-bottom: 10px; }
+  .title { font-size: 13.5px; font-weight: 900; color: #e879f9; letter-spacing: 0.8px; }
+  .badge { font-size: 11px; font-weight: bold; color: #fbbf24; background: #1e0b2e; border: 1px solid #a855f7; padding: 2px 8px; }
+  .model-box { background: #131221; border-left: 3px solid #ef4444; padding: 12px; margin-bottom: 12px; text-align: left; }
+  .m-name { font-size: 13px; font-weight: 900; color: #fbbf24; margin-bottom: 4px; }
+  .m-desc { font-size: 13px; line-height: 1.45; color: #f8fafc; }
+  .opts { display: grid; grid-template-columns: 1fr; gap: 8px; }
+  .opt-btn { padding: 11px 14px; background: #161524; border: 1px solid #4c1d95; color: #e9d5ff; font-size: 12.5px; font-weight: bold; cursor: pointer; text-align: left; transition: 0.12s; }
+  .opt-btn:hover { border-color: #ef4444; background: #261218; color: #fff; }
+  #fb { margin-top: 12px; font-size: 12.5px; font-weight: bold; color: #38bdf8; text-align: center; min-height: 22px; }
+</style>
+<style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head>
+<body>
+<div class="box">
+  <div class="top">
+    <span class="title">НЕЙРО-МОДУЛЬ #10 // ТОП-15 МЕНТАЛЬНЫХ МОДЕЛЕЙ СИНГУЛЯРНОСТИ 999 999 IQ</span>
+    <span class="badge" id="prog">МОДЕЛЬ 1 / 15</span>
+  </div>
+  <div class="model-box">
+    <div class="m-name" id="m-title">Загрузка...</div>
+    <div class="m-desc" id="m-story">...</div>
+  </div>
+  <div class="opts" id="opts-box"></div>
+  <div id="fb">Выбери точное применение ментальной модели высшего порядка!</div>
+</div>
+
+<script>
+const top15Models = [
+  { t: "01. БРИТВА ХЭНЛОНА", s: "Союзник забыл передать важный код шлюза, из-за чего вы потеряли время. Твой первый импульс — обвинить его в предательстве.", ok: 0, opts: ["Не приписывать злому умыслу то, что объясняется обычной невнимательностью — проверить факты спокойно", "Немедленно разорвать контакт и объявить его врагом", "Начать оправдываться за него перед остальными"] },
+  { t: "02. ЭФФЕКТ КОБРЫ (ПОСЛЕДСТВИЯ 2-ГО ПОРЯДКА)", s: "В секторе ввели штраф за каждый отчёт об ошибке. Через неделю отчёты об ошибках исчезли, но система рухнула от скрытых поломок.", ok: 1, opts: ["Увеличить штраф в 3 раза", "Поощрять раннее обнаружение ошибок, а не наказывать за честность", "Запретить обсуждать поломки"] },
+  { t: "03. ПРЕМОРТЕМ (ВСКРЫТИЕ ДО СТАРТА)", s: "Перед сложным разговором с манипулятором ты представляешь, что разговор УЖЕ провалился через 10 минут.", ok: 0, opts: ["Записать 3 причины этого воображаемого провала и закрыть их заранее", "Отменить встречу из-за страха", "Надеяться на удачу без подготовки"] },
+  { t: "04. КАРТА НЕ ЕСТЬ ТЕРРИТОРИЯ", s: "О человеке ходят слухи, что он жестокий и недоговороспособный, но в личной встрече ты видишь усталого и адекватного собеседника.", ok: 2, opts: ["Верить слухам больше, чем своим глазам", "Сразу рассказать ему все свои секреты", "Опираться на живую калибровку поведения здесь и сейчас, а не на ярлыки"] },
+  { t: "05. КРУГ КОМПЕТЕНТНОСТИ", s: "Тебе предлагают поучаствовать в споре на тему, в которой оппонент разбирается лучше, а ты знаешь её поверхностно.", ok: 1, opts: ["Пытаться переспорить его умными словами", "Честно обозначить границы своей компетенции и задавать вопросы", "Сделать вид, что ты эксперт"] },
+  { t: "06. БРИТВА ОККАМА", s: "Пропал ключ от двери. Есть версия о тайном заговоре трёх агентов и версия, что прошлый дежурный забыл ключ в замке.", ok: 0, opts: ["Сначала проверить самое простое объяснение (замок и дежурного), не плодя лишних сущностей", "Сразу искать тайных агентов", "Взломать стену"] },
+  { t: "07. ИНВЕРСИЯ ЯКОБИ", s: "Ты хочешь гарантированно сохранить хладнокровие в жёстком конфликте.", ok: 1, opts: ["Повторять «я должен победить»", "Спросить «Что гарантированно выведет меня из себя?» (спешка, спор, крик) и исключить это", "Отвечать ударом на удар"] },
+  { t: "08. АСИММЕТРИЧНАЯ СТАВКА (ТАЛЕБ)", s: "Выбор: либо рискнуть 5% ресурса с шансом получить +200%, либо рискнуть 90% ресурса ради +10%.", ok: 0, opts: ["Выбрать ставку с ограниченным убытком (5%) и неограниченным потенциалом", "Поставить 90% ради маленькой выгоды", "Не делать ничего"] },
+  { t: "09. ЗАКОН ПАРЕТО (80/20)", s: "У тебя 10 минут до штурма шлюза и 10 мелких задач.", ok: 2, opts: ["Делать всё по порядку с 1-й по 10-ю", "Паниковать из-за нехватки времени", "Выделить 2 главные задачи, которые дают 80% безопасности, и сделать только их"] },
+  { t: "10. СЛЕПОЕ ПЯТНО ПРЕДВЗЯТОСТИ", s: "Ты уверен, что все вокруг подвержены манипуляциям, а ты сам — абсолютно объективен.", ok: 1, opts: ["Радоваться своему превосходству", "Понять, что иллюзия собственной неуязвимости — главная точка входа для манипулятора", "Перестать проверять свои решения"] },
+  { t: "11. ЭФФЕКТ СТРЕЙЗАНД", s: "Кто-то пустил мелкую сплетню, и ты хочешь громко при всех начать её опровергать.", ok: 0, opts: ["Не раздувать информационный шум громкими оправданиями — дать сплетне затухнуть", "Устроить публичный скандал", "Написать 10 сообщений с оправданиями"] },
+  { t: "12. ЗАКОН БРУКСА", s: "В важный диалог или проект, который уже горит по срокам, предлагают добавить ещё 5 случайных советчиков.", ok: 2, opts: ["Срочно подключить всех пятерых", "Передать управление толпе", "Сократить число участников до минимума, так как лишние связи только тормозят решение"] },
+  { t: "13. ПАРАДОКС АБИЛИНА", s: "Группа людей соглашается на провальный шаг только потому, что каждый боится первым сказать «нет».", ok: 1, opts: ["Промолчать, чтобы не выделяться", "Спокойно озвучить реальные риски вслух, разрушив групповую иллюзию согласия", "Поддержать всех, а потом обвинить"] },
+  { t: "14. ПРИНЦИП ХАРДИ (РЕЗЕРВ МОЩНОСТИ)", s: "Ты планируешь день и тренировки на 100% своего времени без единого окна отдыха.", ok: 0, opts: ["Оставить 20% буфера на непредвиденные сбои и восстановление мозга", "Забить расписание на 120%", "Отменить все планы"] },
+  { t: "15. СИНТЕЗ СИНГУЛЯРНОСТИ", s: "Высший уровень управления реальностью в диалоге.", ok: 2, opts: ["Жёстко подавлять каждого собеседника", "Всегда уступать ради мира", "Сочетать ледяной расчёт фактов, мягкую эмпатию к человеку и просчёт 3 шагов вперёд"] }
+];
+
+let idx = 0;
+function loadModel() {
+  const m = top15Models[idx % top15Models.length];
+  document.getElementById('prog').innerText = `МОДЕЛЬ ${(idx % 15) + 1} / 15`;
+  document.getElementById('m-title').innerText = m.t;
+  document.getElementById('m-story').innerText = m.s;
+  const box = document.getElementById('opts-box'); box.innerHTML = '';
+  m.opts.forEach((o, i) => {
+    const b = document.createElement('button'); b.className = 'opt-btn'; b.innerText = o;
+    b.onclick = () => {
+      if (i === m.ok) {
+        const curSIQ = Number(localStorage.getItem('singularity_iq_bonus') || 0) + 80;
+        localStorage.setItem('singularity_iq_bonus', curSIQ);
+        document.getElementById('fb').innerHTML = '<span style="color:#10b981;">✔ МЕНТАЛЬНАЯ МОДЕЛЬ УСВОЕНА! (+80 S-IQ)</span>';
+        idx++; setTimeout(loadModel, 1100);
+      } else {
+        document.getElementById('fb').innerHTML = '<span style="color:#ef4444;">✘ ЛОВУШКА АВТОПИЛОТА! Подумай с позиции системного мышления.</span>';
+      }
+    };
+    box.appendChild(b);
+  });
+}
+loadModel();
+</script>
+<script src="neuro_universal_boost.js"></script><button onclick="location.href='../neuro_dashboard_3d.html'" style="position:fixed;bottom:14px;right:14px;z-index:99999;background:#0369a1;color:#fff;border:1px solid #38bdf8;padding:8px 14px;font-weight:900;font-size:12px;cursor:pointer;border-radius:5px;box-shadow:0 4px 16px rgba(2,132,199,0.5)">🧬 3D-ЦЕНТР МОЗГА</button><script src="neuro_brain_engine_v125.js"></script><script src="neuro_curriculum_v141.js"></script></body>
+</html>
+
+
+
+
+
+

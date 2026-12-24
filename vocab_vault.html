@@ -1,0 +1,54 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>СЛОВАРЬ НЕЙРО-СИНТЕЗА // 999 IQ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050406;color:#e5e7eb;font-family:Segoe UI,Consolas,sans-serif}
+.top{background:#09070a;border-bottom:1px solid #3f1d24;padding:10px 20px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:#18090c;border:1px solid #dc2626;color:#fecaca;padding:6px 14px;font-family:Consolas,monospace;font-weight:800;font-size:12px;cursor:pointer}
+.grid{max-width:1120px;margin:20px auto;padding:0 18px;display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start}
+.box{background:#09070a;border:1px solid #3f1d24;border-top:3px solid #ef4444;padding:18px}
+.ttl{font-family:Consolas,monospace;font-size:13px;font-weight:900;color:#ef4444;margin-bottom:12px}
+input{width:100%;background:#0e0a10;border:1px solid #3f1d24;color:#fff;padding:11px;font-size:14px;margin-bottom:10px}
+.btn{width:100%;background:#991b1b;border:1px solid #ef4444;color:#fff;padding:11px;font-family:Consolas,monospace;font-weight:900;font-size:13px;cursor:pointer;margin-bottom:8px}
+.card{background:#0c090e;border:1px solid #271216;border-left:4px solid #ef4444;padding:14px 16px;margin-bottom:10px}
+.obtn{width:100%;background:#110c14;border:1px solid #3f1d24;color:#f5eeee;padding:14px;text-align:left;font-size:15px;cursor:pointer;margin-bottom:8px}
+.obtn:hover{border-color:#ef4444;background:#1f1118}
+@media(max-width:820px){.grid{grid-template-columns:1fr}}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <button class="nbtn" onclick="location.href='index.html?skipIntro=1'">← ГЛАВНОЕ МЕНЮ</button>
+  <b style="color:#ef4444;font-family:Consolas,monospace">📖 СЛОВАРЬ НЕЙРО-СИНТЕЗА (Gc)</b>
+</div>
+<div id="lib" class="grid">
+  <div class="box">
+    <div class="ttl">1. НОВОЕ СЛОВО</div>
+    <input id="wi" type="text" placeholder="Слово (например: Венчур)..." onkeydown="if(event.key==='Enter')addW()">
+    <input id="mi" type="text" placeholder="Значение (оставь пустым — найдём)...">
+    <button type="button" class="btn" onmousedown="event.preventDefault();addW()">⚡ РАСШИФРОВАТЬ И СОХРАНИТЬ</button>
+    <button type="button" class="btn" style="background:#18090c" onmousedown="event.preventDefault();add3()">🎲 +3 УМНЫХ СЛОВА</button>
+    <div id="fb" style="font-size:12.5px;margin:6px 0"></div>
+    <hr style="border:none;border-top:1px solid #271216;margin:14px 0">
+    <button type="button" class="btn" style="background:#065f46;border-color:#10b981" onmousedown="event.preventDefault();openQ()">⚔️ ТРЕНИРОВАТЬ СЛОВА (<span id="cnt">0</span>)</button>
+  </div>
+  <div class="box"><div class="ttl">ТВОЯ КОЛОДА СЛОВ</div><div id="list"></div></div>
+</div>
+<div id="quiz" style="max-width:700px;margin:28px auto;padding:0 18px;display:none">
+  <div class="box" style="text-align:center">
+    <div style="display:flex;justify-content:space-between;margin-bottom:14px"><span style="color:#f59e0b;font-weight:800">ТРЕНИРОВКА ПАМЯТИ</span><button class="nbtn" onmousedown="event.preventDefault();closeQ()">✕ К СПИСКУ</button></div>
+    <div id="qw" style="font-size:28px;font-weight:800;margin:16px 0 22px">—</div>
+    <div id="qo"></div><div id="qfb" style="margin-top:12px;font-weight:700"></div>
+  </div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script>
+<script>
+const K='abyss_vocab_vault_193', D={'венчур':'Высокорискованное вложение капитала в новый проект ради кратной прибыли.','леверидж':'Эффект рычага: получение большого результата за счёт малого усилия или ресурса.','дискурс':'Система правил и аргументов, задающая рамки обсуждения темы.','консенсус':'Общее согласие сторон по спорному вопросу без принуждения.','инсайт':'Внезапное озарение и точное понимание скрытой сути проблемы.','паритет':'Равенство сил, прав или условий между сторонами.','эмпирический':'Основанный на реальном опыте и проверке фактами, а не на теории.','превентивный':'Упреждающий, сделанный заранее для предотвращения угрозы.','асимметрия':'Неравенство возможностей, рисков или информации у сторон.'};
+let W=JSON.parse(localStorage.getItem(K)||'null')||[{w:'Паритет',m:D['паритет'],lvl:0},{w:'Эмпирический',m:D['эмпирический'],lvl:0},{w:'Превентивный',m:D['превентивный'],lvl:0}];
+W.forEach(x=>{if(x.m&&x.m.includes('Ollama')&&D[x.w.toLowerCase()])x.m=D[x.w.toLowerCase()];});
+const save=()=>{localStorage.setItem(K,JSON.stringify(W));draw();};
+function draw(){document.getElementById('cnt').innerText=W.length;document.getElementById('list').innerHTML=W.map((x,i)=>`<div class="card"><div style="display:flex;justify-content:space-between"><b style="font-size:17px">${x.w}</b><button onclick="W.splice(${i},1);save()" style="background:none;border:none;color:#71717a;cursor:pointer">✕</button></div><div style="color:#d4d4d8;margin-top:5px;font-size:14px">${x.m}</div></div>`).join('');}
+window.addW=async()=>{const w=document.getElementById('wi').value.trim();let m=document.getElementById('mi').value.trim();if(!w)return;document.getElementById('wi').value='';document.getElementById('mi').value='';const fb=document.getElementById('fb');if(!m){if(D[w.toLowerCase()])m=D[w.toLowerCase()];else{fb.innerText='⏳ Поиск значения...';try{const r=await fetch('http://localhost:11434/api/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'qwen2.5:3b',stream:false,messages:[{role:'user',content:`Дай значение слова "${w}" в 1 простом предложении.`}]})});m=(await r.json()).message?.content?.trim()||'';}catch(e){}}}if(!m)m='Понятие сохранено (впиши пояснение во второе поле при добавлении).';W.unshift({w,m,lvl:0});save();fb.style.color='#10b981';fb.innerText='✔ Добавлено: '+w;};
+window.add3=()=>{Object.entries(D).slice(0,4).forEach(([k,v])=>{const name=k[0].toUpperCase()+k.slice(1);if(!W.some(x=>x.w.toLowerCase()===k))W.unshift({w:name,m:v,lvl:0});});save();};
+window.openQ=()=>{document.getElementById('lib').style.display='none';document.getElementById('quiz').style.display='block';nextQ();};
+window.closeQ=()=>{document.getElementById('quiz').style.display='none';document.getElementById('lib').style.display='grid';draw();};
+function nextQ(){const t=W[Math.floor(Math.random()*W.length)];document.getElementById('qw').innerText=t.w;document.getElementById('qfb').innerText='';const f=W.filter(x=>x.w!==t.w).slice(0,2).map(x=>x.m);while(f.length<2)f.push('Искусственное затягивание времени.');const opts=[{t:t.m,ok:1},{t:f[0],ok:0},{t:f[1],ok:0}].sort(()=>Math.random()-0.5);const b=document.getElementById('qo');b.innerHTML='';opts.forEach((o,i)=>{const btn=document.createElement('button');btn.className='obtn';btn.innerText=(i+1)+'. '+o.t;btn.onmousedown=e=>{e.preventDefault();const qfb=document.getElementById('qfb');if(o.ok){qfb.style.color='#10b981';qfb.innerText='✔ ВЕРНО!';if(window.logBrainEvent)window.logBrainEvent(true,1100);}else{qfb.style.color='#ef4444';qfb.innerText='✘ ОШИБКА: '+t.m;if(window.logBrainEvent)window.logBrainEvent(false,1100);}setTimeout(nextQ,1500);};b.appendChild(btn);});}
+draw();
+</script></body></html>
+

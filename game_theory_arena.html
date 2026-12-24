@@ -1,0 +1,117 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>ТЕОРИЯ ИГР И МАТРИЦА НЭША // 999 IQ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#04050a;color:#f1f5f9;font-family:"Segoe UI",Consolas,sans-serif}
+.top{background:#090b14;border-bottom:1px solid #38bdf8;padding:12px 22px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:rgba(255,255,255,0.05);border:1px solid rgba(56,189,248,0.4);color:#bae6fd;padding:6px 14px;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px}
+.wrap{max-width:960px;margin:20px auto;background:#090b14;border:1px solid rgba(56,189,248,0.35);border-top:4px solid #38bdf8;border-radius:14px;padding:24px}
+.hud{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.hbox{background:#111424;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:10px;text-align:center}
+.qbox{background:#111424;border-left:4px solid #fbbf24;padding:18px;border-radius:8px;font-size:15px;line-height:1.55;margin-bottom:14px}
+table.mtx{width:100%;max-width:520px;margin:12px auto 4px;border-collapse:collapse;font-size:14px;text-align:center}
+table.mtx th,table.mtx td{border:1px solid #334155;padding:10px;background:#0b0f1d}
+table.mtx th{color:#38bdf8;background:#131b31}
+.opts{display:grid;grid-template-columns:1fr;gap:10px}
+.obtn{background:#14192d;border:1px solid rgba(255,255,255,0.12);color:#fff;padding:14px 16px;border-radius:8px;text-align:left;font-weight:700;cursor:pointer;font-size:14px;transition:0.15s}
+.obtn:hover{border-color:#fbbf24;background:#1e2642}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <div style="display:flex;gap:8px"><button type="button" class="nbtn" onclick="location.href='index.html?skipIntro=1'">← ГЛАВНОЕ МЕНЮ</button><button type="button" class="nbtn" onclick="location.href='vectors_hub_999.html'">🧭 6 ВЕКТОРОВ</button></div>
+  <b style="color:#38bdf8">♟ ТЕОРИЯ ИГР И РАВНОВЕСИЕ НЭША (10 000+ ДИНАМИЧЕСКИХ МАТРИЦ)</b>
+</div>
+<div class="wrap">
+  <div class="hud">
+    <div class="hbox"><div style="font-size:10px;color:#94a3b8">РЕШЕНО МАТРИЦ</div><b id="wn" style="font-size:18px;color:#34d399">0</b></div>
+    <div class="hbox"><div style="font-size:10px;color:#94a3b8">КЛАСС ИГРЫ</div><b id="gcls" style="font-size:15px;color:#fbbf24">—</b></div>
+    <div class="hbox"><div style="font-size:10px;color:#94a3b8">УПРАВЛЕНИЕ</div><b style="font-size:14px;color:#38bdf8">КЛИК ИЛИ КЛАВИШИ 1–4</b></div>
+  </div>
+  <div class="qbox" id="qb">—</div>
+  <div class="opts" id="opts"></div>
+  <div id="fb" style="margin-top:14px;font-size:14px;font-weight:800;line-height:1.5"></div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+let wins=0,curAns='',curExp='',seen=JSON.parse(localStorage.getItem('abyss_nash_seen_318')||'[]'),curBtns=[],tmr=null;
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+const SCENARIOS=[
+  {ctx:'Ценовая война двух маркетплейсов',sA:'Держать цену',sB:'Снизить цену',oX:'Конкурент держит',oY:'Конкурент снижает'},
+  {ctx:'Переговоры о разделе прибыли',sA:'Жёсткий ультиматум',sB:'Гибкий компромисс',oX:'Партнёр давит',oY:'Партнёр уступает'},
+  {ctx:'Киберзащита сервера и атака хакера',sA:'Усилить шифрование',sB:'Ловушка-приманка',oX:'Атака в лоб',oY:'Обходной фишинг'},
+  {ctx:'Выход стартапа на новый рынок',sA:'Агрессивный маркетинг',sB:'Точечный тест',oX:'Лидер молчит',oY:'Лидер демпингует'},
+  {ctx:'Сделка слияния двух компаний',sA:'Раскрыть аудит',sB:'Скрыть риски',oX:'Партнёр честен',oY:'Партнёр блефует'}
+];
+
+function genGame(){
+  clearTimeout(tmr);document.getElementById('fb').innerText='';
+  let g=null,tries=0;
+  do{
+    const mode=r(0,4),sc=pick(SCENARIOS);
+    if(mode===0){
+      // 1. Поиск строго доминирующей стратегии в случайной матрице 2x2
+      const winA=Math.random()<0.5;
+      const aX=winA?r(8,15):r(2,6),bX=winA?r(2,6):r(8,15);
+      const aY=winA?r(7,14):r(1,5),bY=winA?r(1,5):r(7,14);
+      const o1=r(3,12),o2=r(3,12),o3=r(3,12),o4=r(3,12);
+      const tbl=`<table class="mtx"><tr><th>${sc.ctx}<br>(Твой выигр. ; Оппонент)</th><th>${sc.oX}</th><th>${sc.oY}</th></tr><tr><th>Ты: ${sc.sA}</th><td><b>${aX}</b> ; ${o1}</td><td><b>${aY}</b> ; ${o2}</td></tr><tr><th>Ты: ${sc.sB}</th><td><b>${bX}</b> ; ${o3}</td><td><b>${bY}</b> ; ${o4}</td></tr></table>`;
+      const ok=winA?`Выбрать «${sc.sA}» — это строго доминирующая стратегия`:`Выбрать «${sc.sB}» — это строго доминирующая стратегия`;
+      const bad=winA?`Выбрать «${sc.sB}» — она приносит больше при любом ходе соперника`:`Выбрать «${sc.sA}» — она приносит больше при любом ходе соперника`;
+      g={cls:'ДОМИНИРУЮЩАЯ СТРАТЕГИЯ',q:`<b>[МАТРИЦА ВЫПЛАТ 2×2]:</b> Найди твою строго доминирующую стратегию (выгодную при <b>любом</b> ходе оппонента):${tbl}`,ok,f:[bad,'Бросить монету (смешанная стратегия 50/50)','Ждать первого хода оппонента, так как доминирующей стратегии нет'],e:winA?`При ${sc.oX}: ${aX} > ${bX}; при ${sc.oY}: ${aY} > ${bY}. «${sc.sA}» всегда выгоднее.`:`При ${sc.oX}: ${bX} > ${aX}; при ${sc.oY}: ${bY} > ${aY}. «${sc.sB}» всегда выгоднее.`};
+    }else if(mode===1){
+      // 2. Дилемма заключённого / Равновесие Нэша с динамическими числами
+      const coop=r(5,9),tempt=coop+r(3,6),sucker=r(0,2),punish=sucker+r(1,3);
+      const tbl=`<table class="mtx"><tr><th>${sc.ctx}</th><th>${sc.oX} (Сотрудничать)</th><th>${sc.oY} (Предать)</th></tr><tr><th>Ты: ${sc.sA} (Сотрудничать)</th><td>${coop} ; ${coop}</td><td>${sucker} ; ${tempt}</td></tr><tr><th>Ты: ${sc.sB} (Предать)</th><td>${tempt} ; ${sucker}</td><td><b>${punish} ; ${punish}</b></td></tr></table>`;
+      const ok=`Ячейка (${punish} ; ${punish}) — взаимное отклонение, единственное равновесие по Нэшу`;
+      g={cls:'РАВНОВЕСИЕ ПО НЭШУ',q:`<b>[ДИЛЕММА В МАТРИЦЕ 2×2]:</b> Укажи единственную устойчивую точку равновесия по Нэшу (откуда никому не выгодно уходить в одиночку):${tbl}`,ok,f:[`Ячейка (${coop} ; ${coop}) — она даёт максимальную общую сумму баллов`,`Ячейка (${tempt} ; ${sucker}) — где ты получаешь максимум ${tempt}`,'Равновесия по Нэшу в этой таблице не существует'],e:`В точке (${coop};${coop}) каждому выгодно предать и получить ${tempt} вместо ${coop}. Поэтому система неизбежно скатывается в (${punish};${punish}).`};
+    }else if(mode===2){
+      // 3. Минимакс (гарантированный максимум при худшем сценарии)
+      const a1=r(4,12),a2=r(1,5),b1=r(6,9),b2=r(5,8);
+      const minA=Math.min(a1,a2),minB=Math.min(b1,b2);
+      const bestB=minB>=minA;
+      const tbl=`<table class="mtx"><tr><th>Игра с нулевой суммой (Твой результат)</th><th>Сценарий X</th><th>Сценарий Y</th></tr><tr><th>Стратегия А</th><td>${a1}</td><td>${a2}</td></tr><tr><th>Стратегия Б</th><td>${b1}</td><td>${b2}</td></tr></table>`;
+      const ok=bestB?`Стратегия Б (гарантированный минимум ${minB} против ${minA} у А)`:`Стратегия А (гарантированный минимум ${minA} против ${minB} у Б)`;
+      const fOpt=bestB?`Стратегия А (там есть шанс сорвать куш ${Math.max(a1,a2)})`:`Стратегия Б (там более ровные цифры)`;
+      g={cls:'ПРИНЦИП МИНИМАКСА',q:`<b>[МИНИМАКС-АНАЛИЗ]:</b> Оппонент играет против тебя с нулевой суммой и выберет худший для тебя сценарий. Какая стратегия максимизирует твой гарантированный минимум?${tbl}`,ok,f:[fOpt,'Обе стратегии имеют одинаковый гарантированный минимум','Нужно выбрать случайный столбец'],e:`Минимум в строке А = ${minA}, минимум в строке Б = ${minB}. По правилу Максимина выбираем большее из худших значений (${Math.max(minA,minB)}).`};
+    }else if(mode===3){
+      // 4. Игра Ультиматум и Обратная индукция
+      const bank=r(4,20)*1000,minAccept=Math.round(bank*0.3);
+      const ok=`Предложить ${minAccept + 1000} ₽ (чуть выше порога отторжения, оставив себе ${bank - minAccept - 1000} ₽)`;
+      g={cls:'ОБРАТНАЯ ИНДУКЦИЯ',q:`<b>[ИГРА УЛЬТИМАТУМ]:</b> Вам с оппонентом нужно разделить <b>${bank.toLocaleString()} ₽</b>. Ты делаешь одно предложение; если он откажет — оба получат 0 ₽. Известно, что оппонент из принципа отвергает любую долю ниже <b>${minAccept.toLocaleString()} ₽</b>. Твой оптимальный ход?`,ok,f:[`Предложить 100 ₽ — по чистой теории он обязан согласиться на любую сумму > 0`,`Отдать ему ${Math.round(bank*0.8).toLocaleString()} ₽ для страховки`,'Отказаться от раздела первым'],e:`С учётом порога справедливости (${minAccept} ₽) предложение ${minAccept+1000} ₽ гарантирует принятие сделки при максимальной доле для тебя.`};
+    }else{
+      // 5. Аукцион эскалации с динамическими ставками
+      const prize=r(2,9)*1000,step=Math.round(prize*0.1),opp=prize-step,you=prize-step*2;
+      const ok=`Немедленно выйти из торгов (зафиксировать убыток ${you} ₽ и не лезть в бесконечную войну)`;
+      g={cls:'ЛОВУШКА ЭСКАЛАЦИИ',q:`<b>[АУКЦИОН ЭСКАЛАЦИИ]:</b> На аукционе продаётся купюра <b>${prize} ₽</b>. Шаг ставки ${step} ₽, но платят <b>ОБА</b> — и победитель, и занявший 2-е место. Оппонент поставил <b>${opp} ₽</b>, твоя текущая ставка <b>${you} ₽</b>. Лучший ход?`,ok,f:[`Поставить ${prize} ₽, чтобы не потерять свои ${you} ₽`,`Поставить ${prize+step} ₽, чтобы проучить оппонента`,'Удвоить ставку до '+(prize*2)+' ₽'],e:`Перебив ставку на ${prize} ₽, ты вынудишь оппонента поставить ${prize+step} ₽ (он потеряет меньше, чем при выходе), затянув тебя в разорительную спираль.`};
+    }
+    tries++;
+  }while(seen.includes(g.q.slice(0,90))&&tries<20);
+
+  seen.push(g.q.slice(0,90));if(seen.length>300)seen.shift();localStorage.setItem('abyss_nash_seen_318',JSON.stringify(seen));
+  curAns=g.ok;curExp=g.e;document.getElementById('gcls').innerText=g.cls;document.getElementById('qb').innerHTML=g.q;
+  const box=document.getElementById('opts');box.innerHTML='';curBtns=[];
+  [g.ok,...g.f].sort(()=>Math.random()-0.5).forEach((tx,i)=>{
+    const b=document.createElement('button');b.className='obtn';b.innerText=`${i+1}. ${tx}`;
+    b.onmousedown=e=>{e.preventDefault();pickOpt(tx);};box.appendChild(b);curBtns.push(tx);
+  });
+}
+
+function pickOpt(tx){
+  const fb=document.getElementById('fb');
+  if(tx===curAns){
+    wins++;document.getElementById('wn').innerText=wins;
+    fb.style.color='#34d399';fb.innerText='✔ СТРАТЕГИЧЕСКИ ВЕРНО! '+curExp;
+    if(window.logBrainEvent)window.logBrainEvent(true,1300);
+    tmr=setTimeout(genGame,2400);
+  }else{
+    fb.style.color='#f43f5e';fb.innerText='✘ ОШИБКА РАСЧЁТА! '+curExp;
+    if(window.logBrainEvent)window.logBrainEvent(false,1600);
+    tmr=setTimeout(genGame,2800);
+  }
+}
+
+document.addEventListener('keydown',e=>{
+  const i=['1','2','3','4'].indexOf(e.key);
+  if(i>=0&&curBtns[i])pickOpt(curBtns[i]);
+});
+genGame();
+</script></body></html>
+

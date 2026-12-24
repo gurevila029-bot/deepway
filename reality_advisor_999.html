@@ -1,0 +1,197 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>СИНТЕТИЧЕСКИЙ ЭКЗОКОРТЕКС 100X // 999 IQ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#04050a;color:#f1f5f9;font-family:"Segoe UI",Consolas,sans-serif}
+.top{background:#090b14;border-bottom:1px solid #38bdf8;padding:12px 22px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:rgba(255,255,255,0.05);border:1px solid rgba(56,189,248,0.45);color:#bae6fd;padding:6px 14px;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px}
+.wrap{max-width:1020px;margin:18px auto;background:#090b14;border:1px solid rgba(56,189,248,0.35);border-top:4px solid #38bdf8;border-radius:14px;padding:24px}
+textarea,input{width:100%;background:#111424;border:1px solid #38bdf8;color:#fff;padding:12px;border-radius:8px;font-family:inherit;font-size:14px;margin-bottom:10px}
+textarea{min-height:95px;line-height:1.5}
+.sbtn{width:100%;background:linear-gradient(90deg,#0284c7,#7e22ce);border:none;color:#fff;padding:13px;border-radius:8px;font-weight:800;cursor:pointer;font-size:14px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:12px}
+.card{background:#111424;border-left:4px solid #fbbf24;border-radius:8px;padding:14px;font-size:13.5px;line-height:1.55}
+.sparring{margin-top:16px;background:#130c18;border:1px solid #f43f5e;border-radius:10px;padding:16px;display:none}
+.hist{margin-top:16px;background:#0b0f1c;border:1px solid #1e293b;border-radius:10px;padding:14px;font-size:12.5px}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <div style="display:flex;gap:8px"><button type="button" class="nbtn" onclick="location.href='vectors_hub_999.html'">← 6 ВЕКТОРОВ</button><button type="button" class="nbtn" onclick="location.href='index.html?skipIntro=1'">МЕНЮ [ESC]</button></div>
+  <b style="color:#38bdf8">🧬 СИНТЕТИЧЕСКИЙ ЭКЗОКОРТЕКС 100X (МНОГОФАКТОРНЫЙ СИНТЕЗ + СПАРРИНГ)</b>
+</div>
+<div class="wrap">
+  <div style="display:grid;grid-template-columns:3fr 1fr;gap:10px">
+    <textarea id="sit" placeholder="Опиши любую ситуацию с деталями (время, место, особенности человека, цель)..."></textarea>
+    <div>
+      <div style="font-size:11px;color:#94a3b8;margin-bottom:4px">ТВОЯ УВЕРЕННОСТЬ В УСПЕХЕ (%):</div>
+      <input id="prob" type="number" value="35" min="5" max="99">
+      <div style="font-size:11px;color:#94a3b8;margin-bottom:4px">ЦЕНА ОШИБКИ (1–10):</div>
+      <input id="risk" type="number" value="2" min="1" max="10">
+    </div>
+  </div>
+  <button type="button" class="sbtn" onclick="runExo100()">⚡ ЗАПУСТИТЬ МНОГОФАКТОРНЫЙ СИНТЕЗ 100X</button>
+
+  <div id="res-area" style="display:none">
+    <div class="grid3">
+      <div class="card" style="border-color:#34d399"><b style="color:#6ee7b7">🟢 ВЕТКА 1: ЛУЧШИЙ СЦЕНАРИЙ</b><div id="b-opt" style="margin-top:6px"></div></div>
+      <div class="card" style="border-color:#38bdf8"><b style="color:#bae6fd">🔵 ВЕТКА 2: БАЗОВЫЙ ХОД СОБЫТИЙ</b><div id="b-base" style="margin-top:6px"></div></div>
+      <div class="card" style="border-color:#f43f5e"><b style="color:#fda4af">🔴 ВЕТКА 3: СРЫВ / ТОЧКА ПОТЕРИ</b><div id="b-swan" style="margin-top:6px"></div></div>
+    </div>
+    <div class="grid2">
+      <div class="card" style="border-color:#fbbf24"><b style="color:#fde68a">📐 БАЛАНС СИЛ И ОЖИДАНИЙ (КЕЛЛИ):</b><div id="ev-box" style="margin-top:6px"></div></div>
+      <div class="card" style="border-color:#c084fc"><b style="color:#e9d5ff">🎯 ТОЧНЫЕ ШАГИ ПОД ТВОИ УСЛОВИЯ:</b><div id="lev-box" style="margin-top:6px"></div></div>
+    </div>
+  </div>
+
+  <div class="sparring" id="spar-box">
+    <b style="color:#fb7185">⚔️ БОЕВОЙ СПАРРИНГ (ТРЕНИРОВКА ОТВЕТА ДО ВСТРЕЧИ):</b>
+    <div id="opp-move" style="margin:10px 0;font-size:14px;color:#fecdd3;font-style:italic">—</div>
+    <input id="my-reply" type="text" placeholder="Напиши, что ты ответишь в этой ситуации (Enter)...">
+    <button type="button" class="nbtn" style="border-color:#f43f5e;color:#fda4af;width:100%;padding:10px" onclick="sparReply()">⚡ ПРОВЕРИТЬ МОЙ ОТВЕТ</button>
+    <div id="spar-fb" style="margin-top:8px;font-size:13px;font-weight:800"></div>
+  </div>
+
+  <div class="hist" id="hist-box"></div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+const E_KEY='abyss_exocortex_vault_327';
+let vault=JSON.parse(localStorage.getItem(E_KEY)||'[]');
+
+function renderVault(){
+  const box=document.getElementById('hist-box');
+  if(!vault.length){box.innerHTML='<span style="color:#64748b">🗄 БАЗА ОПЫТА ПУСТА</span>';return;}
+  box.innerHTML='<b style="color:#38bdf8">🗄 ИСТОРИЯ РАЗБОРОВ:</b><br>'+vault.slice(0,4).map((v,i)=>`<div style="margin-top:6px;padding-top:6px;border-top:1px solid #1e293b;display:flex;justify-content:space-between;align-items:center"><span>[${v.date}] ${v.sit.slice(0,68)}... (Шанс: <b>${v.prob}%</b>)</span><span>${v.outcome||'⏳ Ждёт итога'} <button class="nbtn" style="padding:2px 7px;font-size:10px" onclick="markRes(${i},'✔ СБЫЛОСЬ')">✔</button> <button class="nbtn" style="padding:2px 7px;font-size:10px;border-color:#f43f5e;color:#fda4af" onclick="markRes(${i},'✘ НЕ ВЫШЛО')">✘</button></span></div>`).join('');
+}
+window.markRes=(i,st)=>{vault[i].outcome=st;localStorage.setItem(E_KEY,JSON.stringify(vault));let typeTmr = null;
+document.getElementById('sit').addEventListener('input', () => {
+  clearTimeout(typeTmr);
+  typeTmr = setTimeout(() => {
+    if (document.getElementById('sit').value.trim().length >= 12) runExo100();
+  }, 550);
+});
+renderVault();};
+
+window.runExo100=async function(){
+  const sit=document.getElementById('sit').value.trim();
+  const p=Math.min(99,Math.max(5,Number(document.getElementById('prob').value||35)))/100;
+  const rsk=Math.min(10,Math.max(1,Number(document.getElementById('risk').value||2)));
+  if(sit.length<10){alert('Опиши ситуацию подробнее!');return;}
+
+  const area=document.getElementById('res-area');
+  area.style.display='grid';area.style.opacity='0.35';
+  setTimeout(()=>{area.style.opacity='1';},140);
+  document.getElementById('spar-box').style.display='block';
+  document.getElementById('spar-fb').innerText='';
+
+  const pOpt=(p*0.45*100).toFixed(0),pBase=(p*0.55*100).toFixed(0),pSwan=((1-p)*100).toFixed(0);
+  const kelly=Math.max(5,Math.round(((p*(10/rsk)-(1-p))/(10/rsk))*100));
+  const low=sit.toLowerCase();
+
+  // Многофакторный анализ признаков
+  const hasGirl=/(девушк|парен|свидан|подруг|отношен|нравит)/.test(low);
+  const hasHome=/(гост|дома|квартир|к себе|придёт|придет)/.test(low);
+  const hasMovie=/(фильм|кино|смотреть|компьютер)/.test(low);
+  const hasNoTouch=/(тактильн|границ|стесн|закрыт)/.test(low);
+  const hasChat=/(телеграм|перепис|чате|сообщен|месяц)/.test(low);
+  const hasMoney=/(деньг|рубл|куп|прод|влож|цена|скидк|кредит|инвест|крипт|рынок|бюджет)/.test(low);
+
+  if(hasGirl){
+    let optParts=[`Шанс ${pOpt}%:`];
+    if(hasHome&&hasMovie)optParts.push('домашний просмотр фильма в 17:00 снимет напряжение от необходимости постоянно поддерживать беседу и создаст общую эмоцию.');
+    else optParts.push('встреча за кофе пройдёт легко и без неловких пауз.');
+    if(hasNoTouch)optParts.push('Поскольку ты не нарушаешь её личные границы, она почувствует полную безопасность и сама начнёт сокращать дистанцию на 2–3 встрече.');
+
+    let baseParts=[`Шанс ${pBase}%: вы отлично проведёте время,`];
+    if(hasChat)baseParts.push('но ежедневная переписка в Telegram без повода в течение месяца переведёт общение в формат «удобного друга по чату», и до посиделок с пивом дело может не дойти.');
+    else baseParts.push('но без чёткой инициативы к следующей живой встрече интерес начнёт постепенно остывать.');
+
+    let swanParts=[`Шанс ${pSwan}%: она закроется или начнёт сливаться,`];
+    if(hasHome&&hasNoTouch)swanParts.push('если дома при просмотре фильма ты сразу сядешь слишком близко или попытаешься её обнять вопреки её нетактильности.');
+    else swanParts.push('если почувствует сильное давление, ревность или завышенные ожидания с твоей стороны.');
+
+    const steps=[];
+    if(hasMovie)steps.push('1) Поставь лёгкий динамичный фильм (комедию или приключения без неловких сцен) и сядь на комфортной дистанции, не придвигаясь первым.');
+    else steps.push('1) Держи комфортную физическую дистанцию и не проявляй инициативу в прикосновениях первым.');
+    if(hasChat)steps.push('2) Замени ежедневные дежурные «как дела» в Telegram на редкие яркие сообщения раз в 3–4 дня с конкретным поводом или приглашением.');
+    else steps.push('2) После встречи сделай паузу в 2–3 дня перед следующим приглашением.');
+    steps.push('3) После фильма обсудите сюжет 20–30 минут за кофе и мягко заверши вечер первым около 19:30–20:00 на пике хорошего настроения.');
+
+    const phrases=[
+      'Реплика девушки: «Слушай, с тобой так спокойно и легко общаться, ты прямо как лучший друг!»',
+      'Реплика девушки перед встречей: «А мы точно только фильм посмотрим и кофе попьём? Я просто не люблю, когда нарушают мои границы...»',
+      'Реплика в Telegram через неделю: «Извини, сейчас много дел, давай как-нибудь потом спишемся...»'
+    ];
+
+    document.getElementById('b-opt').innerText=optParts.join(' ');
+    document.getElementById('b-base').innerText=baseParts.join(' ');
+    document.getElementById('b-swan').innerText=swanParts.join(' ');
+    document.getElementById('ev-box').innerHTML=`Оптимальный вклад эмоций (Келли): <b style="color:#34d399">${kelly}%</b>.<br>✔ Цена ошибки низкая (${rsk}/10) — воспринимай завтрашний вечер как лёгкий тест совместимости без привязки к результату.`;
+    document.getElementById('lev-box').innerText=steps.join(' ');
+    document.getElementById('opp-move').innerText=phrases[Math.floor(Math.random()*phrases.length)];
+  const hasDark = /(манипул|психопат|кукловод|тени|d фактор|d-фактор|давит|контрол|игр)/.test(low);
+  if (hasDark && hasGirl) {
+    document.getElementById('b-opt').innerText = `Шанс ${pOpt}%: если ты используешь психологическую наблюдательность только для создания комфорта и калибровки её настроения (без давления), сближение пойдёт быстрее.`;
+    document.getElementById('b-swan').innerText = `Шанс ${pSwan}%: КРИТИЧЕСКИЙ РИСК — нетактильные люди с жёсткими границами мгновенно считывают попытки манипулировать или «кукловодить». При первом же ощущении фальши она закроется навсегда.`;
+    document.getElementById('lev-box').innerText = '1) Отключить режим «кукловода» — с человеком с высокими границами работает только искренняя предсказуемость и уважение к дистанции; 2) Использовать наблюдательность для считывания её усталости и вовремя завершить вечер; 3) Не писать каждый день без повода.';
+  }
+  }else if(hasMoney){
+    document.getElementById('b-opt').innerText=`Шанс ${pOpt}%: выгодный вход, сохранение бюджета и чистая выгода без скрытых потерь.`;
+    document.getElementById('b-base').innerText=`Шанс ${pBase}%: потребуются дополнительные проверки и торговля по условиям.`;
+    document.getElementById('b-swan').innerText=`Шанс ${pSwan}%: потеря вложенных средств. Лимит риска: не более ${kelly}% от свободных денег.`;
+    document.getElementById('ev-box').innerHTML=`Оптимальная доля капитала: <b style="color:#34d399">${kelly}%</b>. Не рискуй суммой, потеря которой ударит по бюджету.`;
+    document.getElementById('lev-box').innerText='1) Проверить на минимальной сумме; 2) Сравнить 2 альтернативы; 3) Зафиксировать условия возврата.';
+    document.getElementById('opp-move').innerText='Фраза продавца: «Цена только сегодня, завтра будет дороже, решай сейчас!»';
+  }else{
+    document.getElementById('b-opt').innerText=`Шанс ${pOpt}%: быстрое решение задачи на твоих условиях.`;
+    document.getElementById('b-base').innerText=`Шанс ${pBase}%: затяжное согласование, потребуется запасной вариант.`;
+    document.getElementById('b-swan').innerText=`Шанс ${pSwan}%: отказ или срыв планов.`;
+    document.getElementById('ev-box').innerHTML=`Оптимальный вклад сил: <b style="color:#34d399">${kelly}%</b>.`;
+    document.getElementById('lev-box').innerText='1) Разбить шаг на 2 этапа; 2) Подготовить запасной план; 3) Фиксировать договорённости.';
+    document.getElementById('opp-move').innerText='Реплика оппонента: «Нам ваши условия нам не подходят, уступайте или расходимся!»';
+  }
+
+  vault.unshift({date:new Date().toISOString().slice(0,10),sit,prob:Math.round(p*100),outcome:null});
+  if(vault.length>30)vault.pop();localStorage.setItem(E_KEY,JSON.stringify(vault));let typeTmr = null;
+document.getElementById('sit').addEventListener('input', () => {
+  clearTimeout(typeTmr);
+  typeTmr = setTimeout(() => {
+    if (document.getElementById('sit').value.trim().length >= 12) runExo100();
+  }, 550);
+});
+renderVault();
+  if(window.logBrainEvent)window.logBrainEvent(true,1300);
+
+  try{
+    const prompt=`Ты Синтетический Экзокортекс 999 IQ. Разбери ситуацию: "${sit}" (уверенность ${Math.round(p*100)}%, цена ошибки ${rsk}/10). Ответь в 4 частях через "|||": 1) Лучший сценарий; 2) Базовый ход событий; 3) Риск срыва; 4) Проверочная фраза собеседника для спарринга.`;
+    const res=await fetch('http://127.0.0',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'qwen2.5:3b',prompt,stream:false})});
+    const d=await res.json();
+    if(d&&d.response){
+      const pts=d.response.split('|||');
+      if(pts[0])document.getElementById('b-opt').innerText=pts[0].trim();
+      if(pts[1])document.getElementById('b-base').innerText=pts[1].trim();
+      if(pts[2])document.getElementById('b-swan').innerText=pts[2].trim();
+      if(pts[3])document.getElementById('opp-move').innerText=pts[3].trim();
+    }
+  }catch(e){}
+};
+
+window.sparReply=function(){
+  const rep=document.getElementById('my-reply').value.trim(),fb=document.getElementById('spar-fb');
+  if(rep.length<5)return;
+  const low=rep.toLowerCase();
+  const isWeak=/(прости|извини|пожалуйста|ну давай|я так хочу|обид|обещаю|клянусь)/.test(low);
+  fb.style.color=isWeak?'#f43f5e':'#34d399';
+  fb.innerText=isWeak?'✘ СЛАБЫЙ ХОД: есть оправдания, клятвы или давление. Ответь с лёгким юмором и без нужды (например: «Не переживай, руки распускать не буду — максимум отберу попкорн!»).':'✔ СИЛЬНЫЙ ХОД: ты сохранил лёгкость, чувство юмора и уважение к границам без прогиба!';
+  if(window.logBrainEvent)window.logBrainEvent(!isWeak,1100);
+};
+
+document.getElementById('my-reply').addEventListener('keydown',e=>{if(e.key==='Enter')sparReply();});
+let typeTmr = null;
+document.getElementById('sit').addEventListener('input', () => {
+  clearTimeout(typeTmr);
+  typeTmr = setTimeout(() => {
+    if (document.getElementById('sit').value.trim().length >= 12) runExo100();
+  }, 550);
+});
+renderVault();
+</script></body></html>
+
+

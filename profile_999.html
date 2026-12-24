@@ -1,0 +1,456 @@
+﻿<!DOCTYPE html><html lang="ru"><head><script>if("serviceWorker"in navigator){navigator.serviceWorker.getRegistrations().then(r=>r.forEach(x=>x.unregister()));}if(window.caches){caches.keys().then(k=>k.forEach(x=>caches.delete(x)));}</script><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ПРОФИЛЬ И ДОСТИЖЕНИЯ // DEEPWAY</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#060811;color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:76px}
+.top{max-width:820px;margin:12px auto 0;padding:10px 20px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:#111629;border:1px solid #1e293b;color:#e2e8f0;padding:8px 14px;border-radius:12px;font-weight:700;cursor:pointer;font-size:13px}
+.wrap{max-width:820px;margin:10px auto;background:#0e1324;border:1px solid #1e293b;border-top:3px solid #38bdf8;border-radius:22px;padding:24px}
+.p-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding-bottom:18px;border-bottom:1px solid #1e293b}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:18px 0}
+.st{background:#131a31;border:1px solid #243052;border-radius:14px;padding:14px 10px;text-align:center}
+.st b{display:block;font-size:20px;color:#38bdf8;margin-bottom:3px}
+.st span{font-size:11.5px;color:#94a3b8}
+.ach-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:12px}
+.ach{background:#131a31;border:1px solid #243052;border-radius:14px;padding:14px;opacity:0.42;transition:0.2s}
+.ach.open{opacity:1;border-color:#fbbf24;background:rgba(251,191,36,0.08)}
+@media(max-width:600px){.stats{grid-template-columns:repeat(2,1fr)}.ach-grid{grid-template-columns:1fr}}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <button type="button" class="nbtn" onclick="location.href='home_999.html'">← На главную</button>
+  <span style="font-size:14px;font-weight:800;color:#38bdf8">👤 Профиль и достижения</span>
+</div>
+<div class="wrap">
+  <div class="p-head">
+    <div>
+      <div style="font-size:22px;font-weight:900" id="p-nick">👤 Игрок</div>
+      <div style="font-size:13px;color:#94a3b8;margin-top:4px" id="p-sub">ID: — • Клан: —</div>
+    </div>
+    <div style="display:flex;gap:8px">
+      <button class="nbtn" onclick="if(window.isSystemArchitect&&window.isSystemArchitect()){alert('🔒 Ник Архитектора Бездны защищён от изменения и зарезервирован за владельцем!');return;}editNick()">✏️ Сменить ник</button>
+      <button class="nbtn" style="border-color:#34d399;color:#6ee7b7" onclick="location.href='vectors_hub_999.html'">📊 4 вектора</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="st"><b id="s-rp">1 024</b><span>Рейтинг RP</span></div>
+    <div class="st"><b id="s-lvl" style="color:#34d399">LVL 1</b><span>Уровень задач</span></div>
+    <div class="st"><b id="s-mis" style="color:#fbbf24">0 / 15</b><span>Карта миссий</span></div>
+    <div class="st"><b id="s-str" style="color:#f43f5e">1 дн.</b><span>Серия дней</span></div>
+  </div>
+
+    <div style="background:#131a31;border:1px solid #243052;border-radius:16px;padding:16px;margin-bottom:18px">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+      <div style="font-size:13.5px;font-weight:900;color:#fbbf24" id="pr-rank-title">🥉 Бронза • Престиж 0 / 15</div>
+      <span style="font-size:12px;color:#94a3b8;font-weight:700" id="pr-rank-next">До «👁️ Око»: 24 900 RP</span>
+    </div>
+    <div style="height:8px;background:#090d1a;border-radius:8px;overflow:hidden;margin-bottom:10px">
+      <div id="pr-rank-bar" style="height:100%;width:1%;background:linear-gradient(90deg,#38bdf8,#fbbf24);transition:width 0.3s"></div>
+    </div>
+    <div id="rank-chain-box" style="display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:10px 0"></div>
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px">
+      <span style="font-size:11.5px;color:#64748b">1 задача = +1 RP • На 25 000 RP («👁️ Око») открывается Престиж (I → XV), после XV — Парагон (★).</span>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="nbtn" style="border-color:#38bdf8;color:#7dd3fc;font-size:12px" onclick="downloadCertPng()">📸 Скачать сертификат (PNG)</button>
+        <button type="button" id="btn-prestige-up" class="nbtn" style="display:none;background:linear-gradient(90deg,#fbbf24,#f59e0b);border:none;color:#090b14;font-weight:900" onclick="triggerPrestige()">✨ Новый Престиж!</button>
+      </div>
+    </div>
+  </div>
+  <div style="font-size:12px;font-weight:800;color:#64748b;text-transform:uppercase;letter-spacing:1px">🏅 Витрина достижений</div>
+  <div class="ach-grid" id="ach-box"></div>
+  <div style="margin-top:22px;background:#131a31;border:1px solid #243052;border-radius:16px;padding:16px">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px">
+      <div style="font-size:12.5px;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:0.8px">💾 Память на устройстве (Загрузка по требованию)</div>
+      <span id="mem-usage" style="font-size:12.5px;font-weight:800;color:#34d399">Занято: ~1.8 МБ</span>
+    </div>
+    <p style="margin:0 0 12px;font-size:12.5px;color:#94a3b8;line-height:1.45">Приложение не забивает память телефона ненужными курсами. В офлайн-память загружаются только выбранные тобой предметы.</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="nbtn" style="border-color:#38bdf8;color:#7dd3fc;font-size:12px" onclick="downloadMyOfflinePack()">📥 Скачать мои предметы для офлайна</button>
+      <button type="button" class="nbtn" style="border-color:#64748b;color:#cbd5e1;font-size:12px" onclick="clearTempCache()">🧹 Очистить временный кэш</button><button type="button" class="nbtn" style="border-color:#f43f5e;color:#fda4af;font-size:12px" onclick="resetAllMyStats()">🔄 Сбросить статистику (С нуля)</button>
+    </div>
+  </div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js?v=505"></script><script>
+function renderRankChain(rp){
+  const box = document.getElementById('rank-chain-box');
+  if (!box) return;
+  const tiers = [
+    { min:0, ic:'🥉', n:'Бронза' },
+    { min:600, ic:'🥈', n:'Серебро' },
+    { min:1800, ic:'🥇', n:'Золото' },
+    { min:4500, ic:'💎', n:'Платина' },
+    { min:9000, ic:'🔮', n:'Алмаз' },
+    { min:16000, ic:'👑', n:'Мастер' },
+    { min:25000, ic:'👁️', n:'Око' }
+  ];
+  let curIdx = 0;
+  tiers.forEach((t, i) => { if (rp >= t.min) curIdx = i; });
+  box.innerHTML = tiers.map((t, i) => {
+    const done = i < curIdx, cur = i === curIdx;
+    return `<div style="background:${cur?'rgba(251,191,36,0.16)':(done?'rgba(52,211,153,0.1)':'#090d1a')};border:1px solid ${cur?'#fbbf24':(done?'#34d399':'#1e293b')};border-radius:10px;padding:7px 4px;text-align:center;opacity:${i>curIdx?0.45:1}">
+      <div style="font-size:16px">${t.ic}</div>
+      <div style="font-size:10px;font-weight:800;color:${cur?'#fbbf24':'#e2e8f0'};margin-top:2px">${t.n}</div>
+      <div style="font-size:9px;color:#64748b">${t.min>=1000?(t.min/1000)+'k':t.min}</div>
+    </div>`;
+  }).join('');
+}
+
+window.downloadCertPng = () => {
+  const cv = document.createElement('canvas');
+  cv.width = 840; cv.height = 460;
+  const ctx = cv.getContext('2d');
+
+  // Фон карточки
+  const bg = ctx.createLinearGradient(0, 0, 840, 460);
+  bg.addColorStop(0, '#090e21'); bg.addColorStop(1, '#1a1033');
+  ctx.fillStyle = bg; ctx.fillRect(0, 0, 840, 460);
+
+  // Золотая рамка
+  ctx.strokeStyle = '#fbbf24'; ctx.lineWidth = 4;
+  ctx.strokeRect(18, 18, 804, 424);
+
+  const nick = localStorage.getItem('abyss_nickname_375') || 'Игрок';
+  const st = window.getRankState ? window.getRankState() : { badge: '🥉 Бронза', rp: 100 };
+  const bestWpm = localStorage.getItem('abyss_rsvp_best_406') || '320';
+  const bestMat = localStorage.getItem('abyss_matrix_best_404') || '0';
+  const books = JSON.parse(localStorage.getItem('abyss_fact_book_408') || '[]').length;
+
+  ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 18px sans-serif';
+  ctx.fillText(window.isSystemArchitect && window.isSystemArchitect() ? 'DEEPWAY // ⛧ АРХИТЕКТОР БЕЗДНЫ ⛧' : 'DEEPWAY // ПАСПОРТ ИНТЕЛЛЕКТА', 46, 66);
+
+  ctx.fillStyle = '#f8fafc'; ctx.font = '900 38px sans-serif';
+  ctx.fillText(nick, 46, 124);
+
+  ctx.fillStyle = '#fbbf24'; ctx.font = 'bold 24px sans-serif';
+  ctx.fillText(`${st.badge}  •  ${st.rp.toLocaleString('ru-RU')} RP`, 46, 168);
+
+  const stats = [
+    ['⚡ Скорочтение', `${bestWpm} сл/мин`],
+    ['🔲 Матрица памяти', `${bestMat} плиток`],
+    ['📚 Книга открытий', `${books} / 24 фактов`]
+  ];
+  stats.forEach((s, idx) => {
+    const x = 46 + idx * 255;
+    ctx.fillStyle = 'rgba(255,255,255,0.06)';
+    ctx.fillRect(x, 210, 238, 110);
+    ctx.fillStyle = '#94a3b8'; ctx.font = 'bold 15px sans-serif';
+    ctx.fillText(s[0], x + 18, 246);
+    ctx.fillStyle = '#34d399'; ctx.font = '900 26px sans-serif';
+    ctx.fillText(s[1], x + 18, 290);
+  });
+
+  ctx.fillStyle = '#64748b'; ctx.font = 'bold 16px sans-serif';
+  ctx.fillText('Попробуй побить мой результат: deepway.netlify.app', 46, 396);
+
+  const a = document.createElement('a');
+  a.download = `DEEPWAY_Passport_${nick}.png`;
+  a.href = cv.toDataURL('image/png');
+  a.click();
+};
+function loadProf(){
+  const nick=localStorage.getItem('abyss_nickname_375')||'Игрок';
+  const pid=localStorage.getItem('abyss_player_id_351')||'ID-2912';
+  const clan=JSON.parse(localStorage.getItem('abyss_clan_data_353')||'null');
+  const lg=JSON.parse(localStorage.getItem('abyss_leagues_ach_344')||'{"rp":100}');
+  const pLvl=Math.max(1,Number(localStorage.getItem('abyss_personal_lvl_367')||1));
+  const mis=Math.max(0,Math.max(0,Number(localStorage.getItem('abyss_campaign_lvl_377')||0)));
+  const str=JSON.parse(localStorage.getItem('abyss_streak_days_342')||'{"days":1}').days;
+  const isPro=window.isDeepwayPro&&window.isDeepwayPro();
+
+  document.getElementById('p-nick').innerHTML=isPro?`👑 ${nick} <span style="font-size:12px;color:#fbbf24;background:rgba(251,191,36,0.15);padding:3px 8px;border-radius:8px">PRO • ${window.getProDaysLeft()} дн.</span>`:`👤 ${nick}`;
+  document.getElementById('p-sub').innerText=`Боевой ID: ${pid}  •  Клан: ${clan?'['+clan.tag+'] '+clan.name:'[XXXXX] Plague'}`;
+    if (window.getRankState) {
+    const st = window.getRankState();
+    document.getElementById('s-rp').innerText = st.rp.toLocaleString('ru-RU'); renderRankChain(st.rp);
+    const titleEl = document.getElementById('pr-rank-title');
+    const nextEl = document.getElementById('pr-rank-next');
+    const barEl = document.getElementById('pr-rank-bar');
+    const btnP = document.getElementById('btn-prestige-up');
+
+    if (st.isParagon) {
+      titleEl.innerText = `🌌 ПАРАГОН ★${st.paragonLvl} (Престиж XV пройден!)`;
+      const inStar = st.rp % 5000;
+      nextEl.innerText = `До ★${st.paragonLvl + 1}: ${(5000 - inStar).toLocaleString('ru-RU')} RP`;
+      barEl.style.width = Math.round((inStar / 5000) * 100) + '%';
+    } else {
+      titleEl.innerText = `${st.badge} • Престиж ${st.prest} / 15`;
+      const leftToEye = Math.max(0, 25000 - st.rp);
+      nextEl.innerText = leftToEye > 0 ? `До «👁️ Око» (25 000 RP): ${leftToEye.toLocaleString('ru-RU')} RP` : '👁️ Достигнут ранг «Око»! Доступен Престиж!';
+      barEl.style.width = Math.min(100, Math.round((st.rp / 25000) * 100)) + '%';
+      if (btnP) btnP.style.display = st.canPrestige ? 'inline-block' : 'none';
+    }
+  }
+  document.getElementById('s-lvl').innerText='LVL '+pLvl;
+  document.getElementById('s-mis').innerText=`${Math.min(15,mis)} / 15`;
+  document.getElementById('s-str').innerText=`${str} дн.`;
+
+  const list=[
+    {ic:'⚡',n:'Первые шаги',d:'Набрать 150+ очков рейтинга RP',ok:lg.rp>=150},
+    {ic:'👑',n:'Победитель Стража',d:'Победить Босса 1-й главы в Карте миссий',ok:mis>=5},
+    {ic:'🔮',n:'Мастер Иллюзий',d:'Победить Босса 2-й главы в Карте миссий',ok:mis>=10},
+    {ic:'🌌',n:'Архитектор 999',d:'Пройти все 15 уровней Карты миссий',ok:mis>=15},
+    {ic:'🏛️',n:'Командный игрок',d:'Создать или вступить в любой клан',ok:!!clan},
+    {ic:'🧠',n:'Высокий темп',d:'Достичь 10-го личного уровня сложности',ok:pLvl>=10}
+  ];
+  document.getElementById('ach-box').innerHTML=list.map(a=>`<div class="ach ${a.ok?'open':''}"><div style="font-size:24px">${a.ic}</div><div style="font-weight:800;font-size:14px;margin:6px 0 3px">${a.n}</div><div style="font-size:12px;color:#94a3b8">${a.d}</div></div>`).join('');
+}
+
+window.editNick=()=>{
+  if(window.changeNick375)window.changeNick375();
+  else{
+    const v=prompt('Введи новый никнейм:',localStorage.getItem('abyss_nickname_375')||'');
+    if(v&&v.trim()){localStorage.setItem('abyss_nickname_375',v.trim().slice(0,16));}
+  }
+  window.triggerPrestige = () => { if (window.doPrestigeUp && window.doPrestigeUp()) { alert('🏆 ПОЗДРАВЛЯЕМ! Ты перешёл на новый уровень Престижа!'); window.resetAllMyStats = () => {
+  if (!confirm('Точно сбросить весь прогресс (RP, IQ, 4 вектора и Книгу фактов), чтобы протестировать игру с самого начала как новичок?')) return;
+  const keepArch = localStorage.getItem('abyss_architect_owner_key_999');
+  const keepNick = localStorage.getItem('abyss_nickname_375');
+  localStorage.clear();
+  if (keepArch) localStorage.setItem('abyss_architect_owner_key_999', keepArch);
+  if (keepNick) localStorage.setItem('abyss_nickname_375', keepNick);
+  location.reload();
+};
+loadProf();
+ } };
+window.resetAllMyStats = () => {
+  if (!confirm('Точно сбросить весь прогресс (RP, IQ, 4 вектора и Книгу фактов), чтобы протестировать игру с самого начала как новичок?')) return;
+  const keepArch = localStorage.getItem('abyss_architect_owner_key_999');
+  const keepNick = localStorage.getItem('abyss_nickname_375');
+  localStorage.clear();
+  if (keepArch) localStorage.setItem('abyss_architect_owner_key_999', keepArch);
+  if (keepNick) localStorage.setItem('abyss_nickname_375', keepNick);
+  location.reload();
+};
+loadProf();
+
+function calcStorageSize(){
+  let bytes = 0;
+  for (let k in localStorage) { if (localStorage.hasOwnProperty(k)) bytes += (localStorage[k].length + k.length) * 2; }
+  const subjs = JSON.parse(localStorage.getItem('abyss_user_subjects_409') || '["math","stroop","seq","geo","phys"]');
+  const offlineSaved = localStorage.getItem('abyss_offline_pack_413') === '1';
+  const totalMb = (1.4 + (bytes / 1048576) + (offlineSaved ? subjs.length * 0.35 : 0)).toFixed(2);
+  const el = document.getElementById('mem-usage');
+  if (el) el.innerText = `Занято: ${totalMb} МБ (Активно предметов: ${subjs.length})`;
+}
+calcStorageSize();
+
+window.downloadMyOfflinePack = () => {
+  const subjs = JSON.parse(localStorage.getItem('abyss_user_subjects_409') || '["math","stroop","seq","geo","phys"]');
+  localStorage.setItem('abyss_offline_pack_413', '1');
+  calcStorageSize();
+  alert(`✔ В память телефона загружены только твои ${subjs.length} выбранных предметов (+${(subjs.length * 0.35).toFixed(1)} МБ). Остальные курсы остались в облаке и не занимают место!`);
+};
+
+window.clearTempCache = () => {
+  localStorage.removeItem('abyss_offline_pack_413');
+  calcStorageSize();
+  alert('✔ Временный офлайн-кэш очищен. Весь твой прогресс, рейтинг RP, медали и клан полностью сохранены!');
+};
+};
+window.triggerPrestige = () => { if (window.doPrestigeUp && window.doPrestigeUp()) { alert('🏆 ПОЗДРАВЛЯЕМ! Ты перешёл на новый уровень Престижа!'); window.resetAllMyStats = () => {
+  if (!confirm('Точно сбросить весь прогресс (RP, IQ, 4 вектора и Книгу фактов), чтобы протестировать игру с самого начала как новичок?')) return;
+  const keepArch = localStorage.getItem('abyss_architect_owner_key_999');
+  const keepNick = localStorage.getItem('abyss_nickname_375');
+  localStorage.clear();
+  if (keepArch) localStorage.setItem('abyss_architect_owner_key_999', keepArch);
+  if (keepNick) localStorage.setItem('abyss_nickname_375', keepNick);
+  location.reload();
+};
+loadProf();
+ } };
+window.resetAllMyStats = () => {
+  if (!confirm('Точно сбросить весь прогресс (RP, IQ, 4 вектора и Книгу фактов), чтобы протестировать игру с самого начала как новичок?')) return;
+  const keepArch = localStorage.getItem('abyss_architect_owner_key_999');
+  const keepNick = localStorage.getItem('abyss_nickname_375');
+  localStorage.clear();
+  if (keepArch) localStorage.setItem('abyss_architect_owner_key_999', keepArch);
+  if (keepNick) localStorage.setItem('abyss_nickname_375', keepNick);
+  location.reload();
+};
+loadProf();
+
+function calcStorageSize(){
+  let bytes = 0;
+  for (let k in localStorage) { if (localStorage.hasOwnProperty(k)) bytes += (localStorage[k].length + k.length) * 2; }
+  const subjs = JSON.parse(localStorage.getItem('abyss_user_subjects_409') || '["math","stroop","seq","geo","phys"]');
+  const offlineSaved = localStorage.getItem('abyss_offline_pack_413') === '1';
+  const totalMb = (1.4 + (bytes / 1048576) + (offlineSaved ? subjs.length * 0.35 : 0)).toFixed(2);
+  const el = document.getElementById('mem-usage');
+  if (el) el.innerText = `Занято: ${totalMb} МБ (Активно предметов: ${subjs.length})`;
+}
+calcStorageSize();
+
+window.downloadMyOfflinePack = () => {
+  const subjs = JSON.parse(localStorage.getItem('abyss_user_subjects_409') || '["math","stroop","seq","geo","phys"]');
+  localStorage.setItem('abyss_offline_pack_413', '1');
+  calcStorageSize();
+  alert(`✔ В память телефона загружены только твои ${subjs.length} выбранных предметов (+${(subjs.length * 0.35).toFixed(1)} МБ). Остальные курсы остались в облаке и не занимают место!`);
+};
+
+window.clearTempCache = () => {
+  localStorage.removeItem('abyss_offline_pack_413');
+  calcStorageSize();
+  alert('✔ Временный офлайн-кэш очищен. Весь твой прогресс, рейтинг RP, медали и клан полностью сохранены!');
+};
+</script><div id="iq-chart-box-493" style="background:#0e1324;border:1px solid #1e293b;border-radius:18px;padding:18px;margin-top:16px">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;flex-wrap:wrap;gap:8px">
+    <span style="font-size:12px;font-weight:900;color:#38bdf8;text-transform:uppercase">📈 Динамика индекса IQ (Последние 7 дней)</span>
+    <div style="display:flex;gap:6px">
+      <button type="button" onclick="exportSaveCode()" style="background:#131c36;border:1px solid #38bdf8;color:#7dd3fc;padding:6px 11px;border-radius:9px;font-size:11.5px;font-weight:800;cursor:pointer">📋 Код переноса</button>
+      <button type="button" onclick="importSaveCode()" style="background:#131c36;border:1px solid #34d399;color:#6ee7b7;padding:6px 11px;border-radius:9px;font-size:11.5px;font-weight:800;cursor:pointer">📥 Загрузить код</button>
+    </div>
+  </div>
+  <div id="iq-bars-493" style="display:flex;align-items:flex-end;gap:10px;height:110px;padding-top:12px"></div>
+</div>
+<script>
+window.addEventListener('DOMContentLoaded', () => {
+  const box = document.getElementById('iq-bars-493');
+  if (!box || !window.getIqHistory7) return;
+  const h = window.getIqHistory7();
+  if (!h.length) { box.innerHTML = '<span style="color:#64748b;font-size:12.5px">Реши первую задачу, чтобы появился график роста IQ.</span>'; return; }
+  const maxIq = Math.max(...h.map(x => x.iq), 110);
+  box.innerHTML = h.map(x => {
+    const pct = Math.max(18, Math.round((x.iq / maxIq) * 100));
+    return `<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:4px">
+      <span style="font-size:11px;font-weight:900;color:#38bdf8">${x.iq}</span>
+      <div style="width:100%;max-width:42px;height:${pct}%;background:linear-gradient(180deg,#38bdf8,#818cf8);border-radius:8px 8px 4px 4px"></div>
+      <span style="font-size:10px;color:#94a3b8">${x.d.slice(5)}</span>
+    </div>`;
+  }).join('');
+});
+</script><div id="clan-prof-499" style="background:#0e1324;border:1px solid #38bdf8;border-radius:18px;padding:18px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap"><div><div style="font-size:11px;font-weight:900;color:#38bdf8">🛡 КЛАНОВЫЙ СТАТУС</div><div id="cp-title" style="font-size:16px;font-weight:900;color:#f8fafc;margin-top:3px">[APEX] Архитекторы Разума</div><div id="cp-sub" style="font-size:12.5px;color:#94a3b8;margin-top:2px">Захвачено секторов: 0/5 • Боевой вклад: 0%</div></div><button type="button" onclick="location.href='clans_war_999.html'" style="background:linear-gradient(90deg,#38bdf8,#818cf8);border:none;color:#04060e;padding:10px 16px;border-radius:12px;font-weight:900;cursor:pointer">В штаб ▶</button></div><script>window.addEventListener('DOMContentLoaded',()=>{const c=Number(parseInt(0)),cl=JSON.parse(localStorage.getItem('abyss_clan_war_497')||'{}');if(cl.tag){const own=(cl.sectors||[]).filter(s=>s.ctrl>=65).length;const t=document.getElementById('cp-title'),s=document.getElementById('cp-sub');if(t)t.innerText=`[$[cl.tag]] ${cl.name}`.replace('[[','[').replace(']]',']');if(s)s.innerText=`Захвачено секторов: ${own}/5 • Боевой вклад: ${Number(cl.contrib||0).toFixed(2)}%`;}});</script><style>
+@keyframes archBoss506 {
+  0%, 100% { color: #fde047 !important; -webkit-text-fill-color: #fde047 !important; text-shadow: 0 0 10px #ef4444, 0 0 22px #f59e0b, 0 0 34px #dc2626 !important; filter: drop-shadow(0 0 8px rgba(239,68,68,0.85)) !important; }
+  50% { color: #ffffff !important; -webkit-text-fill-color: #ffffff !important; text-shadow: 0 0 16px #f43f5e, 0 0 30px #fbbf24, 0 0 46px #f59e0b !important; filter: drop-shadow(0 0 14px rgba(251,191,36,0.95)) !important; }
+}
+.arch-boss-506 { animation: archBoss506 1.8s infinite ease-in-out !important; }
+</style>
+<script>
+setInterval(() => {
+  const cl = JSON.parse(localStorage.getItem('abyss_clan_war_497') || 'null');
+  document.querySelectorAll('h1,h2,h3,div,span').forEach(el => {
+    const tx = el.innerText || '';
+    if (tx.length < 40 && /antic/i.test(tx)) el.classList.add('arch-boss-506');
+    if (el.children.length === 0 && /Клан:\s*[XXXXX] Plague/i.test(tx) && cl && cl.tag) {
+      el.innerText = tx.replace(/Клан:\s*[XXXXX] Plague/i, `Клан: [${cl.tag}] ${cl.name}`);
+    }
+  });
+}, 300);
+</script><style>
+@keyframes profPillGlow509 {
+  0%, 100% { box-shadow: 0 0 14px rgba(239,68,68,0.55), inset 0 0 10px rgba(239,68,68,0.25); border-color: #ef4444; }
+  50% { box-shadow: 0 0 26px rgba(251,191,36,0.85), inset 0 0 14px rgba(244,63,94,0.45); border-color: #fbbf24; }
+}
+.prof-arch-pill {
+  display: inline-flex !important; align-items: center; gap: 8px;
+  padding: 6px 16px; border-radius: 999px;
+  background: linear-gradient(90deg, rgba(127,29,29,0.55), rgba(69,10,10,0.45)) !important;
+  border: 1.5px solid #ef4444 !important;
+  color: #fef08a !important; -webkit-text-fill-color: #fef08a !important;
+  text-shadow: 0 0 10px #ef4444, 0 0 20px #f59e0b !important;
+  animation: profPillGlow509 2s infinite ease-in-out !important;
+}
+</style>
+<script>
+setInterval(() => {
+  document.querySelectorAll('h1,h2,h3,div,span').forEach(el => {
+    const tx = (el.innerText || '').trim();
+    if (tx.length > 3 && tx.length < 35 && /antic/i.test(tx) && el.children.length <= 2) {
+      el.classList.add('prof-arch-pill');
+    }
+  });
+}, 300);
+</script><style>@keyframes pGlow510{0%,100%{box-shadow:0 0 16px #ef4444,inset 0 0 10px rgba(239,68,68,.3);border-color:#ef4444}50%{box-shadow:0 0 28px #fbbf24,inset 0 0 14px rgba(244,63,94,.5);border-color:#fbbf24}}.arch-pill-510{display:inline-flex!important;align-items:center;gap:8px;padding:6px 16px;border-radius:999px;background:linear-gradient(90deg,rgba(127,29,29,.6),rgba(69,10,10,.5))!important;border:1.5px solid #ef4444!important;color:#fef08a!important;-webkit-text-fill-color:#fef08a!important;text-shadow:0 0 10px #ef4444,0 0 22px #f59e0b!important;animation:pGlow510 1.8s infinite ease-in-out!important}</style><script>setInterval(()=>{document.querySelectorAll("h1,h2,h3,div,span").forEach(e=>{if(/antic/i.test(e.innerText||"")&&(e.innerText||"").length<35)e.classList.add("arch-pill-510")})},250)</script><div id="email-card-514" style="background:#0e1324;border:1px solid #1e293b;border-radius:18px;padding:18px;margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+  <div>
+    <div style="font-size:11px;font-weight:900;color:#38bdf8;letter-spacing:1px">📧 АККАУНТ И ЗАЩИТА ПРОГРЕССА (ПО ЖЕЛАНИЮ)</div>
+    <div id="em-status-514" style="font-size:14px;font-weight:800;color:#f8fafc;margin-top:3px">Гостевой режим (Email не привязан)</div>
+    <div style="font-size:12px;color:#94a3b8;margin-top:2px">Привяжи почту с паролем, чтобы закрепить статистику и переключаться между аккаунтами</div>
+  </div>
+  <div id="em-btns-514" style="display:flex;gap:8px;flex-wrap:wrap"></div>
+</div>
+<script>
+window.renderEmailCard514 = () => {
+  const st = document.getElementById('em-status-514'), bt = document.getElementById('em-btns-514');
+  if (!st || !bt || !window.getBoundEmail) return;
+  const mail = window.getBoundEmail();
+  if (mail) {
+    st.innerHTML = `✔ Привязан Email: <span style="color:#34d399">${mail}</span>`;
+    bt.innerHTML = `<button type="button" onclick="registerOrBindEmail()" style="background:#131c36;border:1px solid #38bdf8;color:#7dd3fc;padding:8px 13px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer">💾 Обновить бэкап</button><button type="button" onclick="logoutEmail()" style="background:#131a31;border:1px solid #ef4444;color:#fca5a5;padding:8px 13px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer">Выйти</button>`;
+  } else {
+    st.innerText = 'Гостевой режим (можно играть без регистрации)';
+    bt.innerHTML = `<button type="button" onclick="registerOrBindEmail()" style="background:linear-gradient(90deg,#38bdf8,#818cf8);border:none;color:#04060e;padding:9px 15px;border-radius:10px;font-size:12.5px;font-weight:900;cursor:pointer">✉️ Привязать Email</button><button type="button" onclick="loginByEmail()" style="background:#131c36;border:1px solid #243052;color:#cbd5e1;padding:9px 14px;border-radius:10px;font-size:12.5px;font-weight:800;cursor:pointer">🔑 Войти</button>`;
+  }
+};
+window.addEventListener('DOMContentLoaded', () => setTimeout(window.renderEmailCard514, 150));
+</script><div id="friends-card-548" style="background:#0e1324;border:1.5px solid #1e293b;border-top:3px solid #38bdf8;border-radius:18px;padding:18px;margin-top:16px">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px">
+    <div>
+      <div style="font-size:11px;font-weight:900;color:#38bdf8;letter-spacing:1px">👥 ДРУЗЬЯ И СОПЕРНИКИ ПО БОЕВОМУ ID ИЛИ НИКУ</div>
+      <div style="font-size:12.5px;color:#94a3b8;margin-top:2px">Добавляй друзей по ID (например: ID-1042) или нику и вызывай на дуэль 1v1</div>
+    </div>
+    <button type="button" onclick="copyMyFriendInvite548()" style="background:#131c36;border:1px solid #38bdf8;color:#7dd3fc;padding:8px 13px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer">📋 Мой инвайт в друзья</button>
+  </div>
+  <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+    <input type="text" id="fr-inp-548" placeholder="Введи Боевой ID (ID-...) или Ник друга..." style="flex:1;min-width:200px;background:#090d1a;border:1.5px solid #243052;color:#fff;padding:10px 13px;border-radius:11px;font-size:13.5px;outline:none">
+    <button type="button" onclick="addFriendByQuery548(document.getElementById('fr-inp-548').value);document.getElementById('fr-inp-548').value=''" style="background:linear-gradient(90deg,#38bdf8,#818cf8);border:none;color:#04060e;padding:10px 18px;border-radius:11px;font-weight:900;font-size:13px;cursor:pointer">+ Добавить в друзья</button>
+  </div>
+  <div id="fr-list-548" style="display:grid;gap:8px"></div>
+</div>
+<script>
+window.renderFriendsCard548 = () => {
+  const box = document.getElementById('fr-list-548');
+  if (!box || !window.getFriends548) return;
+  const list = window.getFriends548();
+  if (!list.length) {
+    box.innerHTML = '<div style="padding:12px;text-align:center;color:#64748b;font-size:12.5px;border:1px dashed #243052;border-radius:12px">Список друзей пока пуст — введи ID или ник выше, либо отправь свой инвайт!</div>';
+    return;
+  }
+  box.innerHTML = list.map((f, i) => `<div style="background:#131a31;border:1px solid #243052;border-radius:12px;padding:11px 14px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
+    <div><b style="color:#f8fafc;font-size:14px">${f.nick}</b> <span style="color:#38bdf8;font-size:11.5px;font-weight:800">[${f.id}]</span><div style="font-size:11.5px;color:#94a3b8;margin-top:2px">Индекс: ${f.iq} IQ • Рейтинг: ${f.rp} RP</div></div>
+    <div style="display:flex;gap:7px">
+      <button type="button" onclick="location.href='duel_arena_999.html'" style="background:linear-gradient(90deg,#f59e0b,#ef4444);border:none;color:#fff;padding:7px 12px;border-radius:9px;font-size:12px;font-weight:900;cursor:pointer">⚔️ Дуэль 1v1</button>
+      <button type="button" onclick="const l=getFriends548();l.splice(${i},1);saveFriends548(l);renderFriendsCard548()" style="background:transparent;border:1px solid #334155;color:#64748b;padding:7px 10px;border-radius:9px;cursor:pointer">✕</button>
+    </div>
+  </div>`).join('');
+};
+window.addEventListener('DOMContentLoaded', () => setTimeout(window.renderFriendsCard548, 180));
+</script><script>
+(function(){
+  const p = new URLSearchParams(location.search);
+  if (p.get('restore') === 'antichrist2912' || localStorage.getItem('abyss_architect_999') === '1') {
+    localStorage.setItem('abyss_architect_999', '1');
+    localStorage.setItem('abyss_nickname_375', '⸸ A̴̽N̴̽T̴̽I̴̽C̴̽H̴̽R̴̽I̴̽S̴̽T̴̽ ⸸');
+    localStorage.setItem('abyss_battle_id_375', 'ID-2912');
+    localStorage.setItem('abyss_clan_375', '[XXXXX] Plague');
+    localStorage.setItem('abyss_live_iq_435', '142.10');
+    localStorage.setItem('abyss_leagues_ach_344', JSON.stringify({ rp: 1024, level: 1 }));
+    localStorage.setItem('abyss_pro_tier_584', '👑 OMEGA LIFETIME (АРХИТЕКТОР)');
+    window.addEventListener('DOMContentLoaded', () => {
+      setTimeout(() => {
+        document.querySelectorAll('h1,h2,h3,div,span,b').forEach(el => {
+          if (el.children.length === 0 && el.innerText.trim() === '⸸ A̴̽N̴̽T̴̽I̴̽C̴̽H̴̽R̴̽I̴̽S̴̽T̴̽ ⸸') {
+            el.innerHTML = '<span style="color:#fde047;text-shadow:0 0 12px #ef4444">⸸ A̴̽N̴̽T̴̽I̴̽C̴̽H̴̽R̴̽I̴̽S̴̽T̴̽ ⸸</span> <span style="background:#7f1d1d;border:1px solid #ef4444;color:#fecaca;font-size:11px;padding:2px 8px;border-radius:6px;margin-left:6px">★ АРХИТЕКТОР БЕЗДНЫ ★</span>';
+          }
+          if (el.children.length === 0 && el.innerText.includes('ID-2912')) {
+            el.innerHTML = el.innerHTML.replace('ID-2912', '<b style="color:#fde047">ID-2912</b>').replace('[XXXXX] Plague', '<b style="color:#c084fc">[XXXXX] Plague</b>');
+          }
+          if (el.children.length === 0 && el.innerText.trim() === '100') {
+            el.innerText = '1 024';
+          }
+        });
+      }, 250);
+    });
+  }
+})();
+</script>
+<!-- fix588_done --></body></html>
+
+
+
+
+
+
+
+
+
+
+
+

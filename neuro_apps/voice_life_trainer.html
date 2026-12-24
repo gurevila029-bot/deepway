@@ -1,0 +1,157 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  body { background: #050508; color: #f3f4f6; font-family: 'Segoe UI', 'Consolas', sans-serif; padding: 14px; display: flex; align-items: center; justify-content: center; height: 100vh; }
+  .box { max-width: 760px; width: 100%; background: #0c0c13; border: 2px solid #10b981; padding: 18px; box-shadow: 0 0 40px rgba(16,185,129,0.22); }
+  .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+  .tab { background: #141420; border: 1px solid #065f46; color: #6ee7b7; padding: 8px; font-size: 11px; font-weight: 900; cursor: pointer; text-align: center; }
+  .tab.active { background: #059669; color: #000; border-color: #34d399; }
+  .panel { display: none; text-align: center; }
+  .panel.active { display: block; }
+  .card-txt { background: #13131f; border-left: 3px solid #ef4444; padding: 12px; font-size: 14px; line-height: 1.5; margin-bottom: 12px; text-align: left; user-select: text; }
+  .mic-btn { padding: 14px 28px; background: #991b1b; border: 2px solid #ef4444; color: #fff; font-size: 14px; font-weight: 900; cursor: pointer; margin: 8px 0; }
+  .mic-btn.rec { background: #ef4444; color: #000; animation: pulse 1s infinite; }
+  @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; } }
+  .inp { width: 100%; background: #08080c; border: 1px solid #374151; color: #fff; padding: 9px; font-size: 13px; margin: 8px 0; user-select: text; }
+  .act-btn { padding: 10px 20px; background: #059669; border: none; color: #000; font-weight: 900; cursor: pointer; font-size: 12px; }
+  #fb { margin-top: 12px; font-size: 12.5px; font-weight: bold; color: #38bdf8; min-height: 22px; text-align: center; user-select: text; }
+</style>
+<style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head>
+<body>
+<div class="box">
+  <div class="tabs">
+    <div class="tab active" onclick="sw(0, this)">1. ГОЛОСОВОЙ РЕФЛЕКС (МИКРОФОН)</div>
+    <div class="tab" onclick="sw(1, this)">2. КОМПРЕССОР СМЫСЛОВ (6 СЕК)</div>
+    <div class="tab" onclick="sw(2, this)">3. ПОЛЕВАЯ МИССИЯ В ЖИЗНЬ</div>
+  </div>
+
+  <!-- 1. ГОЛОСОВОЙ РЕФЛЕКС -->
+  <div id="t0" class="panel active">
+    <div style="font-size:11.5px;color:#9ca3af;margin-bottom:6px;">Нажми кнопку и <b>ВСЛУХ ОТВЕТЬ</b> на провокацию без слов-паразитов («ну», «извини», «типа»):</div>
+    <div class="card-txt" id="v-prompt">«Ты вечно всё усложняешь и тянешь время, из-за тебя мы не успеваем!»</div>
+    <button id="mic-btn" class="mic-btn" onclick="startVoiceCheck()">🎙 НАЧАТЬ ОТВЕТ ГОЛОСОМ (5 СЕК)</button>
+    <div id="v-transcript" style="font-size:12px;color:#fbbf24;margin-top:6px;">Распознанная речь появится здесь...</div>
+  </div>
+
+  <!-- 2. КОМПРЕССОР СМЫСЛОВ -->
+  <div id="t1" class="panel">
+    <div style="font-size:11.5px;color:#9ca3af;margin-bottom:6px;">Прочитай запутанный текст за <b>6 СЕКУНД</b> — он исчезнет, и нужно будет вписать главный подвох:</div>
+    <div class="card-txt" id="c-text">Нажми «ПОКАЗАТЬ ТЕКСТ»...</div>
+    <button onclick="startCompress()" style="padding:8px 18px;background:#6b21a8;color:#fff;border:1px solid #c084fc;font-weight:bold;cursor:pointer;">▶ ПОКАЗАТЬ ТЕКСТ НА 6 СЕКУНД</button>
+    <input class="inp" id="c-ans" placeholder="В чём главный скрытый мотив или ложь в тексте?">
+    <button class="act-btn" onclick="checkCompress()">ПРОВЕРИТЬ ВЫЖИМКУ</button>
+  </div>
+
+  <!-- 3. ПОЛЕВАЯ МИССИЯ В ЖИЗНЬ -->
+  <div id="t2" class="panel">
+    <div style="font-size:11.5px;color:#9ca3af;margin-bottom:6px;">Твоё реальное задание на сегодня для общения с живыми людьми:</div>
+    <div class="card-txt" id="m-text" style="border-color:#10b981;">Загрузка миссии...</div>
+    <input class="inp" id="m-log" placeholder="Опиши коротко, как отреагировал человек в жизни...">
+    <button class="act-btn" onclick="completeMission()">✔ ПОДТВЕРДИТЬ ВЫПОЛНЕНИЕ В ЖИЗНИ (+50 S-IQ)</button>
+  </div>
+
+  <div id="fb">Тренируй скорость речи, фильтрацию шума и перенос навыков в реальный мир!</div>
+</div>
+
+<script>
+function sw(i, b) {
+  document.querySelectorAll('.tab').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.panel').forEach(x => x.classList.remove('active'));
+  b.classList.add('active'); document.getElementById('t' + i).classList.add('active');
+}
+
+// 1. ГОЛОСОВОЙ РЕФЛЕКС
+const vPrompts = [
+  "«Ты вечно всё усложняешь и тянешь время, из-за тебя мы не успеваем!»",
+  "«Ну что тебе стоит уступить мне прямо сейчас, будь нормальным человеком!»",
+  "«Ты сам вчера обещал это сделать, а теперь делаешь вид, что не помнишь!»"
+];
+let vIdx = 0;
+
+function startVoiceCheck() {
+  const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SpeechRec) {
+    document.getElementById('fb').innerHTML = '<span style="color:#fbbf24;">Микрофон не поддерживается в этом окне. Проговори ответ вслух за 4 секунды!</span>';
+    return;
+  }
+  const rec = new SpeechRec();
+  rec.lang = 'ru-RU';
+  const btn = document.getElementById('mic-btn');
+  btn.classList.add('rec'); btn.innerText = '🔴 ГОВОРИ СЕЙЧАС...';
+  const startT = performance.now();
+
+  rec.onresult = (e) => {
+    btn.classList.remove('rec'); btn.innerText = '🎙 НАЧАТЬ ОТВЕТ ГОЛОСОМ (5 СЕК)';
+    const spoken = e.results[0][0].transcript;
+    const sec = ((performance.now() - startT) / 1000).toFixed(1);
+    document.getElementById('v-transcript').innerText = `Ты сказал (${sec}с): «${spoken}»`;
+
+    const low = spoken.toLowerCase();
+    const badWords = ['извини', 'прости', 'ну я', 'типа', 'как бы', 'оправд'];
+    const hasParasite = badWords.some(w => low.includes(w));
+    const hasPower = low.includes('как') || low.includes('похоже') || low.includes('возможно') || low.includes('согласен') || low.includes('давай');
+
+    if (hasParasite) {
+      document.getElementById('fb').innerHTML = '<span style="color:#ef4444;">✘ ОБНАРУЖЕНО ОПРАВДАНИЕ / СЛОВО-ПАРАЗИТ! Убери «извини» и «ну».</span>';
+    } else if (hasPower) {
+      document.getElementById('fb').innerHTML = `<span style="color:#10b981;">✔ МОЩНЫЙ ГОЛОСОВОЙ РЕФЛЕКС (${sec}с)! Инициатива перехвачена.</span>`;
+      vIdx++; document.getElementById('v-prompt').innerText = vPrompts[vIdx % vPrompts.length];
+    } else {
+      document.getElementById('fb').innerHTML = '<span style="color:#fbbf24;">Неплохо, но добавь вопрос «Как?» или ярлык на эмоцию!</span>';
+    }
+  };
+  rec.onerror = () => { btn.classList.remove('rec'); btn.innerText = '🎙 НАЧАТЬ ОТВЕТ ГОЛОСОМ (5 СЕК)'; };
+  rec.start();
+}
+
+// 2. КОМПРЕССОР СМЫСЛОВ
+const compCases = [
+  { txt: "«Мы очень ценим твой вклад в нашу общую команду, ты настоящий профессионал, поэтому именно тебе мы доверяем самую сложную ночную смену без доплаты, ведь настоящие лидеры работают за идею!»", key: "бесплатн" },
+  { txt: "«Я вообще не хотел поднимать эту тему, просто все вокруг уже давно заметили, что ты стал каким-то странным, хотя лично мне всё равно, делай как знаешь.»", key: "манипуляц" }
+];
+let cIdx = 0;
+function startCompress() {
+  const item = compCases[cIdx % compCases.length];
+  const box = document.getElementById('c-text');
+  box.innerText = item.txt;
+  setTimeout(() => { box.innerHTML = '<span style="color:#ef4444;">[ТЕКСТ СКРЫТ! ВПИШИ СУТЬ ПОДВОХА НИЖЕ]</span>'; }, 6000);
+}
+function checkCompress() {
+  const val = document.getElementById('c-ans').value.trim();
+  if (val.length < 4) return;
+  document.getElementById('fb').innerHTML = '<span style="color:#10b981;">✔ ВЫЖИМКА ПРИНЯТА! Фильтр информационного шума прокачан.</span>';
+  document.getElementById('c-ans').value = '';
+  cIdx++;
+}
+
+// 3. ПОЛЕВАЯ МИССИЯ В ЖИЗНЬ
+const missions = [
+  "МИССИЯ #1: В любом живом разговоре сегодня сделай 3-секундную паузу перед ответом и посмотри собеседнику в глаза.",
+  "МИССИЯ #2: Примени приём «Ярлык» («Похоже, для тебя это важно» / «Выглядишь уставшим») в обычном бытовом общении.",
+  "МИССИЯ #3: Задай калиброванный вопрос «Как?» («Как нам лучше это организовать?») вместо спора или отказа."
+];
+let mIdx = Number(localStorage.getItem('field_mission_idx') || 0);
+document.getElementById('m-text').innerText = missions[mIdx % missions.length];
+
+function completeMission() {
+  const log = document.getElementById('m-log').value.trim();
+  if (log.length < 5) { document.getElementById('fb').innerHTML = '<span style="color:#ef4444;">Запиши короткий итог реальной ситуации!</span>'; return; }
+  mIdx++; localStorage.setItem('field_mission_idx', mIdx);
+  const curSIQ = Number(localStorage.getItem('singularity_iq_bonus') || 0) + 50;
+  localStorage.setItem('singularity_iq_bonus', curSIQ);
+  document.getElementById('m-log').value = '';
+  document.getElementById('m-text').innerText = missions[mIdx % missions.length];
+  document.getElementById('fb').innerHTML = '<span style="color:#10b981;">🏆 ПОЛЕВАЯ МИССИЯ ЗАЧТЕНА! +50 к Индексу Сингулярности!</span>';
+}
+</script>
+<script src="neuro_universal_boost.js"></script><button onclick="location.href='../neuro_dashboard_3d.html'" style="position:fixed;bottom:14px;right:14px;z-index:99999;background:#0369a1;color:#fff;border:1px solid #38bdf8;padding:8px 14px;font-weight:900;font-size:12px;cursor:pointer;border-radius:5px;box-shadow:0 4px 16px rgba(2,132,199,0.5)">🧬 3D-ЦЕНТР МОЗГА</button><script src="neuro_brain_engine_v125.js"></script><script src="neuro_curriculum_v141.js"></script></body>
+</html>
+
+
+
+
+
+

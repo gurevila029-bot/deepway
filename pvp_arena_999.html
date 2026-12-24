@@ -1,0 +1,172 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ОНЛАЙН-БИТВА 1 НА 1 // OMEGA 999 IQ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#030408;color:#f1f5f9;font-family:"Segoe UI",Consolas,sans-serif}
+.top{background:#080a12;border-bottom:2px solid #f43f5e;padding:12px 22px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:rgba(255,255,255,0.05);border:1px solid rgba(244,63,94,0.45);color:#fecdd3;padding:6px 14px;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px}
+.wrap{max-width:920px;margin:18px auto;background:#080a12;border:1px solid rgba(244,63,94,0.35);border-top:4px solid #f43f5e;border-radius:14px;padding:24px;text-align:center}
+.radar{width:110px;height:110px;border-radius:50%;border:3px solid #f43f5e;margin:16px auto;display:flex;align-items:center;justify-content:center;font-size:36px;box-shadow:0 0 30px rgba(244,63,94,0.35);animation:pulse 1.4s infinite}
+@keyframes pulse{0%{transform:scale(0.95);opacity:0.8}50%{transform:scale(1.05);opacity:1}100%{transform:scale(0.95);opacity:0.8}}
+.sbtn{background:linear-gradient(90deg,#e11d48,#9333ea);border:none;color:#fff;padding:14px 28px;border-radius:10px;font-weight:900;font-size:15px;cursor:pointer}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px;text-align:left}
+.pbox{background:#101422;border:1px solid #1e293b;border-radius:10px;padding:12px}
+.prog{height:8px;background:#1e293b;border-radius:4px;overflow:hidden;margin-top:6px}
+.pfill{height:100%;width:0%;transition:0.25s}
+.stage{background:#0c101d;border:1px solid #334155;border-radius:12px;padding:24px;min-height:145px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:14px;font-size:20px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.obtn{background:#14192d;border:2px solid #334155;color:#fff;padding:15px;border-radius:10px;font-weight:800;font-size:15px;cursor:pointer}
+.obtn:hover{border-color:#f43f5e;background:#26121c}
+.friends{margin-top:18px;background:#0d111d;border:1px solid #1e293b;border-radius:10px;padding:14px;text-align:left;font-size:13px}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <div style="display:flex;gap:8px"><button type="button" class="nbtn" onclick="location.href='vectors_hub_999.html'">← 6 ВЕКТОРОВ</button><button type="button" class="nbtn" onclick="location.href='index.html?skipIntro=1'">МЕНЮ [ESC]</button></div>
+  <b style="color:#fb7185">⚔️ ОНЛАЙН-БИТВА 1 НА 1 (ПОИСК СОПЕРНИКА И ДУЭЛИ)</b>
+</div>
+<div class="wrap">
+  <div id="lobby">
+    <div style="font-size:12px;color:#94a3b8">ТВОЙ БОЕВОЙ ID: <b id="my-id" style="color:#38bdf8">—</b> • СТАТУС СЕТИ: <b id="net-st" style="color:#34d399">ГОТОВ К ПОИСКУ</b></div>
+    <div class="radar">⚔️</div>
+    <h2 style="margin:6px 0">БЫСТРЫЙ ПОИСК ОППОНЕНТА (5 РАУНДОВ)</h2>
+    <p style="color:#94a3b8;font-size:13.5px;max-width:540px;margin:0 auto 16px">Система подберёт живого игрока из очереди (или слепок прохождения равного ранга, если очередь пуста). Победитель забирает <b>+25 RP</b>.</p>
+    <button class="sbtn" onclick="startMatchmaking()">🔍 НАЙТИ СОПЕРНИКА И НАЧАТЬ БОЙ</button>
+
+    <div class="friends">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+        <b style="color:#38bdf8">👥 СПИСОК ДРУЗЕЙ И СОПЕРНИКОВ:</b>
+        <button class="nbtn" style="padding:3px 9px;font-size:11px" onclick="addFriend()">+ ДОБАВИТЬ ДРУГА ПО ID</button>
+      </div>
+      <div id="fr-list" style="color:#cbd5e1">Пока никого нет — добавь друга по его ID, чтобы вызывать на дуэль в 1 клик.</div>
+    </div>
+  </div>
+
+  <div id="arena" style="display:none">
+    <div class="bars">
+      <div class="pbox" style="border-color:#34d399">
+        <div style="display:flex;justify-content:space-between;font-size:12px"><b style="color:#34d399">👤 ТЫ (ВЫ)</b><b id="my-sc">0 / 5</b></div>
+        <div class="prog"><div class="pfill" id="my-bar" style="background:#34d399"></div></div>
+      </div>
+      <div class="pbox" style="border-color:#f43f5e">
+        <div style="display:flex;justify-content:space-between;font-size:12px"><b style="color:#fb7185" id="opp-name">🤖 СОПЕРНИК</b><b id="opp-sc">0 / 5</b></div>
+        <div class="prog"><div class="pfill" id="opp-bar" style="background:#f43f5e"></div></div>
+      </div>
+    </div>
+    <div class="stage" id="stage">—</div>
+    <div class="grid" id="opts"></div>
+    <div id="fb" style="margin-top:12px;font-size:14px;font-weight:800"></div>
+  </div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+const MY_ID = localStorage.getItem('abyss_player_id_351') || ('IQ-' + (1000 + Math.floor(Math.random()*8999)));
+localStorage.setItem('abyss_player_id_351', MY_ID);
+document.getElementById('my-id').innerText = MY_ID;
+
+let friends = JSON.parse(localStorage.getItem('abyss_friends_351') || '[]');
+function renderFriends(){
+  const box = document.getElementById('fr-list');
+  if(!friends.length){ box.innerHTML = 'Пока никого нет — нажми «+ Добавить друга по ID» и введи код друга.'; return; }
+  box.innerHTML = friends.map((f, i) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:5px 0;border-top:1px solid #1e293b"><span>🟢 <b>${f.name}</b> (${f.id})</span><button class="nbtn" style="padding:3px 10px;font-size:11px" onclick="startMatchmaking('${f.name}')">⚔️ ВЫЗВАТЬ НА БОЙ</button></div>`).join('');
+}
+window.addFriend = () => {
+  const id = prompt('Введи боевой ID друга (например, IQ-4821):');
+  if(!id) return;
+  const name = prompt('Как подписать друга?', 'Игрок ' + id) || id;
+  friends.push({ id: id.trim().toUpperCase(), name: name.trim() });
+  localStorage.setItem('abyss_friends_351', JSON.stringify(friends));
+  renderFriends();
+};
+renderFriends();
+
+let myPts=0, oppPts=0, ansIdx=0, oppTmr=null, duelActive=false;
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+
+window.startMatchmaking = function(customOpp){
+  const lob = document.getElementById('lobby');
+  lob.innerHTML = '<div class="radar">📡</div><h2 style="color:#fbbf24">ПОИСК ОППОНЕНТА В СЕТИ...</h2><p style="color:#94a3b8">Синхронизация ранга и подбор одинаковых задач...</p>';
+  setTimeout(() => {
+    const bosses = [
+      { n: '⚡ ИСКРА (Спринтер • Бронза)', spd: 3200, taunt: '«Слишком медленно! Я уже на следующем шаге!»' },
+      { n: '🧊 КРИО-ЛОГИК (Точность • Серебро)', spd: 3600, taunt: '«Эмоции мешают расчёту. Смотри на цифры.»' },
+      { n: '🎭 ФАНТОМ (Мастер Блефа • Золото)', spd: 2900, taunt: '«Не верь тому, что написано — смотри глубже!»' },
+      { n: '🔮 ТЕНЗОР-9 (Архитектор • Платина)', spd: 2600, taunt: '«Твой шаблон предсказуем. Ускоряйся!»' },
+      { n: '👑 АЛЬФА-НОЛЬ (Гроссмейстер • Мастер)', spd: 2300, taunt: '«Здесь решает каждая миллисекунда.»' },
+      { n: '🌌 ДЕМОН СИНГУЛЯРНОСТИ (Легенда)', spd: 2050, taunt: '«Покажи предел своей коры!»' }
+    ];
+    const bPick = customOpp ? { n: customOpp, spd: 3100, taunt: '«Посмотрим, кто быстрее!»' } : bosses[r(0, bosses.length - 1)];
+    const opp = bPick.n;
+    document.getElementById('opp-name').innerText = '⚔️ ' + opp;
+    lob.style.display = 'none';
+    document.getElementById('arena').style.display = 'block';
+    document.getElementById('fb').style.color = '#fbbf24';
+    document.getElementById('fb').innerText = opp + ': ' + bPick.taunt;
+    myPts = 0; oppPts = 0; duelActive = true;
+    updBars(); nextDuelQ();
+    oppTmr = setInterval(() => {
+      if(!duelActive) return;
+      oppPts++; updBars();
+      if(oppPts >= 5) finishDuel(false, opp);
+    }, bPick.spd);
+  }, 1600);
+};
+
+function updBars(){
+  document.getElementById('my-sc').innerText = `${myPts} / 5`;
+  document.getElementById('opp-sc').innerText = `${oppPts} / 5`;
+  document.getElementById('my-bar').style.width = (myPts * 20) + '%';
+  document.getElementById('opp-bar').style.width = (oppPts * 20) + '%';
+}
+
+function nextDuelQ(){
+  if(!duelActive) return;
+  const tp = r(0, 2);
+  let q='', opts=[], ok='';
+  if(tp === 0){
+    const a=r(18,49), b=r(14,38), res=a+b;
+    q = `БЛИЦ-СЧЁТ: ${a} + ${b} = ?`; ok = String(res);
+    opts = [ok, String(res+2), String(res-3), String(res+10)].sort(()=>Math.random()-0.5);
+  } else if(tp === 1){
+    const cols=[{n:'КРАСНЫЙ',h:'#ef4444'},{n:'СИНИЙ',h:'#38bdf8'},{n:'ЗЕЛЁНЫЙ',h:'#10b981'},{n:'ЖЁЛТЫЙ',h:'#fbbf24'}];
+    const ink=r(0,3), w=(ink+r(1,3))%4;
+    q = `ЦВЕТ ШРИФТА: <span style="color:${cols[ink].h};font-size:32px">${cols[w].n}</span>`;
+    ok = cols[ink].n; opts = cols.map(c=>c.n);
+  } else {
+    const x=r(3,9), res=x*3+2;
+    q = `АЛГОРИТМ: 2→8 | 3→11 | ${x}→ ?`; ok = String(res);
+    opts = [ok, String(res+3), String(res-2), String(res+5)].sort(()=>Math.random()-0.5);
+  }
+  ansIdx = opts.indexOf(ok);
+  document.getElementById('stage').innerHTML = q;
+  const box = document.getElementById('opts'); box.innerHTML = '';
+  opts.forEach((tx, i) => {
+    const b = document.createElement('button'); b.className = 'obtn'; b.innerText = `[${i+1}] ${tx}`;
+    b.onmousedown = e => { e.preventDefault(); hitDuel(i); };
+    box.appendChild(b);
+  });
+}
+
+function hitDuel(i){
+  if(!duelActive) return;
+  if(i === ansIdx){
+    myPts++; updBars();
+    if(window.logBrainEvent) window.logBrainEvent(true, 900);
+    if(myPts >= 5) finishDuel(true);
+    else nextDuelQ();
+  } else {
+    document.getElementById('fb').style.color = '#f43f5e';
+    document.getElementById('fb').innerText = '✘ Промах! Потеря времени...';
+    setTimeout(() => { document.getElementById('fb').innerText = ''; nextDuelQ(); }, 600);
+  }
+}
+
+function finishDuel(win, opp){
+  duelActive = false; clearInterval(oppTmr);
+  document.getElementById('opts').innerHTML = '';
+  document.getElementById('stage').innerHTML = win
+    ? `<div style="color:#34d399;font-size:24px">🏆 ПОБЕДА В ДУЭЛИ! (+25 RP)</div><div style="font-size:14px;color:#cbd5e1;margin-top:8px">Ты опередил соперника со счётом ${myPts} : ${oppPts}!</div><button class="sbtn" style="margin-top:16px" onclick="location.reload()">🔄 НОВЫЙ ПОИСК СОПЕРНИКА</button>`
+    : `<div style="color:#f43f5e;font-size:24px">💀 ПОРАЖЕНИЕ (${myPts} : ${oppPts})</div><div style="font-size:14px;color:#cbd5e1;margin-top:8px">Соперник ${opp} оказался быстрее. Возьми реванш!</div><button class="sbtn" style="margin-top:16px" onclick="location.reload()">⚔️ РЕВАНШ</button>`;
+}
+
+document.addEventListener('keydown', e => {
+  const i = ['1','2','3','4'].indexOf(e.key);
+  if(i >= 0 && duelActive) hitDuel(i);
+});
+</script></body></html>
+

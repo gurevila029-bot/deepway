@@ -1,0 +1,9 @@
+﻿{
+  "name": "DEEPWAY 999 IQ — Тренажёр Интеллекта",
+  "short_name": "DEEPWAY 999",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#060811",
+  "theme_color": "#0f1b38",
+  "orientation": "portrait"
+}

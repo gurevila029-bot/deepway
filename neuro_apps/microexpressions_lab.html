@@ -1,0 +1,132 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  body { background: #030306; color: #f3f4f6; font-family: 'Segoe UI', system-ui, sans-serif; padding: 12px; display: flex; align-items: center; justify-content: center; height: 100vh; }
+  .box { max-width: 900px; width: 100%; background: #0a0a12; border: 2px solid #ef4444; padding: 16px 20px; box-shadow: 0 0 60px rgba(239,68,68,0.3); }
+  .top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2b2b3d; padding-bottom: 8px; margin-bottom: 10px; }
+  .title { font-size: 13.5px; font-weight: 900; color: #ef4444; }
+  .telemetry { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; background: #12121c; border: 1px solid #2e2e40; padding: 7px; margin-bottom: 10px; font-size: 10.5px; text-align: center; }
+  .t-val { font-size: 14px; font-weight: 900; margin-top: 2px; }
+  .face-stage { display: grid; grid-template-columns: 230px 1fr; gap: 16px; background: #12121d; border: 1px solid #3f2247; padding: 14px; margin-bottom: 12px; align-items: center; }
+  svg { width: 200px; height: 200px; background: #06060b; border: 1px solid #6b21a8; border-radius: 8px; display: block; margin: 0 auto; }
+  .clues { font-size: 13.5px; line-height: 1.55; color: #e2e8f0; }
+  .opts { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .btn { padding: 12px; background: #161524; border: 1px solid #6b21a8; color: #fff; font-weight: bold; font-size: 12.5px; cursor: pointer; text-align: left; }
+  .btn:hover { border-color: #ef4444; background: #261218; }
+  #fb { margin-top: 10px; font-size: 12.5px; font-weight: bold; color: #38bdf8; text-align: center; min-height: 20px; }
+</style>
+<style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head>
+<body>
+<div class="box">
+  <div class="top">
+    <span class="title">МОДУЛЬ #16 // МИКРО-ЛИЦА ЗАЗЕРКАЛЬЯ 99e9 (ВСПЫШКА РЕАЛЬНОГО ВРЕМЕНИ)</span>
+    <button onclick="replayFlash()" style="background:#3b0764;color:#e9d5ff;border:1px solid #a855f7;padding:4px 10px;font-size:10.5px;font-weight:bold;cursor:pointer;">👁 ПОВТОРИТЬ ВСПЫШКУ (-20 S-IQ)</button>
+  </div>
+  <div class="telemetry">
+    <div>УРОВЕНЬ<div class="t-val" id="m-lvl" style="color:#fbbf24;">1</div></div>
+    <div>СЕРИЯ<div class="t-val" id="m-str" style="color:#10b981;">0</div></div>
+    <div>ДЛИТЕЛЬНОСТЬ ВСПЫШКИ<div class="t-val" id="m-spd" style="color:#ef4444;">1.50с</div></div>
+    <div>РЕКОРД<div class="t-val" id="m-best" style="color:#38bdf8;">0</div></div>
+  </div>
+  <div class="face-stage">
+    <svg id="face-svg" viewBox="0 0 200 200"></svg>
+    <div class="clues" id="clue-txt">Следи за лицом! Эмоция промелькнёт на долю секунды и сменится каменной маской...</div>
+  </div>
+  <div class="opts" id="opts-box"></div>
+  <div id="fb">В реальной жизни микровыражение длится 0.2–0.5 секунды — тренируй мгновенный захват!</div>
+</div>
+
+<script>
+const neutralSvg = '<circle cx="100" cy="100" r="75" fill="none" stroke="#475569" stroke-width="3"/><line x1="62" y1="75" x2="88" y2="75" stroke="#94a3b8" stroke-width="3"/><line x1="112" y1="75" x2="138" y2="75" stroke="#94a3b8" stroke-width="3"/><circle cx="75" cy="88" r="4" fill="#94a3b8"/><circle cx="125" cy="88" r="4" fill="#94a3b8"/><line x1="78" y1="135" x2="122" y2="135" stroke="#94a3b8" stroke-width="3"/><text x="100" y="188" fill="#64748b" font-size="10" text-anchor="middle" font-family="monospace">[КАМЕННАЯ МАСКА]</text>';
+
+const signals = [
+  {
+    name: "Презрение (Асимметричная ухмылка)",
+    hint: "Улика в жизни: Единственная асимметричная эмоция. Собеседник считает тебя ниже себя и скрывает это.",
+    svg: '<circle cx="100" cy="100" r="75" fill="none" stroke="#e879f9" stroke-width="3"/><line x1="62" y1="75" x2="88" y2="75" stroke="#fff" stroke-width="4"/><line x1="112" y1="70" x2="138" y2="75" stroke="#fff" stroke-width="4"/><circle cx="75" cy="88" r="5" fill="#e879f9"/><circle cx="125" cy="88" r="5" fill="#e879f9"/><path d="M 75 135 Q 105 135 134 120" fill="none" stroke="#ef4444" stroke-width="4"/>',
+    opts: ["Презрение (Асимметричная ухмылка)", "Искренняя радость", "Сильный испуг", "Глубокая печаль"]
+  },
+  {
+    name: "Подавленный гнев (Сжатые челюсти)",
+    hint: "Улика в жизни: Внутренние края бровей сведены вниз, губы сжаты в нитку — человек готов взорваться.",
+    svg: '<circle cx="100" cy="100" r="75" fill="none" stroke="#ef4444" stroke-width="3"/><line x1="58" y1="66" x2="90" y2="82" stroke="#ef4444" stroke-width="4"/><line x1="142" y1="66" x2="110" y2="82" stroke="#ef4444" stroke-width="4"/><circle cx="75" cy="92" r="5" fill="#ef4444"/><circle cx="125" cy="92" r="5" fill="#ef4444"/><line x1="74" y1="138" x2="126" y2="138" stroke="#ef4444" stroke-width="4"/>',
+    opts: ["Подавленный гнев (Сжатые челюсти)", "Удивление", "Скука и апатия", "Симпатия"]
+  },
+  {
+    name: "Скрытый страх (Разоблачение лжи)",
+    hint: "Улика в жизни: Приподнятые сведённые брови и расширенные веки — мозг боится, что ложь вскрыта.",
+    svg: '<circle cx="100" cy="100" r="75" fill="none" stroke="#fbbf24" stroke-width="3"/><path d="M 58 72 Q 75 60 92 72" fill="none" stroke="#fbbf24" stroke-width="4"/><path d="M 108 72 Q 125 60 142 72" fill="none" stroke="#fbbf24" stroke-width="4"/><circle cx="75" cy="90" r="9" fill="none" stroke="#fff" stroke-width="2"/><circle cx="75" cy="90" r="4" fill="#fbbf24"/><circle cx="125" cy="90" r="9" fill="none" stroke="#fff" stroke-width="2"/><circle cx="125" cy="90" r="4" fill="#fbbf24"/><rect x="75" y="132" width="50" height="10" rx="4" fill="none" stroke="#fbbf24" stroke-width="3"/>',
+    opts: ["Скрытый страх (Разоблачение лжи)", "Спокойствие", "Презрение", "Восторг"]
+  },
+  {
+    name: "Фальшивая улыбка (Холодные глаза)",
+    hint: "Улика в жизни: Рот улыбается, но мышцы вокруг глаз неподвижны — вежливая маска при враждебности.",
+    svg: '<circle cx="100" cy="100" r="75" fill="none" stroke="#38bdf8" stroke-width="3"/><line x1="62" y1="74" x2="88" y2="74" stroke="#fff" stroke-width="3"/><line x1="112" y1="74" x2="138" y2="74" stroke="#fff" stroke-width="3"/><circle cx="75" cy="88" r="5" fill="#94a3b8"/><circle cx="125" cy="88" r="5" fill="#94a3b8"/><path d="M 70 128 Q 100 148 130 128" fill="none" stroke="#38bdf8" stroke-width="4"/>',
+    opts: ["Фальшивая улыбка (Холодные глаза)", "Искренняя радость", "Отвращение", "Гнев"]
+  },
+  {
+    name: "Отвращение (Сморщенный нос)",
+    hint: "Улика в жизни: Верхняя губа приподнята, переносица наморщена — неприятие твоих слов или предложения.",
+    svg: '<circle cx="100" cy="100" r="75" fill="none" stroke="#10b981" stroke-width="3"/><line x1="62" y1="78" x2="88" y2="82" stroke="#10b981" stroke-width="3"/><line x1="138" y1="78" x2="112" y2="82" stroke="#10b981" stroke-width="3"/><path d="M 92 102 Q 100 94 108 102" fill="none" stroke="#10b981" stroke-width="3"/><path d="M 75 138 Q 100 122 125 138" fill="none" stroke="#10b981" stroke-width="4"/>',
+    opts: ["Отвращение (Сморщенный нос)", "Удивление", "Страх", "Радость"]
+  }
+];
+
+let streak = 0, best = Number(localStorage.getItem('micro_99e9_best') || 0), curSig = null, flashMs = 1500, maskTm = null;
+document.getElementById('m-best').innerText = best;
+
+function triggerFlash() {
+  if (maskTm) clearTimeout(maskTm);
+  document.getElementById('face-svg').innerHTML = curSig.svg;
+  maskTm = setTimeout(() => { document.getElementById('face-svg').innerHTML = neutralSvg; }, flashMs);
+}
+
+function replayFlash() {
+  if (!curSig) return;
+  const curSIQ = Math.max(0, Number(localStorage.getItem('singularity_iq_bonus') || 0) - 20);
+  localStorage.setItem('singularity_iq_bonus', curSIQ);
+  triggerFlash();
+}
+
+function nextSignal() {
+  curSig = signals[Math.floor(Math.random() * signals.length)];
+  flashMs = Math.max(450, 1500 - streak * 95);
+  document.getElementById('m-lvl').innerText = Math.floor(streak / 3) + 1;
+  document.getElementById('m-str').innerText = streak;
+  document.getElementById('m-spd').innerText = (flashMs / 1000).toFixed(2) + 'с';
+  document.getElementById('clue-txt').innerText = "ВСПЫШКА ПРОШЛА! Какая скрытая эмоция промелькнула на лице за " + (flashMs/1000).toFixed(2) + " сек?";
+
+  triggerFlash();
+
+  const box = document.getElementById('opts-box'); box.innerHTML = '';
+  [...curSig.opts].sort(() => Math.random() - 0.5).forEach(o => {
+    const b = document.createElement('button'); b.className = 'btn'; b.innerText = o;
+    b.onclick = () => {
+      if (o === curSig.name) {
+        streak++;
+        if (streak > best) { best = streak; localStorage.setItem('micro_99e9_best', best); document.getElementById('m-best').innerText = best; }
+        const curSIQ = Number(localStorage.getItem('singularity_iq_bonus') || 0) + 95;
+        localStorage.setItem('singularity_iq_bonus', curSIQ);
+        document.getElementById('fb').innerHTML = `<span style="color:#10b981;">✔ ТОЧНО! ${curSig.hint} (+95 S-IQ)</span>`;
+      } else {
+        streak = 0;
+        document.getElementById('fb').innerHTML = `<span style="color:#ef4444;">✘ ПРОМАХ! Это было: ${curSig.name}. Серия сброшена.</span>`;
+      }
+      setTimeout(nextSignal, 1600);
+    };
+    box.appendChild(b);
+  });
+}
+nextSignal();
+</script>
+<script src="neuro_universal_boost.js"></script><button onclick="location.href='../neuro_dashboard_3d.html'" style="position:fixed;bottom:14px;right:14px;z-index:99999;background:#0369a1;color:#fff;border:1px solid #38bdf8;padding:8px 14px;font-weight:900;font-size:12px;cursor:pointer;border-radius:5px;box-shadow:0 4px 16px rgba(2,132,199,0.5)">🧬 3D-ЦЕНТР МОЗГА</button><script src="neuro_brain_engine_v125.js"></script><script src="neuro_curriculum_v141.js"></script></body>
+</html>
+
+
+
+
+
+

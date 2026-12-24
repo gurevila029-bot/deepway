@@ -1,0 +1,100 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>МЕНТАЛЬНЫЙ ПРОЦЕССОР 999X // Gwm</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#04050a;color:#f1f5f9;font-family:"Segoe UI",Consolas,sans-serif}
+.top{background:#090b14;border-bottom:1px solid #a855f7;padding:12px 22px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:rgba(255,255,255,0.05);border:1px solid rgba(168,85,247,0.45);color:#e9d5ff;padding:6px 14px;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px}
+.wrap{max-width:920px;margin:20px auto;background:#090b14;border:1px solid rgba(168,85,247,0.35);border-top:4px solid #a855f7;border-radius:14px;padding:24px;text-align:center}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.hbox{background:#111424;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:10px}
+.stage{background:#0d1120;border:1px solid #334155;border-radius:12px;padding:26px;min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:14px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.obtn{background:#15192e;border:2px solid #475569;color:#fff;padding:16px;border-radius:10px;font-weight:900;font-size:18px;cursor:pointer}
+.obtn:hover{border-color:#a855f7;background:#231942}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <div style="display:flex;gap:8px"><button type="button" class="nbtn" onclick="location.href='vectors_hub_999.html'">← 6 ВЕКТОРОВ</button><button type="button" class="nbtn" onclick="location.href='index.html?skipIntro=1'">МЕНЮ [ESC]</button></div>
+  <b style="color:#c084fc">🧠 МЕНТАЛЬНЫЙ ПРОЦЕССОР 999X (ДИНАМИЧЕСКИЙ БУФЕР Gwm + ПОМЕХИ)</b>
+</div>
+<div class="wrap">
+  <div class="hud">
+    <div class="hbox"><div style="font-size:10px;color:#94a3b8">ЁМКОСТЬ БУФЕРА</div><b id="bcap" style="font-size:18px;color:#c084fc">3 ПОТОКА</b></div>
+    <div class="hbox"><div style="font-size:10px;color:#94a3b8">СЕРИЯ ДО РАСШИРЕНИЯ</div><b id="bstr" style="font-size:18px;color:#34d399">0 / 3</b></div>
+    <div class="hbox"><div style="font-size:10px;color:#94a3b8">ЛУЧ Gwm НА РАДАРЕ</div><b id="bgwm" style="font-size:18px;color:#38bdf8">—</b></div>
+    <div class="hbox"><div style="font-size:10px;color:#94a3b8">ИНТЕРФЕРЕНЦИЯ</div><b id="bnoise" style="font-size:14px;color:#fbbf24">АКТИВНА</b></div>
+  </div>
+  <div class="stage" id="stage">—</div>
+  <div class="grid" id="opts"></div>
+  <div id="fb" style="margin-top:14px;font-size:14px;font-weight:800;min-height:22px"></div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+const G_KEY='abyss_mcpu_325';
+let st=JSON.parse(localStorage.getItem(G_KEY)||'{"cap":3,"streak":0}');
+let ans=0,t0=0,optsArr=[];
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+
+function upd(){
+  const b=JSON.parse(localStorage.getItem('abyss_unified_brain_v125')||'{}');
+  document.getElementById('bcap').innerText=`${st.cap} ПОТОКА`;
+  document.getElementById('bstr').innerText=`${st.streak} / 3`;
+  document.getElementById('bgwm').innerText=Number(b.chcGwm||18.5).toFixed(1)+'%';
+}
+
+function runCycle(){
+  upd();document.getElementById('opts').innerHTML='';document.getElementById('fb').innerText='';
+  const stg=document.getElementById('stage');
+  const vars=['A','B','C','D','E','F'].slice(0,st.cap);
+  const vals=vars.map(()=>r(4,19));
+  let step=0;
+
+  function showStep(){
+    if(step<vars.length){
+      stg.innerHTML=`<div style="font-size:12px;color:#94a3b8;margin-bottom:6px">ЗАГРУЗКА В ОЗУ (${step+1}/${vars.length}):</div><div style="font-size:44px;font-weight:900;color:#38bdf8">${vars[step]} = ${vals[step]}</div>`;
+      step++;setTimeout(showStep,1250);
+    }else if(step===vars.length){
+      // Вброс отвлекающей интерференционной помехи!
+      const n1=r(31,89),n2=r(14,67);
+      stg.innerHTML=`<div style="font-size:13px;color:#f43f5e;font-weight:900;margin-bottom:6px">⚡ ПОМЕХА ОЗУ (НЕ ЗАПОМИНАЙ, ИГНОРИРУЙ ШУМ!):</div><div style="font-size:36px;color:#fbbf24;font-weight:900">${n1} + ${n2} = ${n1+n2}</div>`;
+      step++;setTimeout(showStep,1100);
+    }else{
+      const i1=r(0,vars.length-1);let i2=(i1+1)%vars.length;
+      const isAdd=Math.random()<0.6;
+      ans=isAdd?(vals[i1]+vals[i2]):(vals[i1]*2-vals[i2]);
+      const qTxt=isAdd?`ВЫЧИСЛИ ИЗ ПАМЯТИ: ${vars[i1]} + ${vars[i2]} = ?`:`ВЫЧИСЛИ ИЗ ПАМЯТИ: (${vars[i1]} × 2) − ${vars[i2]} = ?`;
+      stg.innerHTML=`<div style="font-size:12px;color:#c084fc;margin-bottom:6px">СЧИТЫВАНИЕ ИЗ БУФЕРА ПОСЛЕ ПОМЕХИ:</div><div style="font-size:30px;font-weight:900">${qTxt}</div>`;
+      optsArr=[ans,ans+2,ans-3,ans+5].sort(()=>Math.random()-0.5);
+      const box=document.getElementById('opts');
+      optsArr.forEach((v,i)=>{
+        const b=document.createElement('button');b.className='obtn';b.innerText=`[${i+1}] ${v}`;
+        b.onmousedown=e=>{e.preventDefault();pick(v);};box.appendChild(b);
+      });
+      t0=performance.now();
+    }
+  }
+  showStep();
+}
+
+function pick(v){
+  if(!optsArr.length)return;
+  const rt=Math.round(performance.now()-t0),fb=document.getElementById('fb');
+  optsArr=[];
+  if(v===ans){
+    st.streak++;let up='';
+    if(st.streak>=3){st.streak=0;if(st.cap<6){st.cap++;up=` 🔥 ЁМКОСТЬ ОЗУ РАСШИРЕНА ДО ${st.cap} ПОТОКОВ!`;}}
+    localStorage.setItem(G_KEY,JSON.stringify(st));
+    try{const b=JSON.parse(localStorage.getItem('abyss_unified_brain_v125')||'{}');b.chcGwm=Math.min(99.9,Number(b.chcGwm||18.5)+1.4);localStorage.setItem('abyss_unified_brain_v125',JSON.stringify(b));}catch(e){}
+    if(window.logBrainEvent)window.logBrainEvent(true,rt);
+    upd();fb.style.color='#34d399';fb.innerText=`✔ ТОЧНОЕ УДЕРЖАНИЕ (${rt} мс)!${up}`;
+    setTimeout(runCycle,1500);
+  }else{
+    st.streak=0;if(st.cap>3)st.cap--;
+    localStorage.setItem(G_KEY,JSON.stringify(st));
+    if(window.logBrainEvent)window.logBrainEvent(false,rt);
+    upd();fb.style.color='#f43f5e';fb.innerText=`✘ СБОЙ БУФЕРА! Верный ответ: ${ans}.`;
+    setTimeout(runCycle,1900);
+  }
+}
+
+document.addEventListener('keydown',e=>{const i=['1','2','3','4'].indexOf(e.key);if(i>=0&&optsArr[i]!==undefined)pick(optsArr[i]);});
+runCycle();
+</script></body></html>
+

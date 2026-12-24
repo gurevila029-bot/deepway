@@ -1,0 +1,135 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>КРИПТО-АНАЛИЗАТОР Gf-IQ // 999 IQ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#04050a;color:#f1f5f9;font-family:"Segoe UI",Consolas,sans-serif}
+.top{background:#090b14;border-bottom:1px solid #38bdf8;padding:12px 22px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:rgba(255,255,255,0.05);border:1px solid rgba(56,189,248,0.4);color:#bae6fd;padding:6px 14px;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px}
+.wrap{max-width:940px;margin:20px auto;background:#090b14;border:1px solid rgba(56,189,248,0.35);border-top:4px solid #38bdf8;border-radius:14px;padding:24px}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.hbox{background:#111424;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:12px;text-align:center}
+.pairs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0}
+.pair{background:#111424;border:1px solid rgba(56,189,248,0.3);border-radius:10px;padding:14px;text-align:center;font-size:20px;font-weight:900;color:#38bdf8}
+.sig{background:#0d1326;border:1px solid #fbbf24;border-radius:10px;padding:18px;text-align:center;margin:14px 0}
+input{width:100%;background:#111424;border:1px solid #38bdf8;color:#fff;padding:14px;border-radius:8px;font-size:20px;text-align:center;font-family:inherit;margin-bottom:12px}
+.sbtn{width:100%;background:linear-gradient(90deg,#0284c7,#7e22ce);border:none;color:#fff;padding:14px;border-radius:8px;font-weight:800;cursor:pointer;font-size:14px}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <div style="display:flex;gap:8px"><button type="button" class="nbtn" onclick="location.href='vectors_hub_999.html'">← 4 ВЕКТОРА</button><button type="button" class="nbtn" onclick="location.href='index.html?skipIntro=1'">МЕНЮ [ESC]</button></div>
+  <b style="color:#38bdf8">🔐 КРИПТО-АНАЛИЗАТОР Gf-IQ (АДАПТИВНЫЙ РАЗГОН 95 → 135+ IQ)</b>
+</div>
+<div class="wrap">
+  <div class="hud">
+    <div class="hbox"><div style="font-size:10px;color:#94a3b8">ТЕКУЩИЙ Gf-IQ</div><b id="giq" style="font-size:18px;color:#34d399">95.00 IQ</b></div>
+    <div class="hbox"><div style="font-size:10px;color:#94a3b8">ВЗЛОМАНО ШИФРОВ</div><b id="gwin" style="font-size:18px;color:#fbbf24">0</b></div>
+    <div class="hbox"><div style="font-size:10px;color:#94a3b8">СЛОЖНОСТЬ ЗАДАЧИ</div><b id="gdiff" style="font-size:18px;color:#38bdf8">95 IQ</b></div>
+    <div class="hbox"><div style="font-size:10px;color:#94a3b8">ПРОГРЕСС (1%→99%)</div><b id="gpct" style="font-size:18px;color:#c084fc">1.00%</b></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;gap:8px;flex-wrap:wrap">
+    <span id="mode-lbl" style="font-size:13.5px;color:#e2e8f0;font-weight:700">Найди простое правило перехода по 3 парам:</span>
+    <div>
+      <button type="button" class="nbtn" style="border-color:#fbbf24;color:#fbbf24;margin-right:6px" onclick="showHint()">💡 ПОДСКАЗКА МЕТОДА</button>
+      <button type="button" class="nbtn" onclick="gen()">⏭ ДРУГОЙ ПРИМЕР</button>
+    </div>
+  </div>
+  <div class="pairs" id="pairs"></div>
+  <div class="sig">
+    <div style="font-size:11px;color:#94a3b8;letter-spacing:1px;margin-bottom:6px">ВХОДНОЙ СИГНАЛ ДЛЯ ДЕШИФРОВКИ:</div>
+    <div id="sig-val" style="font-size:28px;font-weight:900;color:#fbbf24">—</div>
+  </div>
+  <input id="ans-inp" type="text" placeholder="ВВЕДИ ОТВЕТ (ENTER)..." onkeydown="if(event.key==='Enter'){event.preventDefault();check();}">
+  <button type="button" class="sbtn" onclick="check()">⚡ ПРОВЕРИТЬ И ДВИГАТЬСЯ ДАЛЬШЕ</button>
+  <div id="fb" style="margin-top:14px;font-size:14px;font-weight:800;text-align:center"></div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+const C_KEY='abyss_crypto_adapt_282';
+const bInit=JSON.parse(localStorage.getItem('abyss_unified_brain_v125')||'{}');
+let st=JSON.parse(localStorage.getItem(C_KEY)||JSON.stringify({iq:Number(bInit.realIq||98.5),wins:0,xp:0}));
+let expected='',ruleTxt='',hintTxt='',t0=0,tmr=null,usedHint=false,lastT=-1;
+
+function getLvl(){return Math.min(5,1+Math.floor(st.wins/4));}
+function upd(){
+  const lvl=getLvl(),diffIq=[95,103,112,122,134][lvl-1];
+  const pct=Math.min(99.0,1+98*(1-Math.exp(-st.xp/160))).toFixed(2);
+  document.getElementById('giq').innerText=st.iq.toFixed(2)+' IQ';
+  document.getElementById('gwin').innerText=st.wins;
+  document.getElementById('gdiff').innerText=`УР.${lvl} (~${diffIq} IQ)`;
+  document.getElementById('gpct').innerText=pct+'%';
+}
+window.showHint=()=>{usedHint=true;const fb=document.getElementById('fb');fb.style.color='#fbbf24';fb.innerText='💡 ПОДСКАЗКА: '+hintTxt;};
+
+window.gen=function(){
+  clearTimeout(tmr);document.getElementById('fb').innerText='';usedHint=false;
+  const inp=document.getElementById('ans-inp');inp.value='';inp.focus();upd();
+  const lvl=getLvl(),maxPool=Math.min(10,3+lvl*2);
+  let t=Math.floor(Math.random()*maxPool);if(t===lastT)t=(t+1)%maxPool;lastT=t;
+  const k=2+Math.floor(Math.random()*4),m=2+Math.floor(Math.random()*7);
+  const xs=[3,4,6,8,9,11,13].sort(()=>Math.random()-0.5).slice(0,4);
+  const show3=(arr,fn)=>document.getElementById('pairs').innerHTML=arr.slice(0,3).map(x=>`<div class="pair">${x} <span style="color:#fbbf24">→</span> ${fn(x)}</div>`).join('');
+
+  if(t===0){
+    const fn=x=>x+m;show3(xs,fn);document.getElementById('sig-val').innerText=`${xs[3]}  →  ?`;
+    expected=String(fn(xs[3]));hintTxt='Посмотри разницу между правым и левым числом.';ruleTxt=`Сдвиг на +${m} ⇒ ${expected}.`;
+  }else if(t===1){
+    const fn=x=>x*k;show3(xs,fn);document.getElementById('sig-val').innerText=`${xs[3]}  →  ?`;
+    expected=String(fn(xs[3]));hintTxt='Во сколько раз правое число больше левого?';ruleTxt=`Умножение на ${k} ⇒ ${expected}.`;
+  }else if(t===2){
+    const ps=[[2,5],[4,3],[6,2],[3,8]];
+    document.getElementById('pairs').innerHTML=ps.slice(0,3).map(([a,b])=>`<div class="pair">(${a}, ${b}) <span style="color:#fbbf24">→</span> ${a+b+k}</div>`).join('');
+    document.getElementById('sig-val').innerText=`(${ps[3][0]}, ${ps[3][1]})  →  ?`;
+    expected=String(ps[3][0]+ps[3][1]+k);hintTxt='Сложи числа в скобках и добавь постоянную поправку.';ruleTxt=`A + B + ${k} = ${expected}.`;
+  }else if(t===3){
+    const ns=[14,27,38,52].map(n=>n+Math.floor(Math.random()*5));
+    const rev=n=>Number(String(n).split('').reverse().join(''));
+    show3(ns,rev);document.getElementById('sig-val').innerText=`${ns[3]}  →  ?`;
+    expected=String(rev(ns[3]));hintTxt='Посмотри на порядок цифр в числе (зеркальное отражение).';ruleTxt=`Зеркальный переворот цифр ⇒ ${expected}.`;
+  }else if(t===4){
+    const ns=[25,47,63,84];
+    const sdig=n=>String(n).split('').reduce((a,b)=>a+Number(b),0)+k;
+    show3(ns,sdig);document.getElementById('sig-val').innerText=`${ns[3]}  →  ?`;
+    expected=String(sdig(ns[3]));hintTxt='Сложи цифры внутри двузначного числа и прибавь поправку.';ruleTxt=`Сумма цифр + ${k} = ${expected}.`;
+  }else if(t===5){
+    const fn=x=>x*k+m;show3(xs,fn);document.getElementById('sig-val').innerText=`${xs[3]}  →  ?`;
+    expected=String(fn(xs[3]));hintTxt='Умножь входное число на коэффициент и прибавь остаток.';ruleTxt=`x × ${k} + ${m} = ${expected}.`;
+  }else if(t===6){
+    const ps=[[3,4],[5,2],[6,3],[4,5]];
+    document.getElementById('pairs').innerHTML=ps.slice(0,3).map(([a,b])=>`<div class="pair">(${a}, ${b}) <span style="color:#fbbf24">→</span> ${a*b-k}</div>`).join('');
+    document.getElementById('sig-val').innerText=`(${ps[3][0]}, ${ps[3][1]})  →  ?`;
+    expected=String(ps[3][0]*ps[3][1]-k);hintTxt='Перемножь числа в скобках и вычти постоянное число.';ruleTxt=`A × B − ${k} = ${expected}.`;
+  }else if(t===7){
+    const ns=[4,7,10,9];
+    const fn=x=>(x%2===0)?(x/2):(x*2+1);
+    show3(ns,fn);document.getElementById('sig-val').innerText=`${ns[3]}  →  ?`;
+    expected=String(fn(ns[3]));hintTxt='Правило зависит от чётности: чётные делятся пополам, нечётные растут.';ruleTxt=`Чётное ÷2, нечётное ×2+1 ⇒ ${expected}.`;
+  }else if(t===8){
+    const alph='АБВГДЕЖЗИКЛМНОПРСТУФХЦЧШЩ',idxs=[1,4,7,10];
+    document.getElementById('pairs').innerHTML=idxs.slice(0,3).map(i=>`<div class="pair">${alph[i]}${i+2} <span style="color:#fbbf24">→</span> ${alph[i+2]}${(i+2)*2}</div>`).join('');
+    document.getElementById('sig-val').innerText=`${alph[idxs[3]]}${idxs[3]+2}  →  ?`;
+    expected=alph[idxs[3]+2]+((idxs[3]+2)*2);hintTxt='Буква сдвигается на +2 по алфавиту, число удваивается.';ruleTxt=`Буква +2, число ×2 ⇒ ${expected}.`;
+  }else{
+    const fn=x=>x*x+m;show3(xs,fn);document.getElementById('sig-val').innerText=`${xs[3]}  →  ?`;
+    expected=String(fn(xs[3]));hintTxt='Возведи входное число в квадрат и прибавь постоянный сдвиг.';ruleTxt=`x² + ${m} = ${expected}.`;
+  }
+  t0=performance.now();
+};
+
+window.check=function(){
+  const val=document.getElementById('ans-inp').value.trim().toUpperCase();
+  if(!val)return;
+  const rt=Math.round(performance.now()-t0),fb=document.getElementById('fb');
+  if(val===expected.toUpperCase()){
+    st.wins++;st.xp+=1.1;const baseG=0.03+getLvl()*0.015;const gain=Number((usedHint?baseG*0.5:baseG).toFixed(3));
+    st.iq=Math.min(158,Number((st.iq+gain).toFixed(3)));localStorage.setItem(C_KEY,JSON.stringify(st));
+    try{const b=JSON.parse(localStorage.getItem('abyss_unified_brain_v125')||'{}');b.chcGf=Math.min(99.9,Number(b.chcGf||69.1)+0.7);localStorage.setItem('abyss_unified_brain_v125',JSON.stringify(b));}catch(e){}
+    if(window.logBrainEvent)window.logBrainEvent(true,Math.min(4000,Math.round(rt/2)));
+    upd();fb.style.color='#34d399';fb.innerText=`✔ ТОЧНО (+${gain} IQ)! ${ruleTxt}`;tmr=setTimeout(gen,1800);
+  }else{
+    st.iq=Math.max(85,Number((st.iq-0.04).toFixed(3)));localStorage.setItem(C_KEY,JSON.stringify(st));
+    if(window.logBrainEvent)window.logBrainEvent(false,rt);
+    upd();fb.style.color='#f43f5e';fb.innerText=`✘ ОШИБКА! ${ruleTxt}`;tmr=setTimeout(gen,2400);
+  }
+};
+gen();
+</script></body></html>
+
+
+
+

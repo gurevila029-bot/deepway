@@ -1,0 +1,222 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ЭЛИТНЫЙ КЛУБ СИНГУЛЯРНОСТИ // 999 IQ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#030408;color:#f1f5f9;font-family:"Segoe UI",Consolas,sans-serif}
+.top{background:#080a12;border-bottom:2px solid #e879f9;padding:12px 22px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:rgba(255,255,255,0.05);border:1px solid rgba(232,121,249,0.45);color:#f5d0fe;padding:6px 14px;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px}
+.wrap{max-width:1020px;margin:18px auto;background:#080a12;border:1px solid rgba(232,121,249,0.35);border-top:4px solid #e879f9;border-radius:14px;padding:22px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:18px}
+.tab{background:#101422;border:1px solid #1e293b;color:#94a3b8;padding:12px 8px;border-radius:8px;font-weight:800;cursor:pointer;font-size:12px;text-align:center}
+.tab.act{background:#3b0764;border-color:#e879f9;color:#fff}
+.panel{display:none}.panel.act{display:block}
+textarea,input{width:100%;background:#101422;border:1px solid #a855f7;color:#fff;padding:12px;border-radius:8px;font-family:inherit;font-size:14px;margin-bottom:10px}
+textarea{min-height:85px}
+.sbtn{width:100%;background:linear-gradient(90deg,#9333ea,#db2777);border:none;color:#fff;padding:13px;border-radius:8px;font-weight:900;cursor:pointer;font-size:14px}
+.card{background:#101422;border-left:4px solid #fbbf24;border-radius:8px;padding:16px;font-size:14px;line-height:1.55;margin-bottom:12px}
+.opt{display:block;width:100%;text-align:left;background:#151a2e;border:1px solid #334155;color:#fff;padding:13px;border-radius:8px;margin-bottom:8px;cursor:pointer;font-weight:700}
+.opt:hover{border-color:#e879f9;background:#231942}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <div style="display:flex;gap:8px"><button type="button" class="nbtn" onclick="location.href='vectors_hub_999.html'">← 6 ВЕКТОРОВ</button><button type="button" class="nbtn" onclick="location.href='index.html?skipIntro=1'">МЕНЮ [ESC]</button></div>
+  <b style="color:#e879f9">🌌 ЭЛИТНЫЙ КЛУБ СИНГУЛЯРНОСТИ 999 IQ (4 РЕЖИМА ВЫСШЕГО ЭШЕЛОНА)</b>
+</div>
+<div class="wrap">
+  <div class="tabs">
+    <button class="tab act" onclick="swTab(0)">1. 🏗️ КОНСТРУКТОР АРХИТЕКТОРА</button>
+    <button class="tab" onclick="swTab(1)">2. 🌫️ ТУМАН РЕАЛЬНОСТИ (10 ХОДОВ)</button>
+    <button class="tab" onclick="swTab(2)">3. ⚡ ТУРНИР ДЕФИЦИТА</button>
+    <button class="tab" onclick="swTab(3)">4. ⚔️ СТОЛКНОВЕНИЕ СТРАТЕГИЙ</button>
+  </div>
+
+  <div class="panel act" id="p0">
+    <div style="display:grid;grid-template-columns:1.35fr 1fr;gap:16px;align-items:start">
+      <div style="background:#0d111f;border:1px solid #2e1065;border-radius:12px;padding:16px">
+        <div style="font-size:11px;color:#c084fc;font-weight:900;letter-spacing:1px;margin-bottom:8px">🧩 ШАГ 1: ВЫБЕРИ БЛОКИ-КИРПИЧИКИ (ИЛИ ПИШИ СВОЁ)</div>
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px" id="arch-chips"></div>
+        <div style="font-size:11px;color:#94a3b8;margin-bottom:4px">Условие сценария (редактируй как удобно):</div>
+        <textarea id="arch-q" style="min-height:86px" placeholder="Выбери кирпичик сверху или опиши свою задачу..."></textarea>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <div><div style="font-size:10.5px;color:#94a3b8;margin-bottom:3px">Ключи победы (через запятую):</div><input id="arch-k" type="text" placeholder="выборк, ушл, скрыт"></div>
+          <div><div style="font-size:10.5px;color:#94a3b8;margin-bottom:3px">Сложность вызова:</div><input id="arch-lvl" type="text" value="🔥 ЭЛИТА 999 IQ"></div>
+        </div>
+        <input id="arch-a" type="text" placeholder="Эталонный вывод (откроется сопернику после ответа)">
+        <button class="sbtn" onclick="packChallenge()">🚀 СОБРАТЬ ВЫЗОВ И СКОПИРОВАТЬ КОД</button>
+      </div>
+
+      <div style="background:linear-gradient(145deg,#130c24,#0a0f1d);border:2px solid #fbbf24;border-radius:12px;padding:16px">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+          <span style="font-size:10.5px;background:rgba(251,191,36,0.18);color:#fbbf24;padding:3px 8px;border-radius:4px;font-weight:900" id="prev-lvl">🔥 ЭЛИТА 999 IQ</span>
+          <span style="font-size:11px;color:#64748b">ПРЕВЬЮ КАРТОЧКИ ИГРОКА</span>
+        </div>
+        <div id="prev-q" style="background:#080b14;border-left:3px solid #e879f9;padding:12px;border-radius:6px;font-size:13.5px;line-height:1.5;min-height:95px;color:#e2e8f0;margin-bottom:10px">Здесь появится твоя карточка так, как её увидит соперник...</div>
+        <div style="font-size:11px;color:#34d399">✔ Ключи проверки: <b id="prev-k">—</b></div>
+        <div style="margin-top:14px;border-top:1px solid #1e293b;padding-top:12px">
+          <div style="font-size:11px;color:#38bdf8;font-weight:800;margin-bottom:5px">🔓 ЕСТЬ ЧУЖОЙ КОД ВЫЗОВА? ВСТАВЬ СЮДА:</div>
+          <input id="arch-in" type="text" placeholder="OMEGA999:..." style="margin-bottom:6px;font-size:12px">
+          <button class="nbtn" style="width:100%;padding:8px" onclick="loadChallenge()">⚡ ЗАГРУЗИТЬ ЧУЖОЙ ВЫЗОВ</button>
+          <div id="arch-play" style="margin-top:10px"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- 2. ТУМАН РЕАЛЬНОСТИ (10 ХОДОВ БЕЗ ОБРАТНОЙ СВЯЗИ) -->
+  <div class="panel" id="p1">
+    <div class="card" id="fog-hdr"><b>🌫️ ТУМАН РЕАЛЬНОСТИ:</b> 10 решений подряд без мгновенных подсказок. На каждом шаге укажи свою уверенность — полный аудит калибровки откроется только после 10-го хода.</div>
+    <div id="fog-stage"></div>
+  </div>
+
+  <!-- 3. ТУРНИР ДЕФИЦИТА (ОТРЕЗАННЫЕ КАНАЛЫ) -->
+  <div class="panel" id="p2">
+    <div class="card" style="border-color:#f43f5e"><b>⚡ ТУРНИР АСИММЕТРИИ:</b> 1 Щит на весь раунд + ЗАПРЕТ НА 5 ЧАСТЫХ СЛОВ (нельзя использовать: <i>«если», «надо», «нужно», «деньги», «просто»</i>) + инвертированный сигнал!</div>
+    <div class="card" id="def-q" style="font-size:16px;color:#38bdf8">—</div>
+    <textarea id="def-inp" placeholder="Напиши решение задачи, НЕ используя запрещённые слова..."></textarea>
+    <button class="sbtn" onclick="checkDeficit()">⚡ ПРОВЕРИТЬ В УСЛОВИЯХ ДЕФИЦИТА</button>
+    <div id="def-fb" style="margin-top:10px;font-weight:800"></div>
+  </div>
+
+  <!-- 4. КЛУБ ЗАКРЫТЫХ РАЗБОРОВ (СТОЛКНОВЕНИЕ ДВУХ СТРАТЕГИЙ) -->
+  <div class="panel" id="p3">
+    <div class="card"><b>⚔️ ДУЭЛЬ СТРАТЕГИЙ (QWEN 2.5 + МАТРИЦА КОНФЛИКТОВ):</b> введи общую ситуацию, свой план действий и план оппонента — система промоделирует их прямое столкновение.</div>
+    <textarea id="duel-ctx" placeholder="Общая кризисная ситуация или спор..."></textarea>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <textarea id="duel-p1" placeholder="Твоя стратегия (Игрок 1)..."></textarea>
+      <textarea id="duel-p2" placeholder="Стратегия соперника (Игрок 2)..."></textarea>
+    </div>
+    <button class="sbtn" onclick="runClash()">⚔️ СТОЛКНУТЬ СТРАТЕГИИ И ВЫЧИСЛИТЬ ПОБЕДИТЕЛЯ</button>
+    <div id="duel-out" class="card" style="margin-top:12px;display:none;border-color:#34d399"></div>
+  </div>
+</div>
+
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+window.swTab=idx=>{
+  document.querySelectorAll('.tab').forEach((t,i)=>t.classList.toggle('act',i===idx));
+  document.querySelectorAll('.panel').forEach((p,i)=>p.classList.toggle('act',i===idx));
+  if(idx===1&&!fogStarted)startFog();
+  if(idx===2)nextDeficit();
+};
+
+// 1. КОНСТРУКТОР АРХИТЕКТОРА
+  const CHIPS = [
+    { t: '📊 Ошибка выборки', q: 'В опросе 600 постоянных клиентов 96% поставили высший балл, но выручка падает 4 месяца подряд. В чём слепая зона?', k: 'ушл, отток, выборк, выживш, остал', a: 'Опрошены только оставшиеся клиенты, ушедшие недовольные выпали из статистики.' },
+    { t: '⏳ Ложный дедлайн', q: 'Партнёр ставит ультиматум: «Подписываем договор за 10 минут без правок, или я ухожу к конкурентам». Твой ход?', k: 'пауз, факт, услов, таймер, блеф, альтернатив', a: 'Заморозить искусственный таймер и перевести разговор в проверку фактов.' },
+    { t: '💰 Раздел долей', q: 'Два основателя вкладывают разные ресурсы (один деньги, другой код) и хотят поделить проект 50/50 без условий. Где главная мина?', k: 'выход, этап, вклад, kpi, развод, вест', a: 'Нужен вестинг (начисление долей по этапам работы) и протокол выкупа при выходе.' },
+    { t: '🎭 Закон Гудхарта', q: 'Поддержке ввели премию за скорость закрытия заявок — время ответа упало в 3 раза, но клиенты массово уходят. Почему?', k: 'формальн, качеств, метрик, не реш, гудхарт', a: 'Сотрудники стали закрывать заявки формально, не решая реальную проблему клиента.' },
+    { t: '🔒 Личные границы', q: 'Собеседник с жёсткими личными границами начинает закрываться при попытке ускорить сближение. Какой рычаг сработает?', k: 'дистанц, комфорт, без давлен, пауз, безопасн', a: 'Снизить давление, дать пространство и завершить контакт на пике интереса.' }
+  ];
+
+  const chipBox = document.getElementById('arch-chips');
+  if (chipBox) {
+    chipBox.innerHTML = CHIPS.map((ch, idx) => `<button type="button" class="nbtn" style="font-size:11px;padding:5px 9px;background:#17122b" onclick="useChip(${idx})">${ch.t}</button>`).join('');
+  }
+
+  window.useChip = i => {
+    const ch = CHIPS[i];
+    document.getElementById('arch-q').value = ch.q;
+    document.getElementById('arch-k').value = ch.k;
+    document.getElementById('arch-a').value = ch.a;
+    syncPreview();
+  };
+
+  function syncPreview() {
+    const q = document.getElementById('arch-q').value.trim();
+    const k = document.getElementById('arch-k').value.trim();
+    const l = document.getElementById('arch-lvl').value.trim();
+    document.getElementById('prev-q').innerText = q || 'Здесь появится твоя карточка так, как её увидит соперник...';
+    document.getElementById('prev-k').innerText = k || '—';
+    document.getElementById('prev-lvl').innerText = l || '🔥 ЭЛИТА 999 IQ';
+  }
+  ['arch-q','arch-k','arch-lvl'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener('input', syncPreview);
+  });
+window.packChallenge=()=>{
+  const q=document.getElementById('arch-q').value.trim(),k=document.getElementById('arch-k').value.trim(),a=document.getElementById('arch-a').value.trim();
+  if(q.length<10||!k){alert('Заполни условие и ключевые слова!');return;}
+  const code='OMEGA999:'+btoa(unescape(encodeURIComponent(JSON.stringify({q,k:k.split(',').map(x=>x.trim().toLowerCase()),a}))));
+  navigator.clipboard.writeText(code);
+  alert('✔ Код Вызова Мастера скопирован в буфер! Отправь его в Telegram.');
+};
+
+window.loadChallenge=()=>{
+  const raw=document.getElementById('arch-in').value.trim();
+  if(!raw.startsWith('OMEGA999:')){alert('Неверный формат кода OMEGA999:...');return;}
+  try{
+    const obj=JSON.parse(decodeURIComponent(escape(atob(raw.slice(9)))));
+    const box=document.getElementById('arch-play');
+    box.innerHTML=`<div class="card"><b>ВЫЗОВ МАСТЕРА:</b> ${obj.q}</div><textarea id="arch-ans" placeholder="Твоя разгадка..."></textarea><button class="sbtn" id="arch-chk">⚡ ПРОВЕРИТЬ ОТВЕТ</button><div id="arch-fb" style="margin-top:8px;font-weight:800"></div>`;
+    document.getElementById('arch-chk').onclick=()=>{
+      const txt=document.getElementById('arch-ans').value.toLowerCase();
+      const hit=obj.k.some(w=>w&&txt.includes(w));
+      const fb=document.getElementById('arch-fb');
+      fb.style.color=hit?'#34d399':'#f43f5e';
+      fb.innerText=hit?`✔ ВЫЗОВ МАСТЕРА ПРОЙДЕН! Эталон: ${obj.a}`:`✘ Мимо скрытого ключа. Попробуй глубже!`;
+      if(window.logBrainEvent)window.logBrainEvent(hit,1300);
+    };
+  }catch(e){alert('Ошибка чтения кода');}
+};
+
+// 2. ТУМАН РЕАЛЬНОСТИ (10 ХОДОВ)
+let fogStarted=false,fogIdx=0,fogLog=[];
+const FOG_QS=[
+  {q:'1/10: В опросе 500 клиентов 97% довольны, но выручка падает. Главная ошибка?',o:['Ошибка выжившего (не опрошены ушедшие)','Малая выборка','Нужна реклама'],a:0},
+  {q:'2/10: Тест на редкую болезнь (1 из 10 000) точен на 99% и дал «+». Шанс болезни?',o:['Меньше 1% (эффект базового процента)','99%','50%'],a:0},
+  {q:'3/10: В дилемме заключённого единственное равновесие по Нэшу — это...',o:['Взаимное предательство','Взаимное сотрудничество','Случайный выбор'],a:0},
+  {q:'4/10: Сотрудникам платят за число закрытых тикетов, и качество рухнуло. Это...',o:['Закон Гудхарта','Эффект Даннинга-Крюгера','Принцип Парето'],a:0},
+  {q:'5/10: В задаче Монти Холла смена двери после открытия пустой повышает шанс до...',o:['66.7% (2/3)','50%','33.3%'],a:0},
+  {q:'6/10: Оппонент ставит жёсткий дедлайн «решай за 5 минут или ухожу». Лучший ход?',o:['Заморозить таймер и перевести в факты','Срочно согласиться','Начать оправдываться'],a:0},
+  {q:'7/10: При вероятности успеха 40% и высокой цене ошибки доля ставки по Келли...',o:['Минимальная (тестовый вход)','100% капитала','80% капитала'],a:0},
+  {q:'8/10: На перекрёстке поставили камеры — мелких ДТП стало больше, смертей 0. Почему?',o:['Резкое торможение перед камерой','Камеры слепят водителей','Вырос трафик'],a:0},
+  {q:'9/10: Конкурент обещает «вернём разницу и дадим скидку 10%», и цены на рынке выросли. Почему?',o:['Скрытый механизм удержания картельной цены','Ошибка бухгалтерии','Рост налогов'],a:0},
+  {q:'10/10: Вы вложили 2 года в убыточный проект и не хотите закрывать его из-за затрат. Это...',o:['Ошибка невозвратных затрат','Эффект ореола','Систематическая ошибка'],a:0}
+];
+
+function startFog(){fogStarted=true;fogIdx=0;fogLog=[];renderFog();}
+function renderFog(){
+  const stg=document.getElementById('fog-stage');
+  if(fogIdx>=FOG_QS.length){
+    const wins=fogLog.filter(x=>x.ok).length;
+    const avgConf=Math.round(fogLog.reduce((a,b)=>a+b.conf,0)/10);
+    const realAcc=wins*10;
+    const bias=avgConf-realAcc;
+    stg.innerHTML=`<div class="card" style="border-color:#34d399"><h3>🌫️ ТУМАН РАССЕЯЛСЯ — ИТОГИ 10 ХОДОВ:</h3><p>Реальная точность: <b>${realAcc}% (${wins}/10)</b> | Твоя средняя уверенность: <b>${avgConf}%</b></p><p>${bias>15?'⚠ Выявлена самоуверенность (+'+bias+'%): ты переоцениваешь точность своих догадок вслепую.':bias<-15?'💡 Выявлена излишняя осторожность: ты знаешь больше, чем доверяешь себе!':'✔ Идеальная калибровка интуиции!'}</p><button class="sbtn" onclick="startFog()">🔄 ПРОЙТИ НОВЫЙ ТУМАН</button></div>`;
+    return;
+  }
+  const it=FOG_QS[fogIdx];
+  stg.innerHTML=`<div class="card" style="font-size:16px">${it.q}</div><div style="margin-bottom:10px;font-size:13px;color:#fbbf24">Твоя уверенность в ответе: <b id="cval">75%</b> <input type="range" id="crng" min="50" max="99" value="75" oninput="document.getElementById('cval').innerText=this.value+'%'"></div>`+it.o.map((tx,i)=>`<button class="opt" onclick="ansFog(${i})">${i+1}. ${tx}</button>`).join('');
+}
+window.ansFog=i=>{
+  const conf=Number(document.getElementById('crng').value);
+  fogLog.push({ok:i===FOG_QS[fogIdx].a,conf});
+  fogIdx++;renderFog();
+};
+
+const DEF_TASKS=[
+  {q:'Поставщик поднял цену на 30% за день до запуска. Напиши решение БЕЗ слов: «если, надо, нужно, деньги, просто»:',k:['резерв','альтернатив','договор','транш','част','штраф','фикс']},
+  {q:'Партнёр требует 50% прибыли, но перестал работать. Напиши правило БЕЗ слов: «если, надо, нужно, деньги, просто»:',k:['вклад','результат','kpi','доли','выкуп','услов','правил']}
+];
+let curDef=0;
+function nextDeficit(){curDef=(curDef+1)%DEF_TASKS.length;document.getElementById('def-q').innerText=DEF_TASKS[curDef].q;document.getElementById('def-inp').value='';document.getElementById('def-fb').innerText='';}
+window.checkDeficit=()=>{
+  const txt=document.getElementById('def-inp').value.toLowerCase(),fb=document.getElementById('def-fb');
+  const banned=['если','надо','нужно','деньги','просто'].filter(w=>txt.includes(w));
+  if(banned.length){fb.style.color='#f43f5e';fb.innerText=`✘ НАРУШЕН ДЕФИЦИТ! Использовано запрещённое слово: «${banned.join(', ')}»`;return;}
+  const hit=DEF_TASKS[curDef].k.some(w=>txt.includes(w));
+  fb.style.color=hit?'#34d399':'#fbbf24';
+  fb.innerText=hit?'✔ ПОБЕДА В УСЛОВИЯХ ЖЁСТКОГО ДЕФИЦИТА!':'⚠ Слишком размыто — добавь конкретный рычаг управления.';
+  if(hit&&window.logBrainEvent)window.logBrainEvent(true,1400);
+};
+
+window.runClash=async()=>{
+  const ctx=document.getElementById('duel-ctx').value.trim(),p1=document.getElementById('duel-p1').value.trim(),p2=document.getElementById('duel-p2').value.trim(),out=document.getElementById('duel-out');
+  if(!ctx||!p1||!p2){alert('Заполни ситуацию и обе стратегии!');return;}
+  out.style.display='block';
+  const s1=(p1.match(/(резерв|факт|договор|этап|услов|альтернатив|фикс|пауз)/gi)||[]).length*15 + Math.min(30,p1.length/3);
+  const s2=(p2.match(/(резерв|факт|договор|этап|услов|альтернатив|фикс|пауз)/gi)||[]).length*15 + Math.min(30,p2.length/3);
+  const win=s1>=s2?'СТРАТЕГИЯ 1 (ТВОЯ)':'СТРАТЕГИЯ 2 (СОПЕРНИК)';
+  out.innerHTML=`<b>⚔️ РЕЗУЛЬТАТ СТОЛКНОВЕНИЯ: ПОБЕЖДАЕТ ${win}</b><br>Индекс устойчивости: Игрок 1 (${Math.round(s1)}) vs Игрок 2 (${Math.round(s2)}).<br><span style="color:#94a3b8;font-size:12.5px">Побеждает стратегия с опорой на факты, поэтапность и наличие запасного выхода.</span>`;
+  try{
+    const r=await fetch('http://127.0.0',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'qwen2.5:3b',prompt:`В ситуации "${ctx}" столкнулись Стратегия 1: "${p1}" и Стратегия 2: "${p2}". Кто победит и почему? Ответь в 2 предложениях.`,stream:false})});
+    const d=await r.json();if(d&&d.response)out.innerHTML+=`<br><br><b style="color:#c084fc">🤖 Симуляция Qwen2.5-3B:</b> ${d.response.trim()}`;
+  }catch(e){}
+};
+</script></body></html>
+

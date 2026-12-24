@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>МОДУЛЬ #07 // ДВОРЕЦ ПАМЯТИ PRO 5X</title>
+<style>
+  *{box-sizing:border-box}body{margin:0;background:#050406;color:#e5e7eb;font-family:Consolas,Segoe UI,monospace}
+  .wrap{max-width:800px;margin:20px auto;background:#09070a;border-top:3px solid #dc2626;border:1px solid #3f1d24;padding:20px;width:95%}
+  .palace{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:16px 0}
+  .room{background:#0d090d;border:1px solid #3f1d24;padding:14px;text-align:center;min-height:84px;display:flex;flex-direction:column;justify-content:center}
+  .btn{width:100%;background:#7f1d1d;border:1px solid #ef4444;color:#fff;padding:12px;font-family:inherit;font-weight:900;cursor:pointer;margin-top:8px}
+  input{width:100%;background:#0d090d;border:1px solid #dc2626;color:#fff;padding:11px;font-family:inherit;font-size:14px;margin-top:8px}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="wrap">
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #3f1d24;padding-bottom:10px">
+    <div><div style="font-size:11px;color:#ef4444;font-weight:800">МОДУЛЬ #07 // ПРОСТРАНСТВЕННАЯ МНЕМОТЕХНИКА 5X</div><div style="font-size:17px;font-weight:900">ДВОРЕЦ ПАМЯТИ: КООРДИНАТА + ОБРАЗ + КОД</div></div>
+    <div style="color:#f59e0b;font-weight:900">УРОВЕНЬ: <span id="lvl-lbl">1</span></div>
+  </div>
+  <div id="phase-info" style="margin-top:10px;font-size:13px;color:#fecaca">Нажми «СТАРТ», чтобы загрузить комнаты дворца (запомни Образ и Число в каждой комнате):</div>
+  <div class="palace" id="grid"></div>
+  <div id="quiz-box" style="display:none">
+    <div id="q-text" style="font-size:14px;font-weight:800;color:#f5eeee"></div>
+    <input id="q-inp" type="text" placeholder="Введи ответ и нажми Enter..." onkeydown="if(event.key==='Enter')checkPalace()">
+    <button class="btn" onclick="checkPalace()">✔ ПОДТВЕРДИТЬ</button>
+  </div>
+  <button class="btn" id="start-btn" onclick="startPalace()">▶ ЗАГРУЗИТЬ ДВОРЕЦ ПАМЯТИ</button>
+  <div id="fb" style="margin-top:10px;font-size:13px;font-weight:800"></div>
+</div>
+<script src="neuro_universal_boost.js"></script><script src="neuro_brain_engine_v125.js"></script>
+<script>
+const WORDS = ['ЯКОРЬ','СКАЛЬПЕЛЬ','МАЯК','КОМПАС','ЗЕРКАЛО','ЩИТ','МАТРИЦА','КЛЮЧ','РЕАКТОР','КРИСТАЛЛ','МОЛНИЯ','ШАХМАТЫ'];
+let lvl = 1, rooms = [], phase = 'idle', mathAns = 0, targetRoom = null;
+
+window.startPalace = function() {
+  const count = Math.min(9, 3 + lvl);
+  const pool = [...WORDS].sort(() => Math.random() - 0.5);
+  rooms = Array.from({length: count}, (_, i) => ({
+    idx: i + 1, word: pool[i % pool.length], code: 10 + Math.floor(Math.random() * 89)
+  }));
+
+  const grid = document.getElementById('grid');
+  grid.innerHTML = rooms.map(r => `<div class="room"><div style="font-size:10px;color:#71717a">КОМНАТА #${r.idx}</div><div style="font-size:16px;font-weight:900;color:#ef4444;margin:3px 0">${r.word}</div><div style="font-size:13px;color:#f5eeee">КОД: <b>${r.code}</b></div></div>`).join('');
+
+  document.getElementById('start-btn').style.display = 'none';
+  document.getElementById('quiz-box').style.display = 'none';
+  document.getElementById('fb').innerText = '';
+  const showMs = Math.max(3500, 7500 - lvl * 400);
+  document.getElementById('phase-info').innerText = `⏳ ЗАПОМИНАЙ СВЯЗКИ (${(showMs/1000).toFixed(1)} сек)...`;
+
+  setTimeout(() => {
+    grid.innerHTML = rooms.map(r => `<div class="room"><div style="font-size:11px;color:#3f1d24">КОМНАТА #${r.idx}</div><div style="font-size:18px;color:#3f1d24">???</div></div>`).join('');
+    const a = 24 + Math.floor(Math.random() * 40), b = 17 + Math.floor(Math.random() * 35);
+    mathAns = a + b;
+    phase = 'barrier';
+    document.getElementById('phase-info').innerText = '⚡ ИНТЕРФЕРЕНЦИОННЫЙ БАРЬЕР (Очистка эха памяти):';
+    document.getElementById('quiz-box').style.display = 'block';
+    document.getElementById('q-text').innerText = `Реши пример, чтобы перейти к проверке дворца: ${a} + ${b} = ?`;
+    const inp = document.getElementById('q-inp'); inp.value = ''; inp.focus();
+  }, showMs);
+};
+
+window.checkPalace = function() {
+  const inp = document.getElementById('q-inp'), val = inp.value.trim().toUpperCase(), fb = document.getElementById('fb');
+  if (!val) return;
+  inp.value = '';
+
+  if (phase === 'barrier') {
+    if (Number(val) !== mathAns) {
+      fb.style.color = '#ef4444'; fb.innerText = '✘ Неверный счёт! Попробуй ещё раз.'; return;
+    }
+    phase = 'recall';
+    targetRoom = rooms[Math.floor(Math.random() * rooms.length)];
+    const askCode = Math.random() > 0.45;
+    targetRoom.askCode = askCode;
+    document.getElementById('phase-info').innerText = '🧠 ВОССТАНОВЛЕНИЕ ИЗ ДВОРЦА ПАМЯТИ:';
+    document.getElementById('q-text').innerText = askCode
+      ? `Какой ДВУЗНАЧНЫЙ КОД лежал в Комнате #${targetRoom.idx} (рядом со словом «${targetRoom.word}»)?`
+      : `Какой ОБРАЗ/СЛОВО находилось в Комнате #${targetRoom.idx} (с кодом ${targetRoom.code})?`;
+    inp.focus();
+    return;
+  }
+
+  if (phase === 'recall') {
+    const expected = targetRoom.askCode ? String(targetRoom.code) : targetRoom.word;
+    document.getElementById('quiz-box').style.display = 'none';
+    document.getElementById('start-btn').style.display = 'block';
+    if (val === expected) {
+      lvl++; document.getElementById('lvl-lbl').innerText = lvl;
+      fb.style.color = '#10b981';
+      fb.innerText = `✔ ИДЕАЛЬНО! Комната #${targetRoom.idx}: ${targetRoom.word} — ${targetRoom.code}. Уровень повышен!`;
+    } else {
+      fb.style.color = '#ef4444';
+      fb.innerText = `✘ ОШИБКА! В Комнате #${targetRoom.idx} было: ${targetRoom.word} — ${targetRoom.code}.`;
+    }
+  }
+};
+</script><script src="neuro_curriculum_v141.js"></script></body></html>
+
+
+
+

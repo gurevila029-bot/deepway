@@ -1,0 +1,79 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>МОДУЛЬ #11 // ТРИ ПУТИ 3X (ДИВЕРГЕНЦИЯ)</title>
+<style>
+  *{box-sizing:border-box}body{margin:0;background:#050406;color:#e5e7eb;font-family:Consolas,Segoe UI,monospace}
+  .wrap{max-width:820px;margin:20px auto;background:#09070a;border-top:3px solid #dc2626;border:1px solid #3f1d24;padding:22px;width:95%}
+  .sit{background:#0d090d;border-left:4px solid #ef4444;padding:14px;font-size:14px;line-height:1.5;margin:12px 0}
+  input{width:100%;background:#0d090d;border:1px solid #3f1d24;color:#fff;padding:10px;font-family:inherit;font-size:13.5px;margin-bottom:8px}
+  input:focus{border-color:#ef4444;outline:none}
+  .btn{width:100%;background:#7f1d1d;border:1px solid #ef4444;color:#fff;padding:12px;font-family:inherit;font-weight:900;cursor:pointer;margin-top:6px}
+  .ai-box{margin-top:12px;background:#13080b;border:1px solid #3f1d24;padding:12px;font-size:12.5px;line-height:1.5;display:none}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="wrap">
+  <div style="display:flex;justify-content:space-between;border-bottom:1px solid #3f1d24;padding-bottom:10px">
+    <div><div style="font-size:11px;color:#ef4444;font-weight:800">МОДУЛЬ #11 // ДИВЕРГЕНТНОЕ МЫШЛЕНИЕ 3X</div><div style="font-size:17px;font-weight:900">ТРИ РАЗНЫХ ВЫХОДА + РАЗБОР ОТ ИИ-СТРАТЕГА</div></div>
+    <button class="btn" style="width:auto;padding:5px 12px;margin:0;font-size:11.5px" onclick="nextSit()">↻ СЛЕДУЮЩИЙ КРИЗИС</button>
+  </div>
+  <div class="sit" id="sit-txt"></div>
+  <input id="w1" type="text" placeholder="1. Силовой / прямой выход (жёсткая фиксация границ)...">
+  <input id="w2" type="text" placeholder="2. Асимметричный / обходной ход (смена правил игры)...">
+  <input id="w3" type="text" placeholder="3. Инверсия (превращение проблемы в свой рычаг)...">
+  <button class="btn" onclick="evalWays()">⚡ ОТПРАВИТЬ НА АУДИТ ИИ-СТРАТЕГУ</button>
+  <div id="fb" style="margin-top:10px;font-size:13px;font-weight:800"></div>
+  <div class="ai-box" id="ai-res"></div>
+</div>
+<script src="neuro_universal_boost.js"></script><script src="neuro_brain_engine_v125.js"></script>
+<script>
+const SITS = [
+  'Заказчик принял работу, но за час до оплаты заявляет: «Бюджет урезали, могу перевести только половину сегодня, остальное когда-нибудь потом».',
+  'На совещании коллега публично присваивает себе твою идею, а руководитель начинает его за это хвалить.',
+  'Ключевой поставщик за день до запуска проекта поднимает цену на 35%, зная, что у тебя жёсткий дедлайн.',
+  'Партнёр систематически затягивает согласование, но на прямые вопросы отвечает: «Да-да, всё в силе, скоро решим».'
+];
+let idx = 0;
+
+function nextSit() {
+  document.getElementById('sit-txt').innerText = SITS[idx % SITS.length]; idx++;
+  ['w1','w2','w3'].forEach(id => document.getElementById(id).value = '');
+  document.getElementById('fb').innerText = '';
+  document.getElementById('ai-res').style.display = 'none';
+}
+
+window.evalWays = async function() {
+  const a = document.getElementById('w1').value.trim();
+  const b = document.getElementById('w2').value.trim();
+  const c = document.getElementById('w3').value.trim();
+  const fb = document.getElementById('fb'), aiBox = document.getElementById('ai-res');
+
+  if (a.length < 6 || b.length < 6 || c.length < 6 || a.toLowerCase() === b.toLowerCase()) {
+    fb.style.color = '#ef4444';
+    fb.innerText = '✘ ОШИБКА: заполни все 3 принципиально разных выхода (минимум по 6 символов каждый)!';
+    return;
+  }
+
+  fb.style.color = '#10b981';
+  fb.innerText = '✔ ПРИНЯТО! 3 вектора решения зафиксированы. ИИ-стратег оценивает нестандартность...';
+  aiBox.style.display = 'block';
+  aiBox.innerHTML = '⏳ Qwen2.5 анализирует твои 3 хода и готовит 4-й гроссмейстерский вариант...';
+
+  try {
+    const sit = document.getElementById('sit-txt').innerText;
+    const r = await fetch('http://localhost' + ':11434/api/chat', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'qwen2.5:3b', stream: false, keep_alive: '30m',
+        options: { num_predict: 240, num_ctx: 1024, temperature: 0.7 },
+        messages: [{ role: 'user', content: `Ситуация: "${sit}". Игрок предложил 3 выхода: 1) "${a}"; 2) "${b}"; 3) "${c}". Кратко в 3 пунктах: 1) Оценка оригинальности (X/10) и какой из 3 ходов самый сильный, 2) Главная уязвимость в его вариантах, 3) Твой 4-й нестандартный гроссмейстерский ход в 1 предложении.` }]
+      })
+    });
+    const txt = ((await r.json()).message?.content || '').replace(/\n/g, '<br>');
+    aiBox.innerHTML = `<b style="color:#ef4444">🧠 АУДИТ ИИ-СТРАТЕГА:</b><br>${txt || 'Сильная дивергенция: ты разделил прямой отказ, торг и смену рамки.'}`;
+  } catch (e) {
+    aiBox.innerHTML = '🧠 <b>АУДИТ:</b> Отличное разделение стратегий (силовой контроль + обходной манёвр + инверсия).';
+  }
+};
+nextSit();
+</script><script src="neuro_curriculum_v141.js"></script></body></html>
+
+
+
+

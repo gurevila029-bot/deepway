@@ -1,0 +1,241 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>МОДУЛЬ #08 // ДОСКА ШЕРЛОКА ОМЕГА-5X</title>
+<style>
+  *{box-sizing:border-box}body{margin:0;background:#050406;color:#e5e7eb;font-family:Consolas,Segoe UI,monospace}
+  .top{background:#09070a;border-bottom:1px solid #3f1d24;padding:8px 16px;display:flex;justify-content:space-between;align-items:center}
+  .nbtn{background:#18090c;border:1px solid #dc2626;color:#fecaca;padding:5px 12px;font-family:inherit;font-weight:800;font-size:12px;cursor:pointer}
+  .wrap{max-width:940px;margin:14px auto;background:#09070a;border-top:3px solid #dc2626;border:1px solid #3f1d24;padding:18px;width:96%}
+  .tbar{height:6px;background:#180c0f;margin:8px 0}.tfill{height:100%;background:#ef4444;width:100%;transition:width 0.1s linear}
+  .clues-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:12px 0}
+  .clue-card{background:#0d090d;border:2px solid #271216;padding:12px;cursor:pointer;font-size:13px;line-height:1.45;transition:0.1s;user-select:none}
+  .clue-card:hover{border-color:#ef4444;background:#170b10}
+  .clue-card.sel{border-color:#fbbf24;background:#26150a;box-shadow:0 0 12px rgba(251,191,36,0.3)}
+  .ctrl-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+  .cbtn{flex:1;min-width:160px;background:#18090c;border:1px solid #3f1d24;color:#fecaca;padding:9px 12px;font-family:inherit;font-weight:800;font-size:12px;cursor:pointer}
+  .cbtn:hover{border-color:#ef4444;color:#fff}
+  @media(max-width:650px){.clues-grid{grid-template-columns:1fr}}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <div style="display:flex;gap:8px">
+    <button class="nbtn" onclick="location.href='../index.html?skipIntro=1'">← МЕНЮ</button>
+    <button class="nbtn" onclick="location.href='../neuro_dashboard_3d.html'">🧬 3D-ПРОФИЛЬ</button>
+  </div>
+  <div style="font-size:12px;color:#f59e0b;font-weight:800">МОДУЛЬ #08 // ДЕДУКЦИЯ И АУДИТ УЛИК (Gc)</div>
+</div>
+<div class="wrap">
+  <div style="display:flex;justify-content:space-between;border-bottom:1px solid #3f1d24;padding-bottom:8px;font-size:12px;flex-wrap:wrap;gap:6px">
+    <span id="lvl-lbl" style="color:#ef4444;font-weight:900">УРОВЕНЬ 1/3 • ВЫБЕРИ 2 ПРОТИВОРЕЧАЩИЕ КАРТОЧКИ</span>
+    <span id="tm-lbl" style="color:#f59e0b;font-weight:900">35.0с</span>
+  </div>
+  <div class="tbar"><div class="tfill" id="tfill"></div></div>
+  <div id="case-title" style="font-size:14px;color:#fbbf24;font-weight:800;margin-top:4px"></div>
+  <div class="clues-grid" id="board"></div>
+  <div id="fb" style="margin-top:10px;font-size:13px;font-weight:800;min-height:22px;line-height:1.45"></div>
+  <div class="ctrl-row">
+    <button type="button" class="cbtn" onmousedown="event.preventDefault();loadCase()">⏭ ПРОПУСТИТЬ (НЕ ЗНАЮ)</button>
+    <button type="button" class="cbtn" style="border-color:#10b981;color:#a7f3d0" onmousedown="event.preventDefault();banCurrentCase()">✔ ПОНЯЛ НА 100% — УБРАТЬ</button>
+    <button type="button" class="cbtn" style="background:#7f1d1d;border-color:#ef4444;color:#fff" onmousedown="event.preventDefault();boostDiff()">🔥 ПОВЫСИТЬ СЛОЖНОСТЬ (БОЛЬШЕ КАРТОЧЕК)</button>
+  </div>
+</div>
+<script src="neuro_brain_engine_v125.js"></script>
+<script>
+const LETTERS = ['А','Б','В','Г','Д','Е','Ж','З'];
+const NOISE_POOL = [
+  'Договор аренды офиса продлён на 12 месяцев с фиксированной ставкой.',
+  'Все закрывающие акты за прошлый квартал переданы в архив в электронном виде.',
+  'Температура на складе в течение суток держалась в пределах норматива +6 °C.',
+  'Оплата услуг связи прошла по безналичному расчёту без комиссии.',
+  'Входной журнал охраны подтверждает, что в здание заходили только штатные сотрудники.',
+  'Резервное копирование базы данных выполнено автоматически в 03:00 ночи.'
+];
+
+const CASES_DB = [
+  {
+    id: 'sh1', title: 'ДЕЛО: ПЕРЕХВАТ ЛЖИ В ПЕРЕПИСКЕ О СРОКАХ',
+    bad1: 'Подрядчик в 16:40 написал: «Макет полностью готов, сейчас загружаю файлы, через 5 минут пришлю ссылку».',
+    bad2: 'В 17:10 тот же подрядчик пишет: «Дизайнер только что сел за работу, исходников пока вообще нет».',
+    noise: ['Оплата аванса в размере 50% поступила на расчётный счёт три дня назад.', 'Техническое задание было согласовано обеими сторонами без правок.'],
+    exp: 'Прямое противоречие в переписке: в 16:40 макет был «полностью готов», а в 17:10 «исходников ещё нет».'
+  },
+  {
+    id: 'sh2', title: 'ДЕЛО: ПОДДЕЛЬНОЕ ПЛАТЁЖНОЕ ПОРУЧЕНИЕ',
+    bad1: 'Бухгалтер утверждает, что отправила перевод в 14:00 и сразу получила SMS-подтверждение.',
+    bad2: 'В 13:55 бухгалтер ушла на обед, оставив заблокированный телефон на рабочем столе.',
+    noise: ['Банк подтвердил, что перевод требует ввода одноразового SMS-кода перед отправкой.', 'Сумма платежа составила 480 000 ₽ по рамочному контракту.'],
+    exp: 'Без доступа к телефону в 14:00 невозможно было ввести SMS-код для подтверждения платежа.'
+  },
+  {
+    id: 'sh3', title: 'ДЕЛО: СКРЫТЫЙ КАБАЛЬНЫЙ ПУНКТ ДОГОВОРА',
+    bad1: 'Менеджер поставщика уверяет: «У нас нет никаких штрафов за задержку разгрузки, подписывайте смело».',
+    bad2: 'В пункте 11.3 договора указана неустойка 4% от суммы партии за каждый час простоя машины.',
+    noise: ['Гарантия на поставляемое оборудование действует 24 месяца с даты акта.', 'Доставка осуществляется силами транспортной компании поставщика.'],
+    exp: 'Устное обещание об отсутствии штрафов прямо опровергается пунктом 11.3 договора.'
+  },
+  {
+    id: 'sh4', title: 'ДЕЛО: ЛОЖНОЕ АЛИБИ СВИДЕТЕЛЯ',
+    bad1: 'Свидетель утверждает, что 18 июня в 19:00 в Пермском крае уже стояла глухая ночь и горели фонари.',
+    bad2: 'По сводке метеослужбы 18 июня в этом регионе солнце заходит только в 22:18, стояла ясная погода.',
+    noise: ['На асфальте у перекрёстка зафиксирован тормозной путь длиной 14 метров.', 'Автомобиль подозреваемого зарегистрирован в соседнем районе.'],
+    exp: 'Астрономическая нестыковка: 18 июня в 19:00 в этих широтах яркий дневной свет.'
+  },
+  {
+    id: 'sh5', title: 'ДЕЛО: МАНИПУЛЯЦИЯ С «ДРУГИМ ПОКУПАТЕЛЕМ»',
+    bad1: 'Продавец заявляет: «У меня уже стоит клиент с наличными, который забирает товар прямо сейчас без торга».',
+    bad2: 'Через 20 минут тот же продавец сам перезванивает и предлагает скидку 25%, если ты переведёшь задаток сегодня.',
+    noise: ['Товар находится на складе в заводской упаковке с полной комплектацией.', 'Средняя рыночная цена аналогичной модели выросла на 8% за квартал.'],
+    exp: 'Если бы реальный покупатель уже забирал товар без торга, продавец не стал бы сам звонить и давать скидку 25%.'
+  }
+];
+
+function buildProceduralCase() {
+  const dist = (2 + Math.floor(Math.random() * 4)) * 120;
+  const hrs = 2;
+  const realSpd = Math.round(dist / hrs);
+  const startSum = (20 + Math.floor(Math.random() * 30)) * 10000;
+  const spent = 150000;
+  const fakeLeft = startSum - spent + 90000;
+
+  if (Math.random() > 0.5) {
+    return {
+      id: 'proc_' + Math.random(),
+      title: 'ДЕЛО-АУДИТ: ПРОВЕРКА СКОРОСТИ И МАРШРУТА',
+      bad1: `Водитель клянётся, что весь путь (${dist} км) ехал строго не быстрее 80 км/ч без нарушений.`,
+      bad2: `По GPS-трекеру машина выехала в 09:00, а в 11:00 уже разгружалась в точке назначения.`,
+      noise: ['Вес груза по накладной составил 1.8 тонны.', 'Пломба на дверях фургона при осмотре не нарушена.'],
+      exp: `Проехать ${dist} км за ${hrs} часа со скоростью 80 км/ч физически невозможно (нужна средняя скорость ${realSpd} км/ч).`
+    };
+  }
+  return {
+    id: 'proc_' + Math.random(),
+    title: 'ДЕЛО-АУДИТ: БАЛАНС СЧЁТА ПРОЕКТА',
+    bad1: `Руководитель отдела отчитался, что после всех закупок на счёте осталось ровно ${fakeLeft.toLocaleString('ru-RU')} ₽.`,
+    bad2: `По выписке банка стартовый бюджет составлял ${startSum.toLocaleString('ru-RU')} ₽, а расход по чекам равен ${spent.toLocaleString('ru-RU')} ₽.`,
+    noise: ['Все чеки проведены через онлайн-кассу в рабочее время.', 'Налоговая отчётность за период сдана без замечаний.'],
+    exp: `Арифметический подлог: ${startSum.toLocaleString('ru-RU')} − ${spent.toLocaleString('ru-RU')} = ${(startSum - spent).toLocaleString('ru-RU')} ₽, а не ${fakeLeft.toLocaleString('ru-RU')} ₽.`
+  };
+}
+
+function shuffle(arr) {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+let banned = JSON.parse(localStorage.getItem('abyss_sherlock_banned') || '[]');
+let diffLvl = Number(localStorage.getItem('abyss_sherlock_lvl') || '1');
+if (diffLvl < 1 || diffLvl > 3) diffLvl = 1;
+
+let curCase = null, selected = [], t0 = 0, iv = null, locked = false, cIdx = 0;
+
+window.banCurrentCase = function() {
+  if (curCase && curCase.id && !banned.includes(curCase.id)) {
+    banned.push(curCase.id);
+    localStorage.setItem('abyss_sherlock_banned', JSON.stringify(banned));
+  }
+  loadCase();
+};
+
+window.boostDiff = function() {
+  diffLvl = (diffLvl % 3) + 1;
+  localStorage.setItem('abyss_sherlock_lvl', String(diffLvl));
+  loadCase();
+};
+
+window.loadCase = function() {
+  clearInterval(iv);
+  selected = [];
+  locked = false;
+  document.getElementById('fb').innerText = '';
+
+  const activePool = CASES_DB.filter(c => !banned.includes(c.id));
+  let base = null;
+  if (activePool.length > 0 && Math.random() < 0.6) {
+    base = activePool[cIdx % activePool.length];
+    cIdx++;
+  } else {
+    base = buildProceduralCase();
+  }
+
+  const totalCards = diffLvl === 1 ? 4 : diffLvl === 2 ? 6 : 8;
+  const limitSec = diffLvl === 1 ? 35 : diffLvl === 2 ? 28 : 22;
+
+  const rawCards = [
+    { txt: base.bad1, isConflict: true },
+    { txt: base.bad2, isConflict: true }
+  ];
+  const extraNoise = shuffle([...base.noise, ...NOISE_POOL]);
+  while (rawCards.length < totalCards) {
+    rawCards.push({ txt: extraNoise[rawCards.length - 2], isConflict: false });
+  }
+
+  const mixedCards = shuffle(rawCards);
+  curCase = { id: base.id, title: base.title, cards: mixedCards, exp: base.exp };
+
+  document.getElementById('lvl-lbl').innerText = `УРОВЕНЬ ${diffLvl}/3 (${totalCards} УЛИК • ${limitSec}с) • НАЙДИ 2 ПРОТИВОРЕЧАЩИЕ КАРТОЧКИ`;
+  document.getElementById('case-title').innerText = curCase.title;
+
+  const board = document.getElementById('board');
+  board.innerHTML = '';
+  mixedCards.forEach((item, idx) => {
+    const card = document.createElement('div');
+    card.className = 'clue-card';
+    card.innerHTML = `<b style="color:#ef4444">УЛИКА ${LETTERS[idx]}:</b> ${item.txt}`;
+    card.onmousedown = e => {
+      e.preventDefault();
+      if (locked) return;
+      if (selected.includes(idx)) {
+        selected = selected.filter(x => x !== idx);
+        card.classList.remove('sel');
+      } else {
+        selected.push(idx);
+        card.classList.add('sel');
+      }
+      if (selected.length === 2) verifyPair();
+    };
+    board.appendChild(card);
+  });
+
+  t0 = performance.now();
+  const limitMs = limitSec * 1000;
+  iv = setInterval(() => {
+    const left = Math.max(0, limitMs - (performance.now() - t0));
+    document.getElementById('tfill').style.width = ((left / limitMs) * 100) + '%';
+    document.getElementById('tm-lbl').innerText = (left / 1000).toFixed(1) + 'с';
+    if (left <= 0 && !locked) {
+      locked = true; clearInterval(iv);
+      document.getElementById('fb').style.color = '#ef4444';
+      document.getElementById('fb').innerText = '✘ ВРЕМЯ ВЫШЛО! Противоречие не найдено.';
+      if (window.logBrainEvent) window.logBrainEvent(false, limitMs);
+      setTimeout(loadCase, 2200);
+    }
+  }, 100);
+};
+
+function verifyPair() {
+  locked = true;
+  clearInterval(iv);
+  const rt = Math.round(performance.now() - t0);
+  const c1 = curCase.cards[selected[0]];
+  const c2 = curCase.cards[selected[1]];
+  const fb = document.getElementById('fb');
+
+  if (c1 && c2 && c1.isConflict && c2.isConflict) {
+    fb.style.color = '#10b981';
+    fb.innerHTML = '✔ ПРОТИВОРЕЧИЕ ВСКРЫТО (' + (rt/1000).toFixed(1) + 'с)! ' + curCase.exp;
+    if (window.logBrainEvent) window.logBrainEvent(true, rt);
+    setTimeout(loadCase, 2600);
+  } else {
+    fb.style.color = '#ef4444';
+    fb.innerHTML = '✘ НЕВЕРНАЯ СВЯЗКА! ' + curCase.exp;
+    if (window.logBrainEvent) window.logBrainEvent(false, rt);
+    setTimeout(loadCase, 2600);
+  }
+}
+
+loadCase();
+</script></body></html>
+
+
+

@@ -1,0 +1,147 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>БАЙЕСОВСКИЙ РАДАР 100X // 999 IQ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050406;color:#e5e7eb;font-family:Consolas,monospace}
+.top{background:#09070a;border-bottom:2px solid #ef4444;padding:10px 20px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:#18090c;border:1px solid #dc2626;color:#fecaca;padding:6px 14px;font-weight:800;cursor:pointer}
+.grid{max-width:1140px;margin:18px auto;padding:0 16px;display:grid;grid-template-columns:460px 1fr;gap:18px}
+.box{background:#09070a;border:1px solid #3f1d24;border-top:3px solid #ef4444;padding:18px}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.hbox{background:#0e090d;border:1px solid #271216;padding:8px;text-align:center}
+.radar{display:grid;gap:6px;margin-top:10px}
+.cell{aspect-ratio:1;background:#0e090d;border:1px solid #3f1d24;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;font-weight:900;transition:0.15s;position:relative}
+.cell:hover{border-color:#fbbf24;background:#1c0c12}
+.btn{width:100%;background:#991b1b;border:1px solid #ef4444;color:#fff;padding:12px;font-weight:900;cursor:pointer;margin-top:10px;font-family:inherit}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <div style="display:flex;gap:8px"><button class="nbtn" onclick="location.href='index.html?skipIntro=1'">← ГЛАВНОЕ МЕНЮ [ESC]</button><button class="nbtn" onclick="location.href='neuro_dashboard_3d.html'">🧬 3D-ПРОФИЛЬ</button></div>
+  <b style="color:#ef4444">📡 БАЙЕСОВСКАЯ ЛАБОРАТОРИЯ ВЕРОЯТНОСТЕЙ (ВЕКСЛЕР / Gf)</b>
+</div>
+<div class="grid">
+  <div class="box">
+    <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px">
+      <span>СКАНОВ: <b id="sc" style="color:#fbbf24">0 / 5</b></span>
+      <span>ДАТЧИК: <b id="acc-lbl" style="color:#10b981">80%</b></span>
+      <span>РЕЖИМ: <b id="md" style="color:#38bdf8">СКАН</b></span>
+    </div>
+    <div class="radar" id="rd"></div>
+    <button class="btn" id="act-btn" onclick="toggleStrike()">🎯 ПЕРЕКЛЮЧИТЬ В РЕЖИМ УДАРА ПО ЦЕЛИ</button>
+  </div>
+  <div class="box">
+    <div class="hud">
+      <div class="hbox"><div style="font-size:10px;color:#a1a1aa">BAYES-IQ</div><div id="biq" style="font-size:15px;font-weight:900;color:#10b981">—</div></div>
+      <div class="hbox"><div style="font-size:10px;color:#a1a1aa">ТОЧНЫХ УДАРОВ</div><div id="bwins" style="font-size:15px;font-weight:900;color:#fbbf24">—</div></div>
+      <div class="hbox"><div style="font-size:10px;color:#a1a1aa">ЛУЧ Gf РАДАРА</div><div id="bgf" style="font-size:15px;font-weight:900;color:#38bdf8">—</div></div>
+      <div class="hbox"><div style="font-size:10px;color:#a1a1aa">УРОВЕНЬ</div><div id="btier" style="font-size:15px;font-weight:900;color:#ef4444">TIER 1</div></div>
+    </div>
+    <div id="brief" style="font-size:12.5px;line-height:1.5;color:#d4d4d8;background:#120a0e;border-left:3px solid #fbbf24;padding:10px;margin-bottom:10px">—</div>
+    <div id="log" style="background:#0d090d;border:1px solid #271216;padding:10px;height:165px;overflow-y:auto;font-size:12px;line-height:1.55"></div>
+    <div id="fb" style="margin-top:10px;font-size:13.5px;font-weight:900;line-height:1.4"></div>
+  </div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+const B_KEY='abyss_bayes_pro_244';
+let prof=JSON.parse(localStorage.getItem(B_KEY)||'{"iq":106.0,"wins":0,"tot":0}');
+let sz=4,totCells=16,sensAcc=0.8,moving=false,target=0,scans=0,maxScans=5,strike=false,over=false,t0=0;
+let hits=new Array(),checks=new Array(),probs=new Array();
+
+function iqPct(iq){const z=(iq-100)/15,t=1/(1+0.2316419*Math.abs(z)),d=0.3989423*Math.exp(-z*z/2);let p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));if(z>0)p=1-p;return(p*100).toFixed(1);}
+function updHud(){
+  const s=window.getRealBrainStats?window.getRealBrainStats():{};
+  const tier=prof.wins<3?1:prof.wins<7?2:prof.wins<12?3:4;
+  document.getElementById('biq').innerHTML=prof.iq.toFixed(2)+' IQ<div style="font-size:9.5px;color:#fbbf24">Выше '+iqPct(prof.iq)+'%</div>';
+  document.getElementById('bwins').innerText=prof.wins+' / '+prof.tot;
+  document.getElementById('bgf').innerText=Number(s.chcGf||38.2).toFixed(1)+'%';
+  document.getElementById('btier').innerText='TIER '+tier+'/4';
+}
+
+function init(){
+  const tier=prof.wins<3?1:prof.wins<7?2:prof.wins<12?3:4;
+  sz=tier===1?4:5;totCells=sz*sz;sensAcc=tier===1?0.80:tier===2?0.75:0.70;moving=(tier===4);maxScans=sz===4?5:6;
+  target=Math.floor(Math.random()*totCells);scans=0;strike=false;over=false;t0=performance.now();
+  hits=new Array(totCells).fill(0);checks=new Array(totCells).fill(0);
+  probs=new Array(totCells).fill(1/totCells);
+  document.getElementById('acc-lbl').innerText=Math.round(sensAcc*100)+'%';
+  document.getElementById('brief').innerHTML=`<b>TIER ${tier}:</b> Сетка ${sz}×${sz} (${totCells} сект.). Точность датчика: <b>${Math.round(sensAcc*100)}%</b>. ${moving?'<span style="color:#ef4444">ВНИМАНИЕ: цель меняет сектор каждые 2 скана!</span>':'Цель статична.'}`;
+  document.getElementById('log').innerHTML=`> Априорная вероятность каждого из ${totCells} секторов: ${(100/totCells).toFixed(1)}%.<br>`;
+  document.getElementById('fb').innerText='';updHud();updCtrl();draw();
+}
+
+function updCtrl(){
+  document.getElementById('sc').innerText=scans+' / '+maxScans;
+  document.getElementById('md').innerText=strike?'🔥 БОЕВОЙ УДАР':'📡 СКАН';
+  document.getElementById('md').style.color=strike?'#ef4444':'#38bdf8';
+  const b=document.getElementById('act-btn');
+  b.innerText=strike?'📡 ВЕРНУТЬСЯ К СКАНИРОВАНИЮ':'🎯 ПЕРЕКЛЮЧИТЬ В РЕЖИМ УДАРА ПО ЦЕЛИ';
+  b.style.background=strike?'#1e3a8a':'#991b1b';
+}
+window.toggleStrike=()=>{if(!over){strike=!strike;updCtrl();}};
+
+function bayesUpdate(idx,isHit){
+  const fp=1-sensAcc;
+  let sum=0;
+  for(let i=0;i<totCells;i++){
+    const lik=(i===idx)?(isHit?sensAcc:(1-sensAcc)):(isHit?fp:(1-fp));
+    probs[i]*=lik;sum+=probs[i];
+  }
+  for(let i=0;i<totCells;i++)probs[i]/=sum;
+}
+
+function draw(){
+  const r=document.getElementById('rd');r.style.gridTemplateColumns=`repeat(${sz},1fr)`;r.innerHTML='';
+  const maxP=Math.max(...probs);
+  for(let i=0;i<totCells;i++){
+    const c=document.createElement('div');c.className='cell';
+    let st=checks[i]===0?'?':(hits[i]>0?'⚠ '+hits[i]+'/'+checks[i]:'○ 0/'+checks[i]);
+    let sub='';
+    if(over){
+      const pct=(probs[i]*100).toFixed(1)+'%';
+      sub=`<div style="font-size:10px;color:#fbbf24">P=${pct}</div>`;
+      if(i===target){c.style.borderColor='#10b981';c.style.background='#064e3b';st='🎯 ЦЕЛЬ';}
+      else if(probs[i]===maxP){c.style.borderColor='#fbbf24';}
+    }
+    c.innerHTML=`<div style="font-size:10px;color:#a1a1aa">S-${i+1}</div><div style="font-size:13.5px;margin-top:2px;color:${hits[i]>0?'#ef4444':'#e5e7eb'}">${st}</div>${sub}`;
+    c.onclick=()=>clickCell(i);r.appendChild(c);
+  }
+}
+
+function clickCell(i){
+  if(over)return;
+  const log=document.getElementById('log'),fb=document.getElementById('fb');
+  if(!strike){
+    if(scans>=maxScans){log.innerHTML+='<span style="color:#fbbf24">> Лимит сканов! Нанеси удар.</span><br>';return;}
+    scans++;checks[i]++;
+    const isHit=(i===target)?(Math.random()<sensAcc):(Math.random()<(1-sensAcc));
+    if(isHit)hits[i]++;
+    bayesUpdate(i,isHit);
+    log.innerHTML+=`> Скан <b>S-${i+1}</b>: ${isHit?'<span style="color:#ef4444">СИГНАЛ +</span>':'<span style="color:#71717a">Пусто −</span>'}<br>`;
+    if(moving&&scans%2===0){
+      const r=Math.floor(target/sz),col=target%sz,cand=new Array();
+      if(r>0)cand.push(target-sz);if(r<sz-1)cand.push(target+sz);if(col>0)cand.push(target-1);if(col<sz-1)cand.push(target+1);
+      target=cand[Math.floor(Math.random()*cand.length)];
+      log.innerHTML+='<span style="color:#f59e0b">> Цель сменила позицию!</span><br>';
+    }
+    log.scrollTop=log.scrollHeight;
+    if(scans===maxScans)strike=true;
+    updCtrl();draw();
+  }else{
+    over=true;prof.tot++;const rt=Math.round(performance.now()-t0);
+    const bestIdx=probs.indexOf(Math.max(...probs));
+    if(i===target){
+      prof.wins++;const eff=Math.max(1,maxScans-scans+1)*0.35;
+      prof.iq=Math.min(156,prof.iq+0.07);
+      try{const b=JSON.parse(localStorage.getItem('abyss_unified_brain_v125')||'{}');b.chcGf=Math.min(99.9,Number(b.chcGf||38.2)+1.2+eff);localStorage.setItem('abyss_unified_brain_v125',JSON.stringify(b));}catch(x){}
+      if(window.logBrainEvent)window.logBrainEvent(true,Math.min(4000,Math.round(rt/2)));
+      fb.style.color='#10b981';fb.innerText=`✔ ТОЧНЫЙ УДАР В S-${i+1} (Апостериорная P=${(probs[i]*100).toFixed(1)}%)! +${(0.55+eff).toFixed(2)} IQ`;
+    }else{
+      prof.iq=Math.max(95,prof.iq-0.3);
+      if(window.logBrainEvent)window.logBrainEvent(false,rt);
+      fb.style.color='#ef4444';fb.innerText=`✘ ПРОМАХ! Цель была в S-${target+1}. Математически лучший сектор по Байесу: S-${bestIdx+1} (${(probs[bestIdx]*100).toFixed(1)}%).`;
+    }
+    localStorage.setItem(B_KEY,JSON.stringify(prof));updHud();draw();
+    setTimeout(init,3000);
+  }
+}
+init();
+</script></body></html>
+
+

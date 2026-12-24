@@ -1,0 +1,105 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>DEEPWAY // ГИПЕРТОЧНЫЙ ЧАНКИНГ 999 IQ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#03050c;color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}
+.top{max-width:860px;margin:14px auto 0;padding:10px 20px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:#0e1324;border:1px solid #1e293b;color:#e2e8f0;padding:8px 14px;border-radius:12px;font-weight:800;cursor:pointer;font-size:13px}
+.wrap{max-width:860px;margin:10px auto;background:#0b0f1d;border:1.5px solid #1e293b;border-top:3px solid #c084fc;border-radius:22px;padding:24px;text-align:center}
+.modes{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:10px 0 14px}
+.mbtn{background:#131a31;border:1.5px solid #243052;color:#cbd5e1;padding:7px 13px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer}
+.mbtn.act{background:#c084fc;color:#04060e;border-color:#c084fc}
+.focus-gate{position:relative;overflow:hidden;background:#060913;border:2px solid #c084fc;border-radius:18px;padding:36px 16px;margin:14px 0;min-height:135px;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;letter-spacing:3px}
+.orp{color:#38bdf8}
+input{background:#090d1a;border:2px solid #c084fc;color:#fff;padding:13px 16px;border-radius:12px;font-size:18px;font-weight:900;text-align:center;width:100%;max-width:360px;outline:none;text-transform:uppercase}
+</style></head><body>
+<div class="top"><button type="button" class="nbtn" onclick="location.href='home_999.html'">← На главную</button><div style="font-size:13px;font-weight:900;color:#c084fc" id="ch-hud">🎯 Порог QUEST: 950 мс • Буфер: 20 бит</div></div>
+<div class="wrap">
+  <div style="font-size:11px;font-weight:900;color:#c084fc;letter-spacing:1.1px">🎯 ПСИХОФИЗИЧЕСКИЙ КАЛИБРАТОР QUEST • ГИПЕРТОЧНОСТЬ 999 IQ</div>
+  <div class="modes">
+    <button type="button" class="mbtn act" id="m-num" onclick="setMode('num')">🔢 Цифровые блоки</button>
+    <button type="button" class="mbtn" id="m-mix" onclick="setMode('mix')">🔠 Шифр (Буква+Цифра)</button>
+    <button type="button" class="mbtn" id="m-rev" onclick="setMode('rev')">🔄 Обратный синтез (С конца)</button>
+  </div>
+  <div id="ch-sub" style="font-size:12.5px;color:#94a3b8">Смотри строго в центр. Темп адаптируется с точностью до 1 мс по числу совпавших символов!</div>
+  <div class="focus-gate" id="ch-gate"><button type="button" onclick="startChunkRound()" style="background:linear-gradient(90deg,#c084fc,#38bdf8);border:none;color:#04060e;padding:13px 26px;border-radius:12px;font-weight:900;font-size:15px;cursor:pointer">⚡ Запустить калибровку ▶</button></div>
+  <div id="ch-ans-box" style="display:none">
+    <input type="text" id="ch-inp" placeholder="Введи последовательность..." autocomplete="off">
+    <div style="margin-top:10px"><button type="button" onclick="checkChunk()" style="background:linear-gradient(90deg,#34d399,#10b981);border:none;color:#04060e;padding:11px 24px;border-radius:11px;font-weight:900;font-size:14px;cursor:pointer">Проверить с рентгеном ▶</button></div>
+  </div>
+  <div id="ch-fb" style="margin-top:12px;font-size:13.5px;font-weight:800;line-height:1.45"></div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+const initIq=Number(localStorage.getItem('abyss_live_iq_435')||100);
+let tauMs=Math.round(Math.max(420,Math.min(1350,1150-(initIq-95)*8)));
+let blocks=initIq>=122?4:(initIq>=108?3:2),mode='num',targetStr='',t0=0,streak=0;
+const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ';
+
+window.setMode=m=>{
+  mode=m;
+  ['num','mix','rev'].forEach(x=>document.getElementById('m-'+x).classList.toggle('act',x===m));
+  document.getElementById('ch-sub').innerText=m==='rev'?'⚠️ ВНИМАНИЕ: Введи блоки в ОБРАТНОМ порядке (с конца в начало)!':(m==='mix'?'Удерживай связку Буква+Цифра как единый визуальный образ!':'Смотри строго в центр. Темп адаптируется с точностью до 1 мс!');
+};
+function fmtOrp(s){const mid=Math.floor(s.length/2);return s.slice(0,mid)+'<span class="orp">'+s[mid]+'</span>'+s.slice(mid+1);}
+
+window.startChunkRound=()=>{
+  document.getElementById('ch-fb').innerText='';
+  document.getElementById('ch-ans-box').style.display='none';
+  const arr=[];
+  for(let i=0;i<blocks;i++){
+    if(mode==='mix') arr.push(ABC[Math.floor(Math.random()*ABC.length)]+String(1+Math.floor(Math.random()*9)));
+    else arr.push(String(10+Math.floor(Math.random()*89)));
+  }
+  targetStr=(mode==='rev'?[...arr].reverse():arr).join('');
+  const bits=Math.round(targetStr.length*(mode==='mix'?4.7:3.32));
+  document.getElementById('ch-hud').innerText=`🎯 Порог QUEST: ${tauMs} мс • Блоков: ${blocks} (${bits} бит)`;
+  const gate=document.getElementById('ch-gate');
+  let i=0;
+  const iv=setInterval(()=>{
+    if(i<arr.length){gate.innerHTML=fmtOrp(arr[i]);i++;}
+    else{
+      clearInterval(iv);
+      gate.innerHTML=`<span style="font-size:15.5px;color:#cbd5e1;letter-spacing:0">${mode==='rev'?'Введи блоки в ОБРАТНОМ порядке:':'Введи всю цепочку подряд:'}</span>`;
+      document.getElementById('ch-ans-box').style.display='block';
+      const inp=document.getElementById('ch-inp');inp.value='';inp.focus();
+      t0=performance.now();
+    }
+  },tauMs);
+};
+
+window.checkChunk=()=>{
+  const val=(document.getElementById('ch-inp').value||'').replace(/\s+/g,'').toUpperCase();
+  if(!val)return;
+  const rt=Math.max(400,Math.round(performance.now()-t0));
+  const bits=targetStr.length*(mode==='mix'?4.7:3.32);
+  const totalTimeSec=(blocks*tauMs+rt)/1000;
+  const bps=(bits/totalTimeSec).toFixed(2);
+
+  // Посимвольный рентген точности
+  let matched=0,diffHtml='';
+  for(let k=0;k<targetStr.length;k++){
+    if(val[k]===targetStr[k]){matched++;diffHtml+=`<span style="color:#34d399">${targetStr[k]}</span>`;}
+    else{diffHtml+=`<span style="color:#f43f5e;text-decoration:underline">${targetStr[k]}</span>`;}
+  }
+  const accRatio=matched/targetStr.length;
+  const win=val===targetStr;
+  try{if(window.logBrainEvent)window.logBrainEvent(win,rt);}catch(e){}
+
+  if(win){
+    streak++;
+    const speedBonus=rt<blocks*900?0.93:0.96;
+    tauMs=Math.max(360,Math.round(tauMs*speedBonus));
+    if(streak>=2 && blocks<7){blocks++;streak=0;}
+    document.getElementById('ch-fb').innerHTML=`<span style="color:#34d399">✅ 100% Точность!</span> Поток буфера: <b>${bps} бит/с</b> • Новый порог QUEST: <b>${tauMs} мс</b>`;
+  }else{
+    streak=0;
+    const errSeverity=1-accRatio;
+    tauMs=Math.min(1500,Math.round(tauMs*(1+errSeverity*0.32)));
+    if(accRatio<0.5 && blocks>2) blocks--;
+    document.getElementById('ch-fb').innerHTML=`Рентген: [${diffHtml}] (ввод: ${val}) • Совпало <b>${matched}/${targetStr.length}</b> • Порог смягчён до <b>${tauMs} мс</b>`;
+  }
+  document.getElementById('ch-ans-box').style.display='none';
+  document.getElementById('ch-gate').innerHTML='<button type="button" onclick="startChunkRound()" style="background:linear-gradient(90deg,#c084fc,#38bdf8);border:none;color:#04060e;padding:13px 26px;border-radius:12px;font-weight:900;font-size:15px;cursor:pointer">⚡ Следующий импульс ▶</button>';
+};
+document.getElementById('ch-inp').onkeydown=e=>{if(e.key==='Enter')checkChunk();};
+</script></body></html>

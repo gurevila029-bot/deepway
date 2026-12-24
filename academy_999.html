@@ -1,0 +1,128 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>DEEPWAY // АКАДЕМИЯ НАУК</title>
+<style>*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0%,#0f1b38 0%,#060811 72%);color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}.top{max-width:880px;margin:14px auto 0;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px}.nbtn{background:#111629;border:1px solid #1e293b;color:#e2e8f0;padding:8px 14px;border-radius:12px;font-weight:800;cursor:pointer;font-size:13px;transition:0.15s}.nbtn:hover{border-color:#38bdf8;background:#17223d}.wrap{max-width:880px;margin:10px auto;background:#0e1324;border:1px solid #1e293b;border-top:3px solid #38bdf8;border-radius:24px;padding:24px;box-shadow:0 24px 55px rgba(0,0,0,0.55)}.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0 18px}.tab{background:#131a31;border:1.5px solid #243052;color:#cbd5e1;padding:11px 10px;border-radius:12px;font-weight:800;font-size:13px;cursor:pointer;transition:0.15s}.tab.act{background:rgba(56,189,248,0.16);border-color:#38bdf8;color:#fff}.stage{background:#131a31;border:2px solid #243052;border-radius:18px;padding:26px 22px;text-align:center;min-height:130px;display:flex;align-items:center;justify-content:center}.q-txt{font-size:20px;font-weight:800;line-height:1.42;max-width:720px}.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:16px}.obtn{background:#151d36;border:2px solid #243052;color:#fff;padding:15px 16px;border-radius:14px;font-weight:800;font-size:15px;cursor:pointer;text-align:left;transition:0.14s}.obtn:hover{border-color:#38bdf8;background:#1c2747}.fb-bar{margin-top:14px;background:#0a0f1f;border-left:4px solid #38bdf8;border-radius:12px;padding:13px 16px;font-size:13.5px;color:#cbd5e1;display:none;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.nxt{background:linear-gradient(90deg,#38bdf8,#818cf8);border:none;color:#04060e;padding:9px 16px;border-radius:10px;font-weight:900;font-size:13px;cursor:pointer}@media(max-width:680px){.tabs,.opts{grid-template-columns:1fr}}</style></head><body>
+<div class="top"><button type="button" class="nbtn" onclick="location.href='home_999.html'">← На главную</button><div style="font-size:13.5px;font-weight:800;color:#38bdf8" id="ac-hud">Освоено: 0 • Серия ×1</div></div>
+<div class="wrap">
+  <div style="font-size:11.5px;font-weight:900;color:#38bdf8;letter-spacing:1.1px;text-transform:uppercase">🏛️ Академия наук 999 IQ • Эрудиция и точные дисциплины</div>
+  <div class="tabs" id="ac-tabs">
+    <button type="button" class="tab act" onclick="setSub('geo',this)">🌍 География</button>
+    <button type="button" class="tab" onclick="setSub('phys',this)">⚛️ Физика</button>
+    <button type="button" class="tab" onclick="setSub('math',this)">📐 Математика</button>
+    <button type="button" class="tab" onclick="setSub('rus',this)">✍️ Русский язык</button>
+  </div>
+  <div class="stage"><div class="q-txt" id="q-txt">—</div></div>
+  <div class="opts" id="opts"></div>
+  <div class="fb-bar" id="fb-bar"><div id="fb-txt" style="flex:1"></div><button type="button" class="nxt" onclick="goNext()">Далее [Enter] ▶</button></div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+setInterval(()=>{const o=document.getElementById("unified-brain-bar-125");if(o)o.remove();},250);
+const BANK = {
+  geo: [
+    {q:'Какой пролив соединяет Средиземное море с Атлантическим океаном и разделяет Европу и Африку?',ok:'Гибралтарский пролив',w:['Босфор','Берингов пролив','Ла-Манш'],i:'Гибралтарский пролив в самом узком месте имеет ширину всего 14 км.'},
+    {q:'Какое самое глубокое озеро на Земле (1642 метра)?',ok:'Байкал',w:['Танганьика','Каспийское море','Верхнее'],i:'Байкал содержит около 20% мировых запасов пресной поверхностной воды.'},
+    {q:'Столица Австралийского Союза?',ok:'Канберра',w:['Сидней','Мельбурн','Брисбен'],i:'Канберра была специально построена как компромисс между Сиднеем и Мельбурном.'},
+    {q:'Какая пустыня считается самой сухой неполярной пустыней на планете?',ok:'Атакама (Чили)',w:['Сахара','Гоби','Каракумы'],i:'В некоторых районах Атакамы дожди не выпадали столетиями.'},
+    {q:'Какая река является самой полноводной в мире?',ok:'Амазонка',w:['Нил','Янцзы','Миссисипи'],i:'Амазонка сбрасывает в океан около 20% всей речной воды планеты.'},
+    {q:'На границе каких стран находится высочайшая вершина мира Эверест (Джомолунгма)?',ok:'Непал и Китай',w:['Индия и Пакистан','Непал и Индия','Китай и Бутан'],i:'Высота Эвереста составляет 8848,86 метра над уровнем моря.'},
+    {q:'Какое море не имеет ни одного берега и ограничено только океаническими течениями?',ok:'Саргассово море',w:['Мёртвое море','Белое море','Красное море'],i:'Саргассово море расположено в Атлантическом океане в кольце течений.'},
+    {q:'Какой пролив разделяет Азию (Чукотку) и Северную Америку (Аляску)?',ok:'Берингов пролив',w:['Дрейка','Магелланов','Дарданеллы'],i:'В центре пролива лежат острова Диомида на расстоянии всего 4 км друг от друга.'},
+    {q:'Столица Бразилии?',ok:'Бразилиа',w:['Рио-де-Жанейро','Сан-Паулу','Сальвадор'],i:'Бразилиа построена с нуля в 1960 году по проекту архитектора Оскара Нимейера.'},
+    {q:'Какой канал соединяет Средиземное и Красное моря?',ok:'Суэцкий канал',w:['Панамский канал','Кильский канал','Волго-Донской канал'],i:'Суэцкий канал открыт в 1869 году и не имеет шлюзов.'},
+    {q:'Какая страна занимает первое место в мире по площади территории?',ok:'Россия',w:['Канада','Китай','США'],i:'Площадь России превышает 17,1 млн км².'},
+    {q:'Какой водопад является самым высоким в мире (979 метров)?',ok:'Анхель (Венесуэла)',w:['Ниагарский','Виктория','Игуасу'],i:'Вода падает с вершины столовой горы Ауян-Тепуи.'}
+  ],
+  phys: [
+    {q:'Если расстояние между двумя телами увеличить в 3 раза, как изменится сила гравитационного притяжения?',ok:'Уменьшится в 9 раз',w:['Уменьшится в 3 раза','Увеличится в 9 раз','Не изменится'],i:'Закон всемирного тяготения Ньютона: F ~ 1 / R² (3² = 9).'},
+    {q:'Как называется переход вещества из твёрдого состояния сразу в газообразное, минуя жидкое?',ok:'Сублимация (возгонка)',w:['Конденсация','Диффузия','Кристаллизация'],i:'Пример сублимации — испарение сухого льда (твёрдого CO₂).'},
+    {q:'Чему примерно равна скорость света в вакууме?',ok:'300 000 км/с',w:['30 000 км/с','150 000 км/с','3 000 км/с'],i:'Точное значение — 299 792 458 м/с.'},
+    {q:'Какая частица в атоме не имеет электрического заряда?',ok:'Нейтрон',w:['Протон','Электрон','Позитрон'],i:'Нейтрон входит в состав атомного ядра вместе с положительно заряженным протоном.'},
+    {q:'При постоянной температуре объём идеального газа обратно пропорционален его давлению. Чей это закон?',ok:'Бойля — Мариотта',w:['Гей-Люссака','Шарля','Авогадро'],i:'Изотермический процесс: P · V = const.'},
+    {q:'Единица измерения электрического сопротивления в системе СИ?',ok:'Ом',w:['Вольт','Ампер','Ватт'],i:'Названа в честь немецкого физика Георга Симона Ома.'},
+    {q:'Как называется явление огибания волнами препятствий?',ok:'Дифракция',w:['Интерференция','Рефракция','Дисперсия'],i:'Благодаря дифракции мы слышим звук из-за угла здания.'},
+    {q:'Какой вид излучения обладает наибольшей проникающей способностью?',ok:'Гамма-излучение',w:['Альфа-излучение','Бета-излучение','Инфракрасное'],i:'Гамма-кванты представляют собой высокоэнергетические электромагнитные волны.'},
+    {q:'Нарушение неравенств Белла в квантовой механике доказывает отсутствие:',ok:'Локальных скрытых параметров',w:['Волновой функции','Закона сохранения энергии','Массы покоя'],i:'Квантовая запутанность не сводится к классическим скрытым переменным.'},
+    {q:'Температура абсолютного нуля по шкале Цельсия составляет примерно:',ok:'−273,15 °C',w:['−100 °C','−373,15 °C','−196 °C'],i:'При 0 К прекращается тепловое движение молекул.'},
+    {q:'Какой прибор измеряет атмосферное давление?',ok:'Барометр',w:['Гигрометр','Анемометр','Амперметр'],i:'Ртутный барометр изобрёл Эванджелиста Торричелли в 1643 году.'},
+    {q:'Разложение белого света в спектр при прохождении через призму называется:',ok:'Дисперсия',w:['Поляризация','Дифракция','Люминесценция'],i:'Показатель преломления стекла зависит от длины волны света.'}
+  ],
+  rus: [
+    {q:'В каком слове ударение падает на ПЕРВЫЙ слог?',ok:'Тóрты',w:['Звонúт','Красивéе','ШарфЫ'],i:'Правильно: тóрты, бáнты, шáрфы (ударение остаётся на основе).'},
+    {q:'В каком слове ударение падает на ПОСЛЕДНИЙ слог?',ok:'Жалюзú',w:['Свёкла','Щáвель','Договóр'],i:'Жалюзú — заимствование из французского, ударение на последний слог.'},
+    {q:'Укажи слово с правильным написанием:',ok:'Искусный мастер',w:['Искуссный мастер','Исскустный мастер','Искустный мастер'],i:'Искусный (умелый) — пишется без «т» и с одной «с», в отличие от «искусство».'},
+    {q:'Как правильно употребить глагол в повелительном наклонении?',ok:'Лягте на диван',w:['Ляжьте на диван','Ложитесь на пол (от «ложить»)','Ехай быстрее'],i:'В литературном языке нет формы «ляжьте» — только «ляг / лягте».'},
+    {q:'В каком слове на месте пропуска пишется буква И?',ok:'Прив..легия',w:['Пр..зидент','Пр..оритет (верно И, но проверка)','Пр..тензия'],i:'Привилегия — словарное слово, пишется с буквой «и».'},
+    {q:'Как правильно: «одеть» или «надеть» шапку?',ok:'Надеть шапку',w:['Одеть шапку','Оба варианта верны','Одеть на себя шапку'],i:'Правило: одевают кого-то (ребёнка), надевают что-то (шапку на себя).'},
+    {q:'Какое из этих слов является существительным МУЖСКОГО рода?',ok:'Тюль',w:['Мозоль','Вуаль','Бандероль'],i:'Тюль, шампунь, рояль — существительные мужского рода.'},
+    {q:'Укажи слово с правильным ударением:',ok:'Баловáть',w:['Бáловать','Облегчúть (верно, но ищем баловать)','Квартáл'],i:'Правильно: баловáть, балýясь, избалóванный.'},
+    {q:'Какой знак препинания ставится между подлежащим и сказуемым, выраженными существительными в И.п. («Москва — столица России»)?',ok:'Тире',w:['Двоеточие','Точка с запятой','Запятая'],i:'При нулевой связке между двумя существительными в именительном падеже ставится тире.'},
+    {q:'Как пишется наречие «(в)попыхах»?',ok:'Слитно (впопыхах)',w:['Раздельно (в попыхах)','Через дефис (в-попыхах)','Зависит от контекста'],i:'Наречие «впопыхах» всегда пишется слитно.'},
+    {q:'Найди пару паронимов (слов, близких по звучанию, но разных по смыслу):',ok:'Адресат — адресант',w:['Бежать — мчаться','Холодный — горячий','Ключ (родник) — ключ (от замка)'],i:'Адресат — получатель письма, адресант — отправитель.'},
+    {q:'Как правильно поставить ударение в слове «феномен» (о необычном явлении)?',ok:'Фенóмен',w:['Феномéн (только о человеке в разг.)','Фéномен','Феномèн'],i:'В строгой литературной норме: фенóмен.'}
+  ]
+};
+
+const r = (a,b) => a + Math.floor(Math.random()*(b-a+1));
+function genMathTask(){
+  const mode = r(1, 4);
+  if (mode === 1) { const a=r(12,28), b=r(11,24), c=r(3,6), ans=(a+b)*c; return {q:`Вычисли в уме:  (${a} + ${b}) × ${c} = ?`,ok:String(ans),w:[String(ans+10),String(a+b*c),String(ans-c)],i:`Сначала складываем в скобках (${a}+${b}=${a+b}), затем умножаем на ${c}.`}; }
+  if (mode === 2) { const p=r(15,35)*2, sum=r(4,12)*100, ans=Math.round(sum*p/100); return {q:`Чему равны ${p}% от числа ${sum}?`,ok:String(ans),w:[String(ans+20),String(Math.round(ans/2)),String(ans+p)],i:`Умножаем ${sum} на ${p} и делим на 100.`}; }
+  if (mode === 3) { const x=r(6,14), b=r(5,25), y=3*x+b; return {q:`Реши уравнение:  3x + ${b} = ${y}. Чему равен x?`,ok:String(x),w:[String(x+2),String(x-1),String(x+4)],i:`3x = ${y} − ${b} = ${3*x}, откуда x = ${x}.`}; }
+  const a=r(4,11), d=r(3,9); return {q:`Продолжи арифметическую прогрессию:  ${a},  ${a+d},  ${a+2*d},  ${a+3*d},  ?`,ok:String(a+4*d),w:[String(a+5*d),String(a+4*d-1),String(a+3*d+1)],i:`Шаг прогрессии равен +${d}.`};
+}
+
+let curSub = 'geo', usedIdx = {geo:[],phys:[],rus:[]}, curQ = null, curOpts = [], lk = false, t0 = 0, solved = 0, streak = 1, nxtTmr = null;
+
+window.setSub = (s, btn) => {
+  curSub = s;
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('act'));
+  if (btn) btn.classList.add('act');
+  goNext();
+};
+
+window.goNext = () => {
+  clearTimeout(nxtTmr); lk = false;
+  document.getElementById('fb-bar').style.display = 'none';
+  if (curSub === 'math') { curQ = genMathTask(); }
+  else {
+    const arr = BANK[curSub];
+    if (usedIdx[curSub].length >= arr.length) usedIdx[curSub] = [];
+    const avail = arr.map((_,i)=>i).filter(i => !usedIdx[curSub].includes(i));
+    const pick = avail[r(0, avail.length - 1)];
+    usedIdx[curSub].push(pick);
+    curQ = arr[pick];
+  }
+  document.getElementById('q-txt').innerText = curQ.q;
+  curOpts = [curQ.ok, ...curQ.w].sort(() => Math.random() - 0.5);
+  document.getElementById('opts').innerHTML = curOpts.map((tx, i) => `<button type="button" class="obtn" onclick="pickAc(${i})">[${i+1}] ${tx}</button>`).join('');
+  t0 = performance.now();
+};
+
+window.pickAc = i => {
+  if (lk) return; lk = true;
+  const rt = Math.max(250, Math.round(performance.now() - t0));
+  const win = curOpts[i] === curQ.ok, bs = document.querySelectorAll('.obtn');
+  const fb = document.getElementById('fb-bar'), ft = document.getElementById('fb-txt');
+  try { if (window.logBrainEvent) window.logBrainEvent(win, rt); if (window.recordEbbinghausItem) window.recordEbbinghausItem({ src: "Академия наук", q: curQ.q, ok: curQ.ok, w: curQ.w, note: curQ.i, wasWrong: !win }); } catch (e) {}
+  if (win) {
+    bs[i].style.borderColor = '#34d399'; bs[i].style.background = 'rgba(16,185,129,0.2)';
+    solved++; streak++; fb.style.borderLeftColor = '#34d399';
+    ft.innerHTML = `<b style="color:#34d399">✔ Верно за ${(rt/1000).toFixed(2)}с!</b> ${curQ.i}`;
+  } else {
+    bs[i].style.borderColor = '#f43f5e'; bs[i].style.background = 'rgba(244,63,94,0.2)';
+    bs.forEach((b, k) => { if (curOpts[k] === curQ.ok) b.style.borderColor = '#34d399'; });
+    streak = 1; fb.style.borderLeftColor = '#f43f5e';
+    ft.innerHTML = `<b style="color:#f43f5e">✘ Ошибка! Правильно: ${curQ.ok}.</b> ${curQ.i}`;
+  }
+  document.getElementById('ac-hud').innerText = `Освоено: ${solved} • Серия ×${streak}`;
+  fb.style.display = 'flex';
+  nxtTmr = setTimeout(window.goNext, 3200);
+};
+
+document.addEventListener('keydown', e => {
+  if (lk && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); window.goNext(); return; }
+  const k = ['1','2','3','4'].indexOf(e.key);
+  if (k >= 0 && !lk) window.pickAc(k);
+});
+goNext();
+</script></body></html>
+
+

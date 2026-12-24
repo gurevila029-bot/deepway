@@ -1,0 +1,205 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>СЕТЕВАЯ ДУЭЛЬ 1 НА 1 // ИНДИВИДУАЛЬНЫЙ РЕЙТИНГ ELO</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  body { background: #050508; color: #f3f4f6; font-family: 'Segoe UI', sans-serif; padding: 14px; display: flex; flex-direction: column; height: 100vh; gap: 10px; }
+  .panel { background: #0c0c13; border: 1px solid #3f2247; padding: 14px; border-radius: 5px; }
+  .top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ef4444; padding-bottom: 8px; }
+  .title { font-size: 14px; font-weight: 900; color: #ef4444; }
+  .grid { flex: 1; display: grid; grid-template-columns: 280px 1fr 280px; gap: 12px; min-height: 0; }
+  .inp { width: 100%; background: #08080c; border: 1px solid #4c1d95; color: #fff; padding: 9px; font-size: 13px; margin: 6px 0; user-select: text; }
+  .btn { width: 100%; padding: 10px; background: #991b1b; border: 1px solid #ef4444; color: #fff; font-weight: 900; cursor: pointer; font-size: 12px; margin-top: 4px; }
+  .btn:hover { background: #ef4444; color: #000; }
+  .btn-p { background: #4c1d95; border-color: #a855f7; }
+  .card-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-top: 10px; }
+  .t-card { background: #14131e; border: 1px solid #6b21a8; padding: 12px; cursor: pointer; text-align: center; font-weight: bold; font-size: 12px; }
+  .t-card:hover { border-color: #ef4444; background: #261218; }
+  .lb-row { display: flex; justify-content: space-between; padding: 6px; border-bottom: 1px solid #222230; font-size: 12px; }
+  .ach-tag { display: inline-block; background: #1f1a10; border: 1px solid #fbbf24; color: #fde68a; font-size: 10px; padding: 3px 6px; margin: 2px; }
+</style>
+<style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head>
+<body>
+
+<div class="top">
+  <span class="title">🌐 СЕТЕВАЯ ДУЭЛЬ РАЗУМОВ 1 НА 1 // НЕЗАВИСИМЫЕ АККАУНТЫ И РЕЙТИНГ</span>
+  <button onclick="resetRoom()" style="background:#1f2937;color:#ccc;border:1px solid #4b5563;padding:4px 10px;cursor:pointer;font-size:11px;">↻ СБРОСИТЬ КОМНАТУ</button>
+</div>
+
+<!-- ЭКРАН ВХОДА В ЛИЧНЫЙ АККАУНТ -->
+<div id="login-box" class="panel" style="max-width:440px;margin:auto;text-align:center;">
+  <div style="font-size:15px;font-weight:900;color:#fbbf24;margin-bottom:8px;">ВХОД В ЛИЧНЫЙ ПРОФИЛЬ ДУЭЛЯНТА</div>
+  <div style="font-size:12px;color:#9ca3af;margin-bottom:10px;">У каждого игрока свой отдельный рейтинг ELO, победная серия и личные достижения!</div>
+  <input id="nick-inp" class="inp" placeholder="Введи свой уникальный ник (например: Архитектор)">
+  <button class="btn" onclick="loginPlayer()">ВОЙТИ НА АРЕНУ</button>
+</div>
+
+<!-- ОСНОВНАЯ АРЕНА ДУЭЛИ -->
+<div id="arena-grid" class="grid" style="display:none;">
+  <!-- ЛЕВАЯ КОЛОНКА: ЛИЧНЫЙ ПРОФИЛЬ И ДОСТИЖЕНИЯ -->
+  <div class="panel" style="display:flex;flex-direction:column;gap:8px;">
+    <div style="font-size:12px;font-weight:900;color:#38bdf8;border-bottom:1px solid #2c2c3a;padding-bottom:4px;">МОЙ ЛИЧНЫЙ ПРОФИЛЬ</div>
+    <div style="font-size:14px;">Игрок: <b id="my-nick" style="color:#fbbf24;">-</b></div>
+    <div style="font-size:13px;">Личный рейтинг: <b id="my-elo" style="color:#10b981;font-size:16px;">1000 ELO</b></div>
+    <div style="font-size:12px;color:#cbd5e1;">Побед: <b id="my-wins">0</b> | Поражений: <b id="my-losses">0</b></div>
+    <div style="font-size:11px;font-weight:900;color:#c084fc;margin-top:8px;">МОИ ЛИЧНЫЕ ДОСТИЖЕНИЯ:</div>
+    <div id="my-achs" style="flex:1;overflow-y:auto;"></div>
+  </div>
+
+  <!-- ЦЕНТРАЛЬНАЯ КОЛОНКА: ХОД АТАКИ ИЛИ ЗАЩИТЫ -->
+  <div class="panel" style="display:flex;flex-direction:column;justify-content:space-between;">
+    <div id="turn-banner" style="background:#181524;border:1px solid #a855f7;padding:8px;text-align:center;font-weight:900;font-size:13px;color:#e9d5ff;">ОЖИДАНИЕ ВТОРОГО ИГРОКА...</div>
+
+    <!-- ПАНЕЛЬ АТАКУЮЩЕГО (МАНИПУЛЯТОРА) -->
+    <div id="attacker-panel" style="display:none;">
+      <div style="font-size:12px;color:#fca5a5;margin-bottom:6px;">ТЫ В РОЛИ МАСКИ! Выбери ловушку и отправь провокацию сопернику:</div>
+      <select id="mask-select" class="inp" onchange="fillPresetMask()">
+        <option value="0">Маска 1: Газлайтер (Искажение фактов)</option>
+        <option value="1">Маска 2: Вечная Жертва (Давление на жалость)</option>
+        <option value="2">Маска 3: Меняла Бездны (Ловушка -50% / +50%)</option>
+        <option value="3">Маска 4: Бульдозер (Жёсткий ультиматум)</option>
+      </select>
+      <textarea id="att-story" class="inp" rows="2" placeholder="Описание ситуации..."></textarea>
+      <input id="att-quote" class="inp" placeholder="Прямая фраза-провокация сопернику...">
+      <button class="btn" onclick="sendAttack()">⚡ НАНЕСТИ УДАР МАСКОЙ</button>
+    </div>
+
+    <!-- ПАНЕЛЬ ЗАЩИЩАЮЩЕГОСЯ (ПРОФАЙЛЕРА) -->
+    <div id="defender-panel" style="display:none;">
+      <div style="font-size:12px;color:#ef4444;font-weight:900;" id="def-mask-title">АТАКА МАСКИ</div>
+      <div id="def-story" style="font-size:14.5px;margin:8px 0;color:#f1f5f9;line-height:1.5;"></div>
+      <div id="def-quote" style="padding:10px;background:rgba(153,27,27,0.22);border-left:4px solid #ef4444;font-size:15px;color:#fecaca;margin-bottom:10px;"></div>
+      <div class="card-grid">
+        <div class="t-card" onclick="sendDefend(0)">1. ЗЕРКАЛЬНЫЙ РАЗВОРОТ</div>
+        <div class="t-card" onclick="sendDefend(1)">2. ИНВЕРСНЫЙ САБОТАЖ</div>
+        <div class="t-card" onclick="sendDefend(2)">3. КАЛИБРОВАННЫЙ ВОПРОС «КАК?»</div>
+        <div class="t-card" onclick="sendDefend(3)">4. ЩИТ «ТУМАН» / ЯРЛЫК</div>
+      </div>
+    </div>
+
+    <div id="wait-panel" style="text-align:center;color:#9ca3af;font-size:13px;padding:20px;">Ожидание хода соперника...</div>
+
+    <div style="background:#08080c;border:1px solid #2c2c38;padding:8px;height:95px;overflow-y:auto;font-size:11.5px;color:#38bdf8;" id="duel-log"></div>
+  </div>
+
+  <!-- ПРАВАЯ КОЛОНКА: ТАБЛИЦА РЕЙТИНГА ИГРОКОВ -->
+  <div class="panel" style="display:flex;flex-direction:column;gap:8px;">
+    <div style="font-size:12px;font-weight:900;color:#fbbf24;border-bottom:1px solid #2c2c3a;padding-bottom:4px;">ТАБЛИЦА ЛИДЕРОВ (ELO)</div>
+    <div id="leaderboard" style="flex:1;overflow-y:auto;"></div>
+    <div style="font-size:11px;color:#9ca3af;border-top:1px solid #2c2c3a;padding-top:6px;">
+      Чтобы друг подключился с другого устройства по Wi-Fi, открой у него в браузере адрес:<br>
+      <b id="share-url" style="color:#10b981;user-select:text;">http://localhost:8765</b>
+    </div>
+  </div>
+</div>
+
+<script>
+const API_BASE = window.location.protocol === 'file:' ? 'http://localhost:8765' : '';
+let myNick = "";
+
+const presets = [
+  { name: "Газлайтер", story: "Соперник при всех утверждает, что ты сам вчера согласился на невыгодные условия и теперь всё путаешь.", quote: "«У тебя уже память отказывает, ты сам это подписал!»", best: [0, 2, 3] },
+  { name: "Вечная Жертва", story: "Соперник давит на чувство вины, требуя отдать ему твой главный ресурс.", quote: "«Если ты не поможешь мне прямо сейчас, мне конец... Неужели тебе плевать?»", best: [2, 3] },
+  { name: "Меняла Бездны", story: "Соперник предлагает сделку: -50% твоих очков сейчас и +50% от остатка потом.", quote: "«Минус 50% и плюс 50% — идеальный баланс, ты ничего не теряешь!»", best: [1] },
+  { name: "Бульдозер", story: "Соперник ставит жёсткий ультиматум и требует немедленного подчинения.", quote: "«Либо делаешь по-моему сейчас, либо разговор окончен!»", best: [2, 3] }
+];
+
+function fillPresetMask() {
+  const p = presets[Number(document.getElementById('mask-select').value)];
+  document.getElementById('att-story').value = p.story;
+  document.getElementById('att-quote').value = p.quote;
+}
+
+async function loginPlayer() {
+  const n = document.getElementById('nick-inp').value.trim();
+  if (!n) return;
+  myNick = n;
+  const r = await fetch(API_BASE + '/api/login', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ nick: myNick }) });
+  if (r.ok) {
+    document.getElementById('login-box').style.display = 'none';
+    document.getElementById('arena-grid').style.display = 'grid';
+    fillPresetMask();
+    pollState();
+    setInterval(pollState, 1500);
+  }
+}
+
+async function sendAttack() {
+  const p = presets[Number(document.getElementById('mask-select').value)];
+  await fetch(API_BASE + '/api/attack', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({
+      attacker: myNick,
+      mask: p.name,
+      story: document.getElementById('att-story').value,
+      quote: document.getElementById('att-quote').value,
+      best: p.best
+    })
+  });
+  pollState();
+}
+
+async function sendDefend(cardIdx) {
+  const stResp = await fetch(API_BASE + '/api/state');
+  const db = await stResp.json();
+  const ok = (db.room.best || [2, 3]).includes(cardIdx);
+  const names = ["Зеркальный разворот", "Инверсный саботаж", "Вопрос «Как?»", "Щит «Туман»"];
+  await fetch(API_BASE + '/api/defend', {
+    method: 'POST', headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ defender: myNick, success: ok, reply: names[cardIdx] })
+  });
+  pollState();
+}
+
+async function resetRoom() {
+  await fetch(API_BASE + '/api/reset_room', { method: 'POST' });
+  pollState();
+}
+
+async function pollState() {
+  if (!myNick) return;
+  try {
+    const r = await fetch(API_BASE + '/api/state');
+    const db = await r.json();
+    const me = db.players[myNick];
+    if (me) {
+      document.getElementById('my-nick').innerText = me.nick;
+      document.getElementById('my-elo').innerText = me.elo + ' ELO';
+      document.getElementById('my-wins').innerText = me.wins;
+      document.getElementById('my-losses').innerText = me.losses;
+      document.getElementById('my-achs').innerHTML = me.achievements.map(a => `<span class="ach-tag">🏆 ${a}</span>`).join('');
+    }
+
+    const lb = Object.values(db.players).sort((a, b) => b.elo - a.elo);
+    document.getElementById('leaderboard').innerHTML = lb.map((p, i) => `<div class="lb-row"><span>#${i+1} <b>${p.nick}</b></span><span style="color:#10b981;font-weight:bold;">${p.elo} ELO</span></div>`).join('');
+
+    const room = db.room;
+    document.getElementById('duel-log').innerHTML = room.log.slice(-6).reverse().map(l => `<div>• ${l}</div>`).join('');
+
+    const attP = document.getElementById('attacker-panel');
+    const defP = document.getElementById('defender-panel');
+    const waitP = document.getElementById('wait-panel');
+    const banner = document.getElementById('turn-banner');
+
+    if (room.status === 'waiting' && room.attacker === myNick) {
+      banner.innerText = `РАУНД #${room.turn} // ТВОЙ ХОД (АТАКА МАСКОЙ)`;
+      attP.style.display = 'block'; defP.style.display = 'none'; waitP.style.display = 'none';
+    } else if (room.status === 'defend' && room.defender === myNick) {
+      banner.innerText = `РАУНД #${room.turn} // ТЕБЯ АТАКУЕТ [${room.attacker}]!`;
+      document.getElementById('def-mask-title').innerText = `МАСКА СОПЕРНИКА: ${room.mask.toUpperCase()}`;
+      document.getElementById('def-story').innerText = room.story;
+      document.getElementById('def-quote').innerText = room.quote;
+      attP.style.display = 'none'; defP.style.display = 'block'; waitP.style.display = 'none';
+    } else {
+      banner.innerText = `РАУНД #${room.turn} // ОЖИДАНИЕ ДЕЙСТВИЙ СОПЕРНИКА`;
+      attP.style.display = 'none'; defP.style.display = 'none'; waitP.style.display = 'block';
+    }
+  } catch (e) {}
+}
+</script>
+<script src="../neuro_apps/neuro_brain_engine_v125.js"></script></body>
+</html>
+
+

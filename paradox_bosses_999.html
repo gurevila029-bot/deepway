@@ -1,0 +1,271 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>ОХОТА НА ПАРАДОКСЫ // 8 АКТОВ × 350 УРОВНЕЙ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#04050a;color:#f1f5f9;font-family:"Segoe UI",Consolas,sans-serif}
+.top{background:#090b14;border-bottom:1px solid #ef4444;padding:12px 22px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:rgba(255,255,255,0.05);border:1px solid rgba(239,68,68,0.45);color:#fecaca;padding:6px 14px;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px}
+.wrap{max-width:960px;margin:18px auto;background:#090b14;border:1px solid rgba(239,68,68,0.35);border-top:4px solid #ef4444;border-radius:14px;padding:24px}
+.ai-hud{background:#111424;border:1px solid rgba(56,189,248,0.35);border-radius:8px;padding:10px 14px;margin-bottom:12px;display:flex;justify-content:space-between;font-size:12.5px}
+.acts{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin-bottom:14px}
+.act{background:#111424;border:1px solid rgba(255,255,255,0.1);color:#94a3b8;padding:8px 4px;border-radius:7px;font-weight:800;cursor:pointer;font-size:11px;text-align:center}
+.act.cur{background:#7f1d1d;border-color:#fbbf24;color:#fff}.act.done{background:#064e3b;border-color:#34d399;color:#a7f3d0}
+.hp-bar{height:9px;background:#1f1116;border-radius:5px;overflow:hidden;margin:8px 0 14px}.hp-fill{height:100%;background:linear-gradient(90deg,#ef4444,#fbbf24);transition:0.4s}
+.facts{background:#111424;border-left:4px solid #fbbf24;padding:16px;border-radius:8px;font-size:14.5px;line-height:1.6;margin-bottom:12px}
+textarea{width:100%;background:#111424;border:1px solid #ef4444;color:#fff;padding:12px;border-radius:8px;font-family:inherit;font-size:14px;min-height:76px;margin-bottom:10px}
+.sbtn{width:100%;background:linear-gradient(90deg,#dc2626,#7e22ce);border:none;color:#fff;padding:13px;border-radius:8px;font-weight:800;cursor:pointer;font-size:14px}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <div style="display:flex;gap:8px"><button type="button" class="nbtn" onclick="location.href='vectors_hub_999.html'">← 6 ВЕКТОРОВ</button><button type="button" class="nbtn" onclick="location.href='index.html?skipIntro=1'">МЕНЮ [ESC]</button></div>
+  <b style="color:#f87171">⚔️ ОХОТА НА ПАРАДОКСЫ (8 АКТОВ × 350 УРОВНЕЙ = 2 800 УРОВНЕЙ)</b>
+</div>
+<div class="wrap">
+  <div class="ai-hud" id="ai-hud">—</div>
+  <div class="acts" id="acts"></div>
+  <div style="display:flex;justify-content:space-between;align-items:center">
+    <b id="bname" style="font-size:16.5px;color:#fbbf24">—</b>
+    <b id="bhp" style="font-size:13px;color:#ef4444">УРОВЕНЬ АКТА: 1 / 350</b>
+  </div>
+  <div class="hp-bar"><div class="hp-fill" id="hfill" style="width:1%"></div></div>
+  <div class="facts" id="facts">—</div>
+  <textarea id="inp" placeholder="Вскрой скрытую переменную или объясни парадокс своими словами (Ctrl+Enter — удар)..."></textarea>
+  <div style="display:grid;grid-template-columns:2fr 1fr;gap:10px">
+  <button type="button" class="sbtn" onclick="strike()">⚡ НАНЕСТИ УДАР ПО ПАРАДОКСУ УРОВНЯ</button>
+  <button type="button" class="nbtn" style="border-color:#fbbf24;color:#fbbf24;font-size:13px" onclick="skipCase()">🏳 НЕ ЗНАЮ (КЛЮЧ И СМЕНА)</button>
+</div>
+  <div id="fb" style="margin-top:12px;font-size:13.5px;font-weight:800;line-height:1.5"></div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+const P_KEY='abyss_paradox_350_298',MAX_LVL=350;
+let st=JSON.parse(localStorage.getItem(P_KEY)||'{"cur":0,"lvls":[1,1,1,1,1,1,1,1],"fails":0}');
+if(!st.lvls||st.lvls.length<8)st.lvls=[1,1,1,1,1,1,1,1];
+let salt = 0;
+window.skipCase = function() {
+  const fb = document.getElementById('fb');
+  fb.style.color = '#fbbf24';
+  fb.innerHTML = `🏳 <b>ПРОПУСК БЕЗ ЗАЧЁТА УРОВНЯ:</b><br><span style="color:#38bdf8">Разгадка: ${curCase.ans}</span><br><span style="font-size:12px;color:#94a3b8">Загружаем другой парадокс этого же уровня...</span>`;
+  if (window.logBrainEvent) window.logBrainEvent(false, 1800);
+  salt++;
+  setTimeout(loadBoss, 3200);
+};let curCase=null,fails=0;
+
+const ACT_META=[
+  {n:'АКТ 1 • АРХИТЕКТОР ИЛЛЮЗИЙ',base:95},{n:'АКТ 2 • ХОЗЯИН ЧЁРНОГО ЯЩИКА',base:100},{n:'АКТ 3 • ТЕНЕВОЙ АУДИТОР',base:105},{n:'АКТ 4 • ПОВЕЛИТЕЛЬ ВРЕМЕНИ',base:110},
+  {n:'АКТ 5 • ЛОВЕЦ СИГНАЛОВ',base:115},{n:'АКТ 6 • ЗЕРКАЛЬНЫЙ СТРАТЕГ',base:120},{n:'АКТ 7 • МАСТЕР СЛЕПЫХ ЗОН',base:125},{n:'АКТ 8 • СИНГУЛЯРНОСТЬ 999',base:130}
+];
+
+function getUserIq(){
+  const topM=document.body.innerText.match(/МОЗГ:\s*([\d.]+)/);
+  const b=JSON.parse(localStorage.getItem('abyss_unified_brain_v125')||'{}');
+  return topM?Number(topM[1]):Number(b.realIq||103.0);
+}
+
+function genParadox(act,lvl){
+  const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+  if(act===0){
+    const cases=[
+      {f:`<b>[УР.${lvl}/350] ФАКТ 1:</b> Вернувшиеся из вылетов самолёты имеют пробоины в крыльях и хвосте.<br><b>ФАКТ 2:</b> Математик запретил укреплять крылья и приказал бронировать двигатель, где пробоин не было вообще. <b>Почему?</b>`,k:['выживш','упал','сбит','двигател','вернул','не вернул','погиб','выборк'],ans:'Ошибка выжившего: самолёты с пробитым двигателем не возвращались на базу.'},
+      {f:`<b>[УР.${lvl}/350] ФАКТ 1:</b> В опросе ${r(400,900)} старых клиентов ${r(92,98)}% заявили, что обожают сервис.<br><b>ФАКТ 2:</b> При этом выручка компании падает третий квартал подряд. <b>В чём слепая зона опроса?</b>`,k:['ушл','отток','недовол','выборк','опрос','покинул','остал','выживш','стар','нов','лояльн','постоян','только'],ans:'Опрошены только оставшиеся лояльные клиенты; ушедшие недовольные в опрос не попали.'},
+      {f:`<b>[УР.${lvl}/350] ФАКТ 1:</b> ${r(7,12)} из 15 миллиардеров из списка бросили университет на 1 курсе.<br><b>ФАКТ 2:</b> Аналитик доказал, что отчисление из вуза на самом деле резко снижает шанс разбогатеть. <b>Почему?</b>`,k:['выживш','миллион','остальн','проигр','неучт','единиц','выборк'],ans:'Не учтены миллионы отчисленных студентов, не добившихся успеха.'}
+    ];
+    return cases[(lvl + salt) % cases.length];
+  }else if(act===1){
+    const n=r(800,1500),ok=Math.round(n*0.88);
+    return {f:`<b>[УР.${lvl}/350] ФАКТ 1:</b> В двух группах по ${n} человек выжили ровно по ${ok} пациентов.<br><b>ФАКТ 2:</b> Вторая группа получала новое лекарство, но статистик доказал, что лекарство ухудшает исход. <b>Какая переменная скрыта?</b>`,k:['тяжест','легк','групп','симптом','исходн','стади','разн','выборк','симпсон'],ans:'Парадокс Симпсона: во вторую группу отбирали лёгких пациентов с минимальным риском.'};
+  }else if(act===2){
+    const sum=r(5,25);
+    return {f:`<b>[УР.${lvl}/350] ФАКТ 1:</b> Ежемесячный баланс компании сходится до копейки, ни одна проводка не удалялась.<br><b>ФАКТ 2:</b> За год из бюджета вывели ${sum} млн ₽. <b>Где спрятан вывод средств?</b>`,k:['фиктивн','подрядчик','цен','завыш','поставщик','откат','услуг','договор','наценк'],ans:'Средства выведены через легальные договоры с завышенными ценами фиктивных подрядчиков.'};
+  }else if(act===3){
+    const pct=r(15,40);
+    return {f:`<b>[УР.${lvl}/350] ФАКТ 1:</b> На опасном участке поставили камеры скорости (штраф за превышение).<br><b>ФАКТ 2:</b> Число ДТП выросло на ${pct}%, но тяжёлых травм стало ноль. <b>Почему аварий стало больше?</b>`,k:['тормоз','резк','дистанц','задн','бампер','скорост'],ans:'Резкое торможение перед камерой вызывает мелкие попутные удары в бампер на низкой скорости.'};
+  }else if(act===4){
+    const pop=r(5,20)*1000,acc=r(95,99);
+    return {f:`<b>[УР.${lvl}/350] ФАКТ 1:</b> Сканер угроз точен на ${acc}%, а реальный взлом бывает у 1 из ${pop} серверов.<br><b>ФАКТ 2:</b> Сканер сработал. <b>Почему реальный шанс взлома меньше 5%?</b>`,k:['ложн','базов','процент','здоров','частот','вероятн','байес','срабатыв'],ans:`Теорема Байеса: на ${pop} чистых серверов ${(100-acc)}% ложных тревог дадут сотни срабатываний против 1 реального взлома.`};
+  }else if(act===5){
+    const p1=r(8,15)*100,p2=Math.round(p1*1.25);
+    return {f:`<b>[УР.${lvl}/350] ФАКТ 1:</b> Два конкурента держали цену ${p1} ₽. Первый объявил: «Найдёте дешевле — вернём разницу и дадим бонус 10%».<br><b>ФАКТ 2:</b> Цены на рынке выросли до ${p2} ₽. <b>Почему?</b>`,k:['сговор','сигнал','невыгодн','сниж','штраф','конкурент','держат','картел'],ans:'Скрытый механизм удержания цены: конкуренту невыгодно демпинговать, так как первый мгновенно перехватит клиента.'};
+  }else if(act===6){
+    const mult=r(2,4);
+    return {f:`<b>[УР.${lvl}/350] ФАКТ 1:</b> Премию инженеров привязали к числу закрытых задач — скорость выросла в ${mult} раза.<br><b>ФАКТ 2:</b> Через 2 месяца продукт перестал работать. <b>Какой закон сработал?</b>`,k:['гудхарт','метрик','формальн','дроблени','повторн','качеств','не реш','закрыва'],ans:'Закон Гудхарта: когда метрика становится целью, задачи начинают закрывать формально в ущерб качеству.'};
+  }else{
+    const doors=r(3,6);
+    return {f:`<b>[УР.${lvl}/350] ФАКТ 1:</b> Перед вами ${doors} закрытых сейфов (приз в одном). Вы выбрали сейф №1.<br><b>ФАКТ 2:</b> Ведущий, знающий где приз, открыл ${doors-2} пустых сейфа и предложил сменить выбор на последний закрытый сейф. <b>Почему смена выбора резко повышает шанс победы?</b>`,k:['монт','холл','вероятн','информац','знает','открыл','остал','концентр'],ans:`Обобщённый парадокс Монти Холла: вероятность ошибки первого выбора (${doors-1}/${doors}) концентрируется в последнем закрытом сейфе.`};
+  }
+}
+
+function drawActs(){
+  const iq=getUserIq(),curLvl=st.lvls[st.cur];
+  const totDone=st.lvls.reduce((a,b)=>a+(b-1),0);
+  const rankIq=Math.round(ACT_META[st.cur].base + (curLvl/MAX_LVL)*25);
+  document.getElementById('ai-hud').innerHTML=`<span>🧠 ТВОЙ IQ: <b style="color:#34d399">${iq.toFixed(2)}</b></span><span>ПРОЙДЕНО УРОВНЕЙ: <b style="color:#38bdf8">${totDone} / ${MAX_LVL*8}</b> | СБОЕВ: <b style="color:#f43f5e">${st.fails}</b></span><span>СЛОЖНОСТЬ УРОВНЯ: <b style="color:#fbbf24">~${rankIq} IQ</b></span>`;
+  document.getElementById('acts').innerHTML=ACT_META.map((m,i)=>{
+    const l=st.lvls[i],cls=i===st.cur?'cur':(l>=MAX_LVL?'done':'');
+    return `<div class="act ${cls}" onclick="st.cur=${i};fails=0;loadBoss()">АКТ ${i+1}<div style="font-size:9px;color:#38bdf8">Ур.${l}/${MAX_LVL}</div></div>`;
+  }).join('');
+}
+
+function loadBoss(){
+  drawActs();const lvl=st.lvls[st.cur];curCase=genParadox(st.cur,lvl);
+  document.getElementById('bname').innerText=ACT_META[st.cur].n;
+  document.getElementById('bhp').innerText=`УРОВЕНЬ АКТА: ${lvl} / ${MAX_LVL}`;
+  document.getElementById('hfill').style.width=Math.max(2,(lvl/MAX_LVL)*100)+'%';
+  document.getElementById('facts').innerHTML=curCase.f;
+  document.getElementById('inp').value='';document.getElementById('fb').innerText='';document.getElementById('inp').focus();
+}
+
+window.strike=function(){
+  const txt=document.getElementById('inp').value.trim().toLowerCase(),fb=document.getElementById('fb');
+  if(txt.length<8){fb.style.color='#fbbf24';fb.innerText='⚠ Напиши разгадку парадокса (минимум 8 символов)!';return;}
+  const hits=curCase.k.filter(w=>txt.includes(w)).length;
+  if(hits>=1){
+    const jump=(fails===0)?2:1;fails=0;
+    st.lvls[st.cur]=Math.min(MAX_LVL,st.lvls[st.cur]+jump);
+    localStorage.setItem(P_KEY,JSON.stringify(st));drawActs();
+    fb.style.color='#34d399';fb.innerHTML=`✔ ПАРАДОКС ВСКРЫТ (+${jump} ур. в Акте)!<br><span style="color:#38bdf8">Ключ: ${curCase.ans}</span>`;
+    if(window.logBrainEvent)window.logBrainEvent(true,1300);
+    setTimeout(loadBoss,2600);
+  }else{
+    fails++;st.fails++;
+    if(fails>=2&&st.lvls[st.cur]>1){st.lvls[st.cur]--;fails=0;fb.style.color='#fbbf24';fb.innerText='⚠ 2 сбоя — ИИ-Дирижёр откатил на 1 уровень ниже для закрепления!';}
+    else{fb.style.color='#f43f5e';fb.innerText='✘ УДАР ОТРАЖЁН — ищи скрытую переменную, искажающую статистику или поведение!';}
+    localStorage.setItem(P_KEY,JSON.stringify(st));drawActs();
+    if(window.logBrainEvent)window.logBrainEvent(false,1500);
+  }
+};
+document.getElementById('inp').addEventListener('keydown',e=>{if(e.ctrlKey&&e.key==='Enter')strike();});
+setTimeout(loadBoss,120);
+</script><script src="neuro_apps/db_100mb/cognitive_vault_25mb.js"></script>
+<script>
+(function(){
+  let seenHashes = JSON.parse(localStorage.getItem('abyss_paradox_seen_300') || '[]');
+  const r = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+  const pick = arr => arr[Math.floor(Math.random() * arr.length)];
+
+  const DOMAINS = [
+    { ctx: 'в крупном банке', obj: 'кредитных заявок', metric: 'одобрений', loss: 'невозвратов' },
+    { ctx: 'в IT-корпорации', obj: 'релизов кода', metric: 'скорости разработки', loss: 'критических сбоев' },
+    { ctx: 'в сети клиник', obj: 'сложных операций', metric: 'успешных выписок', loss: 'осложнений' },
+    { ctx: 'в логистической сети', obj: 'грузовых рейсов', metric: 'доставки в срок', loss: 'потерь груза' },
+    { ctx: 'в кибербезопасности', obj: 'атак на серверы', metric: 'заблокированных угроз', loss: 'утечек данных' },
+    { ctx: 'в венчурном фонде', obj: 'стартапов', metric: 'роста оценки', loss: 'банкротств' },
+    { ctx: 'на заводе микроэлектроники', obj: 'партий чипов', metric: 'выхода годных', loss: 'брака' },
+    { ctx: 'в отделе продаж', obj: 'холодных звонков', metric: 'назначенных встреч', loss: 'отказов клиентов' },
+    { ctx: 'в авиакомпании', obj: 'бортов после грозы', metric: 'целых датчиков', loss: 'отказов систем' },
+    { ctx: 'в онлайн-университете', obj: 'студентов курса', metric: 'сдавших экзамен', loss: 'отчислений' }
+  ];
+
+  const ARCHETYPES = [
+    (d, lvl) => {
+      const p = r(88, 97), drop = r(18, 42);
+      return {
+        f: `<b>[УР.${lvl}/350 • ОШИБКА ВЫБОРКИ] ФАКТ 1:</b> Аудит ${d.ctx} проверил ${r(300,900)} действующих ${d.obj} и зафиксировал ${p}% ${d.metric}.<br><b>ФАКТ 2:</b> При этом общий объём ${d.loss} вырос на ${drop}%. <b>Какой массив данных выпал из поля зрения аудита?</b>`,
+        k: ['выживш','ушл','отсев','покинул','не вошл','выборк','закрыт','провал','остал','исключ'],
+        ans: `Аудит изучил только «выжившие» активные единицы, полностью проигнорировав уже закрытые или провалившиеся случаи.`
+      };
+    },
+    (d, lvl) => {
+      const n = r(500, 1200), ok = Math.round(n * 0.85);
+      return {
+        f: `<b>[УР.${lvl}/350 • ПАРАДОКС СИМПСОНА] ФАКТ 1:</b> В двух подразделениях (${d.ctx}) по ${n} ${d.obj} получили одинаковый результат (${ok} успешных).<br><b>ФАКТ 2:</b> Второе подразделение применяло передовую методику, но аналитик доказал, что методика на самом деле хуже старой. <b>Как такое возможно?</b>`,
+        k: ['сложн','легк','групп','тяжест','исходн','разн','структур','доля','симпсон','услов'],
+        ans: `Скрытая переменная сложности: второму подразделению отдавали самые лёгкие случаи, где успех был гарантирован и без новой методики.`
+      };
+    },
+    (d, lvl) => {
+      const mult = r(2, 5);
+      return {
+        f: `<b>[УР.${lvl}/350 • ЛОВУШКА МЕТРИКИ] ФАКТ 1:</b> Сотрудникам ${d.ctx} привязали бонус к росту показателя ${d.metric} — цифра выросла в ${mult} раза.<br><b>ФАКТ 2:</b> Через квартал система потеряла ключевых партнёров из-за роста ${d.loss}. <b>Какой механизм исказил поведение людей?</b>`,
+        k: ['гудхарт','метрик','формальн','имитац','дроблени','накрут','качеств','цель','стимул'],
+        ans: `Закон Гудхарта: когда показатель становится главной целью для премии, люди начинают накручивать цифру в ущерб реальному качеству.`
+      };
+    },
+    (d, lvl) => {
+      const acc = r(96, 99), rare = r(2, 10) * 1000;
+      return {
+        f: `<b>[УР.${lvl}/350 • БАЙЕСОВСКАЯ ЛОВУШКА] ФАКТ 1:</b> Детектор сбоев ${d.ctx} имеет точность ${acc}%, а реальная аномалия случается в 1 из ${rare} ${d.obj}.<br><b>ФАКТ 2:</b> Детектор выдал тревогу. <b>Почему вероятность реальной аварии всё равно ниже 10%?</b>`,
+        k: ['ложн','базов','частот','редк','срабатыв','шум','байес','процент','масс'],
+        ans: `Эффект базового процента: на ${rare} нормальных объектов ${100-acc}% ложных срабатываний дают десятки фальшивых тревог против 1 реального сбоя.`
+      };
+    },
+    (d, lvl) => {
+      const pct = r(15, 35);
+      return {
+        f: `<b>[УР.${lvl}/350 • ОБРАТНЫЙ КОНТУР] ФАКТ 1:</b> Руководство ${d.ctx} ввело жёсткие штрафы за сокрытие ${d.loss}.<br><b>ФАКТ 2:</b> В отчётах количество ${d.loss} упало на ${pct}%, но реальные убытки резко выросли. <b>Почему?</b>`,
+        k: ['скрыв','замалч','боят','штраф','отчёт','прят','поздн','страх','искаж'],
+        ans: `Штрафы заставили сотрудников прятать мелкие сбои на ранней стадии, пока они не превращались в неуправляемые катастрофы.`
+      };
+    }
+  ];
+
+  const origGen = window.genParadox;
+  window.genParadox = function(act, lvl) {
+    // На каждом 4-м уровне подтягиваем живой узел из базы 25 МБ (42 000 задач)
+    if (lvl % 4 === 0 && window.COGNITIVE_VAULT_25MB && window.COGNITIVE_VAULT_25MB.length) {
+      const db = window.COGNITIVE_VAULT_25MB;
+      const item = db[(act * 4000 + lvl * 13 + (typeof salt === 'number' ? salt : 0)) % db.length];
+      return { f: `<b>[УР.${lvl}/350 • БАЗА 25 МБ]</b> ${item.q}`, k: item.k, ans: item.ans };
+    }
+    let res = null, tries = 0;
+    do {
+      const dom = pick(DOMAINS);
+      const arch = ARCHETYPES[(act + tries + (typeof salt === 'number' ? salt : 0)) % ARCHETYPES.length];
+      res = arch(dom, lvl);
+      tries++;
+    } while (seenHashes.includes(res.f.slice(0, 85)) && tries < 25);
+
+    seenHashes.push(res.f.slice(0, 85));
+    if (seenHashes.length > 200) seenHashes.shift();
+    localStorage.setItem('abyss_paradox_seen_300', JSON.stringify(seenHashes));
+    return res;
+  };
+
+  // Подключаем живой разбор ответа от локальной нейросети Qwen2.5-3B
+  const origStrike = window.strike;
+  window.strike = async function() {
+    const txt = document.getElementById('inp').value.trim();
+    origStrike();
+    if (txt.length >= 8) {
+      try {
+        const r = await fetch('http://127.0.0', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ model: 'qwen2.5:3b', prompt: `Оцени в 1 предложении разгадку игрока "${txt}" на парадокс: "${curCase.ans}".`, stream: false })
+        });
+        const d = await r.json();
+        if (d && d.response) document.getElementById('fb').innerHTML += `<br><span style="color:#c084fc">🤖 ИИ-Аудитор (Qwen2.5): ${d.response}</span>`;
+      } catch (e) {}
+    }
+  };
+
+  if (typeof loadBoss === 'function') loadBoss();
+})();
+</script><script>
+(function(){
+  let aiQueue = [];
+  try {
+    const req = indexedDB.open('Abyss999EvolutionDB', 1);
+    req.onsuccess = e => {
+      const db = e.target.result;
+      if (!db.objectStoreNames.contains('ai_packs')) return;
+      const tx = db.transaction('ai_packs', 'readonly');
+      const getAll = tx.objectStore('ai_packs').getAll();
+      getAll.onsuccess = () => { if (getAll.result && getAll.result.length) aiQueue = getAll.result.reverse(); };
+    };
+  } catch (e) {}
+
+  const prevGen = window.genParadox;
+  window.genParadox = function(act, lvl) {
+    if (aiQueue.length > 0 && lvl % 2 === 1) {
+      const item = aiQueue.shift();
+      return {
+        f: `<b>[УР.${lvl}/350 • 🧬 СИНТЕЗ QWEN ИЗ БАЗЫ БУДУЩЕГО (${item.vector})]</b><br>${item.text}<br><b>Вскрой скрытый механизм или парадокс этой ситуации:</b>`,
+        k: ['причин','выборк','риск','скрыт','систем','ошибк','услов','факт','баланс','ресурс','контрол'],
+        ans: 'Принят синтезированный ИИ-кейс из базы Abyss999EvolutionDB — засчитывается любой точный структурный разбор.'
+      };
+    }
+    return prevGen(act, lvl);
+  };
+})();
+</script></body></html>
+
+
+
+
+

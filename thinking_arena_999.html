@@ -1,0 +1,99 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>DEEPWAY // ОМЕГА-99999 КОГНИТИВНЫЙ СИНТЕЗ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#02040a;color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}
+.top{max-width:900px;margin:14px auto 0;padding:10px 20px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:#0e1324;border:1px solid #1e293b;color:#e2e8f0;padding:8px 14px;border-radius:12px;font-weight:800;cursor:pointer;font-size:13px}
+.wrap{max-width:900px;margin:10px auto;background:#0a0e1c;border:1.5px solid #1e293b;border-top:3px solid #c084fc;border-radius:22px;padding:24px}
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 14px}
+.tbtn{background:#131a31;border:1.5px solid #243052;color:#cbd5e1;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer}
+.tbtn.act{background:#c084fc;color:#04060e;border-color:#c084fc}
+.fusion-badge{display:inline-flex;align-items:center;gap:8px;background:linear-gradient(90deg,rgba(56,189,248,0.16),rgba(192,132,252,0.2));border:1.5px solid #c084fc;padding:8px 14px;border-radius:12px;font-size:13px;font-weight:900;color:#f3e8ff;margin:8px 0}
+.case-box{background:#070b15;border:1.5px solid #243052;border-radius:16px;padding:18px;margin:10px 0;font-size:16px;font-weight:700;line-height:1.5;color:#f1f5f9}
+.opts{display:grid;gap:9px;margin-top:12px}
+.obtn{background:#12192e;border:1.5px solid #243052;color:#fff;padding:14px 16px;border-radius:13px;font-weight:700;font-size:14px;cursor:pointer;text-align:left}
+.obtn:hover{border-color:#c084fc;background:#1a223f}
+textarea,select,input{background:#070b15;border:1.5px solid #c084fc;color:#fff;padding:11px 13px;border-radius:11px;font-size:14px;outline:none;width:100%}
+</style></head><body>
+<div class="top"><button type="button" class="nbtn" onclick="location.href='home_999.html'">← На главную</button><div style="font-size:13px;font-weight:900;color:#fde047" id="ta-hud">🌌 ОМЕГА-99999 • Матрица Оптики</div></div>
+<div class="wrap">
+  <div style="font-size:11px;font-weight:900;color:#c084fc;letter-spacing:1.1px">🌌 АРЕНА КОГНИТИВНОГО СИНТЕЗА 99999 IQ • ТРОЙНЫЕ УЗЛЫ И АУДИТ РЕШЕНИЙ</div>
+  <div class="tabs">
+    <button type="button" class="tbtn act" id="tab-tri" onclick="switchTaMode('tri')">⚛️ Тройные узлы (3 оптики)</button>
+    <button type="button" class="tbtn" id="tab-free" onclick="switchTaMode('free')">✍️ Свободный синтез (Без кнопок)</button>
+    <button type="button" class="tbtn" id="tab-red" onclick="switchTaMode('red')">🔴 Красная Команда</button>
+    <button type="button" class="tbtn" id="tab-alch" onclick="switchTaMode('alch')">🧪 Алхимик 17×17</button>
+  </div>
+  <div id="ta-body"></div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+const M17=['Первые принципы','Инверсия','Системное','Латеральное','Байесовская оценка','Антихрупкость','2-й порядок','Бритва Оккама','ТРИЗ','Теория игр','Дивергентное','Конвергентное','Критическое','Стратегическое','Квантовый скачок','Эвристическое','Дедукция'];
+const DOMAINS=['онлайн-платформе с 50 000 пользователей','производстве с жёстким дедлайном','переговорах с крупным партнёром','инвестиционном портфеле в период кризиса','команде разработчиков из 12 человек','логистической сети доставки','запуске нового мобильного продукта','обучении сложному навыку за 30 дней','системе защиты данных компании','управлении личным временем и энергией','выходе на новый рынок без бюджета','масштабировании сервиса при 10X нагрузке','переговорах с манипулятором и давлением на чувство вины','конфликте в коллективе и скрытой борьбе за статус','состоянии прокрастинации и страхе ошибки перед стартом','напряжённом разговоре с близким человеком при взаимных обидах'];
+const TRAPS=[
+  {pair:'🧠 Когнитивная эмпатия × 🛡️ Личные границы',sym:'собеседник давит на жалость или вину, пытаясь навязать невыгодное решение',ok:'Спокойно отделить эмоции от фактов, обозначить твёрдый отказ без оправданий и вернуть фокус на суть сделки',w:['Поддаться давлению, чтобы избежать конфликта','Взорваться ответной агрессией и оскорблениями','Начать долго оправдываться и доказывать свою правоту'],exp:'Манипулятор питается твоими оправданиями или вспышкой гнева; спокойная граница без эмоций обезоруживает давление.'},
+  {pair:'🪞 Эмоциональный интеллект (EQ) × ⏳ 2-й порядок',sym:'резкая критика или провокация вызывают мгновенный выброс адреналина и желание ответить резко',ok:'Взять паузу 6 секунд для остывания амигдалы, задать уточняющий вопрос и перевести спор в конструктив',w:['Ответить максимально жёстко в ту же секунду','Затаить обиду и молча саботировать общее дело','Полностью согласиться с несправедливыми обвинениями'],exp:'Пауза возвращает управление от эмоционального центра к префронтальной коре и не даёт сжечь мосты.'},
+  {pair:'🔄 Инверсия × 🕸️ Системное',sym:'резко упала эффективность после добавления новых правил контроля',ok:'Найти узкое горлышко всей цепочки и убрать причину гарантированного провала на входе',w:['Добавить ещё три уровня проверок и отчётов','Увеличить бюджет на внешнюю рекламу втрое','Скопировать регламент у случайного конкурента'],exp:'Инверсия отсекает путь к краху, а Системное мышление лечит корень проблемы, а не симптомы.'},
+  {pair:'⏳ 2-й порядок × 🔍 Критическое',sym:'сотрудники или пользователи начали массово обходить систему ради красивых цифр в отчёте',ok:'Перестроить стимулы так, чтобы формальная метрика совпадала с реальной пользой (убрать закон Гудхарта)',w:['Ввести жёсткие штрафы за плохие показатели','Скрыть статистику от всех участников','Ничего не менять, пока цифры растут'],exp:'Когда мера становится целью, она перестаёт быть хорошей мерой — мышление 2-го порядка исправляет стимул.'},
+  {pair:'⚛️ Первые принципы × 💡 Латеральное',sym:'классическое решение требует в 10 раз больше денег и времени, чем есть в запасе',ok:'Разложить задачу до базовых физических/логических элементов и найти обходной путь за 5% стоимости',w:['Взять дорогой кредит на стандартный путь','Отложить решение задачи на неопределённый срок','Нанять больше людей для ручного перебора'],exp:'Первые принципы разрушают шаблон «так принято», открывая нестандартный рычаг.'},
+  {pair:'🎲 Байес × 🛡️ Антихрупкость',sym:'высокая неопределённость: 80% вариантов приносят ноль, но 5% дают экспоненциальный рост',ok:'Защитить 85% ресурсов от катастрофического провала, а 15% направить в серию быстрых тестов с ростом 100X',w:['Поставить 100% ресурсов на один средний прогноз','Постоянно менять план после первой же неудачи','Заморозить все действия до полной ясности'],exp:'Стратегия штанги делает систему неуязвимой к потерям и открытой к сверхвыигрышу.'},
+  {pair:'🔴 Красная Команда × ✂️ Бритва Оккама',sym:'сложный план из 15 шагов держится на одном недоказанном предположении',ok:'Упростить схему до 2 проверенных шагов и заранее закрыть единую точку отказа до запуска',w:['Усложнить план ещё 10 запасными пунктами','Игнорировать риск, надеясь на удачу','Переписать презентацию плана более красиво'],exp:'Красная команда бьёт в главную уязвимость, Бритва Оккама убирает лишнюю сложность.'},
+  {pair:'♟️ Теория игр × 🔭 Стратегия',sym:'действия конкурентов обесценивают твоё текущее преимущество на глазах',ok:'Изменить правила игры и создать экосистему, где сопернику невыгодно атаковать твою позицию',w:['Начать ценовую войну себе в убыток','Повторять каждый ход конкурента с опозданием','Снизить качество ради сиюминутной экономии'],exp:'Вместо игры на чужом поле стратег меняет матрицу выигрышей.'}
+];
+function genInfiniteCase(){
+  const dom=DOMAINS[Math.floor(Math.random()*DOMAINS.length)];
+  const tr=TRAPS[Math.floor(Math.random()*TRAPS.length)];
+  return {pair:tr.pair,q:'Ситуация: В '+dom+' '+tr.sym+'. Какое решение сработает лучше всего?',ok:tr.ok,w:tr.w,exp:tr.exp};
+}
+const DATA={
+  tri:[
+    {pair:'⚛️ Первые принципы × 🔄 Инверсия × 🎲 Теория игр',q:'Два конкурента демпингуют цены, теряя прибыль. Как выйти из ценовой войны, применив сразу 3 оптики?',ok:'Перестать конкурировать в цене, создать закрытую экосистему с высокой ценностью перехода и сделать демпинг невыгодным для соперника',w:['Снизить цену ещё на 50% в убыток себе','Пожаловаться на конкурентов в соцсетях','Закрыть продукт до конца года'],exp:'Первые принципы меняют поле игры, Инверсия убирает убыточный сценарий, Теория игр меняет матрицу выигрышей.'},
+    {pair:'🕸️ Системное × ⏳ 2-й порядок × 🛡️ Антихрупкость',q:'В проекте резкий всплеск трафика каждые выходные, из-за чего сервер падает, а в будни пустует. Решение 99999 IQ?',ok:'Внедрить кэширование (0 нагрузки на сервер) и превратить пики выходных в платные/рейтинговые турниры',w:['Ограничить вход в игру по выходным','Купить 20 дорогих серверов для будней','Отключить статистику на сайте'],exp:'Система не просто выдерживает нагрузку, но и усиливается от пикового хаоса (Антихрупкость).'}
+  ],
+  red:[
+    {pair:'🔴 RED TEAMING • Поиск единой точки отказа',q:'План: «Расскажем о проекте 5 блогерам и наберём 1 млн игроков без бюджета». Главная уязвимость?',ok:'Единая точка отказа: если 5 блогеров откажут или охват не зайдёт, приток равен нулю',w:['У игроков сядет батарея','Слишком много людей скачают игру','Блогеры не пользуются интернетом'],exp:'Красная команда всегда бьёт в единственную опору, от которой зависит 100% успеха.'},
+    {pair:'🦢 PRE-MORTEM • Стресс-тест Чёрного Лебедя',q:'Подготовка к важному релизу оставлена на последние 3 дня перед дедлайном. Главная ошибка?',ok:'Нулевой буфер на Чёрного Лебедя (сбой техники, усталость или недооценка сложности в 2 раза)',w:['Материал усвоен слишком глубоко','В сутках стало меньше часов','Стресс навсегда стирает память'],exp:'Pre-Mortem выявляет катастрофу заранее и закладывает запас прочности.'}
+  ]
+};
+const FREE_CASES=[
+  {pair:'🔄 Инверсия × 🛡️ Антихрупкость',q:'У тебя есть отличный онлайн-тренажёр, но люди заходят 1 раз и забывают вернуться завтра. Напиши свой план из 2 шагов, как устранить причину ухода и сделать возврат неизбежным:',keys:['напом','сери','уведом','прогресс','цель','привыч','рейтинг','вызов','друз','бонус','возврат','ошибк']},
+  {pair:'⚛️ Первые принципы × 💡 Латеральное мышление',q:'Тебе нужно за 30 дней выучить 500 сложных терминов так, чтобы помнить их через год. Опиши свою систему запоминания (без зубрёжки):',keys:['интервал','повтор','образ','ассоциац','дворец','комнат','мест','практик','тест','контекст','эббингауз','связ']}
+];
+let curMode='tri',step=0,hits=0,curQ=null,curOpts=[],lk=false,t0=0;
+window.switchTaMode=m=>{curMode=m;step=0;hits=0;['tri','free','red','alch'].forEach(x=>document.getElementById('tab-'+x).classList.toggle('act',x===m));if(m==='alch')renderAlchemist();else if(m==='free')renderFree();else renderQuiz();};
+function renderQuiz(){
+  const list=curMode==='tri'?[genInfiniteCase(),genInfiniteCase(),genInfiniteCase()]:DATA[curMode];
+  if(step>=list.length){
+    const rp=hits>=2?15:5,lg=JSON.parse(localStorage.getItem('abyss_leagues_ach_344')||'{"rp":0}');
+    lg.rp=(Number(lg.rp)||0)+rp;localStorage.setItem('abyss_leagues_ach_344',JSON.stringify(lg));
+    document.getElementById('ta-body').innerHTML='<div style="text-align:center;padding:16px"><div style="font-size:40px">🌌🧠</div><h3 style="color:#c084fc">СИНТЕЗ 99999 IQ ЗАВЕРШЁН (+'+rp+' RP)</h3><p>Точных узлов: <b>'+hits+' из '+list.length+'</b></p><button type="button" class="nbtn" style="background:#c084fc;color:#04060e;border:none" onclick="switchTaMode(curMode)">Повторить ▶</button></div>';
+    return;
+  }
+  lk=false;curQ=list[step];curOpts=[curQ.ok,...curQ.w].sort(()=>Math.random()-0.5);
+  document.getElementById('ta-body').innerHTML='<div class="fusion-badge">'+curQ.pair+'</div><div class="case-box">'+curQ.q+'</div><div class="opts">'+curOpts.map((o,i)=>'<button type="button" class="obtn" onclick="ansTa('+i+')">['+(i+1)+'] '+o+'</button>').join('')+'</div><div id="ta-fb" style="margin-top:12px;font-size:13.5px;font-weight:800"></div>';
+  t0=performance.now();
+}
+window.ansTa=i=>{if(lk)return;lk=true;const rt=Math.max(400,Math.round(performance.now()-t0)),win=curOpts[i]===curQ.ok;if(win)hits++;try{if(window.logBrainEvent)window.logBrainEvent(win,rt);}catch(e){}document.getElementById('ta-fb').innerHTML=win?'<span style="color:#34d399">✅ Безупречно! '+curQ.exp+'</span>':'<span style="color:#f87171">✘ Ошибка оптики. '+curQ.exp+'</span>';step++;setTimeout(renderQuiz,2300);};
+function renderFree(){
+  const fc=FREE_CASES[step%FREE_CASES.length];
+  document.getElementById('ta-body').innerHTML='<div class="fusion-badge">'+fc.pair+' • БЕЗ ПОДСКАЗОК (2X IQ)</div><div class="case-box">'+fc.q+'<textarea id="free-ans" rows="3" placeholder="Сформулируй своё решение сам..." style="margin-top:12px"></textarea><button type="button" onclick="auditFree()" style="margin-top:10px;background:linear-gradient(90deg,#34d399,#38bdf8);border:none;color:#04060e;padding:11px 22px;border-radius:10px;font-weight:900;cursor:pointer">🔍 Провести когнитивный аудит ▶</button><div id="free-fb" style="margin-top:12px;font-size:13.5px"></div></div>';
+}
+window.auditFree=()=>{
+  const txt=(document.getElementById('free-ans').value||'').trim().toLowerCase();
+  if(txt.length<12){alert('Напиши более развёрнутое решение (минимум 2–3 слова).');return;}
+  const fc=FREE_CASES[step%FREE_CASES.length];
+  const matched=fc.keys.filter(k=>txt.includes(k)).length;
+  const score=Math.min(100,45+matched*18+(txt.length>45?15:0));
+  const win=score>=70;
+  try{if(window.logBrainEvent)window.logBrainEvent(win,1600);}catch(e){}
+  document.getElementById('free-fb').innerHTML='<div style="background:#131a31;border:1px solid '+(win?'#34d399':'#fbbf24')+';padding:12px;border-radius:11px"><b style="color:'+(win?'#34d399':'#fde047')+'">Оценка глубины синтеза: '+score+'%</b><br>'+ (win?'Отлично! Ты учёл системные механизмы удержания и причины провала.':'Хорошее начало! Попробуй добавить конкретный механизм обратной связи или защиты от забывания.')+' <button type="button" onclick="step++;renderFree()" style="margin-left:8px;background:#38bdf8;border:none;color:#04060e;padding:5px 11px;border-radius:7px;font-weight:900;cursor:pointer">Следующий кейс ▶</button></div>';
+};
+function renderAlchemist(){
+  const o=M17.map(x=>'<option value="'+x+'">'+x+'</option>').join('');
+
+  document.getElementById('ta-body').innerHTML='<div class="case-box" style="text-align:left"><div style="font-size:13px;color:#c084fc;margin-bottom:10px">Скрести 2 модели из 17 на своей задаче:</div><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px"><select id="m1">'+o+'</select><select id="m2">'+o+'</select></div><input type="text" id="alch-q" placeholder="Твоя задача или цель..." style="margin-bottom:10px"><button type="button" onclick="runAlch()" style="background:linear-gradient(90deg,#38bdf8,#c084fc);border:none;color:#04060e;padding:11px 20px;border-radius:10px;font-weight:900;cursor:pointer">🧪 Синтезировать формулу ▶</button><div id="alch-out" style="margin-top:14px;font-size:14px;line-height:1.5"></div></div>';
+  document.getElementById('m2').selectedIndex=1;
+}
+window.runAlch=()=>{const a=document.getElementById('m1').value,b=document.getElementById('m2').value,q=(document.getElementById('alch-q').value||'моя цель').trim();try{if(window.logBrainEvent)window.logBrainEvent(true,1800);}catch(e){}document.getElementById('alch-out').innerHTML='<div style="background:#131a31;border:1px solid #c084fc;padding:14px;border-radius:12px"><b style="color:#fde047">⚡ Формула ['+a+' × '+b+'] для «'+q+'»:</b><br><br>1. <b>Рычаг «'+a+'»:</b> выдели 1 главный элемент, определяющий 80% успеха.<br>2. <b>Броня «'+b+'»:</b> найди точку отказа заранее и преврати её в защиту.</div>';};
+renderQuiz();
+</script></body></html>

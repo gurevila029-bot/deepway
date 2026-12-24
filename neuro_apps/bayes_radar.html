@@ -1,0 +1,98 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>МОДУЛЬ #25 // БАЙЕСОВСКИЙ РАДАР 5X (КАЛИБРОВКА)</title>
+<style>
+  *{box-sizing:border-box}body{margin:0;background:#050406;color:#e5e7eb;font-family:Consolas,Segoe UI,monospace}
+  .top{background:#09070a;border-bottom:1px solid #3f1d24;padding:8px 16px;display:flex;justify-content:space-between;align-items:center}
+  .nbtn{background:#18090c;border:1px solid #dc2626;color:#fecaca;padding:5px 12px;font-family:inherit;font-weight:800;font-size:12px;cursor:pointer}
+  .wrap{max-width:800px;margin:18px auto;background:#09070a;border-top:3px solid #dc2626;border:1px solid #3f1d24;padding:22px;width:95%}
+  .qbox{background:#0d090d;border-left:4px solid #ef4444;padding:16px;font-size:14.5px;line-height:1.6;margin:12px 0;color:#f5eeee}
+  .slider-row{margin:16px 0;background:#0d090d;border:1px solid #3f1d24;padding:14px}
+  input[type=range]{width:100%;accent-color:#ef4444;cursor:pointer}
+  .abtn{width:100%;background:#7f1d1d;border:1px solid #ef4444;color:#fff;padding:12px;font-family:inherit;font-weight:900;font-size:14px;cursor:pointer}
+  .abtn:hover{background:#991b1b}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <div style="display:flex;gap:8px">
+    <button class="nbtn" onclick="location.href='../index.html?skipIntro=1'">← МЕНЮ</button>
+    <button class="nbtn" onclick="location.href='../neuro_dashboard_3d.html'">🧬 3D-ПРОФИЛЬ</button>
+  </div>
+  <div style="font-size:12px;color:#f59e0b;font-weight:800">МОДУЛЬ #25 // ПРОГНОСТИКА И БАЙЕС (Gc)</div>
+</div>
+<div class="wrap">
+  <div style="display:flex;justify-content:space-between;border-bottom:1px solid #3f1d24;padding-bottom:8px;font-size:12px">
+    <span style="color:#ef4444;font-weight:900">ОЦЕНИ ИСТИННУЮ ВЕРОЯТНОСТЬ СОБЫТИЯ (БЕЗ ИЛЛЮЗИЙ)</span>
+    <span id="brier-lbl" style="color:#f59e0b;font-weight:900">ТОЧНОСТЬ КАЛИБРОВКИ: —</span>
+  </div>
+  <div class="qbox" id="q-txt">Загрузка сценария...</div>
+  <div class="slider-row">
+    <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:8px">
+      <span>ТВОЯ ОЦЕНКА ВЕРОЯТНОСТИ:</span>
+      <b id="pct-val" style="color:#ef4444;font-size:20px">50%</b>
+    </div>
+    <input id="rng" type="range" min="1" max="99" value="50" oninput="document.getElementById('pct-val').innerText=this.value+'%'">
+  </div>
+  <button type="button" class="abtn" onmousedown="event.preventDefault();submitBayes()">⚡ ЗАФИКСИРОВАТЬ ПРОГНОЗ</button>
+  <div id="fb" style="margin-top:12px;font-size:13px;font-weight:800;line-height:1.5"></div>
+</div>
+<script src="neuro_brain_engine_v125.js"></script>
+<script>
+const BASE_BAYES = [
+  { q: 'Из 100 стартапов в этой нише выживают только 10%. Инвестор с точностью 80% отличает успешные проекты от провальных. Он одобрил проект. Какова реальная вероятность (%), что стартап выживет?', p: 31, exp: 'Байес: 8 реальных успехов (10×0.8) против 18 ложных одобрений (90×0.2) → 8 / 26 ≈ 30.8%.' },
+  { q: 'Партнёр уже 3 раза подряд переносил дедлайн под разными предлогами, но сейчас клянётся, что «завтра утром всё будет готово на 100%». Оцени реальную вероятность сдачи завтра утром с учётом базовой частоты.', p: 15, exp: 'Байесовский базовый уровень надёжности при 3 срывах подряд составляет около 10–20%.' },
+  { q: 'В партии товара 2% брака. Сканер находит брак в 95% случаев, но в 5% случаев ошибочно бракует хороший товар. Сканер запищал. Какова вероятность (%), что товар реально бракованный?', p: 28, exp: 'На 1000 штук: 19 реальных браков (20×0.95) и 49 ложных срабатываний (980×0.05) → 19 / 68 ≈ 27.9%.' }
+];
+
+let cur = null, t0 = 0, locked = false;
+
+async function nextBayes() {
+  locked = false;
+  document.getElementById('fb').innerText = '';
+  document.getElementById('q-txt').innerText = '⏳ Генерация вероятностного кейса (Qwen2.5)...';
+
+  let picked = null;
+  try {
+    const r = await fetch('http://localhost' + ':11434/api/chat', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'qwen2.5:3b', stream: false, keep_alive: '30m', format: 'json',
+        options: { num_predict: 220, num_ctx: 1024, temperature: 0.8 },
+        messages: [{ role: 'user', content: 'Придумай короткую задачу на оценку реальной вероятности (теорема Байеса, редкое событие или базовый процент). Верни строго JSON: {"q":"условие задачи 2-3 предложения","p":число_от_5_до_95,"exp":"краткий расчёт 1 предложение"}' }]
+      })
+    });
+    const j = JSON.parse((await r.json()).message?.content || 'null');
+    if (j && j.q && typeof j.p === 'number') picked = j;
+  } catch (e) {}
+
+  if (!picked) picked = BASE_BAYES[Math.floor(Math.random() * BASE_BAYES.length)];
+  cur = picked;
+  document.getElementById('q-txt').innerText = cur.q;
+  document.getElementById('rng').value = 50;
+  document.getElementById('pct-val').innerText = '50%';
+  t0 = performance.now();
+}
+
+window.submitBayes = function() {
+  if (locked || !cur) return;
+  locked = true;
+  const rt = Math.round(performance.now() - t0);
+  const guess = Number(document.getElementById('rng').value);
+  const diff = Math.abs(guess - cur.p);
+  // Квадратичная оценка Бриера (1.0 = идеально, 0 = полный промах)
+  const brierAcc = Math.max(0, (1 - Math.pow(diff / 100, 2) * 4) * 100).toFixed(2);
+  document.getElementById('brier-lbl').innerText = `ТОЧНОСТЬ БРИЕРА: ${brierAcc}%`;
+
+  const fb = document.getElementById('fb');
+  const isWin = diff <= 14;
+  if (isWin) {
+    fb.style.color = '#10b981';
+    fb.innerText = `✔ ТОЧНЫЙ РАДАР! Твой прогноз: ${guess}% | Истина: ${cur.p}% (отклонение ${diff}%). ${cur.exp || ''}`;
+  } else {
+    fb.style.color = '#ef4444';
+    fb.innerText = `✘ ИСКАЖЕНИЕ ОЦЕНКИ! Твой прогноз: ${guess}% | Истина: ${cur.p}% (отклонение ${diff}%). ${cur.exp || ''}`;
+  }
+  if (window.logBrainEvent) window.logBrainEvent(isWin, rt);
+  setTimeout(nextBayes, 2800);
+};
+
+nextBayes();
+</script></body></html>
+

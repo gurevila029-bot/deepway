@@ -1,0 +1,426 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>17 ВИДОВ МЫШЛЕНИЯ // 999 IQ</title>
+<style>body{margin:0;background:#060609;color:#f3f4f6;font-family:Segoe UI,Consolas;padding:18px}.hdr{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ef4444;padding-bottom:10px;max-width:1280px;margin:0 auto}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:11px;max-width:1280px;margin:14px auto}.card{background:#0f0d14;border:1px solid #451a22;border-left:4px solid #ef4444;padding:11px}.btn{background:#7f1d1d;color:#fff;border:1px solid #ef4444;padding:7px 12px;font-weight:800;font-size:11.5px;cursor:pointer}.btn:hover{background:#b91c1c}#arena{display:none;max-width:960px;margin:0 auto;border:1px solid #ef4444;background:#0b0a10;padding:16px}#chat{min-height:220px;max-height:330px;overflow-y:auto;background:#050508;border:1px solid #27272a;padding:10px;margin:10px 0;display:flex;flex-direction:column;gap:8px}input{flex:1;background:#111016;border:1px solid #ef4444;color:#fff;padding:11px;font-size:14px}</style>
+<script src="modes17_data.js"></script><script src="pro_features_v41.js"></script><script src="twin_clone_v49.js"></script><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div id="lobby"><div class="hdr"><div><b style="color:#ef4444;font-size:18px">17 ВИДОВ МЫШЛЕНИЯ // ЧЕСТНЫЙ КОУЧ 999 IQ</b><div id="avg" style="font-size:12px;color:#34d399"></div></div><button class="btn" onclick="location.href='index.html'">← В МЕНЮ</button></div><div class="grid" id="grid"></div></div>
+<div id="arena"><div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #7f1d1d;padding-bottom:8px"><div><b id="at" style="color:#ef4444;font-size:16px"></b><div id="ast" style="font-size:11px;color:#4ade80">⚡ ЧЕСТНАЯ ОЦЕНКА 0–10 + РАЗБОР МЕТОДА МЫШЛЕНИЯ</div></div><button class="btn" onclick="arena.style.display='none';lobby.style.display='block';draw()">✕ К СПИСКУ</button></div>
+<div style="margin-top:10px;background:#130d12;border-left:4px solid #ef4444;padding:12px"><div id="as" style="font-size:15px;font-weight:700;line-height:1.4"></div><div id="ag" style="margin-top:8px;padding:8px;background:#0b121c;border:1px solid #1e3a8a;color:#93c5fd;font-size:12.5px"></div></div>
+<div id="chat"></div>
+<div style="display:flex;gap:8px"><input id="inp" placeholder="Напиши своё решение..." onkeydown="if(event.key==='Enter')go()"><button class="btn" style="background:#1e1b4b;border-color:#818cf8" onclick="sim()">🔮 ПРОГНОЗ</button><button class="btn" onclick="go()">ОТПРАВИТЬ</button></div>
+<div style="margin-top:10px;display:flex;justify-content:space-between"><button class="btn" style="background:#1e1b4b;border-color:#6366f1" onclick="dk()">🤷 НЕ ЗНАЮ — КАК ТУТ ДУМАТЬ?</button><button class="btn" style="background:#14532d;border-color:#22c55e" onclick="nextTask()">🎲 НОВАЯ ЗАДАЧА</button></div></div>
+<script>
+let cur=null, nextBuf=null;
+const USED_LOG = JSON.parse(localStorage.getItem('abyss_used_phrases') || '[]');
+
+// Банк 100+ комбинаций для обогащения словаря и живых реакций (если Ollama прогревается)
+const FALLBACK_REACTIONS = [
+  '«Резко и в лоб — собеседник сразу закрывается. Сила в спокойном контроле, а не в грубости.»',
+  '«Эмоциональный всплеск выдаёт потерю самообладания. Настоящий архитектор переводит удар в выгоду.»',
+  '«Слишком прямолинейный нажим — оппонент уйдёт в глухую оборону и диалог оборвётся.»',
+  '«Здесь не хватает изящного сдвига рамки: вместо отталкивания задай лёгкое условие.»',
+  '«Позиция понятна, но подача рубит мосты. Попробуй сохранить достоинство и оставить дверь приоткрытой.»'
+];
+const VOCAB_BANK = [
+  '«сиди дома / иди...» → «У нас разный темп, поэтому не буду настаивать — хорошего вечера» (сохранение статуса без агрессии)',
+  '«я хочу / давай» → «Предлагаю формат без обязательств: 20 минут за чашкой кофе» (снятие сопротивления)',
+  '«почему ты не...» → «Как нам выстроить договорённость, чтобы обоим было комфортно?» (калиброванный вопрос Криса Восса)',
+  '«это дорого / плохо» → «Давайте разложим бюджет на конкретные этапы и проверим цифры» (перевод в факты)',
+  '«не знаю / посмотрим» → «Ценю своё и твоё время, поэтому фиксирую конкретный день — вторник или четверг?» (перехват инициативы)',
+  '«ты не прав» → «Любопытный взгляд, но как он стыкуется с этими тремя фактами?» (мягкое вскрытие противоречия)'
+];
+
+async function ai(md,sy,us,tk=260){
+  const c=new AbortController(); setTimeout(()=>c.abort(),10000);
+  try{
+    const r=await fetch('http://localhost:11434/api/chat',{
+      method:'POST',signal:c.signal,headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:md,stream:false,keep_alive:'30m',options:{num_predict: 95, num_ctx: 512, temperature: 0.7},messages:[{role:'system',content:sy},{role:'user',content:us}]})
+    });
+    if(!r.ok)return null; const j=await r.json();
+    return (j.message&&j.message.content)?j.message.content.trim():null;
+  }catch(e){return null;}
+}
+
+function draw(){
+  const st=JSON.parse(localStorage.getItem('abyss_17_real_v2')||'{"sk":{}}');
+  grid.innerHTML=''; let s=0;
+  window.M17.forEach(m=>{
+    const v=typeof st.sk[m[0]]==='number'?st.sk[m[0]]:2.0; s+=v;
+    const c=document.createElement('div'); c.className='card';
+    c.innerHTML=`<div style="display:flex;justify-content:space-between;font-weight:800;font-size:13px"><span>${m[1]}</span><span style="color:#34d399">${v.toFixed(1)}%</span></div><div style="font-size:11px;color:#9ca3af;margin:6px 0 10px">${m[2]}</div><button class="btn" style="width:100%">⚡ ЗАПУСТИТЬ С ИИ</button>`;
+    c.querySelector('button').onclick=()=>openM(m); grid.appendChild(c);
+  });
+  avg.innerText='СРЕДНИЙ УРОВЕНЬ: '+(s/17).toFixed(1)+'%';
+}
+
+function prefetch(){
+  if(!cur)return; nextBuf=null;
+  ai('qwen2.5:0.5b','Создай острую жизненную ситуацию от 1-го лица (свидание, отказ, торг, конфликт) строго для: '+cur[1]+'. Формат:\nСИТУАЦИЯ: (1-2 фразы)\nЦЕЛЬ: (1 фраза)','Новая уникальная задача',110).then(r=>{if(r)nextBuf=r;});
+}
+
+function openM(m){
+  cur=m; lobby.style.display='none'; arena.style.display='block';
+  at.innerText=m[1].toUpperCase(); as.innerText=m[3]; ag.innerText='🎯 ЦЕЛЬ: '+m[4];
+  chat.innerHTML=`<div style="background:#0d1520;border:1px solid #1d4ed8;padding:8px;color:#93c5fd;font-size:12.5px"><b>📐 ЭТАЛОННАЯ ФОРМУЛА РЕЖИМА:</b> ${m[5]}</div>`;
+  inp.focus(); prefetch();
+}
+
+function nextTask(){
+  if(nextBuf){
+    const l=nextBuf.split('\n').filter(Boolean);
+    as.innerText=l[0].replace(/^СИТУАЦИЯ:\s*/i,'');
+    ag.innerText='🎯 '+(l[1]||'Перехватить инициативу без оправданий.');
+    chat.innerHTML=`<div style="background:#0d1520;border:1px solid #1d4ed8;padding:8px;color:#93c5fd;font-size:12.5px"><b>📐 ЭТАЛОННАЯ ФОРМУЛА РЕЖИМА:</b> ${cur[5]}</div>`;
+    prefetch();
+  } else {
+    ast.innerText='⏳ Генерация новой сцены...';
+    ai('qwen2.5:0.5b','Создай острую жизненную ситуацию для: '+cur[1]+'. 2 строки:\nСИТУАЦИЯ: ...\nЦЕЛЬ: ...','Задача',110).then(r=>{
+      if(r){const l=r.split('\n').filter(Boolean);as.innerText=l[0].replace(/^СИТУАЦИЯ:\s*/i,'');ag.innerText='🎯 '+(l[1]||'Перехватить инициативу.');}
+      ast.innerText='⚡ ЖИВОЙ РАЗУМ + ОБОГАЩЕНИЕ СЛОВАРЯ'; prefetch();
+    });
+  }
+}
+
+async function dk(){
+  const id='dk'+Date.now();
+  chat.innerHTML+=`<div id="${id}" style="background:#111322;padding:8px;border-left:3px solid #6366f1"><i>⚡ Разбираю логику и подбираю сильные фразы...</i></div>`;
+  chat.scrollTop=chat.scrollHeight;
+  const r=await ai('qwen2.5:0.5b',`Ты мастер красноречия и навыка "${cur[1]}". Формула: ${cur[5]}. Объясни в 2 предложениях, как рассуждать в ситуации "${as.innerText}", и дай 2 красивых примера ответа разного стиля.`,'Как тут ответить красиво?',160);
+  document.getElementById(id).innerHTML=`<b>[НАСТАВНИК — ${cur[1].toUpperCase()}]:</b><br>${(r||cur[5]).replace(/\n/g,'<br>')}`;
+  chat.scrollTop=chat.scrollHeight;
+}
+
+async function sim(){
+  const t=inp.value.trim(); if(!t)return; const id='sm'+Date.now();
+  chat.innerHTML+=`<div id="${id}" style="background:#141226;padding:7px;border-left:3px solid #818cf8;font-size:12px"><i>🔮 Прогноз реакции...</i></div>`;
+  chat.scrollTop=chat.scrollHeight;
+  const r=await ai('qwen2.5:0.5b','Ситуация: '+as.innerText+'. В 1 фразе скажи, как отреагирует собеседник на этот черновик.',t,55);
+  document.getElementById(id).innerHTML=`<b>🔮 [ПРОГНОЗ]:</b> ${r||'Попробуй добавить спокойный вопрос или выбор.'}`;
+  chat.scrollTop=chat.scrollHeight;
+}
+
+async function go(){
+  const t=inp.value.trim(); if(!t)return; inp.value='';
+  if(t.toLowerCase().startsWith('не знаю'))return dk();
+  chat.innerHTML+=`<div style="background:#141419;padding:7px;border-right:3px solid #60a5fa;text-align:right"><b>[ТЫ]:</b> ${t}</div>`;
+  const id='m'+Date.now();
+  chat.innerHTML+=`<div id="${id}" style="background:#0f1714;padding:9px;border-left:3px solid #22c55e"><i>⚡ Qwen2.5 анализирует речь и подбирает сильные обороты...</i></div>`;
+  chat.scrollTop=chat.scrollHeight;
+
+  const st=JSON.parse(localStorage.getItem('abyss_17_real_v2')||'{"sk":{}}');
+  const curPct=typeof st.sk[cur[0]]==='number'?st.sk[cur[0]]:2.0;
+  const reqScore=curPct<15?5.5:curPct<35?6.5:curPct<60?7.5:8.5;
+
+  const sys=`Ты живой собеседник и мастер богатой русской речи в режиме "${cur[1]}". Формула: "${cur[5]}". Ситуация: "${as.innerText}". Цель: "${ag.innerText}".
+СТРОГИЙ ЗАПРЕТ: никогда не пиши "слишком общо", "не верно" или однотипные фразы! Не повторяй: [${USED_LOG.slice(-6).join(' | ')}].
+Оцени ход игрока ЧЕСТНО от 0 до 10 (за грубость, мат или уход от цели ставь 1-3/10, за сильный ход 7-10/10). Ответь строго в 5 строках с богатой, выразительной лексикой:
+ОЦЕНКА: X/10 — (уникальная живая реплика собеседника на слова игрока)
+РЕНТГЕН ФРАЗЫ: (+ что сработало | - что ослабило или оттолкнуло)
+ЧТО ПРОКАЧАТЬ: (конкретная правка по формуле)
+ЭТАЛОН 999 IQ: (идеальный, красивый ответ гроссмейстера)
+📚 СЛОВАРНЫЙ ЗАПАС: (возьми простые/грубые слова игрока и предложи 2 выразительных, статусных оборота: «было -> стало» + оттенок смысла)`;
+
+  let r=await ai('qwen2.5:0.5b',sys,t,310);
+  if(!r) r=await ai('qwen2.5:0.5b',sys,t,260);
+
+  if(!r){
+    const react = FALLBACK_REACTIONS[Math.floor(Math.random()*FALLBACK_REACTIONS.length)];
+    const voc = VOCAB_BANK[Math.floor(Math.random()*VOCAB_BANK.length)];
+    r = `ОЦЕНКА: 2/10 — ${react}\nРЕНТГЕН ФРАЗЫ: (- грубость или уход от цели переговоров)\nЧТО ПРОКАЧАТЬ: Убери резкость и примени формулу: ${cur[5]}\nЭТАЛОН 999 IQ: «Правильно делаешь, что осторожничаешь — я сам с незнакомками надолго не засиживаюсь. Забежим на кофе на 20 минут в центре: в 19:00 или в 20:00?»\n📚 СЛОВАРНЫЙ ЗАПАС: ${voc}`;
+  } else {
+    USED_LOG.push(r.split('\n')[0].slice(0,55));
+    if(USED_LOG.length>15) USED_LOG.shift();
+    localStorage.setItem('abyss_used_phrases',JSON.stringify(USED_LOG));
+  }
+
+  const mSc=r.match(/(\d+(?:[.,]\d+)?)\s*\/\s*10/);
+  const sc=mSc?parseFloat(mSc[1].replace(',','.')):5.0;
+  const ok=sc>=reqScore;
+  let bTxt='';
+  if(ok){
+    const gn=curPct<20?0.9:curPct<40?0.5:0.25;
+    st.sk[cur[0]]=Number(Math.min(100,curPct+gn).toFixed(2));
+    localStorage.setItem('abyss_17_real_v2',JSON.stringify(st));
+    bTxt=`<span style="color:#34d399">▲ +${gn}% (Навык: ${st.sk[cur[0]]}%)</span>`;
+  }
+  const box=document.getElementById(id);
+  box.style.borderLeftColor=ok?'#22c55e':'#ef4444';
+  box.innerHTML=`<div style="line-height:1.45">${r.replace(/\n/g,'<br>')}</div><div style="margin-top:5px;font-size:12px;border-top:1px dashed #3f3f46;padding-top:4px"><b>${ok?`✔ ЗАЧТЕНО (Порог уровня: ${reqScore}/10)`:`✘ НЕ ЗАЧТЕНО (нужно ≥${reqScore}/10)`}</b> ${bTxt}</div>`;
+  chat.scrollTop=chat.scrollHeight;
+}
+draw();
+</script><script src="mind_chess_v51.js"></script><script src="boss_blitz_v52.js"></script><script src="survival_backup_v53.js"></script><script src="ui_polish_v54.js"></script><script src="mastery_offline_v55.js"></script><script src="power_cascade_v56.js"></script><script src="omega_core_v57.js"></script><script src="omega_nexus_v58.js"></script><script src="voice_interrogation_v59.js"></script><script src="clean_hud_v62.js"></script><script src="math_core_v63.js"></script><script src="ucb1_vector_v64.js"></script><script src="buttons_apex_v65.js"></script><script src="psycho_rank_v66.js"></script><script src="nav_repair_v70.js"></script><script src="neuro_nexus_v72.js"></script><script src="architect_arsenal_v73.js"></script><script src="tactics_vault_v74.js"></script><script src="boss_siege_v83.js"></script><script src="cloud_bridge_v95.js"></script><button onclick="location.href='neuro_dashboard_3d.html'" style="position:fixed;bottom:14px;right:14px;z-index:99999;background:#0369a1;color:#fff;border:1px solid #38bdf8;padding:8px 14px;font-weight:900;font-size:12px;cursor:pointer;border-radius:5px;box-shadow:0 4px 16px rgba(2,132,199,0.5)">🧬 3D-ЦЕНТР МОЗГА</button><script src="neuro_apps/neuro_brain_engine_v125.js"></script><script id="speech-guard-135">
+(function(){
+  const PARASITES = /\b(ну|типа|короче|как бы|в принципе|наверное|может быть|извини|прости|я не знаю)\b/gi;
+
+  function auditUserMessage(txt) {
+    const clean = String(txt || '').trim();
+    if (!clean) return;
+    const found = clean.match(PARASITES);
+    const words = clean.split(/\s+/).length;
+    let warn = '';
+    if (found && found.length > 0) {
+      warn = `⚠ РЕЧЕВОЙ ШУМ: обнаружены слова-паразиты/оправдания («${[...new Set(found.map(x=>x.toLowerCase()))].join(', ')}»). В жёстких переговорах это снижает статус!`;
+    } else if (words > 35) {
+      warn = `⚠ ПЕРЕГРУЗ СЛОВАМИ (${words} слов): слишком длинное объяснение. Сильная позиция укладывается в 10–18 слов.`;
+    }
+    if (warn) {
+      let badge = document.getElementById('speech-audit-135');
+      if (!badge) {
+        badge = document.createElement('div');
+        badge.id = 'speech-audit-135';
+        badge.style.cssText = 'position:fixed;bottom:54px;right:14px;max-width:420px;background:#18090c;border:1px solid #ef4444;border-left:4px solid #ef4444;color:#fecaca;padding:10px 14px;font-family:Consolas,monospace;font-size:12px;z-index:99998;box-shadow:0 8px 25px rgba(0,0,0,0.85)';
+        document.body.appendChild(badge);
+      }
+      badge.innerHTML = `${warn} <span onclick="this.parentElement.remove()" style="cursor:pointer;color:#ef4444;font-weight:900;margin-left:8px">[✕]</span>`;
+      if (window.logBrainEvent) window.logBrainEvent(false);
+    }
+  }
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const inp = document.querySelector('textarea, input[type="text"]');
+    if (inp) {
+      inp.addEventListener('keydown', e => {
+        if (e.key === 'Enter' && !e.shiftKey) auditUserMessage(inp.value);
+      }, true);
+    }
+    document.addEventListener('click', e => {
+      if (e.target.closest('button') && inp && inp.value.trim()) auditUserMessage(inp.value);
+    }, true);
+  });
+})();
+</script><script src="neuro_apps/neuro_curriculum_v141.js"></script>
+<script>
+(function(){
+  const S_KEY='abyss_m17_seen_302';
+  let seen=JSON.parse(localStorage.getItem(S_KEY)||'[]');
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+  const LAT_CASES=[
+    {q:'Лифт в 25-этажном бизнес-центре едет медленно, и арендаторы угрожают съехать, а бюджет на замену мотора нулевой.',g:'Убрать жалобы и удержать арендаторов без ремонта лифта.',f:'[Перенос фокуса с причины на восприятие] + [Установка зеркал и экранов у лифта]'},
+    {q:'Кафе в центре города пустует с 14:00 до 17:00, хотя аренда и зарплата поваров капают каждый час.',g:'Загрузить зал в мёртвые часы без затрат на рекламу.',f:'[Смена целевой аудитории по времени] + [Тариф «Коворкинг с безлимитным кофе»]'},
+    {q:'Конкурент снизил цену на такой же товар на 30%, и твои постоянные клиенты требуют такую же скидку.',g:'Сохранить маржу и удержать клиентов без ценовой войны.',f:'[Сдвиг критерия сравнения] + [Упаковка в комплект с гарантией/сервисом вместо голой цены]'},
+    {q:'Новый сотрудник боится предлагать идеи на планерках, потому что старшие коллеги сразу критикуют любые новинки.',g:'Запустить поток идей в команде без приказов и штрафов.',f:'[Инверсия правила] + [Сначала 5 минут запрещена любая критика — только дополнения]'},
+    {q:'В интернет-магазине 70% покупателей кладут товар в корзину, но закрывают вкладку на этапе оплаты доставки.',g:'Поднять оплату корзин без снижения цены товара.',f:'[Устранение скрытого трения] + [Включение доставки в цену и кнопка «Бесплатная доставка»]'},
+    {q:'Партнёр на переговорах занял жёсткую позицию «или по-моему, или расходимся», но сделка нужна обоим.',g:'Вывести оппонента из тупика, сохранив его лицо.',f:'[Перевод из позиции в интерес] + [Вопрос: «Какой главный риск вы хотите закрыть этим пунктом?»]'},
+    {q:'На складе постоянно путают похожие коробки двух артикулов при ночной отгрузке, штрафы растут.',g:'Свести ошибки комплектации к нулю без найма контролёра.',f:'[Защита от дурака (Poka-Yoke)] + [Разный цвет скотча или форма наклейки для каждого артикула]'},
+    {q:'Нужно за 2 дня проверить, будут ли люди покупать дорогой курс, но сам курс ещё даже не записан.',g:'Проверить реальный спрос деньгами до начала работы.',f:'[Тест дымовой завесой] + [Предпродажа 5 мест со скидкой 40% и возвратом при недоборе группы]'},
+    {q:'Клиент затягивает согласование договора уже третью неделю: «Нам нужно ещё подумать и показать юристам».',g:'Получить чёткое «да» или «нет» сегодня без давления.',f:'[Асимметричный дедлайн] + [Фиксация слота команды: «Держу бронь до 18:00, потом отдаю следующему»]'},
+    {q:'В приложении пользователи регистрируются, но 80% уходят в первые 2 минуты, не разобравшись в настройках.',g:'Удержать новичков и довести до первого результата.',f:'[Сокращение пути до ценности] + [Удаление всех настроек на старте: 1 кнопка «Запустить демо»]'}
+  ];
+
+  async function nextInfinite(){
+    const hdr=document.querySelector('h1,h2,.mode-title,[style*="color:#ef4444"]');
+    const mName=hdr?hdr.innerText.trim():'ЛАТЕРАЛЬНЫЙ ВЗЛОМ';
+    let item=null,tries=0;
+    do{ item=pick(LAT_CASES); tries++; }while(seen.includes(item.q)&&tries<20);
+    seen.push(item.q); if(seen.length>30)seen.shift(); localStorage.setItem(S_KEY,JSON.stringify(seen));
+
+    const divs=Array.from(document.querySelectorAll('div,p'));
+    const qEl=divs.find(el=>el.children.length===0 && el.textContent.trim().length>35 && !el.textContent.includes('Горячие клавиши'));
+    const gEl=divs.find(el=>el.textContent.includes('ЦЕЛЬ:'));
+    const fEl=divs.find(el=>el.textContent.includes('ЭТАЛОННАЯ ФОРМУЛА'));
+
+    if(qEl)qEl.innerText=item.q;
+    if(gEl)gEl.innerHTML=`🎯 ЦЕЛЬ: ${item.g}`;
+    if(fEl)fEl.innerHTML=`📐 ЭТАЛОННАЯ ФОРМУЛА РЕЖИМА: <span style="color:#38bdf8">${item.f}</span>`;
+
+    // Живая генерация через локальную Qwen2.5-3B (если сервер Ollama активен)
+    try{
+      const r=await fetch('http://127.0.0',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({model:'qwen2.5:3b',prompt:`Придумай 1 свежую нестандартную задачу-тупик на 1 предложение для тренировки "${mName}" и через символ "|" напиши цель решения.`,stream:false})});
+      const d=await r.json();
+      if(d&&d.response&&qEl){
+        const parts=d.response.trim().split('|');
+        qEl.innerText=parts[0].trim();
+        if(parts[1]&&gEl)gEl.innerHTML=`🎯 ЦЕЛЬ: ${parts[1].trim()}`;
+      }
+    }catch(e){}
+  }
+
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('button,[onclick]');
+    if(b && (b.innerText.includes('НОВАЯ ЗАДАЧА')||b.innerText.includes('ВЗЛОМ')||/^\d+\./.test(b.innerText.trim()))) setTimeout(nextInfinite,60);
+  });
+  document.addEventListener('keydown',e=>{if(e.altKey&&e.key.toLowerCase()==='n')setTimeout(nextInfinite,60);});
+  setTimeout(nextInfinite,150);
+})();
+</script><script>
+(function(){
+  const LAT_POOL = [
+    { q: 'Клиент говорит: «У конкурентов точно такой же товар на 30% дешевле, не вижу смысла переплачивать».', g: 'Перевести фокус с цены на скрытые риски и стоимость ошибки без давления.', f: 'ФОРМУЛА: [Согласие с правом экономить] + [Вопрос о цене сбоя] + [Гарантия результата]' },
+    { q: 'У тебя 2 часа до важного выступления, а ноутбук с презентацией внезапно перестал включаться.', g: 'Провести выступление сильнее, чем со слайдами, превратив сбой в преимущество.', f: 'ФОРМУЛА: [Интерактив с залом в первые 30 сек] + [3 ключевых тезиса на доске/листе] + [Отправка материалов после]' },
+    { q: 'Партнёр по проекту затягивает свою часть работы уже третью неделю и кормит завтраками.', g: 'Получить твёрдый дедлайн или перераспределить задачу без ссоры.', f: 'ФОРМУЛА: [Фиксация факта задержки без эмоций] + [2 варианта на выбор: срок до завтра или передача задачи] + [Подтверждение]' },
+    { q: 'Конкурент скопировал твой дизайн и запустил агрессивную рекламу по демпинговой цене.', g: 'Сделать копию конкурента устаревшей за 48 часов, не ввязываясь в ценовую войну.', f: 'ФОРМУЛА: [Публичный анонс нового поколения] + [Эксклюзивная фишка, которой нет у копии] + [Усиление статуса оригинала]' },
+    { q: 'В комнате 3 выключателя, в соседней закрытой комнате 3 лампочки. Войти туда можно только 1 раз. Как точно узнать, какой выключатель от какой лампы?', g: 'Использовать физическое свойство помимо света.', f: 'ФОРМУЛА: [Включить №1 на 5 минут и выключить] + [Включить №2 и войти] + [Проверка: горит (№2), тёплая (№1), холодная (№3)]' },
+    { q: 'Тебе нужно продать старую машину с пробегом 250 000 км дороже рынка честному покупателю.', g: 'Превратить большой пробег из минуса в доказательство надёжности.', f: 'ФОРМУЛА: [Открытый показ пробега как теста выносливости] + [Чеки всех ТО и замен] + [Акцент на трассовый режим без пробок]' },
+    { q: 'Команда выгорела и саботирует новые идеи фразой: «Мы так пробовали год назад, не сработает».', g: 'Снять сопротивление и запустить тест за 1 день.', f: 'ФОРМУЛА: [Признание прошлого опыта] + [Выделение 1 изменившегося фактора] + [Микро-эксперимент на 24 часа без риска]' },
+    { q: 'На собеседовании тебя спрашивают: «Почему мы должны взять именно вас, если у вас меньше опыта, чем у других?»', g: 'Превратить отсутствие шаблонов в главный козырь.', f: 'ФОРМУЛА: [Отсутствие старых привычек отрасли] + [Высокая скорость адаптации] + [Готовое решение их текущей боли прямо сейчас]' },
+    { q: 'Лифт в офисном центре едет слишком медленно, люди злятся и пишут жалобы, а заменить мотор слишком дорого.', g: 'Убрать раздражение людей без замены лифта.', f: 'ФОРМУЛА: [Смена фокуса внимания (зеркала / экраны с новостями внутри)] + [Субъективное время ожидания падает в 3 раза]' },
+    { q: 'Твой проект попал в информационный вакуум: продукт отличный, но о нём никто не знает и бюджета на рекламу нет.', g: 'Создать вирусный повод, который люди начнут пересылать сами.', f: 'ФОРМУЛА: [Бесплатный мини-инструмент с мгновенной пользой] + [Вызов / челлендж с результатом] + [Кнопка поделиться счетом]' },
+    { q: 'В переговорах оппонент занял жёсткую позицию: «Либо на моих условиях, либо расходимся».', g: 'Раскрыть его истинный интерес за жёсткой позицией и найти третий вариант.', f: 'ФОРМУЛА: [Пауза 3 секунды] + [Вопрос «Что именно для вас критично защитить в этом пункте?»] + [Встречный пакетный обмен]' },
+    { q: 'Нужно запомнить и структурировать 50 страниц сложного текста за 15 минут перед экзаменом.', g: 'Извлечь каркас смысла вместо зубрёжки.', f: 'ФОРМУЛА: [Чтение только оглавления, первых и последних абзацев] + [Схема из 5 опорных узлов] + [Пересказ вслух за 2 минуты]' }
+  ];
+
+  let lastIdx = -1;
+  function injectFreshLateral() {
+    const hdr = [...document.querySelectorAll('h1,h2,h3,div,span')].find(el => /ЛАТЕРАЛЬНЫЙ ВЗЛОМ/i.test(el.innerText || '') && el.innerText.length < 40);
+    if (!hdr) return;
+
+    let idx = Math.floor(Math.random() * LAT_POOL.length);
+    if (idx === lastIdx) idx = (idx + 1) % LAT_POOL.length;
+    lastIdx = idx;
+    const item = LAT_POOL[idx];
+
+    const qEl = [...document.querySelectorAll('div,p,h2,h3')].find(el => /Девушка пишет:|ЦЕЛЬ:/i.test(el.innerText || '') && el.children.length <= 2);
+    // Ищем точные блоки текста задачи, цели и формулы по их характерным маркерам
+    document.querySelectorAll('div,p,span').forEach(el => {
+      if (el.children.length === 0) {
+        const tx = el.innerText || '';
+        if (tx.includes('Девушка пишет:') || el.dataset.latTask === '1') {
+          el.innerText = item.q;
+          el.dataset.latTask = '1';
+        } else if (tx.includes('ЦЕЛЬ:') || el.dataset.latGoal === '1') {
+          el.innerText = '🎯 ЦЕЛЬ: ' + item.g;
+          el.dataset.latGoal = '1';
+        } else if (tx.includes('ЭТАЛОННАЯ ФОРМУЛА') || el.dataset.latForm === '1') {
+          el.innerText = '📐 ЭТАЛОННАЯ ФОРМУЛА РЕЖИМА: ' + item.f;
+          el.dataset.latForm = '1';
+        }
+      }
+    });
+  }
+
+  // Срабатывает при входе в режим и при нажатии на «Новая задача»
+  setInterval(() => {
+    const hasGirl = [...document.querySelectorAll('div,p,span')].some(el => el.children.length === 0 && (el.innerText || '').includes('Девушка пишет:'));
+    if (hasGirl) injectFreshLateral();
+  }, 80);
+
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if (btn && /новая задача/i.test(btn.innerText || '')) {
+      setTimeout(injectFreshLateral, 50);
+    }
+  }, true);
+})();
+</script></body></html>
+
+<script>
+(function(){
+  const S_KEY='abyss_m17_seen_302';
+  let seen=JSON.parse(localStorage.getItem(S_KEY)||'[]');
+  const pick=a=>a[Math.floor(Math.random()*a.length)];
+
+  const LAT_CASES=[
+    {q:'Лифт в 25-этажном бизнес-центре едет медленно, и арендаторы угрожают съехать, а бюджет на замену мотора нулевой.',g:'Убрать жалобы и удержать арендаторов без ремонта лифта.',f:'[Перенос фокуса с причины на восприятие] + [Установка зеркал и экранов у лифта]'},
+    {q:'Кафе в центре города пустует с 14:00 до 17:00, хотя аренда и зарплата поваров капают каждый час.',g:'Загрузить зал в мёртвые часы без затрат на рекламу.',f:'[Смена целевой аудитории по времени] + [Тариф «Коворкинг с безлимитным кофе»]'},
+    {q:'Конкурент снизил цену на такой же товар на 30%, и твои постоянные клиенты требуют такую же скидку.',g:'Сохранить маржу и удержать клиентов без ценовой войны.',f:'[Сдвиг критерия сравнения] + [Упаковка в комплект с гарантией/сервисом вместо голой цены]'},
+    {q:'Новый сотрудник боится предлагать идеи на планерках, потому что старшие коллеги сразу критикуют любые новинки.',g:'Запустить поток идей в команде без приказов и штрафов.',f:'[Инверсия правила] + [Сначала 5 минут запрещена любая критика — только дополнения]'},
+    {q:'В интернет-магазине 70% покупателей кладут товар в корзину, но закрывают вкладку на этапе оплаты доставки.',g:'Поднять оплату корзин без снижения цены товара.',f:'[Устранение скрытого трения] + [Включение доставки в цену и кнопка «Бесплатная доставка»]'},
+    {q:'Партнёр на переговорах занял жёсткую позицию «или по-моему, или расходимся», но сделка нужна обоим.',g:'Вывести оппонента из тупика, сохранив его лицо.',f:'[Перевод из позиции в интерес] + [Вопрос: «Какой главный риск вы хотите закрыть этим пунктом?»]'},
+    {q:'На складе постоянно путают похожие коробки двух артикулов при ночной отгрузке, штрафы растут.',g:'Свести ошибки комплектации к нулю без найма контролёра.',f:'[Защита от дурака (Poka-Yoke)] + [Разный цвет скотча или форма наклейки для каждого артикула]'},
+    {q:'Нужно за 2 дня проверить, будут ли люди покупать дорогой курс, но сам курс ещё даже не записан.',g:'Проверить реальный спрос деньгами до начала работы.',f:'[Тест дымовой завесой] + [Предпродажа 5 мест со скидкой 40% и возвратом при недоборе группы]'},
+    {q:'Клиент затягивает согласование договора уже третью неделю: «Нам нужно ещё подумать и показать юристам».',g:'Получить чёткое «да» или «нет» сегодня без давления.',f:'[Асимметричный дедлайн] + [Фиксация слота команды: «Держу бронь до 18:00, потом отдаю следующему»]'},
+    {q:'В приложении пользователи регистрируются, но 80% уходят в первые 2 минуты, не разобравшись в настройках.',g:'Удержать новичков и довести до первого результата.',f:'[Сокращение пути до ценности] + [Удаление всех настроек на старте: 1 кнопка «Запустить демо»]'}
+  ];
+
+  async function nextInfinite(){
+    const hdr=document.querySelector('h1,h2,.mode-title,[style*="color:#ef4444"]');
+    const mName=hdr?hdr.innerText.trim():'ЛАТЕРАЛЬНЫЙ ВЗЛОМ';
+    let item=null,tries=0;
+    do{ item=pick(LAT_CASES); tries++; }while(seen.includes(item.q)&&tries<20);
+    seen.push(item.q); if(seen.length>30)seen.shift(); localStorage.setItem(S_KEY,JSON.stringify(seen));
+
+    const divs=Array.from(document.querySelectorAll('div,p'));
+    const qEl=divs.find(el=>el.children.length===0 && el.textContent.trim().length>35 && !el.textContent.includes('Горячие клавиши'));
+    const gEl=divs.find(el=>el.textContent.includes('ЦЕЛЬ:'));
+    const fEl=divs.find(el=>el.textContent.includes('ЭТАЛОННАЯ ФОРМУЛА'));
+
+    if(qEl)qEl.innerText=item.q;
+    if(gEl)gEl.innerHTML=`🎯 ЦЕЛЬ: ${item.g}`;
+    if(fEl)fEl.innerHTML=`📐 ЭТАЛОННАЯ ФОРМУЛА РЕЖИМА: <span style="color:#38bdf8">${item.f}</span>`;
+
+    // Живая генерация через локальную Qwen2.5-3B (если сервер Ollama активен)
+    try{
+      const r=await fetch('http://127.0.0',{method:'POST',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({model:'qwen2.5:3b',prompt:`Придумай 1 свежую нестандартную задачу-тупик на 1 предложение для тренировки "${mName}" и через символ "|" напиши цель решения.`,stream:false})});
+      const d=await r.json();
+      if(d&&d.response&&qEl){
+        const parts=d.response.trim().split('|');
+        qEl.innerText=parts[0].trim();
+        if(parts[1]&&gEl)gEl.innerHTML=`🎯 ЦЕЛЬ: ${parts[1].trim()}`;
+      }
+    }catch(e){}
+  }
+
+  document.addEventListener('click',e=>{
+    const b=e.target.closest('button,[onclick]');
+    if(b && (b.innerText.includes('НОВАЯ ЗАДАЧА')||b.innerText.includes('ВЗЛОМ')||/^\d+\./.test(b.innerText.trim()))) setTimeout(nextInfinite,60);
+  });
+  document.addEventListener('keydown',e=>{if(e.altKey&&e.key.toLowerCase()==='n')setTimeout(nextInfinite,60);});
+  setTimeout(nextInfinite,150);
+})();
+</script><script>
+(function(){
+  const LAT_POOL = [
+    { q: 'Клиент говорит: «У конкурентов точно такой же товар на 30% дешевле, не вижу смысла переплачивать».', g: 'Перевести фокус с цены на скрытые риски и стоимость ошибки без давления.', f: 'ФОРМУЛА: [Согласие с правом экономить] + [Вопрос о цене сбоя] + [Гарантия результата]' },
+    { q: 'У тебя 2 часа до важного выступления, а ноутбук с презентацией внезапно перестал включаться.', g: 'Провести выступление сильнее, чем со слайдами, превратив сбой в преимущество.', f: 'ФОРМУЛА: [Интерактив с залом в первые 30 сек] + [3 ключевых тезиса на доске/листе] + [Отправка материалов после]' },
+    { q: 'Партнёр по проекту затягивает свою часть работы уже третью неделю и кормит завтраками.', g: 'Получить твёрдый дедлайн или перераспределить задачу без ссоры.', f: 'ФОРМУЛА: [Фиксация факта задержки без эмоций] + [2 варианта на выбор: срок до завтра или передача задачи] + [Подтверждение]' },
+    { q: 'Конкурент скопировал твой дизайн и запустил агрессивную рекламу по демпинговой цене.', g: 'Сделать копию конкурента устаревшей за 48 часов, не ввязываясь в ценовую войну.', f: 'ФОРМУЛА: [Публичный анонс нового поколения] + [Эксклюзивная фишка, которой нет у копии] + [Усиление статуса оригинала]' },
+    { q: 'В комнате 3 выключателя, в соседней закрытой комнате 3 лампочки. Войти туда можно только 1 раз. Как точно узнать, какой выключатель от какой лампы?', g: 'Использовать физическое свойство помимо света.', f: 'ФОРМУЛА: [Включить №1 на 5 минут и выключить] + [Включить №2 и войти] + [Проверка: горит (№2), тёплая (№1), холодная (№3)]' },
+    { q: 'Тебе нужно продать старую машину с пробегом 250 000 км дороже рынка честному покупателю.', g: 'Превратить большой пробег из минуса в доказательство надёжности.', f: 'ФОРМУЛА: [Открытый показ пробега как теста выносливости] + [Чеки всех ТО и замен] + [Акцент на трассовый режим без пробок]' },
+    { q: 'Команда выгорела и саботирует новые идеи фразой: «Мы так пробовали год назад, не сработает».', g: 'Снять сопротивление и запустить тест за 1 день.', f: 'ФОРМУЛА: [Признание прошлого опыта] + [Выделение 1 изменившегося фактора] + [Микро-эксперимент на 24 часа без риска]' },
+    { q: 'На собеседовании тебя спрашивают: «Почему мы должны взять именно вас, если у вас меньше опыта, чем у других?»', g: 'Превратить отсутствие шаблонов в главный козырь.', f: 'ФОРМУЛА: [Отсутствие старых привычек отрасли] + [Высокая скорость адаптации] + [Готовое решение их текущей боли прямо сейчас]' },
+    { q: 'Лифт в офисном центре едет слишком медленно, люди злятся и пишут жалобы, а заменить мотор слишком дорого.', g: 'Убрать раздражение людей без замены лифта.', f: 'ФОРМУЛА: [Смена фокуса внимания (зеркала / экраны с новостями внутри)] + [Субъективное время ожидания падает в 3 раза]' },
+    { q: 'Твой проект попал в информационный вакуум: продукт отличный, но о нём никто не знает и бюджета на рекламу нет.', g: 'Создать вирусный повод, который люди начнут пересылать сами.', f: 'ФОРМУЛА: [Бесплатный мини-инструмент с мгновенной пользой] + [Вызов / челлендж с результатом] + [Кнопка поделиться счетом]' },
+    { q: 'В переговорах оппонент занял жёсткую позицию: «Либо на моих условиях, либо расходимся».', g: 'Раскрыть его истинный интерес за жёсткой позицией и найти третий вариант.', f: 'ФОРМУЛА: [Пауза 3 секунды] + [Вопрос «Что именно для вас критично защитить в этом пункте?»] + [Встречный пакетный обмен]' },
+    { q: 'Нужно запомнить и структурировать 50 страниц сложного текста за 15 минут перед экзаменом.', g: 'Извлечь каркас смысла вместо зубрёжки.', f: 'ФОРМУЛА: [Чтение только оглавления, первых и последних абзацев] + [Схема из 5 опорных узлов] + [Пересказ вслух за 2 минуты]' }
+  ];
+
+  let lastIdx = -1;
+  function injectFreshLateral() {
+    const hdr = [...document.querySelectorAll('h1,h2,h3,div,span')].find(el => /ЛАТЕРАЛЬНЫЙ ВЗЛОМ/i.test(el.innerText || '') && el.innerText.length < 40);
+    if (!hdr) return;
+
+    let idx = Math.floor(Math.random() * LAT_POOL.length);
+    if (idx === lastIdx) idx = (idx + 1) % LAT_POOL.length;
+    lastIdx = idx;
+    const item = LAT_POOL[idx];
+
+    const qEl = [...document.querySelectorAll('div,p,h2,h3')].find(el => /Девушка пишет:|ЦЕЛЬ:/i.test(el.innerText || '') && el.children.length <= 2);
+    // Ищем точные блоки текста задачи, цели и формулы по их характерным маркерам
+    document.querySelectorAll('div,p,span').forEach(el => {
+      if (el.children.length === 0) {
+        const tx = el.innerText || '';
+        if (tx.includes('Девушка пишет:') || el.dataset.latTask === '1') {
+          el.innerText = item.q;
+          el.dataset.latTask = '1';
+        } else if (tx.includes('ЦЕЛЬ:') || el.dataset.latGoal === '1') {
+          el.innerText = '🎯 ЦЕЛЬ: ' + item.g;
+          el.dataset.latGoal = '1';
+        } else if (tx.includes('ЭТАЛОННАЯ ФОРМУЛА') || el.dataset.latForm === '1') {
+          el.innerText = '📐 ЭТАЛОННАЯ ФОРМУЛА РЕЖИМА: ' + item.f;
+          el.dataset.latForm = '1';
+        }
+      }
+    });
+  }
+
+  // Срабатывает при входе в режим и при нажатии на «Новая задача»
+  setInterval(() => {
+    const hasGirl = [...document.querySelectorAll('div,p,span')].some(el => el.children.length === 0 && (el.innerText || '').includes('Девушка пишет:'));
+    if (hasGirl) injectFreshLateral();
+  }, 80);
+
+  document.addEventListener('click', e => {
+    const btn = e.target.closest('button');
+    if (btn && /новая задача/i.test(btn.innerText || '')) {
+      setTimeout(injectFreshLateral, 50);
+    }
+  }, true);
+})();
+</script></body></html>
+
+
+
+

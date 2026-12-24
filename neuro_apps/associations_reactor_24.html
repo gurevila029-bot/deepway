@@ -1,0 +1,403 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  body { background: #07070a; color: #f4f4f5; font-family: 'Segoe UI', system-ui, sans-serif; padding: 12px; display: flex; align-items: center; justify-content: center; height: 100vh; }
+  .box { max-width: 1020px; width: 100%; background: #0e0e13; border: 1px solid #3f3f46; border-top: 3px solid #f59e0b; border-radius: 10px; padding: 16px 22px; box-shadow: 0 20px 55px rgba(0,0,0,0.88); display: flex; flex-direction: column; max-height: 96vh; }
+  .top { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #27272a; padding-bottom: 8px; margin-bottom: 10px; flex-wrap: wrap; gap: 6px; }
+  .title { font-size: 13.5px; font-weight: 900; color: #fbbf24; letter-spacing: 0.5px; }
+  .rank-pill { padding: 4px 12px; background: #1c1917; border: 1px solid #f59e0b; border-radius: 20px; font-size: 12px; font-weight: 900; color: #fde68a; }
+  .hud { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; background: #14141a; border: 1px solid #27272a; border-radius: 8px; padding: 8px; margin-bottom: 8px; text-align: center; font-size: 10.5px; color: #a1a1aa; }
+  .h-val { font-size: 14px; font-weight: 900; margin-top: 2px; }
+  .xp-track { width: 100%; height: 6px; background: #09090d; border-radius: 4px; overflow: hidden; margin-bottom: 10px; border: 1px solid #27272a; }
+  .xp-fill { height: 100%; background: linear-gradient(90deg, #f59e0b, #ef4444); transition: width 0.3s ease; }
+  .sphere-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 10px; }
+  .sp-btn { padding: 7px 6px; background: #16161d; border: 1px solid #3f3f46; border-radius: 6px; color: #d4d4d8; font-size: 10.5px; font-weight: 800; cursor: pointer; text-align: center; }
+  .sp-btn.active { background: #7f1d1d; border-color: #f59e0b; color: #fef3c7; }
+  .quest-card { background: #15130f; border: 1px solid #d97706; border-radius: 8px; padding: 12px 16px; margin-bottom: 10px; }
+  .pair-box { display: flex; align-items: center; justify-content: center; gap: 10px; margin-bottom: 8px; flex-wrap: wrap; }
+  .node { padding: 7px 13px; background: #181822; border: 1px solid #f59e0b; border-radius: 7px; font-size: 13px; font-weight: 900; color: #fde68a; }
+  .real-chat { background: #0d1117; border-left: 3px solid #ef4444; padding: 9px 13px; border-radius: 0 6px 6px 0; font-size: 13.5px; color: #fecaca; margin-top: 6px; user-select: text; }
+  .inp-area { width: 100%; background: #101016; border: 1px solid #3f3f46; border-radius: 8px; color: #fff; padding: 10px 14px; font-size: 14px; line-height: 1.45; resize: none; outline: none; user-select: text; margin-bottom: 8px; }
+  .inp-area:focus { border-color: #f59e0b; }
+  .btn-row { display: flex; gap: 7px; margin-bottom: 10px; flex-wrap: wrap; }
+  .btn { flex: 1; padding: 10px 12px; background: #991b1b; border: 1px solid #ef4444; border-radius: 7px; color: #fff; font-weight: 900; font-size: 12px; cursor: pointer; text-align: center; }
+  .btn:hover { background: #b91c1c; }
+  .btn-sec { padding: 10px 13px; background: #181820; border: 1px solid #3f3f46; border-radius: 7px; color: #fde68a; font-weight: bold; font-size: 11.5px; cursor: pointer; }
+  .btn-sec:hover { border-color: #f59e0b; }
+  #ai-verdict { flex: 1; background: #111118; border: 1px solid #27272a; border-left: 3px solid #38bdf8; border-radius: 8px; padding: 12px 14px; font-size: 13px; line-height: 1.5; color: #e4e4e7; overflow-y: auto; user-select: text; }
+</style>
+<style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head>
+<body>
+<div class="box">
+  <div class="top">
+    <span class="title">МОДУЛЬ #24 // ПОЛЕВОЙ ТРЕНАЖЁР АССОЦИАЦИЙ (МАКСИМАЛЬНАЯ ПОЛЬЗА И РЕАЛИСТИЧНОСТЬ)</span>
+    <span class="rank-pill" id="title-badge">🌱 НОВИЧОК (0 / 150 XP)</span>
+  </div>
+
+  <div class="xp-track"><div class="xp-fill" id="xp-bar-fill" style="width: 2%;"></div></div>
+
+  <div class="hud">
+    <div>УРОВЕНЬ В РЕЖИМЕ<div class="h-val" id="st-mode-lvl" style="color:#fbbf24;">Ур. 1 (0 XP)</div></div>
+    <div>ОБЩИЙ ОПЫТ (XP)<div class="h-val" id="st-total-xp" style="color:#38bdf8;">0 / 10 000</div></div>
+    <div>СЛЕДУЮЩЕЕ ЗВАНИЕ<div class="h-val" id="st-next-rank" style="color:#a78bfa;">🧭 Искатель (150 XP)</div></div>
+    <div>БОНУС S-IQ<div class="h-val" id="st-siq" style="color:#10b981;">0</div></div>
+  </div>
+
+  <div class="sphere-bar">
+    <button class="sp-btn active" id="tab-ALL" onclick="selectSphere('ALL', this)">🌀 ВСЕ СИТУАЦИИ<br><span style="font-size:9.5px;color:#fbbf24;" id="lvl-ALL">Ур. 1</span></button>
+    <button class="sp-btn" id="tab-NEG" onclick="selectSphere('NEG', this)">⚔️ ПЕРЕГОВОРЫ<br><span style="font-size:9.5px;color:#fbbf24;" id="lvl-NEG">Ур. 1</span></button>
+    <button class="sp-btn" id="tab-PSY" onclick="selectSphere('PSY', this)">🎭 ПСИХОЛОГИЯ<br><span style="font-size:9.5px;color:#fbbf24;" id="lvl-PSY">Ур. 1</span></button>
+    <button class="sp-btn" id="tab-TRP" onclick="selectSphere('TRP', this)">🔍 ДЕНЬГИ И ЛОВУШКИ<br><span style="font-size:9.5px;color:#fbbf24;" id="lvl-TRP">Ур. 1</span></button>
+    <button class="sp-btn" id="tab-MEM" onclick="selectSphere('MEM', this)">🇺🇸 СЛОГ И США<br><span style="font-size:9.5px;color:#fbbf24;" id="lvl-MEM">Ур. 1</span></button>
+  </div>
+
+  <div class="quest-card" id="quest-box"></div>
+
+  <textarea id="user-assoc-inp" class="inp-area" rows="2" placeholder="Напиши свой реальный ответ собеседнику (или ассоциацию-ключ) — без оправданий и грубости..."></textarea>
+
+  <div class="btn-row">
+    <button id="submit-btn" class="btn" onclick="evaluateRealisticAssoc()">⚡ ПРОВЕРИТЬ НА РЕАЛИЗМ [CTRL+ENTER]</button>
+    <button class="btn-sec" id="mic-btn" onclick="dictateVoiceReal()">🎤 ГОЛОС</button>
+    <button class="btn-sec" onclick="showRankTableReal()">🏆 ЗВАНИЯ</button>
+    <button class="btn-sec" onclick="nextRealisticChallenge()">⏭️ ДРУГАЯ СИТУАЦИЯ</button>
+  </div>
+
+  <div id="ai-verdict">Жёсткая проверка на реализм: оправдания («извини», «потому что») и грубость обнуляют баллы, а спокойные вопросы, факты и деловой слог поднимают твой ранг!</div>
+</div>
+
+<script>
+let modeXP = JSON.parse(localStorage.getItem('assoc_100x_modexp') || 'null') || {
+  ALL: 0, NEG: 0, PSY: 0, TRP: 0, MEM: 0
+};
+let earnedSiq = 0;
+let activeSphere = 'ALL';
+let curChallenge = null;
+let challengeIdx = 0;
+
+const RANK_LADDER = [
+  { minXp: 0,     title: "🌱 НОВИЧОК",                 nextXp: 150,   nextTitle: "🧭 Искатель связей" },
+  { minXp: 150,   title: "🧭 ИСКАТЕЛЬ СВЯЗЕЙ",         nextXp: 500,   nextTitle: "⚔️ Тактик" },
+  { minXp: 500,   title: "⚔️ ТАКТИК",                  nextXp: 1200,  nextTitle: "🎓 Эрудит" },
+  { minXp: 1200,  title: "🎓 ЭРУДИТ",                  nextXp: 2500,  nextTitle: "♟️ Гроссмейстер" },
+  { minXp: 2500,  title: "♟️ ГРОССМЕЙСТЕР СМЫСЛА",     nextXp: 5000,  nextTitle: "🌌 Архитектор 11D" },
+  { minXp: 5000,  title: "🌌 АРХИТЕКТОР 11D",          nextXp: 10000, nextTitle: "👑 БОГ СИНГУЛЯРНОСТИ" },
+  { minXp: 10000, title: "👑 БОГ СИНГУЛЯРНОСТИ (9999)", nextXp: 10000, nextTitle: "МАКСИМУМ ДОСТИГНУТ" }
+];
+
+function getTotalXP() { return modeXP.ALL + modeXP.NEG + modeXP.PSY + modeXP.TRP + modeXP.MEM; }
+function getModeLevel(xp) { return Math.floor(xp / 100) + 1; }
+function getCurrentRankObj(totalXp) {
+  let r = RANK_LADDER[0];
+  for (const item of RANK_LADDER) { if (totalXp >= item.minXp) r = item; }
+  return r;
+}
+
+function saveAndSyncHud() {
+  localStorage.setItem('assoc_100x_modexp', JSON.stringify(modeXP));
+  const totalXp = getTotalXP();
+  const rank = getCurrentRankObj(totalXp);
+
+  ['ALL', 'NEG', 'PSY', 'TRP', 'MEM'].forEach(k => {
+    const el = document.getElementById('lvl-' + k);
+    if (el) el.innerText = `Ур. ${getModeLevel(modeXP[k])} (${modeXP[k]} XP)`;
+  });
+
+  const curSpXp = modeXP[activeSphere];
+  document.getElementById('st-mode-lvl').innerText = `Ур. ${getModeLevel(curSpXp)} (${curSpXp} XP)`;
+  document.getElementById('st-total-xp').innerText = `${totalXp} / 10 000 XP`;
+  document.getElementById('st-next-rank').innerText = totalXp >= 10000 ? '👑 АБСОЛЮТ' : `${rank.nextTitle} (${rank.nextXp} XP)`;
+  document.getElementById('st-siq').innerText = earnedSiq;
+  document.getElementById('title-badge').innerText = `${rank.title} • ${totalXp} XP`;
+
+  const pct = totalXp >= 10000 ? 100 : Math.min(100, Math.round(((totalXp - rank.minXp) / (rank.nextXp - rank.minXp)) * 100));
+  document.getElementById('xp-bar-fill').style.width = Math.max(2, pct) + '%';
+}
+
+function showRankTableReal() {
+  const totalXp = getTotalXP();
+  const vBox = document.getElementById('ai-verdict');
+  vBox.style.borderLeftColor = '#fbbf24';
+  vBox.innerHTML = `
+    <b style="color:#fbbf24;">🏆 ЧЕСТНАЯ ЛЕСТНИЦА ТИТУЛОВ (БЕЗ ХАЛЯВЫ • СЕЙЧАС ${totalXp} XP):</b><br>
+    • <b>0 XP:</b> 🌱 Новичок | <b>150 XP:</b> 🧭 Искатель связей | <b>500 XP:</b> ⚔️ Тактик<br>
+    • <b>1 200 XP:</b> 🎓 Эрудит | <b>2 500 XP:</b> ♟️ Гроссмейстер | <b>5 000 XP:</b> 🌌 Архитектор 11D<br>
+    • <b>10 000 XP:</b> 👑 БОГ СИНГУЛЯРНОСТИ — выдаётся только за реальное мастерство во всех сферах!
+  `;
+}
+
+// РЕАЛЬНЫЕ ЖИЗНЕННЫЕ СИТУАЦИИ + АССОЦИАЦИИ-КЛЮЧИ
+const realisticCases = [
+  {
+    sphere: "NEG", sphereName: "⚔️ ПЕРЕГОВОРЫ",
+    a: "ШАХМАТНАЯ ВИЛКА", b: "КЛИЕНТ ТЯНЕТ ВРЕМЯ",
+    realMsg: "Сообщение в Telegram от заказчика: «Слушай, идея интересная, но давай как-нибудь потом спишемся, когда будет посвободнее».",
+    question: "Примени ассоциацию «Шахматная вилка» (выбор из двух «Да»): напиши живой ответ в чат, который закроет его на конкретный шаг без давления:",
+    etalon: "Чтобы не держать вас в подвешенном состоянии: вам удобнее, если я скину видео на 1 минуту сюда в чат или созвонимся на 10 минут завтра в 15:00?",
+    followPush: "Клиент отвечает: «Завтра в 15:00 не смогу, завал полный. Скинь лучше видео» — как закрепить договорённость в 1 короткой фразе?",
+    followEtalon: "Договорились, скидываю видео сюда. Посмотрите, когда освободитесь — спишемся в пятницу утром!",
+    keys: ["или", "удобнее", "видео", "15:00", "завтра", "демо", "минут", "выбор", "шахмат", "вилк"]
+  },
+  {
+    sphere: "NEG", sphereName: "⚔️ ПЕРЕГОВОРЫ",
+    a: "РЫБОЛОВНЫЙ КРЮЧОК", b: "ПРОСЬБА СДЕЛАТЬ БЕСПЛАТНО",
+    realMsg: "Партнёр пишет: «Ну мы же свои люди, настрой нам всё сейчас бесплатно в качестве теста, а потом завалим заказами!».",
+    question: "Примени ассоциацию «Рыболовный крючок» (вопрос «Как?»): напиши спокойный ответ без оправданий и отказа в лоб:",
+    etalon: "Ценю доверие. Подскажите, как нам зафиксировать понятные критерии теста и небольшой аванс до старта, чтобы обе стороны были уверены в результате?",
+    followPush: "Он давит повторно: «Да брось, какие критерии, просто сделай по-братски!» — примени «Заезженную пластинку»:",
+    followEtalon: "Я вас слышу, но мы запускаем любой проект строго после согласования условий и предоплаты.",
+    keys: ["как", "услов", "аванс", "тест", "гарант", "критер", "крючок", "вопрос"]
+  },
+  {
+    sphere: "PSY", sphereName: "🎭 ПСИХОЛОГИЯ",
+    a: "ЭФФЕКТ ПРОМАХА", b: "НЕДОВЕРИЕ К НОВИЧКУ",
+    realMsg: "Владелец бизнеса сомневается: «Что-то я смотрю, у вас нет громких кейсов и красивого офиса — справитесь ли вы с нашей задачей?».",
+    question: "Примени «Эффект промаха» + «Переворот препятствия»: преврати отсутствие офиса и новизну в свой главный козырь:",
+    etalon: "Да, я действительно только нарабатываю громкие кейсы в этой нише и не трачу бюджет на красивый офис — поэтому лично погружусь в ваш проект на 100% и сделаю его быстрее любого агентства.",
+    followPush: "Он смягчился и спрашивает: «И с чего начнём?» — предложи микро-шаг без риска:",
+    followEtalon: "Озвучьте вашу главную задачу в 2 строчках — я посмотрю детали и сегодня вечером покажу готовый план.",
+    keys: ["да", "действительно", "лично", "погруж", "офис", "быстр", "задач", "озвучь", "честн"]
+  },
+  {
+    sphere: "PSY", sphereName: "🎭 ПСИХОЛОГИЯ",
+    a: "ДВУХЪЯДЕРНЫЙ БИПОЛЯР", b: "РЕЗКАЯ СМЕНА НАСТРОЕНИЯ",
+    realMsg: "Знакомый вчера хвалил тебя («Ты лучший, только на тебя надежда!»), а сегодня пишет с обидой: «Понятно, тебе на всех плевать, раз не ответил за 5 минут!».",
+    question: "Поставь спокойный «Ярлык на эмоцию» + «Щит Туман» без оправданий и без принятия чужой вины:",
+    etalon: "Похоже, ты сейчас сильно переживаешь из-за срочности вопроса. Я не пытаюсь тебя игнорировать — просто отвечаю, как только освобождаюсь от текущих дел.",
+    followPush: "Он отвечает: «Ладно, извини, просто нервы сдали. Поможешь разобраться?» — закрой разговор спокойно:",
+    followEtalon: "Без проблем, всё в порядке. Напиши в двух словах, в чём главная загвоздка — разберём.",
+    keys: ["похоже", "пережива", "срочн", "эмоц", "понимаю", "туман", "ярлык", "спокой"]
+  },
+  {
+    sphere: "TRP", sphereName: "🔍 ДЕНЬГИ И ЛОВУШКИ",
+    a: "АСИММЕТРИЯ ПРОЦЕНТОВ", b: "ЛОЖНАЯ СКИДКА ПОСТАВЩИКА",
+    realMsg: "Поставщик пишет: «Мы подняли цены на 20% из-за курса, но лично для тебя прямо сейчас делаем честную скидку 20% — цена осталась прежней, бери срочно!».",
+    question: "Разоблачи ловушку цифр и таймера в 1–2 спокойных предложениях (назови точную цену от 10 000 ₽):",
+    etalon: "10 000 ₽ плюс 20% — это 12 000 ₽, а скидка 20% от 12 000 ₽ даёт 9 600 ₽, а не прежнюю цену. Плюс я не принимаю решения под таймер — изучу условия спокойно и отвечу завтра.",
+    followPush: "Как называется приём, когда продавец ставит таймер «только прямо сейчас», чтобы отключить твою логику?",
+    followEtalon: "Искусственный дефицит времени (создание паники).",
+    keys: ["9600", "9 600", "2400", "меньш", "баз", "таймер", "спешк", "не принима"]
+  },
+  {
+    sphere: "TRP", sphereName: "🔍 ДЕНЬГИ И ЛОВУШКИ",
+    a: "ПРАВОВОЙ ЩИТ ПЕРЕПИСКИ", b: "ОТКАЗ ПЛАТИТЬ БЕЗ БУМАГИ",
+    realMsg: "Заказчик получил готовую работу в мессенджере и пишет: «У нас нет бумажного договора с печатью, так что юридически я тебе ничего не должен!».",
+    question: "Какие 2 условия в вашей переписке придают ей силу официального договора в суде?",
+    etalon: "1) В чате чётко согласованы предмет работы, цена и сроки + 2) Стороны можно точно идентифицировать (номер телефона, аккаунт или факт внесения предоплаты).",
+    followPush: "Напиши спокойный, твёрдый ответ этому заказчику без угроз и грубости:",
+    followEtalon: "В нашей переписке зафиксированы объём, сроки и стоимость работы, а также поступил аванс — по закону это полноценный договор. Жду закрытия остатка до завтра.",
+    keys: ["предмет", "цен", "срок", "идентиф", "номер", "аванс", "предоплат", "услов"]
+  },
+  {
+    sphere: "MEM", sphereName: "🇺🇸 СЛОГ И США",
+    a: "КАНЦЕЛЯРИТ-УБИЙЦА", b: "ДЕЛОВОЕ ПИСЬМО",
+    realMsg: "Черновик письма клиенту: «Нашей главной задачей является осуществление оказания помощи в целях минимизации потерь ваших входящих заявок».",
+    question: "Зачисти этот текст до лезвия (убери «является, осуществление, оказание помощи, в целях минимизации» и оставь 10–12 слов):",
+    etalon: "Мы ускоряем обработку входящих заявок, чтобы ваш бизнес не терял клиентов.",
+    followPush: "Как эта же мысль звучит на живом американском английском («Короче говоря, мы просто экономим ваше время»)?",
+    followEtalon: "Bottom line, we keep it simple and save your time.",
+    enSpeak: "Bottom line, we keep it simple and save your time.",
+    keys: ["ускоря", "обработк", "заявок", "теря", "клиент", "помога", "быстр"]
+  },
+  {
+    sphere: "MEM", sphereName: "🇺🇸 СЛОГ И США",
+    a: "ЖИВОЙ АНГЛИЙСКИЙ США", b: "ПЕРЕНОС СОЗВОНА",
+    realMsg: "Партнёр из США пишет в Slack: «Hey! I'm swamped today, can we push our call to Monday? No rush on my end».",
+    question: "Ответь ему как носитель США (используй фразы «No worries» и «Keep me posted» или «Let's touch base»):",
+    etalon: "No worries at all — Monday works great. Keep me posted!",
+    enSpeak: "No worries at all — Monday works great. Keep me posted!",
+    followPush: "Партнёр отвечает: «Thanks! Does 2 PM EST work for you?» — согласись одной американской фразой из 4 слов:",
+    followEtalon: "Sounds good to me!",
+    keys: ["no worries", "monday", "keep me posted", "touch base", "sounds good"]
+  }
+];
+
+function selectSphere(sp, btn) {
+  activeSphere = sp;
+  document.querySelectorAll('.sp-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  saveAndSyncHud();
+  nextRealisticChallenge();
+}
+
+function nextRealisticChallenge() {
+  const pool = activeSphere === 'ALL' ? realisticCases : realisticCases.filter(c => c.sphere === activeSphere);
+  curChallenge = pool[challengeIdx % pool.length];
+  challengeIdx++;
+
+  const modeLvl = getModeLevel(modeXP[activeSphere]);
+  document.getElementById('quest-box').innerHTML = `
+    <div style="display:flex;justify-content:space-between;font-size:11px;font-weight:900;color:#f59e0b;margin-bottom:6px;">
+      <span>СФЕРА: ${curChallenge.sphereName} (УРОВЕНЬ РЕЖИМА: ${modeLvl})</span>
+      <span>ПРАВИЛО: БЕЗ ОПРАВДАНИЙ И ГРУБОСТИ</span>
+    </div>
+    <div class="pair-box">
+      <div class="node">🔑 АССОЦИАЦИЯ: ${curChallenge.a}</div>
+      <div style="font-size:18px;color:#ef4444;font-weight:900;">→</div>
+      <div class="node">🎯 СИТУАЦИЯ: ${curChallenge.b}</div>
+    </div>
+    <div class="real-chat">${curChallenge.realMsg}</div>
+    <div style="font-size:14px;font-weight:700;color:#fff;margin-top:8px;line-height:1.45;">❓ ${curChallenge.question}</div>
+  `;
+
+  const inp = document.getElementById('user-assoc-inp');
+  inp.value = '';
+  inp.focus();
+}
+
+window.copyEtalonToClipboard = function(text) {
+  navigator.clipboard.writeText(text).then(() => {
+    alert('Фраза скопирована в буфер обмена — можно сразу вставить в реальный чат!');
+  });
+};
+
+window.speakUsPhraseReal = function(txt) {
+  const url = `http://127.0.0{encodeURIComponent(txt)}&voice=US_AVA&slow=0`;
+  const a = new Audio(url);
+  a.play().catch(() => {
+    if ('speechSynthesis' in window) {
+      const u = new SpeechSynthesisUtterance(txt);
+      u.lang = 'en-US';
+      window.speechSynthesis.speak(u);
+    }
+  });
+};
+
+function dictateVoiceReal() {
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!SR) { alert('Голосовой ввод работает в Microsoft Edge.'); return; }
+  const btn = document.getElementById('mic-btn');
+  const rec = new SR();
+  rec.lang = 'ru-RU';
+  btn.innerText = '🔴 СЛУШАЮ...';
+  rec.onresult = (e) => {
+    const inp = document.getElementById('user-assoc-inp');
+    inp.value = (inp.value ? inp.value + ' ' : '') + e.results[0][0].transcript;
+  };
+  rec.onend = () => { btn.innerText = '🎤 ГОЛОС'; };
+  rec.start();
+}
+
+function evaluateRealisticAssoc() {
+  const inp = document.getElementById('user-assoc-inp');
+  const txt = (inp.value || '').trim();
+  const vBox = document.getElementById('ai-verdict');
+
+  if (txt.length < 2) {
+    vBox.style.borderLeftColor = '#ef4444';
+    vBox.innerHTML = `<span style="color:#ef4444;font-weight:bold;">⚠️ Оценка: 0/10. Напиши свой ответ или ключевую ассоциацию!</span>`;
+    return;
+  }
+
+  const low = txt.toLowerCase();
+  const words = txt.split(/\s+/).filter(Boolean).length;
+
+  // Жёсткая проверка на ошибки реальных переговоров
+  let penaltyNote = '';
+  let penalty = 0;
+  if (low.includes('извини') || low.includes('потому что') || low.includes('я не хотел') || low.includes('прости')) {
+    penalty += 3.0;
+    penaltyNote += '⚠️ Штраф −3.0 за оправдания («извини / потому что») — в реальной жизни это снижает твой статус. ';
+  }
+  if (low.includes('дурак') || low.includes('сам ты') || low.includes('заткнись') || low.includes('плевать') || low.includes('проваливай')) {
+    penalty += 6.0;
+    penaltyNote += '⚠️ Провал за грубость — в реальности собеседник просто закроет чат. ';
+  }
+
+  let hits = 0;
+  curChallenge.keys.forEach(k => { if (low.includes(k)) hits++; });
+
+  let score = 4.5;
+  if (hits === 1) score += 2.5;
+  else if (hits === 2) score += 3.8;
+  else if (hits >= 3) score += 4.5;
+  if (words >= 6) score += 0.7;
+  if (low.includes('?')) score += 0.5;
+
+  score = Math.max(0, Math.min(10, Math.round((score - penalty) * 10) / 10));
+
+  if (score < 6.5) {
+    vBox.style.borderLeftColor = '#ef4444';
+    vBox.innerHTML = `
+      <span style="color:#ef4444;font-weight:bold;">✘ Оценка: ${score}/10 — ОПЫТ НЕ НАЧИСЛЕН (нужно минимум 6.5/10).</span><br>
+      ${penaltyNote || `Твой ответ не решает задачу в реальной переписке. Используй ассоциацию «${curChallenge.a}» без спора и оправданий!`}
+    `;
+    return;
+  }
+
+  const gainedXp = words <= 3 ? 12 : Math.round(score * 3.5);
+  const oldRank = getCurrentRankObj(getTotalXP()).title;
+  modeXP[activeSphere] += gainedXp;
+  const newRankObj = getCurrentRankObj(getTotalXP());
+
+  const pts = gainedXp * 4;
+  earnedSiq += pts;
+  const curGlobal = Number(localStorage.getItem('singularity_iq_bonus') || 0) + pts;
+  localStorage.setItem('singularity_iq_bonus', curGlobal);
+
+  saveAndSyncHud();
+
+  const rankUpHtml = oldRank !== newRankObj.title
+    ? `<div style="padding:6px 10px;background:#064e3b;border:1px solid #10b981;border-radius:6px;color:#a7f3d0;font-weight:900;margin-bottom:6px;">🎉 НОВОЕ ЗАСЛУЖЕННОЕ ЗВАНИЕ: ${newRankObj.title}!</div>`
+    : '';
+
+  const safeEtalon = curChallenge.etalon.replace(/'/g, "\\'");
+  const speakBtn = curChallenge.enSpeak
+    ? `<button onclick="speakUsPhraseReal(\`${curChallenge.enSpeak}\`)" style="margin-left:6px;padding:3px 8px;background:#0c4a6e;border:1px solid #38bdf8;border-radius:4px;color:#fff;font-size:10.5px;font-weight:bold;cursor:pointer;">🇺🇸 СЛУШАТЬ AVA</button>`
+    : '';
+
+  vBox.style.borderLeftColor = '#10b981';
+  vBox.innerHTML = `
+    ${rankUpHtml}
+    <span style="color:#10b981;font-weight:bold;">✔ Оценка: ${score}/10 • +${gainedXp} XP в «${curChallenge.sphereName}» (+${pts} S-IQ)!</span>
+    ${penaltyNote ? `<div style="color:#fbbf24;font-size:12px;margin-top:3px;">${penaltyNote}</div>` : ''}
+    <div style="margin-top:6px;padding:8px 10px;background:#161410;border-left:2px solid #f59e0b;color:#fde68a;font-size:12.5px;">
+      <b>Рабочий эталон для жизни:</b> «${curChallenge.etalon}»
+      <button onclick="copyEtalonToClipboard('${safeEtalon}')" style="margin-left:8px;padding:3px 8px;background:#292524;border:1px solid #f59e0b;border-radius:4px;color:#fde68a;font-size:10.5px;font-weight:bold;cursor:pointer;">📋 СКОПИРОВАТЬ</button>
+      ${speakBtn}
+    </div>
+    <div style="margin-top:8px;padding:8px 10px;background:#0c1726;border:1px solid #0284c7;border-radius:6px;">
+      <div style="font-size:12px;color:#7dd3fc;margin-bottom:6px;"><b>⚔️ ОТВЕТНЫЙ ХОД СОБЕСЕДНИКА (+30 XP ЗА ВТОРОЙ УДАР):</b> ${curChallenge.followPush}</div>
+      <div style="display:flex;gap:6px;">
+        <input id="real-follow-inp" placeholder="Напиши второй ход в диалоге..." style="flex:1;background:#08080c;border:1px solid #38bdf8;border-radius:5px;color:#fff;padding:6px 10px;font-size:12.5px;user-select:text;">
+        <button onclick="submitRealFollowup()" style="padding:6px 12px;background:#0284c7;border:none;border-radius:5px;color:#fff;font-weight:bold;font-size:11.5px;cursor:pointer;">ОТВЕТИТЬ (+30 XP)</button>
+      </div>
+    </div>
+  `;
+}
+
+function submitRealFollowup() {
+  const val = (document.getElementById('real-follow-inp')?.value || '').trim();
+  if (val.length < 3) return;
+  modeXP[activeSphere] += 30;
+  earnedSiq += 120;
+  const curGlobal = Number(localStorage.getItem('singularity_iq_bonus') || 0) + 120;
+  localStorage.setItem('singularity_iq_bonus', curGlobal);
+  saveAndSyncHud();
+
+  const vBox = document.getElementById('ai-verdict');
+  vBox.innerHTML += `<div style="margin-top:6px;color:#34d399;font-size:12.5px;font-weight:bold;">✔ Второй ход засчитан (+30 XP)! Эталон: «${curChallenge.followEtalon}»</div>`;
+  setTimeout(nextRealisticChallenge, 2500);
+}
+
+document.getElementById('user-assoc-inp').addEventListener('keydown', e => {
+  if (e.ctrlKey && e.key === 'Enter') evaluateRealisticAssoc();
+});
+
+saveAndSyncHud();
+nextRealisticChallenge();
+</script>
+<script src="neuro_universal_boost.js"></script><button onclick="location.href='../neuro_dashboard_3d.html'" style="position:fixed;bottom:14px;right:14px;z-index:99999;background:#0369a1;color:#fff;border:1px solid #38bdf8;padding:8px 14px;font-weight:900;font-size:12px;cursor:pointer;border-radius:5px;box-shadow:0 4px 16px rgba(2,132,199,0.5)">🧬 3D-ЦЕНТР МОЗГА</button><script src="neuro_brain_engine_v125.js"></script><script src="neuro_curriculum_v141.js"></script></body>
+</html>
+
+
+
+
+
+
+
+
+
+

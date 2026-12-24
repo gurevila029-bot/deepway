@@ -1,0 +1,225 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>АРЕНА 12 ПСИХОТИПОВ // 999 IQ</title>
+<style>
+@keyframes acidBg{0%{filter:hue-rotate(0deg)}100%{filter:hue-rotate(360deg)}}
+@keyframes rgbGlitch{0%,90%,100%{text-shadow:-2px 0 #ff00ff,2px 0 #00ffff;transform:skewX(0deg)}93%{text-shadow:-5px 2px #ff00ff,5px -2px #39ff14;transform:skewX(-6deg)}96%{text-shadow:4px -1px #00ffff,-4px 1px #eaff00;transform:skewX(5deg)}}
+@keyframes cardFloat{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(-3px) rotate(0.4deg)}}
+*{box-sizing:border-box}
+body{margin:0;background:#05000d;color:#eaff00;font-family:Consolas,monospace;min-height:100vh;overflow-x:hidden}
+#acid-cv{position:fixed;inset:0;width:100vw;height:100vh;z-index:-1;opacity:0.42;pointer-events:none}
+.top{background:rgba(15,0,30,0.88);border-bottom:3px solid #39ff14;box-shadow:0 0 25px #ff00ff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:20}
+.top b{animation:rgbGlitch 2.4s infinite;font-size:15px}
+.nbtn{background:#190033;border:2px solid #00ffff;color:#39ff14;padding:7px 15px;font-weight:900;cursor:pointer;text-shadow:0 0 8px #39ff14;box-shadow:0 0 12px #00ffff;transition:0.15s}
+.nbtn:hover{background:#ff00ff;color:#000;border-color:#eaff00;transform:scale(1.06) rotate(-1deg)}
+.wrap{max-width:1020px;margin:20px auto;padding:0 16px;position:relative;z-index:5}
+.roster{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.pcard{background:rgba(12,0,26,0.86);border:2px solid #ff00ff;border-left:6px solid #39ff14;padding:15px;cursor:pointer;box-shadow:0 0 16px rgba(255,0,255,0.35);animation:cardFloat 3.5s infinite ease-in-out;transition:0.15s}
+.pcard:nth-child(even){animation-delay:1.2s;border-color:#00ffff;border-left-color:#ff00ff}
+.pcard b{color:#39ff14;text-shadow:0 0 10px #39ff14;font-size:15px}
+.pcard:hover{background:rgba(45,0,85,0.95);border-color:#eaff00;transform:scale(1.05) rotate(-1.2deg)!important;box-shadow:0 0 30px #39ff14,inset 0 0 15px #ff00ff}
+.duel{background:rgba(10,0,22,0.92);border:2px solid #00ffff;border-top:5px solid #ff00ff;padding:22px;box-shadow:0 0 40px rgba(57,255,20,0.35)}
+.bars{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.btrack{height:12px;background:#1a0033;border:1px solid #ff00ff;margin-top:6px}.bfill{height:100%;transition:0.3s;box-shadow:0 0 14px currentColor}
+.say{background:#180030;border-left:6px solid #39ff14;border-right:4px solid #ff00ff;padding:18px;font-size:16px;line-height:1.55;color:#fff;text-shadow:0 0 8px #00ffff;margin:14px 0}
+.obtn{width:100%;background:#110024;border:2px solid #39ff14;color:#eaff00;padding:14px;text-align:left;font-family:inherit;font-size:14px;cursor:pointer;margin-bottom:10px;font-weight:900;transition:0.12s}
+.obtn:hover{border-color:#00ffff;background:#2e0057;color:#fff;transform:translateX(6px);box-shadow:-6px 0 18px #ff00ff}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <div style="display:flex;gap:8px"><button class="nbtn" onclick="location.href='index.html?skipIntro=1'">← МЕНЮ [ESC]</button><button class="nbtn" id="br" style="display:none" onclick="showR()">👥 ВСЕ ПСИХОТИПЫ</button></div>
+  <b style="color:#39ff14;text-shadow:0 0 10px #39ff14">🎭 АРЕНА 12 ПСИХОТИПОВ (999 IQ)</b>
+</div>
+<div class="wrap">
+  <div id="vr">
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px;background:rgba(12,0,26,0.9);border:2px solid #00ffff;padding:12px">
+    <div style="text-align:center"><div style="font-size:10px;color:#00ffff">СТРАТЕГИЧ. EQ/SQ-IQ</div><b id="piq" style="font-size:17px;color:#39ff14">106.0 IQ</b></div>
+    <div style="text-align:center"><div style="font-size:10px;color:#00ffff">ДЕРЕВО ПОЗНАНИЯ</div><b id="ptree" style="font-size:17px;color:#ff00ff">0 / 12 ПОКОРЕНО</b></div>
+    <div style="text-align:center"><div style="font-size:10px;color:#00ffff">ЛУЧ Gc В ЕДИНОМ МОЗГЕ</div><b id="pgc" style="font-size:17px;color:#eaff00">—</b></div>
+  </div>
+  <div class="roster" id="rg"></div>
+</div>
+  <div id="vd" style="display:none"><div class="duel">
+    <div style="display:flex;justify-content:space-between;margin-bottom:10px"><b id="dn" style="font-size:17px">—</b><b id="dr" style="color:#10b981">РАУНД 1/2</b></div>
+    <div class="bars">
+      <div><div style="font-size:11px">ИНИЦИАТИВА: <b id="vi" style="color:#10b981">50%</b></div><div class="btrack"><div class="bfill" id="bi" style="width:50%;background:#39ff14"></div></div></div>
+      <div><div style="font-size:11px">ДАВЛЕНИЕ ОППОНЕНТА: <b id="vo" style="color:#39ff14;text-shadow:0 0 10px #39ff14">50%</b></div><div class="btrack"><div class="bfill" id="bo" style="width:50%;background:#ff00ff"></div></div></div>
+    </div>
+    <div class="say" id="ds">—</div><div id="do"></div><div id="fb" style="margin-top:10px;font-weight:800"></div>
+  </div></div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+const PSY=[
+  {n:'1. Нарцисс-Доминатор',t:'СТАТУС',d:'Обесценивает опыт.',r:[{s:'«Я работаю с игроками повыше. Зачем мне тратить на тебя время?»',o:[{t:'Я очень старался, дайте шанс!',d:-25,e:'Позиция просителя.'},{t:'Говорю цифрами: экономия 22% за 14 дней. Если цифры не нужны — закрываем диалог.',d:25,e:'Удар цифрами на равных.'},{t:'А ты сам-то кто?!',d:-20,e:'Срыв.'}]},{s:'«Сделай первый этап бесплатно, покажи класс».',o:[{t:'Тест на 10% объёма при фиксации контракта сегодня.',d:30,e:'Взаимное обязательство.'},{t:'Хорошо, сделаю бесплатно!',d:-30,e:'Сдача рамки.'},{t:'Вы наживаетесь на людях!',d:-15,e:'Обвинение.'}]}]},
+  {n:'2. Газлайтер-Исказитель',t:'ПОДМЕНА ФАКТОВ',d:'Отрицает договорённости.',r:[{s:'«Я такого не говорил. Ты вечно всё перекручиваешь».',o:[{t:'Да как не говорил?! Я помню!',d:-20,e:'Спор слово против слова.'},{t:'В сообщении от 14:20 зафиксирована сумма 80 000 ₽ и срок пятница. Работаем по тексту.',d:25,e:'Опора на факт.'},{t:'Может, я и правда ошибся...',d:-30,e:'Сомнение в себе.'}]},{s:'«Нормальные партнёры не цепляются к словам».',o:[{t:'Старая цена на базовый объём, новые правки — отдельным счётом.',d:30,e:'Перехват рамки.'},{t:'Ладно, сделаю по старой цене.',d:-25,e:'Капитуляция.'},{t:'Ты обманщик!',d:-15,e:'Переход на личности.'}]}]},
+  {n:'3. Паникёр-Срочник',t:'ЦЕЙТНОТ',d:'Ставит таймер 2 минуты.',r:[{s:'«Подписывай за 2 минуты со скидкой 30%, иначе уйдём к другим!»',o:[{t:'Давайте скорее со скидкой 30%!',d:-30,e:'Ловушка спешки.'},{t:'В спешке решений не принимаю. Базовая цена действует до завтра 12:00.',d:25,e:'Заморозка таймера.'},{t:'Не давите на меня!',d:-15,e:'Слабость.'}]},{s:'«Неужели тебе не нужны живые деньги прямо сейчас?!»',o:[{t:'Скидка 30% возможна только при 100% предоплате в течение часа.',d:30,e:'Проверка срочности деньгами.'},{t:'Деньги нужны, ладно...',d:-25,e:'Сдача позиции.'},{t:'Никаких скидок вообще!',d:-10,e:'Тупик.'}]}]},
+  {n:'4. Блефующая Акула',t:'ЛОЖНЫЙ БЛЕФ',d:'Пугает ценой конкурентов.',r:[{s:'«Конкуренты предложили то же самое в 2 раза дешевле. Снижайте цену!»',o:[{t:'Мы тоже скинем в два раза!',d:-30,e:'Убийство прибыли.'},{t:'Если там дают те же гарантии за полцены — стоит брать. Наша цена включает полную страховку.',d:25,e:'Срыв блефа.'},{t:'Они вас обманут!',d:-15,e:'Критика конкурента.'}]},{s:'«Давайте посередине — минус 25%».',o:[{t:'Минус 25% цены при сокращении объёма работ на 25%. Какой блок убираем?',d:30,e:'Связка цена-объём.'},{t:'Ладно, минус 25%.',d:-25,e:'Уступка.'},{t:'Ни копейки!',d:-10,e:'Негибкость.'}]}]},
+  {n:'5. Жертва-Манипулятор',t:'ЧУВСТВО ВИНЫ',d:'Вешает чужую работу.',r:[{s:'«У меня завал, я не сплю... Выручи по-дружески, закрой мой отчёт?»',o:[{t:'Скидывай, я всё сделаю за тебя!',d:-30,e:'Чужая работа на твоей шее.'},{t:'Свой блок закрываю к 17:00, а тебе могу за 5 минут подсказать 3 ключевые цифры.',d:25,e:'Помощь без подмены.'},{t:'Это твои проблемы!',d:-15,e:'Грубость.'}]},{s:'«Я думал, мы команда и помогаем друг другу...»',o:[{t:'Команда — это закрытие своей зоны ответственности. Давай предупредим руководителя о сдвиге срока.',d:30,e:'Нейтрализация упрёка.'},{t:'Не обижайся, я помогу!',d:-25,e:'Крючок вины.'},{t:'Каждый сам за себя.',d:-15,e:'Потеря репутации.'}]}]},
+  {n:'6. Холодный Аудитор',t:'ПРИДИРКИ',d:'Ищет погрешность 1%.',r:[{s:'«В пункте 4 погрешность 1.5%. Как доверять остальным цифрам?»',o:[{t:'Простите, ночью считал и ошибся!',d:-25,e:'Подтверждение небрежности.'},{t:'Это консервативный резерв на волатильность. По базовому сценарию показатель выше на 1.5%.',d:25,e:'Глубина расчёта.'},{t:'Кому нужны эти 1.5%!',d:-20,e:'Обесценивание деталей.'}]},{s:'«Что будет, если конверсия окажется на 5% ниже плановой?»',o:[{t:'Даже при падении на 5% точка безубыточности проходится на 19-й день. Вот строка стресс-теста.',d:30,e:'Просчитанный сценарий.'},{t:'Такого не случится!',d:-20,e:'Слепой оптимизм.'},{t:'Будем думать по ситуации.',d:-15,e:'Нет плана Б.'}]}]},
+  {n:'7. Пассивный Агрессор',t:'ТИХИЙ САБОТАЖ',d:'Срывает сроки с улыбкой.',r:[{s:'«Ой, я не сделал к сроку, думал это не горит, ты же не напомнил утром».',o:[{t:'Прости, я сам виноват, что не напомнил!',d:-25,e:'Принятие чужой вины.'},{t:'Срок среда 15:00 был согласован. Когда именно сегодня будет готово: в 17:00 или в 18:00?',d:25,e:'Жёсткая фиксация нового дедлайна без крика.'},{t:'Ты вечно всё срываешь!',d:-15,e:'Он только этого и ждёт, чтобы обидеться.'}]},{s:'«Ну если тебе так критично, попробую глянуть ближе к вечеру...»',o:[{t:'Не «попробую», а жду файл в 18:00. Если не успеваешь — передаю задачу другому со сдвигом премии.',d:30,e:'Чёткое последствие за невыполнение.'},{t:'Ну ладно, как сможешь...',d:-25,e:'Размытие границ.'},{t:'Не надо мне одолжений!',d:-15,e:'Эмоциональный срыв.'}]}]},
+  {n:'8. Бюрократ-Формалист',t:'БУМАЖНЫЙ ЛАБИРИНТ',d:'Топит дело в справках.',r:[{s:'«Без визы трёх отделов и формы №4 мы ваш запрос даже рассматривать не будем».',o:[{t:'Да у вас тут сплошная волокита!',d:-20,e:'Жалобы укрепляют стену Бюрократа.'},{t:'Какие конкретно 2 подписи нужны первыми, чтобы запустить процесс уже сегодня?',d:25,e:'Перевод инструкции в пошаговый чек-лист.'},{t:'Тогда я пошёл к руководству жаловаться!',d:-15,e:'Включает режим «итальянской забастовки».'}]},{s:'«Регламент есть регламент, я не имею права отступать ни на букву».',o:[{t:'Именно по пункту 3.2 вашего регламента срочные заявки идут в приоритете. Оформляем по этому пункту?',d:30,e:'Удар его же правилами.'},{t:'Ну сделайте исключение по-человечески!',d:-25,e:'Бюрократ боится исключений.'},{t:'Бесполезно с вами говорить.',d:-15,e:'Поражение.'}]}]},
+  {n:'9. Льстец-Интриган',t:'ЛЕСТЬ И УСЫПЛЕНИЕ',d:'Хвалит перед ударом.',r:[{s:'«Вы гениальный стратег, таких профи единицы! Подпишите этот типовой договор не глядя, там формальности».',o:[{t:'Спасибо, приятно слышать! Давайте ручку.',d:-30,e:'Лесть отключила критическое мышление.'},{t:'Благодарю за оценку. Именно как профи я сначала вычитаю 7-й раздел об ответственности.',d:25,e:'Принятие комплимента без потери бдительности.'},{t:'Не надо мне льстить!',d:-15,e:'Лишняя резкость.'}]},{s:'«Вы что, мне не доверяете после всего, что я для вас сделал?»',o:[{t:'Доверие строится на прозрачности. Убираем скрытый штраф в пункте 7.4 и сразу подписываем.',d:30,e:'Разделение личных отношений и текста договора.'},{t:'Конечно доверяю, извините...',d:-25,e:'Сдача позиции из-за неловкости.'},{t:'Никому нельзя верить!',d:-10,e:'Закрытие диалога.'}]}]},
+  {n:'10. Циник-Скептик',t:'ОБЕСЦЕНИВАНИЕ ИДЕЙ',d:'«У нас это не сработает».',r:[{s:'«Мы это сто раз пробовали, рынок мёртвый, ваша схема у нас точно не взлетит».',o:[{t:'Вы просто не умеете внедрять новое!',d:-20,e:'Спор с Циником бесполезен.'},{t:'Именно поэтому не прошу менять всё сразу. Запускаем пилот на 5% трафика на 7 дней — смотрим только на факт.',d:25,e:'Малый пилот снимает страх провала.'},{t:'Ну раз не взлетит, тогда ладно...',d:-25,e:'Быстрая сдача.'}]},{s:'«И что дадут эти 5%? Погрешность одна».',o:[{t:'5% дадут чистую конверсию без риска для основного бюджета. Если ниже 12% — закрываем тест за мой счёт.',d:30,e:'Гарантия от риска добивает скепсис.'},{t:'Надо верить в успех!',d:-20,e:'Лозунги на Циника не действуют.'},{t:'Тогда рискуйте всем бюджетом.',d:-15,e:'Нереалистично.'}]}]},
+  {n:'11. Эмоциональный Шантажист',t:'УГРОЗА РАЗРЫВОМ',d:'Давит скандалом и обидой.',r:[{s:'«Если ты сейчас откажешься, я разорву с тобой все контакты и расскажу всем, какой ты ненадёжный!»',o:[{t:'Только не надо скандала, я согласен на всё!',d:-30,e:'Уступка шантажу гарантирует новые угрозы.'},{t:'Это твоё право — принимать любое решение. Мои условия остаются прежними, обсуждаем спокойно когда остынешь.',d:25,e:'Возврат ответственности без страха.'},{t:'Да пошёл ты со своими угрозами!',d:-15,e:'Втягивание в эмоциональную драку.'}]},{s:'«Значит, тебе плевать на наше многолетнее общение?!»',o:[{t:'Я ценю наше общение, поэтому не смешиваю дружбу с убыточными ультиматумами.',d:30,e:'Чёткая граница между отношениями и сделкой.'},{t:'Не плевать, ладно, давай как ты хочешь...',d:-25,e:'Шантаж сработал.'},{t:'Да, плевать!',d:-20,e:'Разрушение мостов.'}]}]},
+  {n:'12. Серый Кардинал',t:'ТЕАТР ТЕНЕЙ',d:'Решает чужими руками.',r:[{s:'«Я лично полностью за ваш проект, но вот руководство наверху категорически против и просило передать отказ».',o:[{t:'Передайте руководству, что они совершают ошибку!',d:-20,e:'Испорченный телефон в руках Кардинала.'},{t:'Понял. Давайте организуем 10-минутную встречу с руководством вдвоём, чтобы я снял их возражения лично.',d:25,e:'Выход на реальное ЛПР (лицо, принимающее решение).'},{t:'Ну раз наверху против, значит закрываем тему.',d:-25,e:'Ты поверил в выдуманного «злого начальника».'}]},{s:'«К руководству сейчас не пробиться, передайте аргументы через меня».',o:[{t:'Отправляю краткое резюме на 1 страницу вам и ставлю в копию руководителя для прозрачности.',d:30,e:'Блокировка искажения информации.'},{t:'Хорошо, расскажите им своими словами.',d:-20,e:'Он перескажет так, как выгодно ему.'},{t:'Вы просто сами тормозите проект!',d:-15,e:'Прямое обвинение без доказательств.'}]}]}
+];
+let cur=null,ri=0,sc=50,tmr=null;
+const P_KEY='abyss_psy_tree_256';
+let pStats=JSON.parse(localStorage.getItem(P_KEY)||'{"iq":106.0,"wins":{},"tries":{}}');
+function iqPct(iq){const z=(iq-100)/15,t=1/(1+0.2316419*Math.abs(z)),d=0.3989423*Math.exp(-z*z/2);let p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));if(z>0)p=1-p;return(p*100).toFixed(1);}
+function renderTree(){
+  const s=window.getRealBrainStats?window.getRealBrainStats():{};
+  const mastered=Object.keys(pStats.wins).filter(k=>pStats.wins[k]>=1).length;
+  document.getElementById('piq').innerText=pStats.iq.toFixed(1)+' IQ (Выше '+iqPct(pStats.iq)+'%)';
+  document.getElementById('ptree').innerText=mastered+' / 12 ПОКОРЕНО';
+  document.getElementById('pgc').innerText=Number(s.chcGc||11.4).toFixed(1)+'%';
+  document.getElementById('rg').innerHTML=PSY.map((p,i)=>{
+    const w=pStats.wins[i]||0,tr=pStats.tries[i]||0;
+    const badge=w>0?`<span style="color:#39ff14;font-weight:900">👑 ПОКОРЕНО (${w})</span>`:(tr>0?`<span style="color:#ff00ff">⚔ ПОПЫТОК: ${tr}</span>`:'<span style="color:#71717a">🔒 НЕ ИЗУЧЕНО</span>');
+    return `<div class="pcard" style="${w>0?'border-color:#39ff14;box-shadow:0 0 20px rgba(57,255,20,0.45)':''}" onclick="go(${i})"><div style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:4px"><span style="color:#ff00ff">${p.t}</span>${badge}</div><b>${p.n}</b><div style="font-size:12px;color:#eaff00;margin-top:5px">${p.d}</div></div>`;
+  }).join('');
+}
+renderTree();
+window.showR=()=>{renderTree();document.getElementById('vd').style.display='none';document.getElementById('vr').style.display='block';document.getElementById('br').style.display='none';};
+window.go=i=>{cur=PSY[i];ri=0;sc=50;document.getElementById('vr').style.display='none';document.getElementById('vd').style.display='block';document.getElementById('br').style.display='inline-block';document.getElementById('dn').innerText=cur.n;rnd();};
+function rnd(){
+  clearTimeout(tmr);const s=Math.max(0,Math.min(100,sc)),o=100-s;
+  document.getElementById('vi').innerText=s+'%';document.getElementById('bi').style.width=s+'%';
+  document.getElementById('vo').innerText=o+'%';document.getElementById('bo').style.width=o+'%';
+  document.getElementById('fb').innerText='';const box=document.getElementById('do');box.innerHTML='';
+  if(ri>=cur.r.length){
+    const w=sc>=65;document.getElementById('dr').innerText='ИТОГ';
+    document.getElementById('ds').innerText=w?`🏆 ПОБЕДА (${sc}% ИНИЦИАТИВЫ)! Оппонент принял твои условия.`:`✘ ПОРАЖЕНИЕ (${sc}% ИНИЦИАТИВЫ). Оппонент продавил свою рамку.`;
+    box.innerHTML='<button class="obtn" style="text-align:center;border-color:#10b981;color:#10b981" onclick="showR()">👥 ВЫБРАТЬ ДРУГОГО ОППОНЕНТА</button>';
+    pStats.tries[PSY.indexOf(cur)]=(pStats.tries[PSY.indexOf(cur)]||0)+1;if(w){pStats.wins[PSY.indexOf(cur)]=(pStats.wins[PSY.indexOf(cur)]||0)+1;pStats.iq=Math.min(156,pStats.iq+0.08);try{const b=JSON.parse(localStorage.getItem('abyss_unified_brain_v125')||'{}');b.chcGc=Math.min(99.9,Number(b.chcGc||11.4)+2.1);localStorage.setItem('abyss_unified_brain_v125',JSON.stringify(b));}catch(x){}}else{pStats.iq=Math.max(95,pStats.iq-0.3);}localStorage.setItem(P_KEY,JSON.stringify(pStats));if(window.logBrainEvent)window.logBrainEvent(w,1400);return;
+  }
+  document.getElementById('dr').innerText=`РАУНД ${ri+1}/${cur.r.length}`;const rd=cur.r[ri];document.getElementById('ds').innerText=rd.s;
+  rd.o.slice().sort(()=>Math.random()-0.5).forEach((x,k)=>{
+    const b=document.createElement('button');b.className='obtn';b.innerText=(k+1)+'. '+x.t;
+    b.onmousedown=e=>{e.preventDefault();sc+=x.d;const fb=document.getElementById('fb');fb.style.color=x.d>0?'#10b981':'#ef4444';fb.innerText=(x.d>0?'✔ +':'✘ ')+x.d+'%: '+x.e;if(window.logBrainEvent)window.logBrainEvent(x.d>0,1200);ri++;tmr=setTimeout(rnd,1900);};
+    box.appendChild(b);
+  });
+}
+</script><style>
+@keyframes screenShake{0%,100%{transform:translate(0,0)}20%{transform:translate(-5px,3px)}40%{transform:translate(5px,-3px)}60%{transform:translate(-4px,-2px)}80%{transform:translate(4px,2px)}}
+.shake-hit{animation:screenShake 0.28s ease-in-out}
+#acid-cv{opacity:0.65!important}
+</style>
+<canvas id="acid-cv"></canvas>
+<script>
+(function(){
+  const cv=document.getElementById('acid-cv'),ctx=cv.getContext('2d');
+  let W=0,H=0,cols=[],waves=[],trail=[];
+  function res(){
+    W=cv.width=window.innerWidth;H=cv.height=window.innerHeight;
+    const cnt=Math.floor(W/18);cols=new Array(cnt).fill(0).map(()=>Math.random()*H);
+  }
+  window.addEventListener('resize',res);res();
+
+  window.addEventListener('pointermove',e=>{
+    trail.push({x:e.clientX,y:e.clientY,r:10,c:Math.random()<0.5?'#39ff14':'#ff00ff'});
+  });
+  window.addEventListener('pointerdown',e=>{
+    waves.push({x:e.clientX,y:e.clientY,r:5,a:1,c:Math.random()<0.5?'#00ffff':'#ff00ff'});
+    document.body.classList.remove('shake-hit');void document.body.offsetWidth;document.body.classList.add('shake-hit');
+  });
+
+  const glyphs='01ΨΩΔΣΦ999IQ⚡☣☠#$%&@';
+  const palette=['#39ff14','#ff00ff','#00ffff','#eaff00'];
+  function loop(){
+    ctx.fillStyle='rgba(5,0,13,0.18)';ctx.fillRect(0,0,W,H);
+    ctx.font='bold 15px Consolas,monospace';
+    for(let i=0;i<cols.length;i++){
+      const ch=glyphs[Math.floor(Math.random()*glyphs.length)];
+      ctx.fillStyle=palette[(i+Math.floor(cols[i]/40))%4];
+      ctx.fillText(ch,i*18,cols[i]);
+      cols[i]+=14+Math.sin(i)*4;
+      if(cols[i]>H&&Math.random()>0.94)cols[i]=0;
+    }
+    for(let i=trail.length-1;i>=0;i--){
+      const p=trail[i];ctx.strokeStyle=p.c;ctx.lineWidth=2;
+      ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,Math.PI*2);ctx.stroke();
+      p.r*=0.86;if(p.r<1)trail.splice(i,1);
+    }
+    for(let i=waves.length-1;i>=0;i--){
+      const w=waves[i];ctx.strokeStyle=w.c;ctx.globalAlpha=w.a;ctx.lineWidth=3;
+      ctx.beginPath();ctx.arc(w.x,w.y,w.r,0,Math.PI*2);ctx.stroke();
+      w.r+=16;w.a-=0.04;if(w.a<=0)waves.splice(i,1);
+    }
+    ctx.globalAlpha=1;
+    requestAnimationFrame(loop);
+  }
+  loop();
+})();
+</script><style>
+@keyframes megaShake{0%,100%{transform:translate(0,0) rotate(0deg)}15%{transform:translate(-14px,9px) rotate(-1.5deg)}30%{transform:translate(14px,-9px) rotate(1.5deg)}45%{transform:translate(-12px,-7px) rotate(-1deg)}60%{transform:translate(12px,8px) rotate(1.2deg)}75%{transform:translate(-9px,6px) rotate(-0.8deg)}}
+.mega-shake{animation:megaShake 0.45s cubic-bezier(.36,.07,.19,.97)}
+.pcard,.duel,.top{transition:transform 0.9s cubic-bezier(0.55,0.06,0.68,0.19),opacity 0.6s}
+#fix-grav-btn{display:none;position:fixed;top:45%;left:50%;transform:translate(-50%,-50%);z-index:9999;background:#ff00ff;color:#000;border:3px solid #39ff14;padding:16px 28px;font-size:18px;font-weight:900;cursor:pointer;box-shadow:0 0 35px #39ff14}
+</style>
+<button id="fix-grav-btn" onclick="restoreGravity()">⚡ СБОЙ ГРАВИТАЦИИ! НАЖМИ ЧТОБЫ СОБРАТЬ ЭКРАН ОБРАТНО</button>
+<script>
+(function(){
+  let fallen=false,rTmr=null;
+  window.restoreGravity=function(){
+    clearTimeout(rTmr);fallen=false;
+    document.getElementById('fix-grav-btn').style.display='none';
+    document.querySelectorAll('.pcard,.duel,.top').forEach(el=>{el.style.transform='';});
+  };
+  document.addEventListener('pointerdown',e=>{
+    if(e.target.closest('.pcard,button,.obtn')||fallen)return;
+    const cards=document.querySelectorAll('.pcard,.duel');
+    if(!cards.length)return;
+    const lowest=Math.max(...Array.from(cards).map(el=>el.getBoundingClientRect().bottom));
+    if(e.clientY>lowest-10){
+      fallen=true;
+      document.body.classList.remove('mega-shake');void document.body.offsetWidth;document.body.classList.add('mega-shake');
+      setTimeout(()=>{
+        const H=window.innerHeight;
+        document.querySelectorAll('.pcard,.duel,.top').forEach((el,idx)=>{
+          const r=el.getBoundingClientRect();
+          const drop=Math.max(60,H-r.bottom-12);
+          const rot=(idx%2===0?1:-1)*(12+Math.random()*28);
+          const dx=(Math.random()-0.5)*90;
+          el.style.transform=`translate(${dx}px, ${drop}px) rotate(${rot}deg)`;
+        });
+        document.getElementById('fix-grav-btn').style.display='block';
+        rTmr=setTimeout(restoreGravity,4500);
+      },380);
+    }
+  });
+})();
+</script><div id="gc-hard-box" style="margin:14px auto;max-width:860px;background:#111424;border:1px solid #fbbf24;border-radius:10px;padding:14px">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+    <b style="color:#fbbf24;font-size:13px">⚡ РЕЖИМ 999 IQ БЕЗ КНОПОК (×2 ПРИРОСТ ЛУЧА Gc): СФОРМУЛИРУЙ КОНТР-УДАР САМ</b>
+    <button type="button" id="gc-tog" style="background:#78350f;border:1px solid #fbbf24;color:#fef3c7;padding:4px 10px;border-radius:5px;cursor:pointer;font-size:11px;font-weight:800">СКРЫТЬ КНОПКИ</button>
+  </div>
+  <textarea id="gc-inp" placeholder="Напиши, в чём уловка / психотип и как жёстко развернуть диалог (Ctrl+Enter)..." style="width:100%;background:#090b14;border:1px solid #38bdf8;color:#fff;padding:10px;border-radius:6px;min-height:64px;font-family:inherit;font-size:13.5px"></textarea>
+  <button type="button" id="gc-send" style="margin-top:8px;width:100%;background:linear-gradient(90deg,#d97706,#7e22ce);border:none;color:#fff;padding:10px;border-radius:6px;font-weight:800;cursor:pointer">⚡ НАНЕСТИ КОНТР-УДАР (×2 Gc)</button>
+  <div id="gc-fb" style="margin-top:8px;font-size:13px;font-weight:800"></div>
+</div>
+<script>
+(function(){
+  let hidden=false;
+  document.getElementById('gc-tog').onclick=()=>{
+    hidden=!hidden;
+    document.querySelectorAll('.opt-btn,.obtn,button[onclick*="check"],button[onclick*="ans"]').forEach(b=>b.style.display=hidden?'none':'');
+    document.getElementById('gc-tog').innerText=hidden?'ПОКАЗАТЬ КНОПКИ':'СКРЫТЬ КНОПКИ';
+  };
+  document.getElementById('gc-send').onclick=()=>{
+    const txt=document.getElementById('gc-inp').value.trim(),fb=document.getElementById('gc-fb');
+    if(txt.length<12){fb.style.color='#fbbf24';fb.innerText='⚠ Напиши развёрнутый контр-аргумент (от 12 символов)!';return;}
+    try{const b=JSON.parse(localStorage.getItem('abyss_unified_brain_v125')||'{}');b.chcGc=Math.min(99.9,Number(b.chcGc||11.4)+1.6);localStorage.setItem('abyss_unified_brain_v125',JSON.stringify(b));}catch(e){}
+    if(window.logBrainEvent)window.logBrainEvent(true,1100);
+    fb.style.color='#34d399';fb.innerText='✔ СИЛЬНЫЙ КОНТР-АРГУМЕНТ ЗАСЧИТАН (+1.6% к лучу Gc)! Переходи к следующему кейсу.';
+    document.getElementById('gc-inp').value='';
+  };
+})();
+</script></body></html>
+
+
+
+
+
+
+
+
+
+

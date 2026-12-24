@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>СТРАТЕГИЧЕСКИЙ ПОЛИГОН // 999 IQ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#04050a;color:#f1f5f9;font-family:"Segoe UI",Consolas,sans-serif}
+.top{background:#090b14;border-bottom:1px solid #ef4444;padding:12px 22px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:rgba(255,255,255,0.05);border:1px solid rgba(239,68,68,0.45);color:#fecaca;padding:6px 14px;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px}
+.wrap{max-width:960px;margin:20px auto;background:#090b14;border:1px solid rgba(239,68,68,0.35);border-top:4px solid #ef4444;border-radius:14px;padding:24px}
+.res{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}
+.rbox{background:#111424;border:1px solid rgba(255,255,255,0.08);border-radius:10px;padding:12px;text-align:center}
+.scene{background:#111424;border-left:4px solid #fbbf24;padding:18px;border-radius:8px;font-size:15px;line-height:1.6;margin-bottom:14px}
+textarea{width:100%;background:#111424;border:1px solid #ef4444;color:#fff;padding:13px;border-radius:8px;font-family:inherit;font-size:14px;min-height:84px;margin-bottom:10px}
+.sbtn{width:100%;background:linear-gradient(90deg,#dc2626,#7e22ce);border:none;color:#fff;padding:14px;border-radius:8px;font-weight:800;cursor:pointer;font-size:14px}
+.log{margin-top:14px;background:#0b0e18;border:1px solid rgba(255,255,255,0.08);border-radius:8px;padding:14px;font-size:13.5px;line-height:1.55;display:none}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <div style="display:flex;gap:8px"><button type="button" class="nbtn" onclick="location.href='vectors_hub_999.html'">← 4 ВЕКТОРА</button><button type="button" class="nbtn" onclick="location.href='index.html?skipIntro=1'">МЕНЮ [ESC]</button></div>
+  <b style="color:#f87171">♟️ СТРАТЕГИЧЕСКИЙ ПОЛИГОН РЕАЛЬНЫХ КРИЗИСОВ 999 IQ</b>
+</div>
+<div class="wrap">
+  <div class="res">
+    <div class="rbox"><div style="font-size:10px;color:#94a3b8">КАПИТАЛ</div><b id="rcap" style="font-size:18px;color:#34d399">100%</b></div>
+    <div class="rbox"><div style="font-size:10px;color:#94a3b8">КОНТРОЛЬ РАМКИ</div><b id="rctl" style="font-size:18px;color:#38bdf8">50%</b></div>
+    <div class="rbox"><div style="font-size:10px;color:#94a3b8">РЕПУТАЦИЯ</div><b id="rrep" style="font-size:18px;color:#fbbf24">75%</b></div>
+    <div class="rbox"><div style="font-size:10px;color:#94a3b8">КРИЗИСОВ ПРОЙДЕНО</div><b id="rwins" style="font-size:18px;color:#c084fc">0</b></div>
+  </div>
+  <div class="scene" id="sc">—</div>
+  <textarea id="inp" placeholder="Сформулируй свой комплексный ход (учти скрытую манипуляцию, риски и сохранение ресурса)..."></textarea>
+  <button type="button" class="sbtn" onclick="executeMove()">⚡ ПРИМЕНИТЬ СТРАТЕГИЧЕСКИЙ ХОД (CTRL+ENTER)</button>
+  <div class="log" id="log"></div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+let cap=100,ctl=50,rep=75,wins=0,cur=null,last=-1,tmr=null;
+const CRISES=[
+  {t:'<b>КРИЗИС #1 (ДВОЙНОЙ ЗАХВАТ):</b> Ключевой поставщик за 2 дня до запуска требует доплату +35%, ссылаясь на «рост курса» (ложь: курс вырос на 4%), и давит на срочность. Одновременно заказчик ждёт сдачу в пятницу.<br><b>Твой ход:</b> Напиши план нейтрализации шантажа и страховки срока:',keys:['резерв','альтернатив','штраф','договор','этап','част','предоплат','фикс','конкурент','срок'],ideal:'1) Зафиксировать старую цену по действующему договору или разбить поставку на 2 транша; 2) Параллельно запросить срочный пилот у резервного поставщика; 3) Предупредить заказчика о буфере без паники.'},
+  {t:'<b>КРИЗИС #2 (ИНФОРМАЦИОННЫЙ ВБРОС):</b> Внутренний источник слил конкурентам черновик твоей сметы, а партнёр в панике предлагает срочно скинуть цену на 40%, чтобы «не потерять клиента».<br><b>Твой ход:</b> Как перевернуть ситуацию в свою пользу без демпинга?',keys:['состав','объем','объём','ценност','гарант','урез','пакет','сравн','риск','базов'],ideal:'Не падать в цене за тот же объём: переупаковать предложение в 2 тарифа (базовый без страховки и полный с гарантией результата), показав скрытые риски дешёвой сметы конкурентов.'},
+  {t:'<b>КРИЗИС #3 (ТОКСИЧНЫЙ ПАРТНЁР):</b> Совладелец проекта перестал выполнять свою часть задач, но требует 50% прибыли, давя на прошлую дружбу («мы же вместе начинали!»).<br><b>Твой ход:</b> Сформулируй жёсткое, но справедливое перераспределение правил:',keys:['kpi','результат','вклад','доли','выкуп','опцион','фикс','правил','ответств','услов'],ideal:'Разделить прошлые заслуги и текущее управление: привязать распределение операционной прибыли к актуальным KPI и вкладу в работу либо предложить формулу выкупа доли.'}
+];
+function upd(){
+  document.getElementById('rcap').innerText=cap+'%';
+  document.getElementById('rctl').innerText=ctl+'%';
+  document.getElementById('rrep').innerText=rep+'%';
+  document.getElementById('rwins').innerText=wins;
+}
+function nextScene(){
+  clearTimeout(tmr);document.getElementById('log').style.display='none';
+  let i=Math.floor(Math.random()*CRISES.length);if(i===last)i=(i+1)%CRISES.length;last=i;cur=CRISES[i];
+  document.getElementById('sc').innerHTML=cur.t;document.getElementById('inp').value='';document.getElementById('inp').focus();upd();
+}
+window.executeMove=async function(){
+  const txt=document.getElementById('inp').value.trim(),log=document.getElementById('log');
+  if(txt.length<15){log.style.display='block';log.innerHTML='<span style="color:#fbbf24">⚠ Опиши конкретный стратегический шаг (минимум 15 символов)!</span>';return;}
+  const low=txt.toLowerCase(),hits=cur.keys.filter(k=>low.includes(k)).length;
+  log.style.display='block';
+  if(hits>=1){
+    wins++;ctl=Math.min(100,ctl+12);rep=Math.min(100,rep+5);
+    log.innerHTML=`<b style="color:#34d399">✔ СТРАТЕГИЯ СРАБОТАЛА (Контроль +12%, Репутация +5%)!</b><br><span style="color:#38bdf8">Эталон 999 IQ: ${cur.ideal}</span>`;
+    if(window.logBrainEvent)window.logBrainEvent(true,1300);
+    tmr=setTimeout(nextScene,4200);
+  }else{
+    cap=Math.max(10,cap-15);ctl=Math.max(10,ctl-10);
+    log.innerHTML=`<b style="color:#f87171">✘ РЕСУРС ПОТЕРЯН (Капитал −15%): ход слишком линейный, оппонент удержал инициативу.</b><br><span style="color:#38bdf8">Эталон 999 IQ: ${cur.ideal}</span>`;
+    if(window.logBrainEvent)window.logBrainEvent(false,1600);
+  }
+  upd();
+  try{
+    const r=await fetch('http://127.0.0',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({model:'qwen2.5:3b',prompt:`Ты симулятор кризисов 999 IQ. Оцени ход игрока "${txt}" в ситуации "${cur.t}" в 2 коротких предложениях.`,stream:false})});
+    const d=await r.json();if(d&&d.response)log.innerHTML+=`<br><br><b style="color:#c084fc">🤖 Симуляция последствий (Qwen2.5):</b> ${d.response}`;
+  }catch(e){}
+};
+document.getElementById('inp').addEventListener('keydown',e=>{if(e.ctrlKey&&e.key==='Enter')executeMove();});
+nextScene();
+</script></body></html>
+
+

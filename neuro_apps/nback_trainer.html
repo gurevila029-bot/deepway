@@ -1,0 +1,646 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>НЕЙРО-МОДУЛЬ #02 // PENT-N-BACK СИНГУЛЯРНОСТЬ 999 000 IQ</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  body {
+    background: #040407; color: #f3f4f6; font-family: 'Segoe UI', 'Consolas', sans-serif;
+    height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 10px;
+  }
+  .box {
+    width: 100%; max-width: 820px; background: #0a0a10; border: 1px solid #ef4444;
+    padding: 14px 18px; text-align: center; box-shadow: 0 0 50px rgba(239,68,68,0.3);
+  }
+  .header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #2c2c3a; padding-bottom: 7px; margin-bottom: 8px; }
+  .h-title { font-size: 13px; font-weight: 900; color: #ef4444; letter-spacing: 0.8px; }
+  .h-rank { font-size: 11px; font-weight: bold; color: #e879f9; background: #1e0b2e; border: 1px solid #a855f7; padding: 2px 8px; }
+
+  .telemetry {
+    display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px;
+    background: #101018; border: 1px solid #2b2b3b; padding: 6px; margin-bottom: 8px; font-size: 10px;
+  }
+  .tel-val { font-size: 13.5px; font-weight: 900; margin-top: 2px; }
+
+  .channels-bar { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-bottom: 8px; }
+  .ch-pill {
+    padding: 4px 2px; font-size: 9.5px; font-weight: 900; border: 1px solid #2d2d3a;
+    background: #121218; color: #4b5563; transition: 0.2s;
+  }
+  .ch-pill.on { border-color: #a855f7; background: rgba(168, 85, 247, 0.22); color: #f3e8ff; box-shadow: 0 0 10px rgba(168,85,247,0.35); }
+
+  .matrix {
+    display: grid; grid-template-columns: repeat(3, 78px); grid-template-rows: repeat(3, 78px);
+    gap: 7px; justify-content: center; margin: 8px auto;
+  }
+  .cell {
+    background: #12121b; border: 1px solid #2e2e42; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 24px; font-weight: 900; color: #fff; transition: 0.1s; line-height: 1.1;
+  }
+  .cell-op { font-size: 11px; color: #38bdf8; font-weight: 800; }
+
+  .controls { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 8px; }
+  .match-btn {
+    padding: 10px 3px; font-size: 10.5px; font-weight: 900; background: #161522;
+    border: 2px solid #581c87; color: #e9d5ff; cursor: pointer; transition: 0.1s;
+  }
+  .match-btn:disabled { opacity: 0.2; cursor: default; border-color: #272734; }
+  .match-btn:hover:not(:disabled) { border-color: #ef4444; color: #fff; }
+  .match-btn.clicked { background: #10b981; border-color: #10b981; color: #000; }
+
+  #evo-bar-bg { width: 100%; height: 7px; background: #181822; margin-top: 9px; overflow: hidden; border: 1px solid #332238; }
+  #evo-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #10b981, #a855f7, #ef4444); transition: width 0.25s; }
+  #fb { margin-top: 7px; font-size: 11.5px; font-weight: bold; min-height: 20px; color: #38bdf8; }
+</style>
+<style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head>
+<body>
+<div class="box">
+  <div class="header">
+    <span class="h-title">НЕЙРО-МОДУЛЬ #02 // PENT-N-BACK СИНГУЛЯРНОСТЬ 999 000 IQ</span>
+    <span class="h-rank" id="auto-status">РЕАКТОР СИНГУЛЯРНОСТИ: ГОТОВ</span>
+  </div>
+
+  <div class="telemetry">
+    <div>ГЛУБИНА<div class="tel-val" id="n-val" style="color:#fbbf24;">2-BACK</div></div>
+    <div>ПОТОКОВ<div class="tel-val" id="streams-val" style="color:#c084fc;">1 / 5</div></div>
+    <div>ТЕМП<div class="tel-val" id="spd-val" style="color:#38bdf8;">2.3с</div></div>
+    <div>ТОЧНОСТЬ<div class="tel-val" id="acc-val" style="color:#10b981;">100%</div></div>
+    <div>ИНДЕКС IQ<div class="tel-val" id="iq-val" style="color:#ef4444;">100</div></div>
+  </div>
+
+  <div class="channels-bar">
+    <div id="pill-1" class="ch-pill on">1. КЛЕТКА [A]</div>
+    <div id="pill-2" class="ch-pill">2. ЦИФРА [S]</div>
+    <div id="pill-3" class="ch-pill">3. ЗВУК [D]</div>
+    <div id="pill-4" class="ch-pill">4. ЦВЕТ [F]</div>
+    <div id="pill-5" class="ch-pill">5. СМЫСЛ-СЧЁТ [G]</div>
+  </div>
+
+  <div style="font-size:11px;color:#cbd5e1;">Сравнивай с тем, что было <b id="n-hint" style="color:#fbbf24;">2 ШАГА НАЗАД</b>. На 5-м потоке учитывай формулу внизу клетки!</div>
+
+  <div class="matrix">
+    <div class="cell" id="c0"></div><div class="cell" id="c1"></div><div class="cell" id="c2"></div>
+    <div class="cell" id="c3"></div><div class="cell" id="c4"></div><div class="cell" id="c5"></div>
+    <div class="cell" id="c6"></div><div class="cell" id="c7"></div><div class="cell" id="c8"></div>
+  </div>
+
+  <div class="controls" id="ctrl-grid">
+    <button id="btn-pos" class="match-btn" onclick="pressMatch('pos')">[A] КЛЕТКА</button>
+    <button id="btn-num" class="match-btn" disabled onclick="pressMatch('num')">[S] ЦИФРА</button>
+    <button id="btn-snd" class="match-btn" disabled onclick="pressMatch('snd')">[D] ЗВУК</button>
+    <button id="btn-col" class="match-btn" disabled onclick="pressMatch('col')">[F] ЦВЕТ</button>
+    <button id="btn-mth" class="match-btn" disabled onclick="pressMatch('mth')">[G] СМЫСЛ</button>
+  </div>
+
+  <div id="evo-bar-bg"><div id="evo-bar-fill"></div></div>
+  <div id="fb">Система сама подключит все 5 потоков, сдвиг N и инверсию кнопок по мере роста твоей точности!</div>
+  <button id="start-btn" onclick="startSingularity()" style="margin-top:9px;width:100%;padding:10px;background:#991b1b;color:#fff;border:1px solid #ef4444;font-weight:900;cursor:pointer;letter-spacing:1px;">▶ ЗАПУСТИТЬ СИНГУЛЯРНОСТЬ 999 000 IQ</button>
+</div>
+<script>
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+const tones = [261.6, 329.6, 392.0, 493.9, 587.3];
+const spectra = [
+  { bg: 'rgba(239, 68, 68, 0.35)', border: '#ef4444' },
+  { bg: 'rgba(168, 85, 247, 0.35)', border: '#a855f7' },
+  { bg: 'rgba(16, 185, 129, 0.35)', border: '#10b981' },
+  { bg: 'rgba(245, 158, 11, 0.35)', border: '#f59e0b' }
+];
+const ops = [
+  { lbl: "+1", fn: x => (x % 9) + 1 },
+  { lbl: "-1", fn: x => x === 1 ? 9 : x - 1 },
+  { lbl: "×2", fn: x => ((x * 2 - 1) % 9) + 1 },
+  { lbl: "EQ", fn: x => x }
+];
+
+function playStimTone(idx) {
+  try {
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(tones[idx], audioCtx.currentTime);
+    g.gain.setValueAtTime(0.18, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.4);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + 0.4);
+  } catch(e) {}
+}
+
+let sing = JSON.parse(localStorage.getItem('pent_singularity_999k') || 'null') || {
+  levelN: 2, activeStreams: 1, speedMs: 2300, iqScore: 100
+};
+function saveSing() { localStorage.setItem('pent_singularity_999k', JSON.stringify(sing)); }
+
+let history = [], step = 0, hits = 0, misses = 0, goodStreak = 0, badStreak = 0, timer = null, running = false;
+let mPos = false, mNum = false, mSnd = false, mCol = false, mMth = false;
+let uPos = false, uNum = false, uSnd = false, uCol = false, uMth = false;
+
+function syncUI() {
+  document.getElementById('n-val').innerText = `${sing.levelN}-BACK`;
+  document.getElementById('n-hint').innerText = `${sing.levelN} ШАГА НАЗАД`;
+  document.getElementById('streams-val').innerText = `${sing.activeStreams} / 5`;
+  document.getElementById('spd-val').innerText = `${(sing.speedMs / 1000).toFixed(2)}с`;
+  document.getElementById('iq-val').innerText = sing.iqScore;
+
+  for (let i = 1; i <= 5; i++) document.getElementById('pill-' + i).classList.toggle('on', i <= sing.activeStreams);
+  document.getElementById('btn-num').disabled = sing.activeStreams < 2;
+  document.getElementById('btn-snd').disabled = sing.activeStreams < 3;
+  document.getElementById('btn-col').disabled = sing.activeStreams < 4;
+  document.getElementById('btn-mth').disabled = sing.activeStreams < 5;
+
+  const target = 3 + sing.activeStreams;
+  document.getElementById('evo-bar-fill').style.width = Math.min(100, Math.round((goodStreak / target) * 100)) + '%';
+}
+
+function startSingularity() {
+  history = []; step = 0; hits = 0; misses = 0; goodStreak = 0; badStreak = 0; running = true;
+  document.getElementById('start-btn').style.display = 'none';
+  document.getElementById('fb').innerText = `Сингулярность запущена: запомни первые ${sing.levelN} сигнала...`;
+  syncUI();
+  runLoop();
+}
+
+function runLoop() {
+  if (!running) return;
+  nextStep();
+  if (running) timer = setTimeout(runLoop, sing.speedMs);
+}
+
+function shuffleButtonsGlitch() {
+  const grid = document.getElementById('ctrl-grid');
+  const btns = Array.from(grid.children);
+  btns.sort(() => Math.random() - 0.5).forEach(b => grid.appendChild(b));
+}
+
+function checkEvolution() {
+  const target = 3 + sing.activeStreams;
+  if (goodStreak >= target) {
+    goodStreak = 0;
+    sing.iqScore += 35 * sing.activeStreams;
+    if (sing.activeStreams < 5) {
+      sing.activeStreams++;
+      history = []; step = 0;
+      document.getElementById('fb').innerHTML = `<span style="color:#c084fc;">⚡ ПОДКЛЮЧЁН ПОТОК ${sing.activeStreams}/5!</span>`;
+    } else if (sing.speedMs > 1250) {
+      sing.speedMs = Math.max(1250, sing.speedMs - 250);
+      shuffleButtonsGlitch();
+      document.getElementById('fb').innerHTML = `<span style="color:#fbbf24;">🔥 ГЛИТЧ-ИНВЕРСИЯ КНОПОК + ТЕМП ${(sing.speedMs/1000).toFixed(2)}с!</span>`;
+    } else {
+      sing.levelN = Math.min(7, sing.levelN + 1);
+      sing.activeStreams = 3;
+      sing.speedMs = 2100;
+      history = []; step = 0;
+      document.getElementById('fb').innerHTML = `<span style="color:#10b981;">🚀 КВАНТОВЫЙ СДВИГ УРОВНЯ: ${sing.levelN}-BACK!</span>`;
+      try {
+        const mainSt = JSON.parse(localStorage.getItem('psych_50funcs_v5') || 'null');
+        if (mainSt) { mainSt.lie = Math.min(100, (mainSt.lie || 80) + 5); mainSt.lat = Math.min(100, (mainSt.lat || 75) + 5); localStorage.setItem('psych_50funcs_v5', JSON.stringify(mainSt)); }
+      } catch(e) {}
+    }
+    saveSing();
+  } else if (badStreak >= 3) {
+    badStreak = 0;
+    sing.speedMs = Math.min(2500, sing.speedMs + 200);
+    document.getElementById('fb').innerHTML = `<span style="color:#38bdf8;">⚖️ СТАБИЛИЗАЦИЯ ТЕМПА: ${(sing.speedMs/1000).toFixed(2)}с</span>`;
+    saveSing();
+  }
+  syncUI();
+}
+
+function nextStep() {
+  const N = sing.levelN;
+  if (step > N) {
+    let missed = (mPos && !uPos) || (sing.activeStreams >= 2 && mNum && !uNum) || (sing.activeStreams >= 3 && mSnd && !uSnd) || (sing.activeStreams >= 4 && mCol && !uCol) || (sing.activeStreams >= 5 && mMth && !uMth);
+    if (missed) {
+      misses++; goodStreak = 0; badStreak++;
+      document.getElementById('fb').innerHTML = '<span style="color:#ef4444;">✘ ПРОПУЩЕН СИГНАЛ!</span>';
+      checkEvolution();
+    } else if (mPos || mNum || mSnd || mCol || mMth) {
+      goodStreak++; badStreak = 0;
+      checkEvolution();
+    }
+    document.getElementById('acc-val').innerText = Math.round((hits / Math.max(1, hits + misses)) * 100) + '%';
+  }
+
+  uPos = uNum = uSnd = uCol = uMth = false;
+  ['btn-pos', 'btn-num', 'btn-snd', 'btn-col', 'btn-mth'].forEach(id => document.getElementById(id).classList.remove('clicked'));
+
+  let pos = Math.floor(Math.random() * 9);
+  let num = Math.floor(Math.random() * 9) + 1;
+  let snd = Math.floor(Math.random() * tones.length);
+  let col = Math.floor(Math.random() * spectra.length);
+  let op  = ops[Math.floor(Math.random() * ops.length)];
+  let mthVal = op.fn(num);
+
+  if (history.length >= N) {
+    const prev = history[history.length - N];
+    if (Math.random() < 0.34) pos = prev.pos;
+    if (sing.activeStreams >= 2 && Math.random() < 0.34) num = prev.num;
+    if (sing.activeStreams >= 3 && Math.random() < 0.34) snd = prev.snd;
+    if (sing.activeStreams >= 4 && Math.random() < 0.34) col = prev.col;
+    if (sing.activeStreams >= 5 && Math.random() < 0.34) {
+      // Подбираем операцию, дающую совпадение вычисленного результата
+      const matchOp = ops.find(o => o.fn(num) === prev.mthVal);
+      if (matchOp) { op = matchOp; mthVal = op.fn(num); }
+    }
+
+    mPos = (pos === prev.pos);
+    mNum = (sing.activeStreams >= 2) && (num === prev.num);
+    mSnd = (sing.activeStreams >= 3) && (snd === prev.snd);
+    mCol = (sing.activeStreams >= 4) && (col === prev.col);
+    mMth = (sing.activeStreams >= 5) && (mthVal === prev.mthVal);
+  } else {
+    mPos = mNum = mSnd = mCol = mMth = false;
+  }
+
+  history.push({ pos, num, snd, col, mthVal });
+  step++;
+
+  clearCells();
+  const cell = document.getElementById('c' + pos);
+  const sp = sing.activeStreams >= 4 ? spectra[col] : spectra[0];
+  cell.style.background = sp.bg;
+  cell.style.borderColor = sp.border;
+  cell.style.boxShadow = `0 0 18px ${sp.bg}`;
+  if (sing.activeStreams >= 2) {
+    cell.innerHTML = `<span>${num}</span>` + (sing.activeStreams >= 5 ? `<span class="cell-op">${op.lbl}</span>` : '');
+  }
+  if (sing.activeStreams >= 3) playStimTone(snd);
+
+  setTimeout(() => clearCells(), Math.min(1350, sing.speedMs * 0.7));
+}
+
+function clearCells() {
+  for (let i = 0; i < 9; i++) {
+    const c = document.getElementById('c' + i);
+    c.style.background = '#12121b'; c.style.borderColor = '#2e2e42'; c.style.boxShadow = 'none'; c.innerHTML = '';
+  }
+}
+
+function pressMatch(type) {
+  if (!running || step <= sing.levelN) return;
+  const map = {
+    pos: { allow: true, used: uPos, set: () => uPos = true, btn: 'btn-pos', match: mPos, label: 'Клетка' },
+    num: { allow: sing.activeStreams >= 2, used: uNum, set: () => uNum = true, btn: 'btn-num', match: mNum, label: 'Цифра' },
+    snd: { allow: sing.activeStreams >= 3, used: uSnd, set: () => uSnd = true, btn: 'btn-snd', match: mSnd, label: 'Звук' },
+    col: { allow: sing.activeStreams >= 4, used: uCol, set: () => uCol = true, btn: 'btn-col', match: mCol, label: 'Цвет' },
+    mth: { allow: sing.activeStreams >= 5, used: uMth, set: () => uMth = true, btn: 'btn-mth', match: mMth, label: 'Смысл-счёт' }
+  };
+  const item = map[type];
+  if (!item || !item.allow || item.used) return;
+  item.set();
+  document.getElementById(item.btn).classList.add('clicked');
+
+  if (item.match) {
+    hits++; sing.iqScore += 10;
+    document.getElementById('fb').innerHTML = `<span style="color:#10b981;">✔ ТОЧНО (${item.label})!</span>`;
+  } else {
+    misses++; goodStreak = 0; badStreak++;
+    document.getElementById('fb').innerHTML = `<span style="color:#ef4444;">✘ ЛОЖНЫЙ КЛИК (${item.label})!</span>`;
+    checkEvolution();
+  }
+  document.getElementById('acc-val').innerText = Math.round((hits / Math.max(1, hits + misses)) * 100) + '%';
+  syncUI();
+}
+
+document.addEventListener('keydown', e => {
+  const k = e.key.toLowerCase();
+  if (k === 'a' || k === 'ф') pressMatch('pos');
+  if (k === 's' || k === 'ы') pressMatch('num');
+  if (k === 'd' || k === 'в') pressMatch('snd');
+  if (k === 'f' || k === 'а') pressMatch('col');
+  if (k === 'g' || k === 'п') pressMatch('mth');
+});
+
+syncUI();
+</script>
+<script src="neuro_universal_boost.js"></script><script id="nback-pro-116">
+(function(){
+  let rtList = [], lastStepTs = performance.now(), voiceMode = true;
+
+  const origTone = window.playStimTone;
+  window.playStimTone = function(idx) {
+    lastStepTs = performance.now();
+    if (voiceMode && 'speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(['АЛЬФА','БЕТА','ГАММА','ДЕЛЬТА','ОМЕГА'][idx] || 'СИГНАЛ');
+        u.lang = 'ru-RU'; u.rate = 1.4;
+        window.speechSynthesis.speak(u);
+        return;
+      } catch (e) {}
+    }
+    if (origTone) origTone(idx);
+  };
+
+  document.addEventListener('keydown', e => {
+    const k = e.key.toLowerCase();
+    if (['a','s','d','f','g','ф','ы','в','а','п'].includes(k)) {
+      const rt = Math.round(performance.now() - lastStepTs);
+      if (rt > 100 && rt < 4000) {
+        rtList.push(rt);
+        if (rtList.length > 15) rtList.shift();
+        const avg = Math.round(rtList.reduce((a,b)=>a+b,0)/rtList.length);
+        const jit = rtList.length > 1 ? Math.round(rtList.slice(1).reduce((a,b,i)=>a+Math.abs(b-rtList[i]),0)/(rtList.length-1)) : 0;
+        const bar = document.getElementById('nb-telemetry-116');
+        if (bar) bar.innerHTML = `⛱️ Реакция: <b>${rt} мс</b> (су, ${avg} мс) | 📊 Разброс ритма: <b>${jit} мс</b>`;
+      }
+    }
+  });
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const wrap = document.querySelector('.card, .box, body');
+    if (wrap && !document.getElementById('nb-ctrl-116')) {
+      const panel = document.createElement('div');
+      panel.id = 'nb-ctrl-116';
+      panel.style.cssText = 'max-width:760px;margin:8px auto;background:#11101d;border:1px solid #6366f1;padding:8px 14px;border-radius:4px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#e0e7ff;flex-wrap:wrap;gap:8px';
+      panel.innerHTML = `<div id="nb-telemetry-116">⏱️ Реакция: <b>—</b> | 📊 Разб ритма: <b>—</b></div><div style="display:flex;gap:6px"><button id="nb-snd-tgl" style="background:#312e81;color:#fff;border:1px solid #818cf8;padding:4px 9px;cursor:pointer;font-weight:700;border-radius:3px">🔉 ЗВУК: i	ОВА</button><button onclick="if(typeof sing!=='undefined'){sing.activeStreams=2;if(window.syncSingUI)syncSingUI();}" style="background:#1e1b4b;color:#a5b4fc;border:1px solid #4f46e5;padding:4px 9px;cursor:pointer;font-weight:700;border-radius:3px">2 ПОТОКА (БЕЗ ЗВУКА)</button><button onclick="if(typeof sing!=='undefined'){sing.activeStreams=3;if(window.syncSingUI)syncSingUI();}" style="background:#1e1b4b;color:#a5b4fc;border:1px solid #4f46e5;padding:4px 9px;cursor:pointer;font-weight:700;border-radius:3px">3 ПОТОКА (+ЗВУК)</button></div>`;
+      const topBar = document.getElementById('na-top-bar-81');
+      if (topBar) topBar.insertAdjacentElement('afterend', panel);
+      else document.body.insertBefore(panel, document.body.firstChild);
+
+      document.getElementById('nb-snd-tgl').onclick = function() {
+        voiceMode = !voiceMode;
+        this.innerText = voiceMode ? '🔈 ЗВУК: СЛОВА' : '🎵 ЗВУК: НОТЛ.';
+      };
+    }
+  });
+})();
+</script><button onclick="location.href='../neuro_dashboard_3d.html'" style="position:fixed;bottom:14px;right:14px;z-index:99999;background:#0369a1;color:#fff;border:1px solid #38bdf8;padding:8px 14px;font-weight:900;font-size:12px;cursor:pointer;border-radius:5px;box-shadow:0 4px 16px rgba(2,132,199,0.5)">🧬 3D-ЦЕНТР МОЗГА</button><script src="neuro_brain_engine_v125.js"></script><script src="neuro_curriculum_v141.js"></script></body>
+</html>
+<script>
+const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+const tones = [261.6, 329.6, 392.0, 493.9, 587.3];
+const spectra = [
+  { bg: 'rgba(239, 68, 68, 0.35)', border: '#ef4444' },
+  { bg: 'rgba(168, 85, 247, 0.35)', border: '#a855f7' },
+  { bg: 'rgba(16, 185, 129, 0.35)', border: '#10b981' },
+  { bg: 'rgba(245, 158, 11, 0.35)', border: '#f59e0b' }
+];
+const ops = [
+  { lbl: "+1", fn: x => (x % 9) + 1 },
+  { lbl: "-1", fn: x => x === 1 ? 9 : x - 1 },
+  { lbl: "×2", fn: x => ((x * 2 - 1) % 9) + 1 },
+  { lbl: "EQ", fn: x => x }
+];
+
+function playStimTone(idx) {
+  try {
+    if (audioCtx.state === 'suspended') audioCtx.resume();
+    const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+    o.type = 'triangle'; o.frequency.setValueAtTime(tones[idx], audioCtx.currentTime);
+    g.gain.setValueAtTime(0.18, audioCtx.currentTime);
+    g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.4);
+    o.connect(g); g.connect(audioCtx.destination);
+    o.start(); o.stop(audioCtx.currentTime + 0.4);
+  } catch(e) {}
+}
+
+let sing = JSON.parse(localStorage.getItem('pent_singularity_999k') || 'null') || {
+  levelN: 2, activeStreams: 1, speedMs: 2300, iqScore: 100
+};
+function saveSing() { localStorage.setItem('pent_singularity_999k', JSON.stringify(sing)); }
+
+let history = [], step = 0, hits = 0, misses = 0, goodStreak = 0, badStreak = 0, timer = null, running = false;
+let mPos = false, mNum = false, mSnd = false, mCol = false, mMth = false;
+let uPos = false, uNum = false, uSnd = false, uCol = false, uMth = false;
+
+function syncUI() {
+  document.getElementById('n-val').innerText = `${sing.levelN}-BACK`;
+  document.getElementById('n-hint').innerText = `${sing.levelN} ШАГА НАЗАД`;
+  document.getElementById('streams-val').innerText = `${sing.activeStreams} / 5`;
+  document.getElementById('spd-val').innerText = `${(sing.speedMs / 1000).toFixed(2)}с`;
+  document.getElementById('iq-val').innerText = sing.iqScore;
+
+  for (let i = 1; i <= 5; i++) document.getElementById('pill-' + i).classList.toggle('on', i <= sing.activeStreams);
+  document.getElementById('btn-num').disabled = sing.activeStreams < 2;
+  document.getElementById('btn-snd').disabled = sing.activeStreams < 3;
+  document.getElementById('btn-col').disabled = sing.activeStreams < 4;
+  document.getElementById('btn-mth').disabled = sing.activeStreams < 5;
+
+  const target = 3 + sing.activeStreams;
+  document.getElementById('evo-bar-fill').style.width = Math.min(100, Math.round((goodStreak / target) * 100)) + '%';
+}
+
+function startSingularity() {
+  history = []; step = 0; hits = 0; misses = 0; goodStreak = 0; badStreak = 0; running = true;
+  document.getElementById('start-btn').style.display = 'none';
+  document.getElementById('fb').innerText = `Сингулярность запущена: запомни первые ${sing.levelN} сигнала...`;
+  syncUI();
+  runLoop();
+}
+
+function runLoop() {
+  if (!running) return;
+  nextStep();
+  if (running) timer = setTimeout(runLoop, sing.speedMs);
+}
+
+function shuffleButtonsGlitch() {
+  const grid = document.getElementById('ctrl-grid');
+  const btns = Array.from(grid.children);
+  btns.sort(() => Math.random() - 0.5).forEach(b => grid.appendChild(b));
+}
+
+function checkEvolution() {
+  const target = 3 + sing.activeStreams;
+  if (goodStreak >= target) {
+    goodStreak = 0;
+    sing.iqScore += 35 * sing.activeStreams;
+    if (sing.activeStreams < 5) {
+      sing.activeStreams++;
+      history = []; step = 0;
+      document.getElementById('fb').innerHTML = `<span style="color:#c084fc;">⚡ ПОДКЛЮЧЁН ПОТОК ${sing.activeStreams}/5!</span>`;
+    } else if (sing.speedMs > 1250) {
+      sing.speedMs = Math.max(1250, sing.speedMs - 250);
+      shuffleButtonsGlitch();
+      document.getElementById('fb').innerHTML = `<span style="color:#fbbf24;">🔥 ГЛИТЧ-ИНВЕРСИЯ КНОПОК + ТЕМП ${(sing.speedMs/1000).toFixed(2)}с!</span>`;
+    } else {
+      sing.levelN = Math.min(7, sing.levelN + 1);
+      sing.activeStreams = 3;
+      sing.speedMs = 2100;
+      history = []; step = 0;
+      document.getElementById('fb').innerHTML = `<span style="color:#10b981;">🚀 КВАНТОВЫЙ СДВИГ УРОВНЯ: ${sing.levelN}-BACK!</span>`;
+      try {
+        const mainSt = JSON.parse(localStorage.getItem('psych_50funcs_v5') || 'null');
+        if (mainSt) { mainSt.lie = Math.min(100, (mainSt.lie || 80) + 5); mainSt.lat = Math.min(100, (mainSt.lat || 75) + 5); localStorage.setItem('psych_50funcs_v5', JSON.stringify(mainSt)); }
+      } catch(e) {}
+    }
+    saveSing();
+  } else if (badStreak >= 3) {
+    badStreak = 0;
+    sing.speedMs = Math.min(2500, sing.speedMs + 200);
+    document.getElementById('fb').innerHTML = `<span style="color:#38bdf8;">⚖️ СТАБИЛИЗАЦИЯ ТЕМПА: ${(sing.speedMs/1000).toFixed(2)}с</span>`;
+    saveSing();
+  }
+  syncUI();
+}
+
+function nextStep() {
+  const N = sing.levelN;
+  if (step > N) {
+    let missed = (mPos && !uPos) || (sing.activeStreams >= 2 && mNum && !uNum) || (sing.activeStreams >= 3 && mSnd && !uSnd) || (sing.activeStreams >= 4 && mCol && !uCol) || (sing.activeStreams >= 5 && mMth && !uMth);
+    if (missed) {
+      misses++; goodStreak = 0; badStreak++;
+      document.getElementById('fb').innerHTML = '<span style="color:#ef4444;">✘ ПРОПУЩЕН СИГНАЛ!</span>';
+      checkEvolution();
+    } else if (mPos || mNum || mSnd || mCol || mMth) {
+      goodStreak++; badStreak = 0;
+      checkEvolution();
+    }
+    document.getElementById('acc-val').innerText = Math.round((hits / Math.max(1, hits + misses)) * 100) + '%';
+  }
+
+  uPos = uNum = uSnd = uCol = uMth = false;
+  ['btn-pos', 'btn-num', 'btn-snd', 'btn-col', 'btn-mth'].forEach(id => document.getElementById(id).classList.remove('clicked'));
+
+  let pos = Math.floor(Math.random() * 9);
+  let num = Math.floor(Math.random() * 9) + 1;
+  let snd = Math.floor(Math.random() * tones.length);
+  let col = Math.floor(Math.random() * spectra.length);
+  let op  = ops[Math.floor(Math.random() * ops.length)];
+  let mthVal = op.fn(num);
+
+  if (history.length >= N) {
+    const prev = history[history.length - N];
+    if (Math.random() < 0.34) pos = prev.pos;
+    if (sing.activeStreams >= 2 && Math.random() < 0.34) num = prev.num;
+    if (sing.activeStreams >= 3 && Math.random() < 0.34) snd = prev.snd;
+    if (sing.activeStreams >= 4 && Math.random() < 0.34) col = prev.col;
+    if (sing.activeStreams >= 5 && Math.random() < 0.34) {
+      // Подбираем операцию, дающую совпадение вычисленного результата
+      const matchOp = ops.find(o => o.fn(num) === prev.mthVal);
+      if (matchOp) { op = matchOp; mthVal = op.fn(num); }
+    }
+
+    mPos = (pos === prev.pos);
+    mNum = (sing.activeStreams >= 2) && (num === prev.num);
+    mSnd = (sing.activeStreams >= 3) && (snd === prev.snd);
+    mCol = (sing.activeStreams >= 4) && (col === prev.col);
+    mMth = (sing.activeStreams >= 5) && (mthVal === prev.mthVal);
+  } else {
+    mPos = mNum = mSnd = mCol = mMth = false;
+  }
+
+  history.push({ pos, num, snd, col, mthVal });
+  step++;
+
+  clearCells();
+  const cell = document.getElementById('c' + pos);
+  const sp = sing.activeStreams >= 4 ? spectra[col] : spectra[0];
+  cell.style.background = sp.bg;
+  cell.style.borderColor = sp.border;
+  cell.style.boxShadow = `0 0 18px ${sp.bg}`;
+  if (sing.activeStreams >= 2) {
+    cell.innerHTML = `<span>${num}</span>` + (sing.activeStreams >= 5 ? `<span class="cell-op">${op.lbl}</span>` : '');
+  }
+  if (sing.activeStreams >= 3) playStimTone(snd);
+
+  setTimeout(() => clearCells(), Math.min(1350, sing.speedMs * 0.7));
+}
+
+function clearCells() {
+  for (let i = 0; i < 9; i++) {
+    const c = document.getElementById('c' + i);
+    c.style.background = '#12121b'; c.style.borderColor = '#2e2e42'; c.style.boxShadow = 'none'; c.innerHTML = '';
+  }
+}
+
+function pressMatch(type) {
+  if (!running || step <= sing.levelN) return;
+  const map = {
+    pos: { allow: true, used: uPos, set: () => uPos = true, btn: 'btn-pos', match: mPos, label: 'Клетка' },
+    num: { allow: sing.activeStreams >= 2, used: uNum, set: () => uNum = true, btn: 'btn-num', match: mNum, label: 'Цифра' },
+    snd: { allow: sing.activeStreams >= 3, used: uSnd, set: () => uSnd = true, btn: 'btn-snd', match: mSnd, label: 'Звук' },
+    col: { allow: sing.activeStreams >= 4, used: uCol, set: () => uCol = true, btn: 'btn-col', match: mCol, label: 'Цвет' },
+    mth: { allow: sing.activeStreams >= 5, used: uMth, set: () => uMth = true, btn: 'btn-mth', match: mMth, label: 'Смысл-счёт' }
+  };
+  const item = map[type];
+  if (!item || !item.allow || item.used) return;
+  item.set();
+  document.getElementById(item.btn).classList.add('clicked');
+
+  if (item.match) {
+    hits++; sing.iqScore += 10;
+    document.getElementById('fb').innerHTML = `<span style="color:#10b981;">✔ ТОЧНО (${item.label})!</span>`;
+  } else {
+    misses++; goodStreak = 0; badStreak++;
+    document.getElementById('fb').innerHTML = `<span style="color:#ef4444;">✘ ЛОЖНЫЙ КЛИК (${item.label})!</span>`;
+    checkEvolution();
+  }
+  document.getElementById('acc-val').innerText = Math.round((hits / Math.max(1, hits + misses)) * 100) + '%';
+  syncUI();
+}
+
+document.addEventListener('keydown', e => {
+  const k = e.key.toLowerCase();
+  if (k === 'a' || k === 'ф') pressMatch('pos');
+  if (k === 's' || k === 'ы') pressMatch('num');
+  if (k === 'd' || k === 'в') pressMatch('snd');
+  if (k === 'f' || k === 'а') pressMatch('col');
+  if (k === 'g' || k === 'п') pressMatch('mth');
+});
+
+syncUI();
+</script>
+<script src="neuro_universal_boost.js"></script><script id="nback-pro-116">
+(function(){
+  let rtList = [], lastStepTs = performance.now(), voiceMode = true;
+
+  const origTone = window.playStimTone;
+  window.playStimTone = function(idx) {
+    lastStepTs = performance.now();
+    if (voiceMode && 'speechSynthesis' in window) {
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(['АЛЬФА','БЕТА','ГАММА','ДЕЛЬТА','ОМЕГА'][idx] || 'СИГНАЛ');
+        u.lang = 'ru-RU'; u.rate = 1.4;
+        window.speechSynthesis.speak(u);
+        return;
+      } catch (e) {}
+    }
+    if (origTone) origTone(idx);
+  };
+
+  document.addEventListener('keydown', e => {
+    const k = e.key.toLowerCase();
+    if (['a','s','d','f','g','ф','ы','в','а','п'].includes(k)) {
+      const rt = Math.round(performance.now() - lastStepTs);
+      if (rt > 100 && rt < 4000) {
+        rtList.push(rt);
+        if (rtList.length > 15) rtList.shift();
+        const avg = Math.round(rtList.reduce((a,b)=>a+b,0)/rtList.length);
+        const jit = rtList.length > 1 ? Math.round(rtList.slice(1).reduce((a,b,i)=>a+Math.abs(b-rtList[i]),0)/(rtList.length-1)) : 0;
+        const bar = document.getElementById('nb-telemetry-116');
+        if (bar) bar.innerHTML = `⛱️ Реакция: <b>${rt} мс</b> (су, ${avg} мс) | 📊 Разброс ритма: <b>${jit} мс</b>`;
+      }
+    }
+  });
+
+  window.addEventListener('DOMContentLoaded', () => {
+    const wrap = document.querySelector('.card, .box, body');
+    if (wrap && !document.getElementById('nb-ctrl-116')) {
+      const panel = document.createElement('div');
+      panel.id = 'nb-ctrl-116';
+      panel.style.cssText = 'max-width:760px;margin:8px auto;background:#11101d;border:1px solid #6366f1;padding:8px 14px;border-radius:4px;display:flex;justify-content:space-between;align-items:center;font-size:12px;color:#e0e7ff;flex-wrap:wrap;gap:8px';
+      panel.innerHTML = `<div id="nb-telemetry-116">⏱️ Реакция: <b>—</b> | 📊 Разб ритма: <b>—</b></div><div style="display:flex;gap:6px"><button id="nb-snd-tgl" style="background:#312e81;color:#fff;border:1px solid #818cf8;padding:4px 9px;cursor:pointer;font-weight:700;border-radius:3px">🔉 ЗВУК: i	ОВА</button><button onclick="if(typeof sing!=='undefined'){sing.activeStreams=2;if(window.syncSingUI)syncSingUI();}" style="background:#1e1b4b;color:#a5b4fc;border:1px solid #4f46e5;padding:4px 9px;cursor:pointer;font-weight:700;border-radius:3px">2 ПОТОКА (БЕЗ ЗВУКА)</button><button onclick="if(typeof sing!=='undefined'){sing.activeStreams=3;if(window.syncSingUI)syncSingUI();}" style="background:#1e1b4b;color:#a5b4fc;border:1px solid #4f46e5;padding:4px 9px;cursor:pointer;font-weight:700;border-radius:3px">3 ПОТОКА (+ЗВУК)</button></div>`;
+      const topBar = document.getElementById('na-top-bar-81');
+      if (topBar) topBar.insertAdjacentElement('afterend', panel);
+      else document.body.insertBefore(panel, document.body.firstChild);
+
+      document.getElementById('nb-snd-tgl').onclick = function() {
+        voiceMode = !voiceMode;
+        this.innerText = voiceMode ? '🔈 ЗВУК: СЛОВА' : '🎵 ЗВУК: НОТЛ.';
+      };
+    }
+  });
+})();
+</script><button onclick="location.href='../neuro_dashboard_3d.html'" style="position:fixed;bottom:14px;right:14px;z-index:99999;background:#0369a1;color:#fff;border:1px solid #38bdf8;padding:8px 14px;font-weight:900;font-size:12px;cursor:pointer;border-radius:5px;box-shadow:0 4px 16px rgba(2,132,199,0.5)">🧬 3D-ЦЕНТР МОЗГА</button><script src="neuro_brain_engine_v125.js"></script><script src="neuro_curriculum_v141.js"></script></body>
+</html>
+
+
+
+
+
+
+
+
+

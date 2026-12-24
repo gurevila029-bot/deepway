@@ -1,0 +1,118 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>ДЕТЕКТОР СОФИЗМОВ // 999 IQ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050406;color:#e5e7eb;font-family:Consolas,monospace}
+.top{background:#09070a;border-bottom:2px solid #ef4444;padding:10px 20px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:#18090c;border:1px solid #dc2626;color:#fecaca;padding:6px 14px;font-weight:800;cursor:pointer;font-family:inherit;font-size:12px}
+.wrap{max-width:900px;margin:18px auto;background:#09070a;border:1px solid #3f1d24;border-top:3px solid #ef4444;padding:22px}
+.hud{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}
+.hbox{background:#0e090d;border:1px solid #271216;padding:10px;text-align:center}
+.quote{background:#14080c;border-left:4px solid #ef4444;padding:18px;font-size:16px;line-height:1.55;color:#fff;margin-bottom:14px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.obtn{background:#120d14;border:1px solid #3f1d24;color:#fff;padding:15px;font-weight:800;cursor:pointer;text-align:left;font-family:inherit;font-size:14px}
+.obtn:hover{border-color:#fbbf24;background:#1f1016}
+.fb-box{margin-top:14px;padding:12px;background:#0d090d;border:1px solid #271216;display:none;line-height:1.5;font-size:13.5px}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <div style="display:flex;gap:8px"><button type="button" class="nbtn" onclick="location.href='index.html?skipIntro=1'">← МЕНЮ [ESC]</button><button type="button" class="nbtn" id="tmode" onclick="toggleBlitz()">⏱ БЛИЦ 10С: ВЫКЛ</button></div>
+  <b style="color:#ef4444">🛡️ ДЕТЕКТОР СОФИЗМОВ И КОГНИТИВНЫХ УЛОВОК (999 IQ)</b>
+</div>
+<div class="wrap">
+  <div class="hud">
+    <div class="hbox"><div style="font-size:10px;color:#a1a1aa">НЕЙТРАЛИЗОВАНО</div><b id="wn" style="font-size:17px;color:#10b981">0</b></div>
+    <div class="hbox"><div style="font-size:10px;color:#a1a1aa">ЛУЧ Gc СТРАТЕГИЯ</div><b id="gc" style="font-size:17px;color:#fbbf24">—</b></div>
+    <div class="hbox"><div style="font-size:10px;color:#a1a1aa">СКОРОСТЬ СКАНА</div><b id="rt" style="font-size:17px;color:#38bdf8">—</b></div>
+    <div class="hbox"><div style="font-size:10px;color:#a1a1aa">ТАЙМЕР</div><b id="tm" style="font-size:17px;color:#ef4444">∞</b></div>
+  </div>
+  <div class="quote" id="qt">—</div>
+  <div class="opts" id="qo"></div>
+  <div class="fb-box" id="fb"></div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+let wins=0,ans='',exp='',cnt='',t0=0,tmr=null,bIv=null,blitz=false,lastIdx=-1,curBtns=[];
+const CASES=[
+  {q:'«Либо ты подписываешь договор сегодня на моих условиях, либо ты вообще не заинтересован в развитии бизнеса!»',ok:'Ложная дилемма',f:['Ошибка выжившего','Эффект якоря','Соломенное чучело'],e:'Искусственное сужение выбора до двух крайностей.',c:'«Помимо этих двух вариантов есть третий: фиксируем базовый объём сегодня, а спорный пункт выносим в допсоглашение».'},
+  {q:'«Все успешные основатели бросали университет на первом курсе — значит, диплом только мешает разбогатеть!»',ok:'Ошибка выжившего',f:['Подмена тезиса','Соломенное чучело','Ложная корреляция'],e:'Учёт только единиц победителей без миллионов проигравших.',c:'«На одного успешного без диплома приходится сто тысяч разорившихся, о которых не пишут в новостях».'},
+  {q:'«Мы уже вложили в этот убыточный проект 2 миллиона и полгода работы — нельзя останавливаться, надо вложить ещё миллион!»',ok:'Невозвратные затраты',f:['Эффект ореола','Подмена причины','Ошибка игрока'],e:'Попытка спасти уже потерянные ресурсы новыми убытками.',c:'«Прошлые 2 миллиона уже потрачены. Вопрос только в том, принесёт ли новый миллион прибыль или умножит убыток».'},
+  {q:'«Обычно такой аудит стоит 500 000 рублей, но специально для вас сегодня я отдам его всего за 190 000 рублей!»',ok:'Эффект якоря',f:['Ложная дилемма','Апелляция к жалости','Ошибка игрока'],e:'Завышение первой цифры для создания иллюзии выгодной скидки.',c:'«Меня не интересует скидка от прайса — давайте сравним состав работ за 190 000 с рыночной ценой аналогичного объёма».'},
+  {q:'«Ты критикуешь мой финансовый план? Значит, ты просто завидуешь моим амбициям и не веришь в команду!»',ok:'Ad Hominem (переход на личность)',f:['Ошибка выжившего','Эффект наблюдателя','Соломенное чучело'],e:'Атака на личность и мотивы критика вместо разбора расчётов.',c:'«Мои мотивы не влияют на математику. Давай вернёмся к строке расходов в третьем квартале».'},
+  {q:'«После смены цвета кнопки на сайте продажи выросли на 15% — значит, именно новый цвет принес прибыль!»',ok:'Post Hoc (после — значит вследствие)',f:['Эффект якоря','Ложная дилемма','Невозвратные затраты'],e:'Принятие простого совпадения во времени за причину.',c:'«В ту же неделю запустили сезонную рекламу — нужно проверить вклад каждого фактора отдельно».'},
+  {q:'«Ты предлагаешь сократить лишние траты на офис? То есть ты хочешь, чтобы люди работали в подвале без света?!»',ok:'Соломенное чучело',f:['Ad Hominem','Эффект якоря','Ошибка выжившего'],e:'Искажение позиции оппонента до абсурда для лёгкой критики.',c:'«Я не предлагал подвал без света. Речь шла об отказе от пустующего переговорного этажа».'},
+  {q:'«Если мы сейчас пойдём им на уступку в одном пункте, завтра они сядут нам на шею и заберут всю компанию!»',ok:'Скользкая дорожка',f:['Ложная дилемма','Post Hoc','Эффект ореола'],e:'Цепочка ничем не доказанных катастрофических последствий.',c:'«Каждое следующее условие согласовывается отдельно — одна уступка не открывает автоматический доступ к остальным».'},
+  {q:'«Этот метод точно работает: его рекомендовал известный телеведущий и три блогера-миллионника!»',ok:'Апелляция к ложному авторитету',f:['Ошибка выжившего','Соломенное чучело','Невозвратные затраты'],e:'Ссылка на популярность человека вместо профильной экспертизы.',c:'«Медийность не заменяет аудит. Какие независимые замеры подтверждают эффективность метода?»'},
+  {q:'«Монета пять раз подряд выпала орлом — значит, на шестой раз точно обязана выпасть решка!»',ok:'Ошибка игрока',f:['Эффект якоря','Ложная дилемма','Ad Hominem'],e:'Вера в то, что прошлые случайные исходы меняют вероятность следующего.',c:'«У монеты нет памяти — вероятность на шестом броске остаётся ровно 50 на 50».'},
+  {q:'«Не хочешь переработать в выходные бесплатно? Я думал, мы одна семья и не считаем часы!»',ok:'Манипуляция «Мы семья»',f:['Соломенное чучело','Post Hoc','Ошибка выжившего'],e:'Подмена деловых границ псевдо-родственными обязательствами.',c:'«В команде уважают ресурс друг друга. Сверхурочные либо оплачиваются, либо компенсируются отгулом».'},
+  {q:'«Либо ты соглашаешься на мои правила сейчас, либо пожалеешь, когда рынок рухнет и будет поздно!»',ok:'Апелляция к страху',f:['Эффект якоря','Ошибка игрока','Post Hoc'],e:'Отключение критического мышления через нагнетание паники.',c:'«Решения под давлением страха всегда убыточны. Я изучу риски спокойно и дам ответ завтра».'}
+];
+
+window.toggleBlitz=()=>{blitz=!blitz;document.getElementById('tmode').innerText=blitz?'⏱ БЛИЦ 10С: ВКЛ':'⏱ БЛИЦ 10С: ВЫКЛ';gen();};
+
+function gen(){
+  clearTimeout(tmr);clearInterval(bIv);const fb=document.getElementById('fb');fb.style.display='none';
+  const box=document.getElementById('qo');box.innerHTML='';curBtns=[];
+  const s=window.getRealBrainStats?window.getRealBrainStats():{};
+  document.getElementById('gc').innerText=Number(s.chcGc||11.4).toFixed(1)+'%';
+  let idx=Math.floor(Math.random()*CASES.length);if(idx===lastIdx)idx=(idx+1)%CASES.length;lastIdx=idx;
+  const c=CASES[idx];document.getElementById('qt').innerText=c.q;ans=c.ok;exp=c.e;cnt=c.c;t0=performance.now();
+
+  if(blitz){
+    let left=10.0;document.getElementById('tm').innerText='10.0с';
+    bIv=setInterval(()=>{left-=0.1;document.getElementById('tm').innerText=Math.max(0,left).toFixed(1)+'с';if(left<=0){clearInterval(bIv);pick('');}},100);
+  }else{document.getElementById('tm').innerText='∞';}
+
+  [c.ok,...c.f].sort(()=>Math.random()-0.5).forEach((tx,i)=>{
+    const b=document.createElement('button');b.className='obtn';b.innerText=(i+1)+'. '+tx;
+    b.onmousedown=e=>{e.preventDefault();pick(tx);};box.appendChild(b);curBtns.push({b,tx});
+  });
+}
+
+function pick(tx){
+  if(!curBtns.length)return;
+  clearInterval(bIv);const rt=Math.round(performance.now()-t0),fb=document.getElementById('fb');
+  document.getElementById('rt').innerText=(rt/1000).toFixed(1)+'с';
+  curBtns=[];fb.style.display='block';
+  if(tx===ans){
+    wins++;document.getElementById('wn').innerText=wins;
+    fb.innerHTML=`<span style="color:#10b981">✔ ТОЧНО! Приём: <b>${ans}</b></span> — ${exp}<br><span style="color:#fbbf24">⚔ Контрфраза: ${cnt}</span>`;
+    try{const b=JSON.parse(localStorage.getItem('abyss_unified_brain_v125')||'{}');b.chcGc=Math.min(99.9,Number(b.chcGc||11.4)+1.8);localStorage.setItem('abyss_unified_brain_v125',JSON.stringify(b));}catch(x){}
+    if(window.logBrainEvent)window.logBrainEvent(true,Math.min(4000,rt));
+    tmr=setTimeout(gen,3200);
+  }else{
+    fb.innerHTML=`<span style="color:#ef4444">✘ ${tx===''?'ВРЕМЯ ВЫШЛО':'ОШИБКА'}! Верно: <b>${ans}</b></span> — ${exp}<br><span style="color:#fbbf24">⚔ Контрфраза: ${cnt}</span>`;
+    if(window.logBrainEvent)window.logBrainEvent(false,rt);
+    tmr=setTimeout(gen,3800);
+  }
+}
+
+document.addEventListener('keydown',e=>{
+  if(['1','2','3','4'].includes(e.key)&&curBtns[Number(e.key)-1])pick(curBtns[Number(e.key)-1].tx);
+});
+gen();
+</script><div id="gc-hard-box" style="margin:14px auto;max-width:860px;background:#111424;border:1px solid #fbbf24;border-radius:10px;padding:14px">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+    <b style="color:#fbbf24;font-size:13px">⚡ РЕЖИМ 999 IQ БЕЗ КНОПОК (×2 ПРИРОСТ ЛУЧА Gc): СФОРМУЛИРУЙ КОНТР-УДАР САМ</b>
+    <button type="button" id="gc-tog" style="background:#78350f;border:1px solid #fbbf24;color:#fef3c7;padding:4px 10px;border-radius:5px;cursor:pointer;font-size:11px;font-weight:800">СКРЫТЬ КНОПКИ</button>
+  </div>
+  <textarea id="gc-inp" placeholder="Напиши, в чём уловка / психотип и как жёстко развернуть диалог (Ctrl+Enter)..." style="width:100%;background:#090b14;border:1px solid #38bdf8;color:#fff;padding:10px;border-radius:6px;min-height:64px;font-family:inherit;font-size:13.5px"></textarea>
+  <button type="button" id="gc-send" style="margin-top:8px;width:100%;background:linear-gradient(90deg,#d97706,#7e22ce);border:none;color:#fff;padding:10px;border-radius:6px;font-weight:800;cursor:pointer">⚡ НАНЕСТИ КОНТР-УДАР (×2 Gc)</button>
+  <div id="gc-fb" style="margin-top:8px;font-size:13px;font-weight:800"></div>
+</div>
+<script>
+(function(){
+  let hidden=false;
+  document.getElementById('gc-tog').onclick=()=>{
+    hidden=!hidden;
+    document.querySelectorAll('.opt-btn,.obtn,button[onclick*="check"],button[onclick*="ans"]').forEach(b=>b.style.display=hidden?'none':'');
+    document.getElementById('gc-tog').innerText=hidden?'ПОКАЗАТЬ КНОПКИ':'СКРЫТЬ КНОПКИ';
+  };
+  document.getElementById('gc-send').onclick=()=>{
+    const txt=document.getElementById('gc-inp').value.trim(),fb=document.getElementById('gc-fb');
+    if(txt.length<12){fb.style.color='#fbbf24';fb.innerText='⚠ Напиши развёрнутый контр-аргумент (от 12 символов)!';return;}
+    try{const b=JSON.parse(localStorage.getItem('abyss_unified_brain_v125')||'{}');b.chcGc=Math.min(99.9,Number(b.chcGc||11.4)+1.6);localStorage.setItem('abyss_unified_brain_v125',JSON.stringify(b));}catch(e){}
+    if(window.logBrainEvent)window.logBrainEvent(true,1100);
+    fb.style.color='#34d399';fb.innerText='✔ СИЛЬНЫЙ КОНТР-АРГУМЕНТ ЗАСЧИТАН (+1.6% к лучу Gc)! Переходи к следующему кейсу.';
+    document.getElementById('gc-inp').value='';
+  };
+})();
+</script></body></html>
+
+

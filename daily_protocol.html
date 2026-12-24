@@ -1,0 +1,87 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>ПРОТОКОЛ КАЛИБРОВКИ И СЕЙФ // 999 IQ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050406;color:#e5e7eb;font-family:Segoe UI,Consolas,sans-serif}
+.top{background:#09070a;border-bottom:1px solid #3f1d24;padding:10px 20px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:#18090c;border:1px solid #dc2626;color:#fecaca;padding:6px 14px;font-family:Consolas,monospace;font-weight:800;font-size:12px;cursor:pointer}
+.wrap{max-width:860px;margin:22px auto;padding:0 18px}
+.box{background:#09070a;border:1px solid #3f1d24;border-top:3px solid #ef4444;padding:22px;margin-bottom:18px}
+.ttl{font-family:Consolas,monospace;font-size:14px;font-weight:900;color:#ef4444;margin-bottom:12px}
+.btn{width:100%;background:#991b1b;border:1px solid #ef4444;color:#fff;padding:13px;font-family:Consolas,monospace;font-weight:900;font-size:13.5px;cursor:pointer;margin-top:8px}
+.btn:hover{background:#b91c1c}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+@media(max-width:650px){.sgrid{grid-template-columns:1fr}}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <div style="display:flex;gap:8px">
+    <button class="nbtn" onclick="location.href='index.html?skipIntro=1'">← ГЛАВНОЕ МЕНЮ</button>
+    <button class="nbtn" onclick="location.href='neuro_dashboard_3d.html'">🧬 3D-ПРОФИЛЬ</button>
+  </div>
+  <b style="color:#ef4444;font-family:Consolas,monospace">🎯 ПРОТОКОЛ ДНЯ И СЕЙФ ПАМЯТИ</b>
+</div>
+<div class="wrap">
+  <div class="box">
+    <div class="ttl">1. АВТО-СБОРКА ТРЕНИРОВКИ ПОД ТВОЙ СЛАБЫЙ ВЕКТОР</div>
+    <div id="plan-info" style="font-size:14px;line-height:1.6;color:#d4d4d8"></div>
+    <button type="button" class="btn" id="start-weak-btn">⚡ ЗАПУСТИТЬ ЦЕЛЕВУЮ ПРОКАЧКУ СЛАБОГО ЗВЕНА</button>
+  </div>
+  <div class="box">
+    <div class="ttl">2. ЕДИНЫЙ СЕЙФ ВСЕГО ПРОГРЕССА (IQ, СЛОВАРЬ, ТАХИСТОСКОП, КОЛОДА)</div>
+    <div style="font-size:13px;color:#a1a1aa">Сохрани все свои рекорды, слова и статистику в один файл, чтобы никогда не потерять прогресс при очистке браузера.</div>
+    <div class="sgrid">
+      <button type="button" class="btn" style="background:#065f46;border-color:#10b981" onmousedown="event.preventDefault();exportVault()">💾 СКАЧАТЬ СЕЙФ (.JSON)</button>
+      <button type="button" class="btn" style="background:#18090c" onmousedown="event.preventDefault();document.getElementById('imp-file').click()">📂 ВОССТАНОВИТЬ ИЗ СЕЙФА</button>
+    </div>
+    <input type="file" id="imp-file" accept=".json" style="display:none" onchange="importVault(this)">
+    <div id="vault-fb" style="margin-top:10px;font-size:13px;font-weight:700"></div>
+  </div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script>
+<script>
+const s = window.getRealBrainStats ? window.getRealBrainStats() : {};
+const axes = [
+  { name: 'Gf — Подвижный интеллект (Матрицы ARC-AGI)', v: Number(s.chcGf || 0), url: 'neuro_apps/arc_induction.html' },
+  { name: 'Gwm — Рабочая память (Тахистоскоп Омега)', v: Math.max(Number(s.chcGwm || 0), ((s.nbackN || 1) - 1) * 18.5), url: 'omega_gym.html' },
+  { name: 'Gs — Скорость коры (Дедлайн-Скорочтение)', v: Number(s.chcGs || 0), url: 'neuro_apps/speed_reading_rsvp.html' },
+  { name: 'Gc — Стратегия и речь (Доска Шерлока / Словарь)', v: Number(s.chcGc || 0), url: 'neuro_apps/sherlock_board.html' }
+].sort((a, b) => a.v - b.v);
+
+const weakest = axes[0];
+document.getElementById('plan-info').innerHTML = `Текущий балл: <b style="color:#fff">${s.iqDisplay || '95.00 IQ'}</b>.<br>Самый короткий луч в твоём 4D-профиле сейчас: <b style="color:#ef4444">${weakest.name} (${weakest.v.toFixed(1)}%)</b>.<br>Система рекомендует начать сессию именно с этого вектора для максимального роста синергии.`;
+document.getElementById('start-weak-btn').onclick = () => location.href = weakest.url;
+
+window.exportVault = function() {
+  const dump = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && k.startsWith('abyss_')) dump[k] = localStorage.getItem(k);
+  }
+  const blob = new Blob([JSON.stringify(dump, null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'Abyss_Brain_Save_' + new Date().toISOString().slice(0, 10) + '.json';
+  a.click();
+  document.getElementById('vault-fb').style.color = '#10b981';
+  document.getElementById('vault-fb').innerText = '✔ Сейф сохранён на диск (' + Object.keys(dump).length + ' баз данных).';
+};
+
+window.importVault = function(inp) {
+  const f = inp.files && inp.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try {
+      const obj = JSON.parse(r.result);
+      Object.entries(obj).forEach(([k, v]) => { if (k.startsWith('abyss_')) localStorage.setItem(k, v); });
+      document.getElementById('vault-fb').style.color = '#10b981';
+      document.getElementById('vault-fb').innerText = '✔ Прогресс полностью восстановлен! Перезагрузка профиля...';
+      setTimeout(() => location.reload(), 1200);
+    } catch (e) {
+      document.getElementById('vault-fb').style.color = '#ef4444';
+      document.getElementById('vault-fb').innerText = '✘ Ошибка чтения файла сейфа.';
+    }
+  };
+  r.readAsText(f);
+};
+</script></body></html>
+
+

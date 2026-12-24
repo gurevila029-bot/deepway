@@ -1,0 +1,44 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>СИНТЕЗАТОР АНАЛОГИЙ // 999 IQ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050406;color:#e5e7eb;font-family:Consolas,monospace}
+.top{background:#09070a;border-bottom:2px solid #ef4444;padding:10px 20px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:#18090c;border:1px solid #dc2626;color:#fecaca;padding:6px 14px;font-weight:800;cursor:pointer}
+.wrap{max-width:900px;margin:18px auto;background:#09070a;border:1px solid #3f1d24;border-top:3px solid #ef4444;padding:22px}
+.formula{background:#14080c;border:1px solid #fbbf24;padding:18px;text-align:center;font-size:18px;font-weight:900;margin-bottom:14px;line-height:1.5}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.obtn{background:#120d14;border:1px solid #3f1d24;color:#fff;padding:15px;font-weight:800;cursor:pointer;text-align:left;font-family:inherit;font-size:13.5px}
+.obtn:hover{border-color:#ef4444;background:#1f1016}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top"><button class="nbtn" onclick="location.href='index.html?skipIntro=1'">← ГЛАВНОЕ МЕНЮ [ESC]</button><b style="color:#ef4444">🧬 СИНТЕЗАТОР СТРУКТУРНЫХ АНАЛОГИЙ A:B = C:? (999 IQ)</b></div>
+<div class="wrap">
+  <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:10px"><span>РЕШЕНО ПЕРЕНОСОВ: <b id="wn" style="color:#10b981">0</b></span><span style="color:#a1a1aa">Найди скрытый системный принцип и перенеси его в другую область</span></div>
+  <div class="formula" id="fm">—</div>
+  <div class="opts" id="qo"></div>
+  <div id="fb" style="margin-top:14px;font-size:14px;font-weight:800;line-height:1.45"></div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+let wins=0,ans='',exp='',t0=0,tmr=null,last=-1;
+const DATA=[
+  {a:'Вакцина',b:'Иммунитет организма',c:'Стресс-тест договора до подписания',ok:'Защита бизнеса от скрытых рисков',f:['Увеличение бюджета проекта','Полный отказ от сделок','Поиск нового поставщика'],e:'Принцип: малая контролируемая доза угрозы заранее вырабатывает защиту от крупного удара.'},
+  {a:'Предохранитель в электросети',b:'Сгорание при скачке напряжения ради спасения дома',c:'Стоп-лосс (ограничитель убытка) на бирже',ok:'Автоматическое закрытие позиции ради спасения капитала',f:['Покупка акций на весь депозит','Ожидание разворота рынка без лимитов','Увеличение кредитного плеча'],e:'Принцип: добровольная малая потеря блокирует системную катастрофу.'},
+  {a:'Якорь корабля',b:'Удержание судна на одном месте при течении',c:'Завышенная стартовая цена на переговорах',ok:'Фиксация восприятия оппонента вокруг выгодной цифры',f:['Быстрая уступка в самом начале','Отказ от обсуждения стоимости','Переход на личные темы'],e:'Принцип: первая тяжёлая точка задаёт диапазон всех дальнейших колебаний.'},
+  {a:'Катализатор в химии',b:'Ускорение реакции без расходования самого вещества',c:'Репутация и доверие лидера в команде',ok:'Ускорение согласований без постоянного ручного контроля',f:['Штрафы за каждое опоздание','Увеличение штата контролёров','Ежедневные многочасовые отчёты'],e:'Принцип: снижение энергии активации процесса при сохранении ресурса.'},
+  {a:'Балласт подводной лодки',b:'Сброс лишнего груза для экстренного всплытия',c:'Закрытие нерентабельного направления в кризис',ok:'Освобождение ресурсов для выживания и роста ядра компании',f:['Взятие нового кредита на покрытие убытков','Скрытие отчётности от партнёров','Наём дополнительного персонала'],e:'Принцип: отсечение балласта спасает всю систему в критический момент.'},
+  {a:'Эхолот локатора',b:'Отправка короткого импульса для проверки рельефа дна',c:'Тестовый запуск продукта на малую аудиторию (MVP)',ok:'Проверка реального спроса до крупных вложений',f:['Запуск рекламы на миллионный бюджет сразу','Годовая разработка в закрытом режиме','Копирование чужого дизайна'],e:'Принцип: дешёвый зондирующий сигнал заменяет слепой риск.'}
+];
+function gen(){
+  clearTimeout(tmr);document.getElementById('fb').innerText='';const box=document.getElementById('qo');box.innerHTML='';
+  let i=Math.floor(Math.random()*DATA.length);if(i===last)i=(i+1)%DATA.length;last=i;const d=DATA[i];
+  document.getElementById('fm').innerHTML=`<span style="color:#38bdf8">${d.a}</span> : <span style="color:#10b981">${d.b}</span><br><span style="color:#fbbf24">═══ КАК ═══</span><br><span style="color:#38bdf8">${d.c}</span> : <span style="color:#ef4444">[ ? ]</span>`;
+  ans=d.ok;exp=d.e;t0=performance.now();
+  [d.ok,...d.f].sort(()=>Math.random()-0.5).forEach((tx,k)=>{
+    const b=document.createElement('button');b.className='obtn';b.innerText=(k+1)+'. '+tx;
+    b.onmousedown=e=>{e.preventDefault();const rt=performance.now()-t0,fb=document.getElementById('fb');
+      if(tx===ans){wins++;document.getElementById('wn').innerText=wins;fb.style.color='#10b981';fb.innerText='✔ СИСТЕМНЫЙ ПЕРЕНОС ВЕРЕН! '+exp;if(window.logBrainEvent)window.logBrainEvent(true,Math.min(4000,rt));tmr=setTimeout(gen,2200);}
+      else{fb.style.color='#ef4444';fb.innerText='✘ ОШИБКА АНАЛОГИИ! Верно: '+ans+'. '+exp;if(window.logBrainEvent)window.logBrainEvent(false,rt);tmr=setTimeout(gen,2800);}
+    };box.appendChild(b);
+  });
+}
+gen();
+</script></body></html>
+

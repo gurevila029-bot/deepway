@@ -1,0 +1,204 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>DEEPWAY // УМНЫЙ УРОК 999 IQ</title><style>*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0%,#0f1b38 0%,#060811 72%);color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}.top{max-width:920px;margin:14px auto 0;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}.nbtn{background:#111629;border:1px solid #1e293b;color:#e2e8f0;padding:8px 14px;border-radius:12px;font-weight:800;cursor:pointer;font-size:13px;transition:0.15s}.nbtn:hover{border-color:#38bdf8;background:#17223d}.iq-pill{background:linear-gradient(135deg,#131c36,#0b1021);border:1.5px solid #38bdf8;color:#7dd3fc;padding:7px 16px;border-radius:99px;font-size:13.5px;font-weight:900;box-shadow:0 0 22px rgba(56,189,248,0.3)}.wrap{max-width:920px;margin:10px auto;background:#0e1324;border:1px solid #1e293b;border-top:3px solid #38bdf8;border-radius:24px;padding:22px 24px;box-shadow:0 24px 55px rgba(0,0,0,0.55)}.rings-grid{display:grid;grid-template-columns:repeat(9,1fr);gap:8px;background:#090d1a;border:1px solid #1e293b;border-radius:18px;padding:13px 10px;margin-bottom:14px}.ring-item{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;position:relative}.ring-lbl{font-size:10.5px;font-weight:800;color:#94a3b8}.ring-item.active .ring-lbl{color:#38bdf8}.ctrl-row{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}.speed-track{height:5px;background:#131a31;border-radius:5px;overflow:hidden;margin-bottom:12px}.speed-fill{height:100%;width:100%;background:linear-gradient(90deg,#34d399,#38bdf8);transition:width 0.1s linear}.stage{background:linear-gradient(165deg,#131a31,#0d1224);border:2px solid #243052;border-radius:18px;padding:28px 22px;text-align:center;min-height:140px;display:flex;flex-direction:column;align-items:center;justify-content:center}.q-main{font-size:21px;font-weight:800;line-height:1.42;color:#f8fafc;max-width:760px}.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:11px;margin-top:16px}.obtn{background:#151d36;border:2px solid #243052;color:#fff;padding:15px 16px;border-radius:14px;font-weight:800;font-size:15px;cursor:pointer;text-align:left;transition:0.14s}.obtn:hover{border-color:#38bdf8;background:#1c2747;transform:translateY(-1px)}.theory-card{background:#0b1226;border:1px solid rgba(56,189,248,0.4);border-radius:14px;padding:14px 16px;margin-bottom:14px;font-size:13.5px;color:#cbd5e1;line-height:1.5;display:none}.learn-box{margin-top:14px;background:#0a0f1f;border:1px solid #1e293b;border-left:4px solid #38bdf8;border-radius:14px;padding:14px 16px;font-size:13.5px;color:#cbd5e1;line-height:1.5;display:none;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}.next-btn{background:linear-gradient(90deg,#38bdf8,#818cf8);border:none;color:#04060e;padding:11px 20px;border-radius:11px;font-weight:900;font-size:13.5px;cursor:pointer;white-space:nowrap}@media(max-width:740px){.rings-grid{grid-template-columns:repeat(3,1fr)}.opts{grid-template-columns:1fr}}#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important;opacity:0!important;pointer-events:none!important}</style></head><body>
+<div class="top"><button type="button" id="dual-nback-btn" class="nbtn" style="font-size:12px;padding:6px 11px;border-color:#c084fc;color:#e9d5ff" onclick="toggleDualNBack()">🧠 Двойная нагрузка: ВЫКЛ</button><button type="button" class="nbtn" onclick="location.href='home_999.html'">← На главную</button><div class="iq-pill" id="iq-hud">🧠 Индекс IQ: 96.27</div><div style="display:flex;gap:8px;align-items:center"><span id="rt-clock" style="background:#111629;border:1px solid #243052;padding:6px 11px;border-radius:10px;font-size:12px;font-weight:800;color:#34d399">⏱ 0.0с</span><span style="font-size:13px;font-weight:800;color:#fbbf24" id="step-hud">Шаг 1 / 10 • Серия ×1</span></div></div>
+<div class="wrap"><div class="rings-grid" id="rings-box"></div><div class="ctrl-row"><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" id="dp-1" class="nbtn" style="font-size:12px;padding:6px 11px" onclick="setDepth(1)">🟢 Базовый</button><button type="button" id="dp-2" class="nbtn" style="font-size:12px;padding:6px 11px" onclick="setDepth(2)">🟡 Продвинутый</button><button type="button" id="dp-3" class="nbtn" style="font-size:12px;padding:6px 11px" onclick="setDepth(3)">🔴 Эксперт</button></div><div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" id="dual-nback-btn" class="nbtn" style="font-size:12px;padding:6px 11px;border-color:#c084fc;color:#e9d5ff" onclick="toggleDualNBack()">🧠 Двойная нагрузка: ВЫКЛ</button><button type="button" class="nbtn" style="font-size:12px;padding:6px 11px;border-color:#38bdf8;color:#7dd3fc" onclick="toggleTheoryHint()">💡 Мини-урок (Теория)</button><button type="button" id="btn-5050" class="nbtn" style="font-size:12px;padding:6px 11px;border-color:#fbbf24;color:#fde047" onclick="use5050()">⚡ 50/50</button></div></div>
+<div class="theory-card" id="theory-card"></div><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;font-size:12.5px;font-weight:800"><span id="cur-vec-tag" style="color:#38bdf8">Вектор: —</span><span style="color:#34d399">Стандартный режим • +1 RP за точный ответ</span></div><div class="speed-track"><div class="speed-fill" id="speed-fill"></div></div><div class="stage" id="stage"><div class="q-main">—</div></div><div class="opts" id="opts-box"></div><div class="learn-box" id="learn-box"><div id="learn-txt" style="flex:1;min-width:220px"></div><button type="button" class="next-btn" onclick="forceNextStep()">Следующий шаг [Enter] ▶</button></div></div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+setInterval(()=>{const o=document.getElementById("unified-brain-bar-125");if(o)o.remove();},250);
+const VEC_KEY='abyss_9vectors_rings_435';let depth=Number(localStorage.getItem('abyss_study_depth_412')||1),stepNum=1,combo=1,lastVecIdx=-1,curTask=null,curBtns=[],locked=false,t0=0,nextTimer=null,clockIv=null,used5050=false;
+const getSyncedIq=()=>window.getPrecisionTelemetry?Number(window.getPrecisionTelemetry().iq||96.27):Number(localStorage.getItem('abyss_live_iq_435')||96.27);
+const VECTORS=[{id:'stroop',name:'Внимание',col:'#f43f5e'},{id:'seq',name:'Логика',col:'#38bdf8'},{id:'math',name:'Счёт',col:'#fbbf24'},{id:'fin',name:'Финансы',col:'#34d399'},{id:'phys',name:'Физика',col:'#818cf8'},{id:'code',name:'Код и ИИ',col:'#c084fc'},{id:'chess',name:'Стратегия',col:'#fb7185'},{id:'neuro',name:'Мозг',col:'#2dd4bf'},{id:'geo',name:'Эрудиция',col:'#60a5fa'}];
+let vecScores=JSON.parse(localStorage.getItem(VEC_KEY)||'null')||{stroop:12,seq:16,math:18,fin:10,phys:12,code:10,chess:14,neuro:11,geo:15};
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+function renderRings(actId,plus){const R=20,C=2*Math.PI*R;document.getElementById('rings-box').innerHTML=VECTORS.map(v=>{const pct=Math.min(100,Math.max(5,Math.round(vecScores[v.id]||10))),off=C-(pct/100)*C,isA=v.id===actId,bd=(isA&&plus)?`<div style="position:absolute;top:-6px;right:2px;background:#34d399;color:#04060e;font-size:9px;font-weight:900;padding:1px 5px;border-radius:6px">${plus}</div>`:'';return `<div class="ring-item ${isA?'active':''}">${bd}<svg width="52" height="52" viewBox="0 0 52 52"><circle cx="26" cy="26" r="${R}" fill="none" stroke="#1e293b" stroke-width="4.5"/><circle cx="26" cy="26" r="${R}" fill="none" stroke="${v.col}" stroke-width="4.5" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${off.toFixed(1)}" stroke-linecap="round" transform="rotate(-90 26 26)"/><text x="26" y="30" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="900">${pct}%</text></svg><div class="ring-lbl">${v.name}</div></div>`;}).join('');}
+window.setDepth=d=>{depth=d;localStorage.setItem('abyss_study_depth_412',String(d));[1,2,3].forEach(x=>{const b=document.getElementById('dp-'+x),cs={1:'#34d399',2:'#fbbf24',3:'#f43f5e'};if(b){b.style.borderColor=x===d?cs[x]:'#1e293b';b.style.color=x===d?cs[x]:'#e2e8f0';}});buildNextQuestion();};
+function generateTask(id){
+  if(id==='stroop'){const cs=[{w:'КРАСНЫЙ',h:'#38bdf8',ok:'СИНИЙ'},{w:'ЗЕЛЁНЫЙ',h:'#f43f5e',ok:'КРАСНЫЙ'},{w:'СИНИЙ',h:'#fbbf24',ok:'ЖЁЛТЫЙ'},{w:'ЖЁЛТЫЙ',h:'#34d399',ok:'ЗЕЛЁНЫЙ'}],it=cs[r(0,3)];return{html:`<div style="font-size:12.5px;color:#94a3b8;margin-bottom:8px">Назови ЦВЕТ БУКВ:</div><div style="font-size:38px;font-weight:900;color:${it.h};letter-spacing:2px">${it.w}</div>`,ok:it.ok,w:['КРАСНЫЙ','СИНИЙ','ЗЕЛЁНЫЙ','ЖЁЛТЫЙ'].filter(x=>x!==it.ok),lesson:'Подавление чтения слова ради цвета тренирует контроль импульсов.',theory:'💡 Эффект Струпа усиливает префронтальную кору.'};}
+  if(id==='seq'){const a=r(3,9),m=r(2,3),d=r(4,12),s1=a,s2=s1*m+d,s3=s2*m+d,ans=s3*m+d;return{text:`Продолжи ряд:  ${s1}  →  ${s2}  →  ${s3}  →  ?`,ok:String(ans),w:[String(ans+d),String(s3+d),String(ans-m)],lesson:`Проверь шаг ×${m} и прибавку +${d}.`,theory:`💡 Формула: предыдущее × ${m} + ${d}.`};}
+  if(id==='math'){const a=r(14,34),b=r(12,29),c=r(3,6),d=r(15,45),ans=(a+b)*c-d;return{text:`Быстрый счёт:  (${a} + ${b}) × ${c} − ${d} = ?`,ok:String(ans),w:[String(ans+10),String(a+b*c-d),String(ans-c)],lesson:'Сначала сложи скобки, умножь на коэффициент и вычти остаток.',theory:`💡 (${a}+${b})=${a+b}; ×${c}=${(a+b)*c}; −${d}=${ans}.`};}
+  if(id==='fin'){const sum=r(2,8)*100000,pct=r(10,20),y1=Math.round(sum*(1+pct/100)),y2=Math.round(y1*(1+pct/100));return{text:`Вклад ${sum.toLocaleString('ru-RU')} ₽ под ${pct}% годовых с капитализацией. Сумма через 2 года?`,ok:`${y2.toLocaleString('ru-RU')} ₽`,w:[`${(sum+(y1-sum)*2).toLocaleString('ru-RU')} ₽`,`${y1.toLocaleString('ru-RU')} ₽`,`${(y2+15000).toLocaleString('ru-RU')} ₽`],lesson:'Процент 2-го года считается от накопленной суммы.',theory:`💡 После 1-го года ${y1.toLocaleString('ru-RU')} ₽, после 2-го — ${y2.toLocaleString('ru-RU')} ₽.`};}
+  if(id==='code'){const n=r(19,61);return{text:`Переведи двоичный код  ${n.toString(2)}  в десятичное число:`,ok:String(n),w:[String(n+2),String(n-1),String(n+4)],lesson:'Разряды справа налево: 1, 2, 4, 8, 16, 32.',theory:`💡 Сумма активных бит числа ${n.toString(2)} равна ${n}.`};}
+  const RICH_BANK = {
+  phys: [
+    {q:'Расстояние между двумя телами выросло в 3 раза. Во сколько раз ослабнет гравитация?',ok:'В 9 раз',w:['В 3 раза','В 6 раз','Не изменится'],l:'Закон Ньютона: сила обратно пропорциональна квадрату расстояния.',t:'💡 3² = 9 раз.'},
+    {q:'Переход вещества из твёрдого состояния сразу в газ, минуя жидкую фазу:',ok:'Сублимация (возгонка)',w:['Конденсация','Диффузия','Кристаллизация'],l:'Так испаряется сухой лёд (твёрдый CO₂).',t:'💡 Сублимация.'},
+    {q:'Явление огибания звуковыми или световыми волнами препятствий:',ok:'Дифракция',w:['Интерференция','Дисперсия','Рефракция'],l:'Позволяет волнам проникать в область геометрической тени.',t:'💡 Дифракция.'},
+    {q:'Какая элементарная частица в ядре атома не имеет электрического заряда?',ok:'Нейтрон',w:['Протон','Электрон','Позитрон'],l:'Нейтральная частица, удерживающая ядро вместе с протонами.',t:'💡 Нейтрон.'},
+    {q:'Нарушение неравенств Белла в квантовых опытах доказывает отсутствие:',ok:'Локальных скрытых параметров',w:['Волновой функции','Скорости света','Закона сохранения энергии'],l:'Квантовая запутанность не объясняется классическими скрытыми переменными.',t:'💡 Теорема Белла.'},
+    {q:'При постоянной температуре давление газа обратно пропорционально его объёму. Чей закон?',ok:'Бойля — Мариотта',w:['Гей-Люссака','Шарля','Авогадро'],l:'Изотермический процесс: P · V = const.',t:'💡 Закон Бойля — Мариотта.'},
+    {q:'Разложение белого света в радужный спектр при прохождении через призму:',ok:'Дисперсия',w:['Поляризация','Дифракция','Люминесценция'],l:'Скорость света в стекле зависит от длины волны (цвета).',t:'💡 Дисперсия света.'}
+  ],
+  chess: [
+    {q:'Позиция в шахматах, где любой ход ухудшает положение игрока, но шаха сейчас нет:',ok:'Цугцванг',w:['Пат','Гамбит','Вечный шах'],l:'Передача очереди хода вынуждает соперника проиграть.',t:'💡 Цугцванг.'},
+    {q:'Одновременная атака одной фигурой сразу двух ценных фигур соперника:',ok:'Двойной удар (Вилка)',w:['Связка','Рокировка','Оппозиция'],l:'Соперник не может спасти обе атакованные фигуры за один ход.',t:'💡 Вилка.'},
+    {q:'Ситуация в классической Теории игр, когда ни одному игроку невыгодно менять стратегию в одиночку:',ok:'Равновесие Нэша',w:['Дилемма заключённого','Парето-оптимум','Игра с нулевой суммой'],l:'Каждая стратегия является наилучшим ответом на действия остальных.',t:'💡 Равновесие Нэша.'},
+    {q:'Жертва пешки или фигуры в дебюте ради быстрого развития и захвата инициативы:',ok:'Гамбит',w:['Эндшпиль','Цейтнот','Фианкетто'],l:'Обмен материала на темп и атакующий потенциал.',t:'💡 Гамбит.'},
+    {q:'Приём, при котором фигура не может уйти с линии, так как за ней стоит король или ферзь:',ok:'Связка',w:['Вилка','Вскрытый шах','Рокировка'],l:'Абсолютная связка (на короля) полностью лишает фигуру права хода.',t:'💡 Связка.'},
+    {q:'Стратегия в «Дилемме заключённого», при которой оба игрока получают худший результат из-за недоверия:',ok:'Взаимное предательство',w:['Взаимное сотрудничество','Ничья','Случайный выбор'],l:'Доминирующая индивидуальная выгода приводит к общему проигрышу.',t:'💡 Дилемма заключённого.'},
+    {q:'Противостояние двух королей через одно поле, решающее исход пешечного окончания:',ok:'Оппозиция',w:['Цугцванг','Пат','Проходная'],l:'Тот, кто вынужден уступить оппозицию, теряет контроль над ключевыми полями.',t:'💡 Оппозиция королей.'}
+  ],
+  neuro: [
+    {q:'Нейромедиатор предвкушения награды, мотивации и закрепления новых привычек:',ok:'Дофамин',w:['Мелатонин','Кортизол','Инсулин'],l:'Выделяется в момент поиска цели и решения сложной задачи.',t:'💡 Дофамин.'},
+    {q:'Структура мозга, отвечающая за перевод кратковременной памяти в долговременную:',ok:'Гиппокамп',w:['Мозжечок','Продолговатый мозг','Мозолистое тело'],l:'Повреждение гиппокампа блокирует запись новых воспоминаний.',t:'💡 Гиппокамп.'},
+    {q:'Способность мозга перестраивать нейронные связи под влиянием нового опыта и обучения:',ok:'Нейропластичность',w:['Миелинизация','Синаптический прунинг','Гомеостаз'],l:'Тренировка сложных задач физически утолщает синаптические контакты.',t:'💡 Нейропластичность.'},
+    {q:'Гормон, регулирующий циркадные ритмы и фазы глубокого сна:',ok:'Мелатонин',w:['Адреналин','Дофамин','Тестостерон'],l:'Вырабатывается эпифизом в темноте и восстанавливает ресурсы мозга.',t:'💡 Мелатонин.'},
+    {q:'Оболочка вокруг аксонов нейронов, ускоряющая проведение нервного импульса в десятки раз:',ok:'Миелин',w:['Коллаген','Кератин','Гемоглобин'],l:'Чем лучше миелинизирован путь, тем быстрее работает навык.',t:'💡 Миелиновая оболочка.'},
+    {q:'Отдел коры больших полушарий, отвечающий за планирование, самоконтроль и принятие решений:',ok:'Префронтальная кора',w:['Затылочная доля','Височная доля','Мост'],l:'Самая эволюционно молодая зона мозга, тормозящая импульсивные реакции.',t:'💡 Префронтальная кора.'},
+    {q:'Молекулярный механизм укрепления связи между двумя нейронами при их одновременной активации:',ok:'Долговременная потенциация (LTP)',w:['Рефрактерный период','Деполяризация покоя','Осмос'],l:'Правило Хебба: нейроны, возбуждающиеся вместе, связываются друг с другом.',t:'💡 Долговременная потенциация.'}
+  ],
+  geo: [
+    {q:'В парадоксе Монти Холла смена выбранной двери после подсказки ведущего повышает шанс победы до:',ok:'66.7% (две трети)',w:['50%','33.3% (одна треть)','100%'],l:'Начальный шанс ошибки 2/3 переходит на оставшуюся закрытую дверь.',t:'💡 Смена двери удваивает шанс.'},
+    {q:'Методологический принцип: «Не следует множить сущности без необходимости»:',ok:'Бритва Оккама',w:['Бритва Хэнлона','Закон Мерфи','Эффект Даннинга — Крюгера'],l:'Из двух объяснений при прочих равных верным чаще оказывается более простое.',t:'💡 Бритва Оккама.'},
+    {q:'Когнитивное искажение, при котором новички переоценивают свои знания, а эксперты сомневаются:',ok:'Эффект Даннинга — Крюгера',w:['Эффект Барнума','Ошибка выжившего','Эффект якоря'],l:'Некомпетентность мешает человеку осознать собственные ошибки.',t:'💡 Эффект Даннинга — Крюгера.'},
+    {q:'Систематическая ошибка, когда выводы строятся только по успешным примерам, игнорируя погибших/проигравших:',ok:'Ошибка выжившего',w:['Предвзятость подтверждения','Эффект ореола','Иллюзия контроля'],l:'Классический пример Абрахама Вальда с пробоинами на вернувшихся самолётах.',t:'💡 Ошибка выжившего.'},
+    {q:'Какой пролив соединяет Средиземное море с Атлантическим океаном между Европой и Африкой?',ok:'Гибралтарский пролив',w:['Босфор','Берингов пролив','Ла-Манш'],l:'Ширина пролива в самом узком месте — всего 14 километров.',t:'💡 Гибралтарский пролив.'},
+    {q:'Правило, согласно которому человек всегда стремится искать факты, подтверждающие его правоту:',ok:'Предвзятость подтверждения',w:['Когнитивный диссонанс','Эффект фрейминга','Фундаментальная ошибка атрибуции'],l:'Мозг фильтрует неудобную информацию, чтобы защитить убеждения.',t:'💡 Предвзятость подтверждения.'},
+    {q:'Принцип: «Никогда не приписывайте злому умыслу то, что вполне объясняется глупостью или ошибкой»:',ok:'Бритва Хэнлона',w:['Бритва Оккама','Закон Паркинсона','Принцип Питера'],l:'Помогает трезво оценивать чужие промахи без паранойи.',t:'💡 Бритва Хэнлона.'}
+  ]
+};
+window._usedLessonQs = window._usedLessonQs || [];
+const pool = RICH_BANK[id] || RICH_BANK.geo;
+let fresh = pool.filter(x => !window._usedLessonQs.includes(x.q));
+if (!fresh.length) { window._usedLessonQs = window._usedLessonQs.filter(q => !pool.some(p => p.q === q)); fresh = pool; }
+const m = fresh[r(0, fresh.length - 1)];
+window._usedLessonQs.push(m.q);
+if (window._usedLessonQs.length > 25) window._usedLessonQs.shift();
+return {text:m.q,ok:m.ok,w:m.w,lesson:m.l,theory:m.t};
+}
+window.toggleTheoryHint=()=>{const tc=document.getElementById('theory-card');if(!curTask)return;tc.style.display=tc.style.display==='block'?'none':'block';tc.innerHTML=`<b style="color:#38bdf8">📘 Подсказка:</b> ${curTask.lesson}`;};
+window.use5050=()=>{if(locked||used5050)return;used5050=true;document.getElementById('btn-5050').style.opacity='0.45';let h=0;[...document.querySelectorAll('.obtn')].forEach((b,i)=>{if(curBtns[i]!==curTask.ok&&h<2){b.style.visibility='hidden';h++;}});};
+window.forceNextStep=()=>{clearTimeout(nextTimer);stepNum=stepNum>=10?1:stepNum+1;buildNextQuestion();};
+function buildNextQuestion(){
+  clearTimeout(nextTimer);clearInterval(clockIv);locked=false;used5050=false;
+  document.getElementById('learn-box').style.display='none';document.getElementById('theory-card').style.display='none';document.getElementById('btn-5050').style.opacity='1';
+  let idx=r(0,VECTORS.length-1);if(idx===lastVecIdx)idx=(idx+1)%VECTORS.length;lastVecIdx=idx;
+  const vec=VECTORS[idx];renderRings(vec.id,'');
+  document.getElementById('iq-hud').innerText=`🧠 Индекс IQ: ${getSyncedIq().toFixed(2)}`;document.getElementById('step-hud').innerText=`Шаг ${stepNum} / 10 • Серия ×${combo}`;
+  document.getElementById('cur-vec-tag').innerText=`Вектор: ${vec.name}`;document.getElementById('cur-vec-tag').style.color=vec.col;
+  const task=generateTask(vec.id);curTask={...task,vec};
+  document.getElementById('stage').innerHTML=task.html?task.html:`<div class="q-main">${task.text}</div>`;
+  curBtns=[task.ok,...task.w].sort(()=>Math.random()-0.5);
+  document.getElementById('opts-box').innerHTML=curBtns.map((tx,i)=>`<button type="button" class="obtn" onclick="pickAnswer(${i})">[${i+1}] ${tx}</button>`).join('');
+  t0 = performance.now();
+const limitMs = depth === 3 ? 45000 : (depth === 2 ? 30000 : 20000);
+const bonusMs = depth === 3 ? 15000 : (depth === 2 ? 10000 : 6000);
+const bonusTag = document.querySelector('.speed-track')?.previousElementSibling?.lastElementChild;
+if (bonusTag) bonusTag.innerText = "Стандартный режим • +1 RP за точный ответ";
+
+const clk = document.getElementById('speed-fill'), rtLbl = document.getElementById('rt-clock');
+clk.style.width = '100%'; clk.style.background = 'linear-gradient(90deg,#34d399,#38bdf8)';
+rtLbl.style.color = '#34d399';
+
+clockIv = setInterval(() => {
+  const el = performance.now() - t0;
+  const rem = Math.max(0, limitMs - el);
+  rtLbl.innerText = `⏳ ${(rem / 1000).toFixed(1)}с`;
+  const pct = (rem / limitMs) * 100;
+  clk.style.width = pct + '%';
+  if (pct < 25) { clk.style.background = '#f43f5e'; rtLbl.style.color = '#fb7185'; }
+  else if (pct < 55) { clk.style.background = '#fbbf24'; rtLbl.style.color = '#fde047'; }
+
+  if (rem <= 0 && !locked) {
+    locked = true;
+    clearInterval(clockIv);
+    const bs = document.querySelectorAll('.obtn');
+    bs.forEach((b, x) => { if (curBtns[x] === curTask.ok) b.style.borderColor = '#34d399'; });
+    vecScores[curTask.vec.id] = Math.max(5, (vecScores[curTask.vec.id] || 15) - 1);
+    localStorage.setItem(VEC_KEY, JSON.stringify(vecScores));
+    renderRings(curTask.vec.id, '-1%');
+    combo = 1;
+    try {
+      if (window.logBrainEvent) window.logBrainEvent(false, limitMs);
+      if (window.recordEbbinghausItem && curTask.text) window.recordEbbinghausItem({ src: 'Умный урок (Тайм-аут)', q: curTask.text, ok: curTask.ok, w: curTask.w, note: curTask.theory, wasWrong: true });
+    } catch (e) {}
+    const lb = document.getElementById('learn-box'), lt = document.getElementById('learn-txt');
+    lb.style.borderLeftColor = '#fbbf24';
+    lt.innerHTML = `<b style="color:#fbbf24">⏰ Время вышло (${(limitMs/1000).toFixed(0)}с)! Правильный ответ: ${curTask.ok}</b><br>${curTask.theory}`;
+    lb.style.display = 'flex';
+    nextTimer = setTimeout(window.forceNextStep, 3000);
+  }
+}, 80);
+}
+window.pickAnswer=i=>{
+  if(locked||!curBtns[i])return;locked=true;clearInterval(clockIv);
+  const rt=Math.max(250,Math.round(performance.now()-t0)),sec=(rt/1000).toFixed(2),btns=document.querySelectorAll('.obtn'),win=curBtns[i]===curTask.ok,lb=document.getElementById('learn-box'),lt=document.getElementById('learn-txt');
+  try{if(window.logBrainEvent)window.logBrainEvent(win,rt);if(window.recordEbbinghausItem && curTask.text)window.recordEbbinghausItem({src:"Умный урок ("+curTask.vec.name+")",q:curTask.text,ok:curTask.ok,w:curTask.w,note:curTask.theory,wasWrong:!win});}catch(e){}
+  if(win){btns[i].style.borderColor='#34d399';btns[i].style.background='rgba(16,185,129,0.22)';const fast = 1, add = depth;vecScores[curTask.vec.id]=Math.min(100,(vecScores[curTask.vec.id]||15)+add);localStorage.setItem(VEC_KEY,JSON.stringify(vecScores));renderRings(curTask.vec.id,`+${add}%`);combo++;lb.style.borderLeftColor='#34d399';lt.innerHTML=`<b style="color:#34d399">✔ Верно за ${sec}с! +1 RP</b><br>${curTask.theory}`;}
+  else{btns[i].style.borderColor='#f43f5e';btns[i].style.background='rgba(244,63,94,0.22)';btns.forEach((b,x)=>{if(curBtns[x]===curTask.ok)b.style.borderColor='#34d399';});vecScores[curTask.vec.id]=Math.max(5,(vecScores[curTask.vec.id]||15)-2);localStorage.setItem(VEC_KEY,JSON.stringify(vecScores));renderRings(curTask.vec.id,'-2%');combo=1;lb.style.borderLeftColor='#f43f5e';lt.innerHTML=`<b style="color:#f43f5e">✘ Ошибка (${sec}с)! Правильно: ${curTask.ok}</b><br>${curTask.theory}`;}
+  lb.style.display='flex';document.getElementById('iq-hud').innerText=`🧠 Индекс IQ: ${getSyncedIq().toFixed(2)}`;nextTimer=setTimeout(window.forceNextStep, 3200);
+};
+document.addEventListener('keydown',e=>{if(locked&&(e.key==='Enter'||e.key===' ')){e.preventDefault();window.forceNextStep();return;}const i=['1','2','3','4'].indexOf(e.key);if(i>=0&&!locked&&curBtns[i])pickAnswer(i);});
+let dualOn = false, nbackQueue = [], retryVecQueue = [];
+window.toggleDualNBack = () => {
+  dualOn = !dualOn;
+  const b = document.getElementById('dual-nback-btn');
+  if (b) { b.innerText = dualOn ? '🧠 Двойная нагрузка: ВКЛ' : '🧠 Двойная нагрузка: ВЫКЛ'; b.style.background = dualOn ? 'rgba(192,132,252,0.2)' : '#111629'; }
+  buildNextQuestion();
+};
+
+const origBuild490 = buildNextQuestion;
+buildNextQuestion = function() {
+  if (window.getAdaptiveZone) {
+    const z = window.getAdaptiveZone();
+    depth = z.zoneLvl || depth;
+    [1,2,3].forEach(x => { const b = document.getElementById('dp-' + x), cs = {1:'#34d399',2:'#fbbf24',3:'#f43f5e'}; if (b) { b.style.borderColor = x === depth ? cs[x] : '#1e293b'; b.style.color = x === depth ? cs[x] : '#e2e8f0'; } });
+  }
+  origBuild490();
+  if (dualOn) {
+    const code = Math.floor(10 + Math.random() * 89);
+    nbackQueue.push(code);
+    const stg = document.getElementById('stage');
+    if (stg) {
+      const flash = document.createElement('div');
+      flash.style.cssText = 'background:#231138;border:1px solid #c084fc;color:#f3e8ff;padding:4px 12px;border-radius:8px;font-size:13px;font-weight:900;margin-bottom:10px';
+      flash.innerText = `👁️ ЗАПОМНИ КОД ПАМЯТИ: [ ${code} ]`;
+      stg.insertBefore(flash, stg.firstChild);
+      setTimeout(() => { if (flash) flash.innerText = '🔒 Код скрыт — удерживай в рабочей памяти!'; }, 1800);
+    }
+    if (nbackQueue.length >= 3) {
+      const targetCode = nbackQueue.shift();
+      const lt = document.getElementById('cur-vec-tag');
+      if (lt) lt.innerText += ` • Вспомни код 2 шага назад!`;
+      curTask.theory = `🧠 Код 2 шага назад был: [ ${targetCode} ]. ` + curTask.theory;
+    }
+  }
+};
+
+const origPick490 = window.pickAnswer;
+window.pickAnswer = function(i) {
+  const wasWrong = curBtns[i] !== curTask.ok;
+  const failedVec = curTask.vec.id;
+  origPick490(i);
+  if (wasWrong) {
+    retryVecQueue.push(failedVec);
+    const lt = document.getElementById('learn-txt');
+    if (lt) lt.innerHTML += '<br><span style="color:#fbbf24;font-weight:800">🔁 Задача по этой теме поставлена на повторное закрепление!</span>';
+  }
+};
+let qTurn519 = 0, invertMode519 = false;
+const origBuild519 = buildNextQuestion;
+buildNextQuestion = function() {
+  origBuild519();
+  qTurn519++;
+  invertMode519 = (qTurn519 % 6 === 0);
+  const stg = document.getElementById('stage');
+  if (invertMode519 && stg) {
+    stg.style.borderColor = '#f43f5e';
+    const warn = document.createElement('div');
+    warn.style.cssText = 'background:rgba(244,63,94,0.2);border:1px solid #f43f5e;color:#fda4af;padding:5px 12px;border-radius:8px;font-size:12.5px;font-weight:900;margin-bottom:8px';
+    warn.innerText = '⚠️ ИНВЕРСИЯ АВТОПИЛОТА: Выбери НЕВЕРНЫЙ ответ!';
+    stg.insertBefore(warn, stg.firstChild);
+    const wrongOne = curBtns.find(x => x !== curTask.ok);
+    if (wrongOne) curTask.ok = wrongOne;
+  } else if (stg) {
+    stg.style.borderColor = '#243052';
+  }
+};
+setDepth(depth);
+</script></body></html>
+
+
+
+
+
+
+

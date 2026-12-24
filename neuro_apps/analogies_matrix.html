@@ -1,0 +1,36 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>DEEPWAY // МАТРИЦА АНАЛОГИЙ</title>
+<style>*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 50% 0%,#0f1b38 0%,#060811 72%);color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}.top{max-width:860px;margin:14px auto 0;padding:10px 20px;display:flex;justify-content:space-between;align-items:center}.nbtn{background:#111629;border:1px solid #1e293b;color:#e2e8f0;padding:8px 14px;border-radius:12px;font-weight:800;cursor:pointer;font-size:13px}.nbtn:hover{border-color:#38bdf8}.wrap{max-width:860px;margin:10px auto;background:#0e1324;border:1px solid #1e293b;border-top:3px solid #38bdf8;border-radius:24px;padding:24px;box-shadow:0 24px 55px rgba(0,0,0,0.55)}.pair-box{background:#131a31;border:2px solid #243052;border-radius:18px;padding:24px;text-align:center;margin:16px 0}.formula{font-size:22px;font-weight:900;letter-spacing:0.5px;color:#f8fafc}.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}.obtn{background:#151d36;border:2px solid #243052;color:#fff;padding:15px;border-radius:14px;font-weight:800;font-size:15px;cursor:pointer;text-align:left;transition:0.14s}.obtn:hover{border-color:#38bdf8;background:#1c2747}@media(max-width:640px){.opts{grid-template-columns:1fr}}</style></head><body>
+<div class="top"><button type="button" class="nbtn" onclick="location.href='../vectors_hub_999.html'">← К 4 Векторам</button><span style="color:#38bdf8;font-weight:800;font-size:13.5px" id="st-lbl">Счёт: 0 • Серия ×1</span></div>
+<div class="wrap"><div style="font-size:11.5px;font-weight:900;color:#38bdf8;letter-spacing:1px;text-transform:uppercase">Gf • Подвижный интеллект • Матрица аналогий</div><h2 style="margin:6px 0 0;font-size:20px">Определи скрытую логическую связь и подбери пару</h2><div class="pair-box"><div style="font-size:12.5px;color:#94a3b8;margin-bottom:8px">Логическая пропорция A : B = C : ?</div><div class="formula" id="q-box">—</div></div><div class="opts" id="opts"></div><div id="fb" style="margin-top:14px;font-size:13.5px;font-weight:700;color:#94a3b8"></div></div>
+<script src="neuro_brain_engine_v125.js"></script><script>
+const PAIRS=[
+  {q:'Термометр : Температура  =  Барометр : ?',ok:'Атмосферное давление',w:['Влажность воздуха','Скорость ветра','Сила тока']},
+  {q:'Алгоритм : Программа  =  Рецепт : ?',ok:'Блюдо',w:['Повар','Кухня','Продукты']},
+  {q:'Гипотеза : Доказательство  =  Чертёж : ?',ok:'Здание',w:['Карандаш','Архитектор','Бумага']},
+  {q:'Аксиома : Теорема  =  Фундамент : ?',ok:'Дом',w:['Кирпич','Крыша','Стена']},
+  {q:'Нейрон : Мозг  =  Транзистор : ?',ok:'Процессор',w:['Монитор','Клавиатура','Провод']},
+  {q:'Катализатор : Ускорение  =  Ингибитор : ?',ok:'Замедление',w:['Нагревание','Растворение','Окисление']},
+  {q:'Симптом : Болезнь  =  Дым : ?',ok:'Огонь',w:['Пепел','Воздух','Тепло']},
+  {q:'Вектор : Направление  =  Скаляр : ?',ok:'Величина',w:['Скорость','Ускорение','Сила']},
+  {q:'Монополия : Конкуренция  =  Диктатура : ?',ok:'Демократия',w:['Закон','Власть','Выборы']},
+  {q:'Энтропия : Хаос  =  Симметрия : ?',ok:'Порядок',w:['Движение','Масса','Энергия']}
+];
+let idx=0,score=0,streak=1,lk=false,t0=0,cur=[];
+function nextQ(){
+  lk=false;document.getElementById('fb').innerText='';
+  const it=PAIRS[idx%PAIRS.length];idx++;
+  document.getElementById('q-box').innerText=it.q;
+  cur=[it.ok,...it.w].sort(()=>Math.random()-0.5);
+  document.getElementById('opts').innerHTML=cur.map((x,i)=>`<button type="button" class="obtn" onclick="ans(${i})">[${i+1}] ${x}</button>`).join('');
+  t0=performance.now();
+}
+window.ans=i=>{
+  if(lk)return;lk=true;const rt=Math.round(performance.now()-t0),it=PAIRS[(idx-1)%PAIRS.length],win=cur[i]===it.ok,bs=document.querySelectorAll('.obtn');
+  try{if(window.logBrainEvent)window.logBrainEvent(win,rt);}catch(e){}
+  if(win){bs[i].style.borderColor='#34d399';score++;streak++;document.getElementById('fb').innerHTML=`<span style="color:#34d399">✔ Верно за ${(rt/1000).toFixed(2)}с! Gf (Логика) повышена.</span>`;}
+  else{bs[i].style.borderColor='#f43f5e';bs.forEach((b,k)=>{if(cur[k]===it.ok)b.style.borderColor='#34d399';});streak=1;document.getElementById('fb').innerHTML=`<span style="color:#f43f5e">✘ Ошибка! Правильный ответ: ${it.ok}</span>`;}
+  document.getElementById('st-lbl').innerText=`Счёт: ${score} • Серия ×${streak}`;
+  setTimeout(nextQ,1200);
+};
+PAIRS.sort(()=>Math.random()-0.5);nextQ();
+</script></body></html>

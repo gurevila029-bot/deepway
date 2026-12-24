@@ -1,0 +1,118 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"><title>НЕЙРО-СИНТЕЗ И АНАЛОГИИ // 999 IQ</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#04050a;color:#f1f5f9;font-family:"Segoe UI",Consolas,sans-serif}
+.top{background:#090b14;border-bottom:1px solid #ef4444;padding:12px 22px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:rgba(255,255,255,0.05);border:1px solid rgba(239,68,68,0.45);color:#fecaca;padding:6px 14px;border-radius:6px;font-weight:700;cursor:pointer;font-size:12px}
+.wrap{max-width:940px;margin:22px auto;background:#090b14;border:1px solid rgba(239,68,68,0.35);border-top:4px solid #ef4444;border-radius:14px;padding:26px}
+.hud{display:flex;justify-content:space-between;font-size:12px;color:#94a3b8;margin-bottom:14px}
+.qbox{background:#111424;border-left:4px solid #fbbf24;padding:18px;border-radius:8px;font-size:15.5px;line-height:1.6;margin-bottom:16px}
+.opts{display:grid;grid-template-columns:1fr;gap:10px}
+.obtn{background:#14192d;border:1px solid rgba(255,255,255,0.12);color:#fff;padding:15px 18px;border-radius:8px;text-align:left;font-weight:700;cursor:pointer;font-size:14.5px;transition:0.15s}
+.obtn:hover{border-color:#fbbf24;background:#1e2642}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <div style="display:flex;gap:8px"><button type="button" class="nbtn" onclick="location.href='index.html?skipIntro=1'">← ГЛАВНОЕ МЕНЮ</button><button type="button" class="nbtn" onclick="location.href='vectors_hub_999.html'">🧭 6 ВЕКТОРОВ</button></div>
+  <b style="color:#fbbf24">⚡ НЕЙРО-СИНТЕЗ И ПЕРЕНОС МОДЕЛЕЙ (Gf • 2 700+ УНИКАЛЬНЫХ СВЯЗОК)</b>
+</div>
+<div class="wrap">
+  <div class="hud"><span>СИНТЕЗИРОВАНО АНАЛОГИЙ: <b id="wn" style="color:#34d399">0</b></span><span id="dom-tag" style="color:#38bdf8;font-weight:800">—</span><span>КЛИК ИЛИ КЛАВИШИ 1–3</span></div>
+  <div class="qbox" id="qb">—</div>
+  <div class="opts" id="opts"></div>
+  <div id="fb" style="margin-top:14px;font-size:14px;font-weight:800;line-height:1.5"></div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+let wins=0,curAns='',curBtns=[],seen=JSON.parse(localStorage.getItem('abyss_synth_seen_332')||'[]'),tmr=null;
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+
+const LAWS=[
+  {src:'ФИЗИКА',law:'Инерция (сохранение вектора движения до приложения внешней силы)',mech:'Использование импульса собеседника для перевода в нужную сторону через согласие («Да, и именно поэтому...»)',bad1:'Лобовое столкновение и жёсткий отказ в ответ на напор',bad2:'Полный уход из контакта без фиксации позиции'},
+  {src:'ТЕРМОДИНАМИКА',law:'Энтропия (рост хаоса в закрытой системе без притока энергии)',mech:'Введение регулярного внешнего аудита, новых правил и свежих данных для поддержания порядка',bad1:'Запрет на любые изменения и изоляция команды от внешнего рынка',bad2:'Ожидание, что структура сама упорядочится со временем'},
+  {src:'БИОЛОГИЯ',law:'Иммунный ответ (выработка антител после малого контакта с патогеном)',mech:'Запуск контролируемого стресс-теста на малом бюджете для выявления уязвимостей до главного запуска',bad1:'Запуск проекта на 100% капитала без предварительных тестов',bad2:'Полный отказ от любых рисков и заморозка развития'},
+  {src:'КИБЕРНЕТИКА',law:'Отрицательная обратная связь (автоматическая коррекция отклонений от цели)',mech:'Внедрение коротких ежедневных замеров метрик с мгновенной правкой курса при малейшем сбое',bad1:'Оценка результатов только один раз в конце года',bad2:'Увеличение давления и штрафов без анализа причин отклонения'},
+  {src:'ХИМИЯ',law:'Катализатор (ускорение реакции в разы без расходования самого вещества)',mech:'Внедрение инструмента или связующего человека, который снимает трение между отделами, не забирая ресурс',bad1:'Удвоение рабочих часов сотрудников при старом процессе',bad2:'Механическое сокращение штата ради экономии'},
+  {src:'МЕХАНИКА',law:'Резонанс (совпадение частоты внешнего воздействия с собственной частотой системы)',mech:'Точечное воздействие в момент пикового интереса или боли аудитории малым усилием',bad1:'Массовая бомбардировка однотипными предложениями в случайное время',bad2:'Попытка продавить решение в момент максимального сопротивления'},
+  {src:'ТЕОРИЯ ГРАФОВ',law:'Узкое горлышко (пропускная способность всей сети ограничена самым слабым звеном)',mech:'Направление 80% ресурса на расшивку одного тормозящего этапа вместо ускорения уже быстрых узлов',bad1:'Ускорение начальных этапов, создающее ещё больший затор в конце',bad2:'Равномерное размазывание бюджета по всем участкам сразу'},
+  {src:'ОПТИКА',law:'Фокусировка линзы (сбор рассеянных лучей в одну точку высокой энергии)',mech:'Концентрация всех усилий на одной ключевой цели в течение 2 недель вместо распыления на 10 задач',bad1:'Параллельный запуск 7 разных направлений одновременно',bad2:'Смена приоритетов каждые два дня'},
+  {src:'ЭКОЛОГИЯ',law:'Симбиоз (взаимовыгодное объединение двух разных видов с непересекающимися ресурсами)',mech:'Партнёрство с игроком, у которого есть твоя целевая аудитория, но нет твоего продукта',bad1:'Прямая ценовая война с прямым конкурентом за одних и тех же клиентов',bad2:'Попытка построить всю инфраструктуру с нуля в одиночку'},
+  {src:'АКУСТИКА',law:'Шумоподавление в противофазе (наложение зеркальной волны для тишины)',mech:'Спокойная, тихая реакция и пауза в ответ на эмоциональную провокацию оппонента',bad1:'Повышение голоса в попытке перекричать оппонента',bad2:'Длинные оправдания на каждую претензию'},
+  {src:'ГЕОЛОГИЯ',law:'Накопление напряжения в разломе (долгая тишина перед резким сдвигом плит)',mech:'Раннее вскрытие накопившихся мелких недовольств до того, как они приведут к внезапному разрыву',bad1:'Игнорирование мелких конфликтов ради сохранения внешней вежливости',bad2:'Попытка замять проблему подарками без решения причины'},
+  {src:'ГИДРОДИНАМИКА',law:'Ламинарный и турбулентный поток (потеря скорости при резких изгибах трубы)',mech:'Упрощение пути клиента и удаление лишних шагов согласования для роста конверсии',bad1:'Добавление дополнительных проверок и анкет на каждом этапе',bad2:'Усиление рекламы при сломанном процессе оформления'}
+];
+
+const TARGETS=[
+  {dom:'ПЕРЕГОВОРЫ',ctx:'в жёстком торге с опытным переговорщиком (бюджет сделки '+r(200,900)+' тыс. ₽)'},
+  {dom:'IT И РАЗРАБОТКА',ctx:'при масштабировании высоконагруженного сервиса на '+r(10,50)+' тыс. пользователей'},
+  {dom:'УПРАВЛЕНИЕ КОМАНДОЙ',ctx:'когда отдел из '+r(6,25)+' человек начинает срывать дедлайны'},
+  {dom:'ФИНАНСЫ И ИНВЕСТИЦИИ',ctx:'при распределении капитала на волатильном рынке'},
+  {dom:'ЛИЧНОЕ ОБЩЕНИЕ',ctx:'при сближении с человеком, у которого высокие личные границы'},
+  {dom:'МАРКЕТИНГ И ПРОДАЖИ',ctx:'при выводе нового продукта на перегретый рынок'},
+  {dom:'КРИЗИС-МЕНЕДЖМЕНТ',ctx:'когда ключевой поставщик или партнёр меняет условия за 24 часа до старта'},
+  {dom:'ОБУЧЕНИЕ И НАВЫКИ',ctx:'когда прогресс в сложном навыке упёрся в плато и перестал расти'},
+  {dom:'ПРОДУКТОВАЯ СТРАТЕГИЯ',ctx:'когда 80% пользователей уходят на втором шаге знакомства с системой'},
+  {dom:'КОНФЛИКТОЛОГИЯ',ctx:'когда в коллективе возникло скрытое противостояние двух лидеров'}
+];
+
+async function nextSynth(){
+  clearTimeout(tmr);document.getElementById('fb').innerText='';
+  let lObj=null,tObj=null,key='',tries=0;
+  do{
+    lObj=pick(LAWS);tObj=pick(TARGETS);
+    key=lObj.src+'|'+tObj.dom+'|'+lObj.law.slice(0,15);
+    tries++;
+  }while(seen.includes(key)&&tries<40);
+
+  seen.push(key);if(seen.length>400)seen.shift();localStorage.setItem('abyss_synth_seen_332',JSON.stringify(seen));
+  document.getElementById('dom-tag').innerText=`[${lObj.src} ➔ ${tObj.dom}]`;
+  const qTxt=`<b>[${lObj.src} ➔ ${tObj.dom}]:</b> В области «${lObj.src}» действует принцип: <i>${lObj.law}</i>.<br>Какое решение ${tObj.ctx} является точным структурным аналогом этого принципа?`;
+  document.getElementById('qb').innerHTML=qTxt;
+
+  curAns=lObj.mech;
+  const allOpts=[lObj.mech,lObj.bad1,lObj.bad2].sort(()=>Math.random()-0.5);
+  const box=document.getElementById('opts');box.innerHTML='';curBtns=[];
+  allOpts.forEach((tx,i)=>{
+    const b=document.createElement('button');b.className='obtn';
+    b.innerText=`${i+1}. ${tx}`;
+    b.onmousedown=e=>{e.preventDefault();pickOpt(tx);};
+    box.appendChild(b);curBtns.push(tx);
+  });
+
+  // Если запущена Ollama Qwen2.5-3B — фоном обогащаем формулировку редкой нестандартной аналогией
+  try{
+    const res=await fetch('http://127.0.0',{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({model:'qwen2.5:3b',prompt:`Придумай 1 редкую задачу на перенос модели из науки в сферу "${tObj.dom}" в формате: Условие ||| Правильный ход ||| Ошибка 1 ||| Ошибка 2. Без воды.`,stream:false})});
+    const d=await res.json();
+    if(d&&d.response&&d.response.includes('|||')){
+      const p=d.response.split('|||').map(x=>x.trim());
+      if(p.length>=4){
+        document.getElementById('qb').innerHTML=`<b>[🧬 ИИ-СИНТЕЗ QWEN ➔ ${tObj.dom}]:</b> ${p[0]}`;
+        curAns=p[1];
+        const aiOpts=[p[1],p[2],p[3]].sort(()=>Math.random()-0.5);
+        box.innerHTML='';curBtns=[];
+        aiOpts.forEach((tx,i)=>{
+          const b=document.createElement('button');b.className='obtn';b.innerText=`${i+1}. ${tx}`;
+          b.onmousedown=e=>{e.preventDefault();pickOpt(tx);};box.appendChild(b);curBtns.push(tx);
+        });
+      }
+    }
+  }catch(e){}
+}
+
+function pickOpt(tx){
+  const fb=document.getElementById('fb');
+  if(tx===curAns){
+    wins++;document.getElementById('wn').innerText=wins;
+    fb.style.color='#34d399';fb.innerText='✔ ТОЧНЫЙ ПЕРЕНОС МОДЕЛИ! Структурная аналогия сработала.';
+    if(window.logBrainEvent)window.logBrainEvent(true,1200);
+    tmr=setTimeout(nextSynth,1300);
+  }else{
+    fb.style.color='#f43f5e';fb.innerText='✘ ОШИБКА ПЕРЕНОСА: этот вариант противоречит механике исходного закона.';
+    if(window.logBrainEvent)window.logBrainEvent(false,1500);
+    tmr=setTimeout(nextSynth,1800);
+  }
+}
+
+document.addEventListener('keydown',e=>{const i=['1','2','3'].indexOf(e.key);if(i>=0&&curBtns[i])pickOpt(curBtns[i]);});
+nextSynth();
+</script></body></html>
+

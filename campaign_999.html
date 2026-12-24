@@ -1,0 +1,146 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>КАРТА МИССИЙ // DEEPWAY</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#060811;color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:76px}
+.top{max-width:820px;margin:12px auto 0;padding:10px 20px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:#111629;border:1px solid #1e293b;color:#e2e8f0;padding:8px 14px;border-radius:12px;font-weight:700;cursor:pointer;font-size:13px}
+.wrap{max-width:820px;margin:10px auto;background:#0e1324;border:1px solid #1e293b;border-top:3px solid #38bdf8;border-radius:22px;padding:24px}
+.chap{margin-bottom:24px}
+.chap-title{font-size:14px;font-weight:800;color:#38bdf8;text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+.nodes{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.lvl{background:#131a31;border:2px solid #243052;border-radius:16px;padding:14px 8px;text-align:center;cursor:pointer;transition:0.15s}
+.lvl:hover{transform:translateY(-2px);border-color:#38bdf8}
+.lvl.done{border-color:#10b981;background:rgba(16,185,129,0.1)}
+.lvl.boss{border-color:#f43f5e;background:rgba(244,63,94,0.12)}
+.lvl.lock{opacity:0.4;cursor:not-allowed}
+.stage{background:#131a31;border:1px solid #243052;border-radius:18px;padding:26px 20px;min-height:150px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin:14px 0;font-size:21px;font-weight:800;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.obtn{background:#151d36;border:2px solid #243052;color:#fff;padding:15px;border-radius:14px;font-weight:800;font-size:15px;cursor:pointer}
+.obtn:hover{border-color:#38bdf8;background:#1c2747}
+@media(max-width:600px){.nodes{grid-template-columns:repeat(3,1fr)}.grid{grid-template-columns:1fr}}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <button type="button" class="nbtn" onclick="location.href='home_999.html'">← На главную</button>
+  <span style="font-size:14px;font-weight:800;color:#fbbf24">🗺️ Карта миссий и Боссы</span>
+</div>
+<div class="wrap">
+  <div id="map-view"></div>
+  <div id="play-view" style="display:none">
+    <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px;font-weight:800">
+      <span id="m-title" style="color:#38bdf8">Миссия</span>
+      <span id="m-timer" style="color:#fbbf24">⏱ 45.0 с</span>
+      <span id="m-prog" style="color:#34d399">0 / 5</span>
+    </div>
+    <div class="stage" id="m-stage">—</div>
+    <div class="grid" id="m-opts"></div>
+    <div id="m-fb" style="margin-top:12px;font-weight:800;text-align:center"></div>
+  </div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+const C_KEY='abyss_campaign_lvl_377';
+let unlocked=Math.max(1,Number(localStorage.getItem(C_KEY)||1));
+
+const MISSIONS=[
+  {id:1,ch:1,n:'Первый шаг',qCount:4,sec:45,mode:'mix1'},
+  {id:2,ch:1,n:'Скобки',qCount:4,sec:45,mode:'br'},
+  {id:3,ch:1,n:'Внимание',qCount:5,sec:40,mode:'str'},
+  {id:4,ch:1,n:'Гео-база',qCount:4,sec:40,mode:'geo'},
+  {id:5,ch:1,n:'👑 БОСС: Страж Порога',qCount:6,sec:45,mode:'boss1',boss:true},
+
+  {id:6,ch:2,n:'Цепочки',qCount:5,sec:45,mode:'ch'},
+  {id:7,ch:2,n:'Физика',qCount:4,sec:45,mode:'phys'},
+  {id:8,ch:2,n:'Прогрессии',qCount:5,sec:40,mode:'seq'},
+  {id:9,ch:2,n:'Анти-блеф',qCount:4,sec:45,mode:'trap'},
+  {id:10,ch:2,n:'👑 БОСС: Мастер Иллюзий',qCount:7,sec:48,mode:'boss2',boss:true},
+
+  {id:11,ch:3,n:'Проценты',qCount:5,sec:40,mode:'pct'},
+  {id:12,ch:3,n:'Двойной счёт',qCount:6,sec:45,mode:'br'},
+  {id:13,ch:3,n:'Турбо-Струп',qCount:7,sec:35,mode:'str'},
+  {id:14,ch:3,n:'Смесь наук',qCount:6,sec:45,mode:'sci'},
+  {id:15,ch:3,n:'👑 БОСС: Архитектор 999',qCount:8,sec:50,mode:'boss3',boss:true}
+];
+
+function renderMap(){
+  document.getElementById('map-view').style.display='block';
+  document.getElementById('play-view').style.display='none';
+  const chNames={1:'Глава 1 • Пробуждение',2:'Глава 2 • Холодный расчёт',3:'Глава 3 • Вершина мастерства'};
+  let html='';
+  [1,2,3].forEach(ch=>{
+    const list=MISSIONS.filter(m=>m.ch===ch);
+    html+=`<div class="chap"><div class="chap-title">${chNames[ch]}</div><div class="nodes">`+list.map(m=>{
+      const isDone=m.id<unlocked, isLock=m.id>unlocked;
+      const cls=`lvl ${isDone?'done':''} ${m.boss?'boss':''} ${isLock?'lock':''}`;
+      const icon=isLock?'🔒':(m.boss?'👑':(isDone?'✔':'⚡'));
+      return `<div class="${cls}" onclick="${isLock?'':`startMission(${m.id})`}"><div style="font-size:22px">${icon}</div><div style="font-size:12px;font-weight:800;margin-top:6px">Ур. ${m.id}</div><div style="font-size:11px;color:#94a3b8;margin-top:2px">${m.n}</div></div>`;
+    }).join('')+`</div></div>`;
+  });
+  document.getElementById('map-view').innerHTML=html;
+}
+
+let curM=null,mDone=0,mLeft=0,mTmr=null,curOk='',curBtns=[];
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+
+function genQ(mode){
+  const pickMode=mode.startsWith('boss')||mode==='mix1'||mode==='sci'?['br','ch','str','seq','pct','geo','phys'][r(0,6)]:mode;
+  if(pickMode==='br'){const a=r(6,18),b=r(4,12),c=r(2,4),d=r(5,16),ok=(a+b)*c-d;return{q:`(${a} + ${b}) × ${c} − ${d} = ?`,ok:String(ok),w:[String(ok+10),String(ok-c),String(ok+4)]};}
+  if(pickMode==='ch'){const a=r(4,11),b=r(3,7),c=r(4,10),d=r(2,5),ok=a*b+c*d;return{q:`${a} × ${b} + ${c} × ${d} = ?`,ok:String(ok),w:[String(ok+10),String(ok-b),String(ok+3)]};}
+  if(pickMode==='str'){const cols=[{n:'КРАСНЫЙ',h:'#ef4444'},{n:'СИНИЙ',h:'#38bdf8'},{n:'ЗЕЛЁНЫЙ',h:'#10b981'},{n:'ЖЁЛТЫЙ',h:'#fbbf24'}];const i=r(0,3),w=(i+r(1,3))%4;return{q:`Цвет шрифта: <span style="color:${cols[i].h};font-size:32px">${cols[w].n}</span>`,ok:cols[i].n,w:cols.filter((_,x)=>x!==i).map(c=>c.n)};}
+  if(pickMode==='seq'){const s=r(4,20),d=r(4,11),ok=s+3*d;return{q:`Ряд: ${s} → ${s+d} → ${s+2*d} → ?`,ok:String(ok),w:[String(ok+2),String(ok+d),String(ok-3)]};}
+  if(pickMode==='pct'){const p=[10,20,25,50][r(0,3)],n=r(2,10)*20,ok=(n*p)/100;return{q:`Сколько будет ${p}% от ${n}?`,ok:String(ok),w:[String(ok+10),String(ok+5),String(Math.max(1,ok-5))]};}
+  if(pickMode==='geo')return[{q:'Столица Австралии?',ok:'Канберра',w:['Сидней','Мельбурн','Перт']},{q:'Самое глубокое озеро мира?',ok:'Байкал',w:['Верхнее','Виктория','Танганьика']}][r(0,1)];
+  if(pickMode==='phys')return[{q:'На вершине горы вода закипит...',ok:'Ниже 100°C',w:['Выше 120°C','Ровно при 100°C','Не закипит']},{q:'Почему металл на морозе кажется холоднее дерева?',ok:'Выше теплопроводность',w:['Он холоднее воздуха','Меньше плотность','Выше масса']}][r(0,1)];
+  return{q:'Опрос 500 оставшихся клиентов дал 98% восторга, но выручка падает. Почему?',ok:'Не опрошены ушедшие клиенты',w:['Клиенты соврали','Мало вопросов','Нужна скидка']};
+}
+
+window.startMission=id=>{
+  curM=MISSIONS.find(x=>x.id===id);
+  mDone=0;mLeft=curM.sec;
+  document.getElementById('map-view').style.display='none';
+  document.getElementById('play-view').style.display='block';
+  document.getElementById('m-title').innerText=`Ур. ${curM.id}: ${curM.n}`;
+  clearInterval(mTmr);
+  mTmr=setInterval(()=>{
+    mLeft=Math.max(0,mLeft-0.1);
+    document.getElementById('m-timer').innerText=`⏱ ${mLeft.toFixed(1)} с`;
+    if(mLeft<=0){clearInterval(mTmr);alert('⏳ Время вышло! Попробуй пройти миссию быстрее.');renderMap();}
+  },100);
+  nextMQ();
+};
+
+function nextMQ(){
+  document.getElementById('m-prog').innerText=`${mDone} / ${curM.qCount}`;
+  if(mDone>=curM.qCount){
+    clearInterval(mTmr);
+    if(curM.id===unlocked){unlocked++;localStorage.setItem(C_KEY,String(unlocked));}
+    if(curM.boss){
+      const l=JSON.parse(localStorage.getItem('abyss_leagues_ach_344')||'{"rp":100}');
+      l.rp=(Number(l.rp)||100)+100;localStorage.setItem('abyss_leagues_ach_344',JSON.stringify(l));
+    }
+    if(window.logBrainEvent)window.logBrainEvent(true,1100);
+    alert(curM.boss?`🏆 ПОБЕДА НАД БОССОМ! Открыта следующая глава + бонус 100 RP!`:`✔ Миссия «${curM.n}» пройдена!`);
+    renderMap();return;
+  }
+  const it=genQ(curM.mode);
+  curOk=it.ok;
+  document.getElementById('m-stage').innerHTML=it.q;
+  const all=[it.ok,...it.w].sort(()=>Math.random()-0.5);
+  curBtns=all;
+  document.getElementById('m-opts').innerHTML=all.map((tx,i)=>`<button class="obtn" onclick="ansM(${i})">[${i+1}] ${tx}</button>`).join('');
+}
+
+window.ansM=i=>{
+  const fb=document.getElementById('m-fb');
+  if(curBtns[i]===curOk){
+    mDone++;fb.style.color='#34d399';fb.innerText='✔ Точно!';
+    if(window.logBrainEvent)window.logBrainEvent(true,1000);
+    setTimeout(()=>{fb.innerText='';nextMQ();},350);
+  }else{
+    mLeft=Math.max(0,mLeft-4);
+    fb.style.color='#f43f5e';fb.innerText='✘ Ошибка! (−4 секунды)';
+    if(window.logBrainEvent)window.logBrainEvent(false,1500);
+    setTimeout(()=>{fb.innerText='';nextMQ();},500);
+  }
+};
+
+document.addEventListener('keydown',e=>{const i=['1','2','3','4'].indexOf(e.key);if(i>=0&&curM&&curBtns[i])ansM(i);});
+renderMap();
+</script></body></html>

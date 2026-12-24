@@ -1,0 +1,35 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>DEEPWAY // СИМУЛЯТОР ФЕЙНМАНА 999 IQ</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#02040a;color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}
+.top{max-width:880px;margin:14px auto 0;padding:10px 20px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:#0e1324;border:1px solid #1e293b;color:#e2e8f0;padding:8px 14px;border-radius:12px;font-weight:800;cursor:pointer;font-size:13px}
+.wrap{max-width:880px;margin:10px auto;background:#0a0e1c;border:1.5px solid #1e293b;border-top:3px solid #34d399;border-radius:22px;padding:24px}
+.box{background:#070b15;border:1.5px solid #243052;border-radius:16px;padding:18px;margin:10px 0}
+textarea{background:#090d1a;border:1.5px solid #34d399;color:#fff;padding:12px 14px;border-radius:11px;font-size:14.5px;outline:none;width:100%;margin-top:10px}
+</style></head><body>
+<div class="top"><button type="button" class="nbtn" onclick="location.href='home_999.html'">← На главную</button><div style="font-size:13px;font-weight:900;color:#34d399">🎓 Техника Фейнмана</div></div>
+<div class="wrap"><div id="fn-body"></div></div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+const CONCEPTS=[
+  {term:'Сложный процент',ban:['сложн','процент'],keys:['прибыл','доход','снежн','ком','начисл','раст','увелич','поверх'],ideal:'Эффект снежного кома: когда прибыль сама начинает приносить новую прибыль, ускоряя рост.'},
+  {term:'Эффект Даннинга-Крюгера',ban:['даннинг','крюгер'],keys:['опыт','знан','уверен','новичок','ошиб','поним','переоцен','мало'],ideal:'Когда новичок почти ничего не знает, но считает себя экспертом, так как не видит своих пробелов.'},
+  {term:'Кривая забывания Эббингауза',ban:['эббингауз','кривая'],keys:['памят','повтор','врем','стир','мозг','интервал','час'],ideal:'Мозг быстро стирает новые факты, но повтор в нужный момент закрепляет их навсегда.'}
+];
+let idx=0,t0=0;
+function renderF(){
+  const c=CONCEPTS[idx%CONCEPTS.length];
+  document.getElementById('fn-body').innerHTML='<div class="box"><div style="font-size:12px;color:#38bdf8;font-weight:900">ОБЪЯСНИ ПРОСТЫМИ СЛОВАМИ БЕЗ ЗАУМНЫХ ТЕРМИНОВ:</div><h2 style="margin:8px 0;color:#fde047">«'+c.term+'»</h2><textarea id="fn-inp" rows="3" placeholder="Это когда..."></textarea><button type="button" onclick="checkFeynman()" style="margin-top:10px;background:linear-gradient(90deg,#34d399,#38bdf8);border:none;color:#04060e;padding:11px 22px;border-radius:10px;font-weight:900;cursor:pointer">🔍 Проверить ясность ▶</button><div id="fn-fb" style="margin-top:12px;font-size:13.5px"></div></div>';
+  t0=performance.now();
+}
+window.checkFeynman=()=>{
+  const txt=(document.getElementById('fn-inp').value||'').trim().toLowerCase();
+  if(txt.length<12){alert('Напиши чуть подробнее.');return;}
+  const c=CONCEPTS[idx%CONCEPTS.length],taut=c.ban.filter(b=>txt.includes(b)).length,hits=c.keys.filter(k=>txt.includes(k)).length;
+  const score=Math.min(100,Math.max(20,45+hits*20-taut*22+(txt.length>40?15:0))),win=score>=65;
+  try{if(window.logBrainEvent)window.logBrainEvent(win,Math.max(800,Math.round(performance.now()-t0)));}catch(e){}
+  document.getElementById('fn-fb').innerHTML='<div style="background:#131a31;border:1px solid '+(win?'#34d399':'#fbbf24')+';padding:12px;border-radius:11px"><b style="color:'+(win?'#34d399':'#fde047')+'">Ясность мысли: '+score+'%</b><br><div style="margin-top:6px;color:#cbd5e1"><b>Эталон простоты:</b> '+c.ideal+'</div><button type="button" onclick="idx++;renderF()" style="margin-top:8px;background:#38bdf8;border:none;color:#04060e;padding:6px 13px;border-radius:8px;font-weight:900;cursor:pointer">Дальше ▶</button></div>';
+};
+renderF();
+</script></body></html>

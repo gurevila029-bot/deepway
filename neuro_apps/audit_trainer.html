@@ -1,0 +1,55 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; }
+  body { background: #07070b; color: #f3f4f6; font-family: 'Segoe UI', sans-serif; padding: 18px; display: flex; flex-direction: column; height: 100vh; justify-content: center; }
+  .card { background: #0f0f16; border: 1px solid #ef4444; padding: 20px; }
+  .title { color: #ef4444; font-size: 13px; font-weight: 900; margin-bottom: 10px; }
+  .story { font-size: 14px; line-height: 1.5; background: #151520; border-left: 3px solid #a855f7; padding: 12px; margin-bottom: 14px; }
+  .opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .opt { background: #161522; border: 1px solid #3f2247; color: #e5e7eb; padding: 12px; font-size: 12px; font-weight: bold; cursor: pointer; text-align: left; }
+  .opt:hover { border-color: #ef4444; background: #261218; color: #fff; }
+  #res { margin-top: 14px; font-size: 13px; font-weight: bold; min-height: 22px; color: #38bdf8; }
+</style>
+<style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head>
+<body>
+<div class="card">
+  <div class="title">НЕЙРО-МОДУЛЬ #03 // МЕТА-АУДИТ КОГНИТИВНЫХ ИСКАЖЕНИЙ</div>
+  <div id="story" class="story">Загрузка...</div>
+  <div class="opts" id="opts"></div>
+  <div id="res">Определи, какая ошибка мышления сработала в этой ситуации:</div>
+</div>
+<script>
+const cases = [
+  { s: "Человек вложил 50 000 ₽ в убыточный проект, видит, что он тонет, но говорит: «Жалко уже вложенных денег, докину ещё 30 000 ₽, вдруг отобьётся!»", ok: 0, opts: ["Ловушка невозвратных затрат", "Ошибка выжившего", "Эффект ореола", "Иллюзия прозрачности"] },
+  { s: "Знакомый читает про миллиардера, бросившего вуз, и решает тоже бросить учёбу: «Все великие так делали, значит у меня 100% выйдет!»", ok: 1, opts: ["Ошибка атрибуции", "Ошибка выжившего", "Эффект Даннинга-Крюгера", "Предвзятость подтверждения"] },
+  { s: "После одной грубой фразы соседа в лифте ты делаешь вывод: «Он вообще по жизни злой и подлый человек», не зная, что у него 5 минут назад случилась беда.", ok: 2, opts: ["Эффект якоря", "Предвзятость статус-кво", "Фундаментальная ошибка атрибуции", "Эффект Зейгарник"] }
+];
+let idx = 0;
+function load() {
+  const c = cases[idx % cases.length];
+  document.getElementById('story').innerText = c.s;
+  const box = document.getElementById('opts'); box.innerHTML = '';
+  c.opts.forEach((o, i) => {
+    const b = document.createElement('button'); b.className = 'opt'; b.innerText = o;
+    b.onclick = () => {
+      if (i === c.ok) { document.getElementById('res').innerHTML = '<span style="color:#10b981;">✔ ТОЧНЫЙ ДИАГНОЗ!</span>'; idx++; setTimeout(load, 1100); }
+      else { document.getElementById('res').innerHTML = '<span style="color:#ef4444;">✘ НЕВЕРНО! Подумай глубже.</span>'; }
+    };
+    box.appendChild(b);
+  });
+}
+load();
+</script>
+<script src="neuro_universal_boost.js"></script><button onclick="location.href='../neuro_dashboard_3d.html'" style="position:fixed;bottom:14px;right:14px;z-index:99999;background:#0369a1;color:#fff;border:1px solid #38bdf8;padding:8px 14px;font-weight:900;font-size:12px;cursor:pointer;border-radius:5px;box-shadow:0 4px 16px rgba(2,132,199,0.5)">🧬 3D-ЦЕНТР МОЗГА</button><script src="neuro_brain_engine_v125.js"></script><script src="neuro_curriculum_v141.js"></script></body>
+</html>
+
+
+
+
+
+
+
+

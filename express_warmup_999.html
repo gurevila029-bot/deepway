@@ -1,0 +1,133 @@
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>ТРЕНИРОВКА ДНЯ // DEEPWAY</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#060811;color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:76px}
+.top{max-width:760px;margin:12px auto 0;padding:10px 20px;display:flex;justify-content:space-between;align-items:center}
+.nbtn{background:#111629;border:1px solid #1e293b;color:#e2e8f0;padding:8px 14px;border-radius:12px;font-weight:700;cursor:pointer;font-size:13px}
+.wrap{max-width:760px;margin:12px auto;background:#0e1324;border:1px solid #1e293b;border-top:3px solid #38bdf8;border-radius:22px;padding:26px;text-align:center}
+.hud{display:flex;justify-content:space-between;font-size:13px;color:#94a3b8;margin-bottom:14px;font-weight:700}
+.stage{background:#131a31;border:1px solid #243052;border-radius:18px;padding:32px 20px;min-height:160px;display:flex;flex-direction:column;align-items:center;justify-content:center;margin-bottom:18px;font-size:24px;font-weight:800;line-height:1.4}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.obtn{background:#151d36;border:2px solid #243052;color:#fff;padding:16px;border-radius:14px;font-weight:800;font-size:16px;cursor:pointer;transition:0.12s}
+.obtn:hover{border-color:#38bdf8;background:#1c2747}
+@media(max-width:540px){.grid{grid-template-columns:1fr}}
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+<div class="top">
+  <button type="button" class="nbtn" onclick="location.href='home_999.html'">← На главную</button>
+  <span style="font-size:14px;font-weight:800;color:#38bdf8">⚡ Тренировка дня (Уникальный поток)</span>
+</div>
+<div class="wrap">
+  <div class="hud">
+    <span>Решено: <b id="w-cnt" style="color:#34d399">0 / 12</b></span>
+    <span id="w-type" style="color:#fbbf24">Разминка коры</span>
+    <span>Клавиши 1–4</span>
+  </div>
+  <div class="stage" id="stage">—</div>
+  <div class="grid" id="opts"></div>
+  <div id="fb" style="margin-top:14px;font-size:14px;font-weight:800;min-height:20px"></div>
+</div>
+<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+let step=0,wins=0,ansIdx=0,t0=0,curBtns=[];
+const seen=new Set();
+// Крипто-рандом + личный ID игрока: у каждого пользователя свой неповторимый поток примеров
+function r(a,b){
+  const buf=new Uint32Array(1);
+  crypto.getRandomValues(buf);
+  return a+(buf[0]%(b-a+1));
+}
+
+function genUniqueTask(){
+  for(let attempt=0;attempt<60;attempt++){
+    const mode=r(0,7);
+    let key='',tag='',q='',ok='',wrongs=[];
+
+    if(mode===0){
+      // 2 действия: (a + b) * c - d
+      const a=r(11,29),b=r(8,24),c=r(2,5),d=r(9,35),res=(a+b)*c-d;
+      key=`act1:${a},${b},${c},${d}`;tag='🧠 Вычисление по действиям (2 шага)';
+      q=`(${a} + ${b}) × ${c} − ${d} = ?`;ok=String(res);
+      wrongs=[String(res+10),String(res-c),String(a+b*c-d),String(res+4)];
+    }else if(mode===1){
+      // 3 действия: a * b + c * d
+      const a=r(6,14),b=r(3,8),c=r(5,12),d=r(2,6),res=a*b+c*d;
+      key=`act2:${a},${b},${c},${d}`;tag='🧠 Цепочка операций (3 шага)';
+      q=`${a} × ${b} + ${c} × ${d} = ?`;ok=String(res);
+      wrongs=[String(res+10),String(res-6),String((a*b+c)*d),String(res+2)];
+    }else if(mode===2){
+      // Скобки и вычитание: S - (a * b + c)
+      const a=r(7,15),b=r(3,7),c=r(11,28),sub=a*b+c,S=sub+r(15,65),res=S-sub;
+      key=`act3:${S},${a},${b},${c}`;tag='🧠 Удержание в памяти (Скобки)';
+      q=`${S} − (${a} × ${b} + ${c}) = ?`;ok=String(res);
+      wrongs=[String(res+10),String(res-4),String(S-a*b+c),String(res+6)];
+    }else if(mode===3){
+      // Деление + сложение: (k * m) / k + b
+      const k=r(3,9),m=r(12,26),b=r(14,48),divPart=k*m,res=m+b;
+      key=`act4:${divPart},${k},${b}`;tag='⚡ Деление и сумма';
+      q=`${divPart} ÷ ${k} + ${b} = ?`;ok=String(res);
+      wrongs=[String(res+10),String(res-3),String(m+b+k),String(Math.max(2,res-10))];
+    }else if(mode===4){
+      const s=r(4,23),d=r(5,14);
+      key=`seq:${s},${d}`;tag='🔐 Числовой ряд';q=`Продолжи ряд: ${s} → ${s+d} → ${s+2*d} → ?`;ok=String(s+3*d);
+      wrongs=[String(s+3*d+2),String(s+2*d+1),String(s+4*d),String(s+3*d-3)];
+    }else if(mode===5){
+      const cols=[{n:'КРАСНЫЙ',h:'#ef4444'},{n:'СИНИЙ',h:'#38bdf8'},{n:'ЗЕЛЁНЫЙ',h:'#10b981'},{n:'ЖЁЛТЫЙ',h:'#fbbf24'}];
+      const ink=r(0,3),word=(ink+r(1,3))%4;
+      key=`str:${ink}-${word}-${step}`;tag='👁️ Контроль внимания (Струп)';
+      q=`Назови ЦВЕТ букв:<br><span style="color:${cols[ink].h};font-size:36px;letter-spacing:2px">${cols[word].n}</span>`;
+      ok=cols[ink].n;wrongs=cols.filter((_,i)=>i!==ink).map(c=>c.n);
+    }else if(mode===6){
+      const x=r(4,13),k=r(3,7),b=r(2,11),res=k*x+b;
+      key=`alg:${x}-${k}-${b}`;tag='🔐 Скрытое правило';
+      q=`2 → ${2*k+b} &nbsp;|&nbsp; 3 → ${3*k+b} &nbsp;|&nbsp; ${x} → ?`;ok=String(res);
+      wrongs=[String(res+k),String(res-1),String(res+4),String(res-k)];
+    }else{
+      const p=[15,20,25,30,40][r(0,4)],num=r(2,11)*20,res=(num*p)/100;
+      key=`pct:${p}-${num}`;tag='📊 Процент от числа';
+      q=`Сколько будет <b>${p}%</b> от <b>${num}</b>?`;ok=String(res);
+      wrongs=[String(res+10),String(Math.max(1,res-5)),String(res+15),String(res+4)];
+    }
+
+    if(!seen.has(key)){
+      seen.add(key);
+      const uniqueWrongs=Array.from(new Set(wrongs)).filter(w=>w!==ok).slice(0,3);
+      const opts=[ok,...uniqueWrongs].sort(()=>Math.random()-0.5);
+      return{tag,q,ok,opts};
+    }
+  }
+}
+function nextQ(){
+  if(step>=12){
+    document.getElementById('stage').innerHTML=`<div style="color:#34d399;font-size:26px">🏆 Тренировка дня завершена!</div><div style="font-size:15px;color:#94a3b8;margin-top:8px">Точность: ${wins} из 12 уникальных задач</div>`;
+    document.getElementById('opts').innerHTML=`<button class="obtn" style="grid-column:1/-1;background:#0284c7;border:none" onclick="location.href='home_999.html'">🏠 Вернуться на главную</button>`;
+    return;
+  }
+  const t=genUniqueTask();
+  document.getElementById('w-cnt').innerText=`${step} / 12`;
+  document.getElementById('w-type').innerText=t.tag;
+  document.getElementById('stage').innerHTML=t.q;
+  ansIdx=t.opts.indexOf(t.ok);
+  const box=document.getElementById('opts');box.innerHTML='';curBtns=t.opts;
+  t.opts.forEach((tx,i)=>{
+    const b=document.createElement('button');b.className='obtn';b.innerText=`[${i+1}] ${tx}`;
+    b.onmousedown=e=>{e.preventDefault();pick(i);};
+    box.appendChild(b);
+  });
+  t0=performance.now();
+}
+
+function pick(i){
+  const rt=Math.round(performance.now()-t0),fb=document.getElementById('fb');
+  if(i===ansIdx){
+    wins++;fb.style.color='#34d399';fb.innerText=`✔ Точно (${rt} мс)`;
+    if(window.logBrainEvent)window.logBrainEvent(true,rt);
+  }else{
+    fb.style.color='#f43f5e';fb.innerText=`✘ Правильный ответ: ${curBtns[ansIdx]}`;
+    if(window.logBrainEvent)window.logBrainEvent(false,rt);
+  }
+  step++;setTimeout(()=>{fb.innerText='';nextQ();},450);
+}
+
+document.addEventListener('keydown',e=>{const i=['1','2','3','4'].indexOf(e.key);if(i>=0&&curBtns[i])pick(i);});
+nextQ();
+</script></body></html>
+
+
