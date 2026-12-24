@@ -1,104 +1,73 @@
-﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>DEEPWAY // ОМЕГА-ПРОФАЙЛЕР 9999 IQ</title>
+﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>DEEPWAY // ОМЕГА-ПРОФАЙЛЕР 15/15 (105%)</title>
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#02040a;color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
+*{box-sizing:border-box}body{margin:0;background:#02040a;color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}
 #unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}
-.top{max-width:900px;margin:14px auto 0;padding:10px 20px;display:flex;justify-content:space-between;align-items:center}
+.top{max-width:940px;margin:14px auto 0;padding:10px 20px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
 .nbtn{background:#0e1324;border:1px solid #1e293b;color:#e2e8f0;padding:8px 14px;border-radius:12px;font-weight:800;cursor:pointer;font-size:13px}
-.wrap{max-width:900px;margin:10px auto;background:#0a0e1c;border:1.5px solid #1e293b;border-top:3px solid #f43f5e;border-radius:22px;padding:24px}
-.tabs{display:flex;gap:7px;flex-wrap:wrap;margin:10px 0 14px}
-.tbtn{background:#131a31;border:1.5px solid #243052;color:#cbd5e1;padding:8px 12px;border-radius:10px;font-size:12px;font-weight:800;cursor:pointer}
+.wrap{max-width:940px;margin:10px auto;background:#0a0e1c;border:1.5px solid #1e293b;border-top:3px solid #f43f5e;border-radius:22px;padding:22px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0 16px}
+.tbtn{background:#131a31;border:1.5px solid #243052;color:#cbd5e1;padding:7px 11px;border-radius:10px;font-size:11.5px;font-weight:800;cursor:pointer}
 .tbtn.act{background:#f43f5e;color:#fff;border-color:#f43f5e}
-.sig-card{background:#070b15;border:1.5px solid #243052;border-left:4px solid #f43f5e;border-radius:15px;padding:18px;margin:10px 0;line-height:1.5}
+.sig-card{background:#070b15;border:1.5px solid #243052;border-left:4px solid #f43f5e;border-radius:15px;padding:18px;margin:10px 0;line-height:1.5;display:block!important}
 .opts{display:grid;gap:9px;margin-top:12px}
-.obtn{background:#12192e;border:1.5px solid #243052;color:#fff;padding:14px 16px;border-radius:13px;font-weight:700;font-size:14px;cursor:pointer;text-align:left}
+.obtn{background:#12192e;border:1.5px solid #243052;color:#fff;padding:13px 15px;border-radius:13px;font-weight:700;font-size:13.5px;cursor:pointer;text-align:left}
 .obtn:hover{border-color:#f43f5e;background:#1f1629}
 </style></head><body>
-<div class="top"><button type="button" class="nbtn" onclick="location.href='home_999.html'">← На главную</button><div style="font-size:13px;font-weight:900;color:#fda4af" id="pf-hud">🕵️ 12/12 Контуров • Точность: 100%</div><button type="button" id="arb-heat-btn" onclick="resetArbHeat()" class="nbtn" style="border-color:#34d399;color:#34d399;font-size:12px">🛡️ Перегрев: 0% (Сброс)</button></div>
+<div class="top"><button type="button" class="nbtn" onclick="location.href='home_999.html'">← На главную</button><div style="display:flex;gap:8px;align-items:center"><div style="font-size:13px;font-weight:900;color:#fde047" id="pf-hud">🕵️ 15/15 Контуров · Точность: 105%</div><button type="button" id="arb-heat-btn" onclick="resetArbHeat()" class="nbtn" style="border-color:#34d399;color:#34d399;font-size:12px">🛡️ Перегрев: 0% (Сброс)</button></div></div>
 <div class="wrap">
-  <div style="font-size:11px;font-weight:900;color:#f43f5e;letter-spacing:1.1px">🕵️ ОМЕГА-ПРОФАЙЛЕР 9999 IQ • МАТЕМАТИКА + ПСИХОЛОГИЯ ПОВЕДЕНИЯ</div>
+  <div style="font-size:11px;font-weight:900;color:#f43f5e;letter-spacing:1.1px">🌌 ОМЕГА-ПРОФАЙЛЕР 9999 IQ • ПОЛНЫЙ ПРЕДЕЛ 15/15 КОНТУРОВ (ЭФФЕКТ 105%)</div>
   <div class="tabs">
-    <button type="button" class="tbtn act" id="pt-mot" onclick="setPfTab('mot')">🎭 Вычисление мотивов</button>
-    <button type="button" class="tbtn" id="pt-fat" onclick="setPfTab('fat')">🔋 Усталость и ресурс</button>
-    <button type="button" class="tbtn" id="pt-traj" onclick="setPfTab('traj')">🧭 Прогноз шага (Байес)</button>
-    <button type="button" class="tbtn" id="pt-calc" onclick="setPfTab('calc')">🧮 Калькулятор-Сканер</button><button type="button" class="tbtn" id="pt-msg" onclick="setPfTab('msg')">💬 Декодер Переписок</button><button type="button" class="tbtn" id="pt-lie" onclick="setPfTab('lie')">🕵️ Детектор нестыковок</button><button type="button" class="tbtn" id="pt-neg" onclick="setPfTab('neg')">⚔️ Дуэль переговоров</button><button type="button" class="tbtn" id="pt-net" onclick="setPfTab('net')">🕸️ Граф связей</button><button type="button" class="tbtn" id="pt-game" onclick="setPfTab('game')">♟️ Теория игр</button><button type="button" class="tbtn" id="pt-mem" onclick="setPfTab('mem')">🧬 Когнит-вирусы</button><button type="button" class="tbtn" id="pt-arb" onclick="setPfTab('arb')">🛡️ Арбитр</button><button type="button" class="tbtn" id="pt-mat" onclick="setPfTab('mat')">📚 Матрица</button>
+    <button type="button" class="tbtn act" id="pt-mot" onclick="setPfTab('mot')">🎭 Мотивы</button>
+    <button type="button" class="tbtn" id="pt-fat" onclick="setPfTab('fat')">🔋 Усталость</button>
+    <button type="button" class="tbtn" id="pt-traj" onclick="setPfTab('traj')">🧭 Байес</button>
+    <button type="button" class="tbtn" id="pt-calc" onclick="setPfTab('calc')">🧮 Сканер</button>
+    <button type="button" class="tbtn" id="pt-msg" onclick="setPfTab('msg')">💬 Переписки</button>
+    <button type="button" class="tbtn" id="pt-lie" onclick="setPfTab('lie')">🕵️ Нестыковки</button>
+    <button type="button" class="tbtn" id="pt-neg" onclick="setPfTab('neg')">⚔️ Переговоры</button>
+    <button type="button" class="tbtn" id="pt-net" onclick="setPfTab('net')">🕸️ Граф связей</button>
+    <button type="button" class="tbtn" id="pt-game" onclick="setPfTab('game')">♟️ Теория игр</button>
+    <button type="button" class="tbtn" id="pt-mem" onclick="setPfTab('mem')">🧬 Когнит-вирусы</button>
+    <button type="button" class="tbtn" id="pt-arb" onclick="setPfTab('arb')">🛡️ Арбитр</button>
+    <button type="button" class="tbtn" id="pt-ref" onclick="setPfTab('ref')">🪞 Рефлексия 2.0</button>
+    <button type="button" class="tbtn" id="pt-lat" onclick="setPfTab('lat')">⚡ Латерал-взлом</button>
+    <button type="button" class="tbtn" id="pt-env" onclick="setPfTab('env')">🏛️ Инженерия среды</button>
+    <button type="button" class="tbtn" id="pt-mat" onclick="setPfTab('mat')">📚 Матрица</button>
   </div>
-  <div id="pf-body"></div>
-</div>
-<script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
+  <div id="pf-body" style="display:block;min-height:180px"></div>
+</div><script src="neuro_apps/neuro_brain_engine_v125.js"></script><script>
 const NAMES=['Алексей','Дмитрий','Максим','Артём','Кирилл','Игорь','Сергей','Олег','Виктор','Денис'];
-const PLACES=['в торговом центре на другом конце города','на вокзале в 15 км от офиса','в аэропорту','в банке в соседнем районе'];
-const SCENARIOS={
-  mot:[
-    {sig:'Собеседник говорит спокойно, но при вопросе о конкретном сроке внезапно начинает хвалить твои успехи и торопит с решением «прямо сейчас».',q:'Вычисли скрытый мотив по отклонению от базовой линии:',ok:'Маскировка слабого места в сроках/условиях через лесть и искусственный дефицит времени',w:['Искреннее восхищение без всякого расчёта','Случайная забывчивость','Желание сэкономить твоё время из альтруизма'],exp:'Увод от фактов в эмоции и спешку строго на одном вопросе указывает на главную уязвимость сделки.'},
-    {sig:'В споре оппонент не отвечает на главный аргумент, а цепляется к оговорке и обвиняет тебя в неуважении, переводя разговор на твою личность.',q:'Какой психологический приём и мотив за этим стоят?',ok:'Перехват инициативы через инверсию вины (DARVO), чтобы уйти от поражения по фактам',w:['Забота о чистоте твоей речи','Попытка помочь сформулировать мысль','Полное согласие с аргументами'],exp:'Переход на личность в ответ на факты — маркер отсутствия аргументов по существу.'}
-  ],
-  fat:[
-    {sig:'Человек работает 6-й час подряд. За 30 минут время ответа выросло с 2 до 5 сек, появились переспросы простых деталей, решения стали шаблонными.',q:'Вычисли состояние и остаток ресурса префронтальной коры:',ok:'Острое когнитивное истощение (ресурс < 20%): мозг на автопилоте, риск ошибки вырос в 4 раза',w:['Пик сверхпродуктивности','Прилив свежих сил','Абсолютное спокойствие и высокая точность'],exp:'Замедление реакции в 2.5 раза + потеря деталей = индикатор истощения рабочей памяти.'},
-    {sig:'После конфликта человек внешне улыбается, но отвечает односложно («Да», «Нормально»), избегает взгляда и сжимает челюсти.',q:'Вычисли реальное внутреннее состояние:',ok:'Высокий подавленный стресс/гнев (неконгруэнтность) — риск резкого срыва или саботажа',w:['Полное расслабление и радость','Глубокий сон на ходу','Абсолютное согласие'],exp:'Несовпадение вежливых слов и зажатого тела указывает на подавленное напряжение.'}
-  ],
-  neg:[
-    {sig:'«Либо ты соглашаешься на мои условия прямо сейчас, либо я ухожу к конкурентам и ты останешься ни с чем!»',q:'Твой ход против ложного ультиматума:',ok:'«Я ценю наше общение, но в спешке решений не принимаю. Если нужно решить за 5 минут — не задерживаю.»',w:['«Подожди, не уходи! Согласен на любые условия!»','«Да кому ты нужен, у конкурентов хуже!»','«Ты поступаешь нечестно, мне обидно!»'],exp:'Готовность спокойно отпустить сделку мгновенно обнуляет блеф.'},
-    {sig:'«После всего, что я для тебя сделал, ты просто обязан пойти мне навстречу без лишних вопросов!»',q:'Твой ход против давления на чувство вины:',ok:'«Я благодарен за прошлую помощь, но этот вопрос давай решим по честным цифрам для нас обоих.»',w:['«Да, я в долгу, делаю как скажешь»','«Ты сам ничего нормального не делал!»','Молча согласиться, но сделать по-своему'],exp:'Разделение прошлой благодарности и текущей сделки лишает манипулятора рычага вины.'}
-  ]
+const PLACES=['в ТЦ на другом конце города','на вокзале в 15 км','в аэропорту','в банке соседнего района'];
+const DB={
+  mot:[{t:'🎭 ВЫЧИСЛЕНИЕ СКРЫТЫХ МОТИВОВ',c:'#f43f5e',s:'Собеседник говорит спокойно, но на вопросе о сроках резко начинает хвалить тебя и торопит с подписью «прямо сейчас».',q:'Вычисли мотив по отклонению от базовой линии:',ok:'Маскировка слабого места в сроках через лесть и искусственный дефицит времени',w:['Искреннее восхищение без расчёта','Случайная забывчивость','Желание сэкономить твоё время'],exp:'Увод от фактов в эмоции на одном вопросе указывает на уязвимость.'}],
+  fat:[{t:'🔋 ОЦЕНКА УСТАЛОСТИ И РЕСУРСА',c:'#fbbf24',s:'Человек работает 6-й час: время ответа выросло с 2 до 5 сек, появились переспросы деталей, решения стали шаблонными.',q:'Определи состояние префронтальной коры:',ok:'Острое истощение (ресурс <20%): мозг на автопилоте, риск грубой ошибки вырос в 4 раза',w:['Пик сверхпродуктивности','Прилив свежих сил','Абсолютное спокойствие'],exp:'Замедление реакции в 2.5 раза + потеря деталей = истощение рабочей памяти.'}],
+  neg:[{t:'⚔️ ДУЭЛЬ ПЕРЕГОВОРОВ 1 НА 1',c:'#f43f5e',s:'«Либо ты соглашаешься на мои условия прямо сейчас, либо я ухожу к конкурентам и ты останешься ни с чем!»',q:'Твой ход против ложного ультиматума:',ok:'«Ценю общение, но в спешке решений не принимаю. Если нужно решить за 5 минут — не задерживаю.»',w:['«Подожди, согласен на любые условия!»','«Да кому ты нужен, у конкурентов хуже!»','«Ты поступаешь нечестно, мне обидно!»'],exp:'Готовность спокойно отпустить сделку мгновенно обнуляет блеф.'}],
+  game:[{t:'♟️ МАТРИЦА ТЕОРИИ ИГР 2×2 (НЭШ)',c:'#c084fc',s:'Матрица [Вы, Враг]: при атаке враг берёт [+4,-3], при мире [+2,+2]. Его доминирующая стратегия — давить и забирать +4.',q:'Как перестроить матрицу, чтобы эгоисту стало выгодно сотрудничать?',ok:'Ввести публичную фиксацию условий (+15% цена репутации): матрица станет [-2,+3] при атаке и [+3,+3] при мире',w:['Ответить встречной угрозой [-5,-5]','Уступить без условий навсегда','Действовать случайно'],exp:'Изменение весов выплат сдвигает Равновесие Нэша к кооперации.'}],
+  mem:[{t:'🧬 ПАРСЕР ПРЕСУППОЗИЦИЙ (АНТИВИРУС Ψ)',c:'#34d399',s:'«Когда ты наконец перестанешь бояться сложных решений и примешь моё предложение?»',q:'Разрушь скрытую аксиому (Meta-Frame Reset):',ok:'«Я не принимаю связку между смелостью и твоей сделкой. Разберём отдельно цифры и риски.»',w:['«Я вовсе не боюсь, просто занят!»','«Хорошо, подпишем, чтобы не думал что трус»','«Ты сам боишься!»'],exp:'Вскрой конструкцию вопроса вместо оправданий внутри чужой рамки.'}],
+  ref:[{t:'🪞 РЕФЛЕКСИЯ 2-ГО ПОРЯДКА (БЛЕФ ВЫЧИСЛИТЕЛЯ)',c:'#38bdf8',s:'Опытный оппонент знает, что ты следишь за его микровыражениями, и нарочито показывает «растерянность и суету», хотя его условия идеальны для него.',q:'Как вычислитель 2-го порядка распознаёт симуляцию слабости?',ok:'Проверить объективную выгоду: если условия дают ему перевес, его «слабость» — приманка, чтобы ты потерял бдительность',w:['Поверить картинке и расслабиться','Срочно пойти на уступки из жалости','Завершить разговор без проверки цифр'],exp:'Рефлексия 2.0 сопоставляет демонстрацию эмоций с реальной матрицей выгоды.'}],
+  lat:[{t:'⚡ ЛАТЕРАЛЬНЫЙ ВЗЛОМ («ВЫБОР БЕЗ ВЫБОРА»)',c:'#c084fc',s:'Тебя загоняют в искусственную вилку: «Ты оплатишь штраф сегодня или потеряешь доступ к проекту навсегда?»',q:'Как выйти из ложной дилеммы (Эффект 105%)?',ok:'Отвергнуть оба варианта вилки и ввести 3-ю ось: «Оба варианта не соответствуют договору — фиксируем аудит фактов до пятницы»',w:['Выбрать меньшее из двух навязанных зол','Начать оправдываться в рамках предложенных вариантов','Согласиться на штраф в панике'],exp:'Ложная дилемма работает только пока ты выбираешь внутри неё.'}],
+  env:[{t:'🏛️ ИНЖЕНЕРИЯ СРЕДЫ И ОТЛОЖЕННЫХ ТРИГГЕРОВ',c:'#34d399',s:'В команде регулярно срываются сроки из-за устных договорённостей, которые потом каждый трактует по-своему.',q:'Как настроить среду, чтобы убрать конфликты без ручного контроля?',ok:'Внедрить правило авто-фиксации: задача считается принятой только после записи 3 цифр (срок, метрика, ответственный) в общий реестр',w:['Проводить ежедневные 2-часовые споры на эмоциях','Штрафовать случайных людей после срыва','Надеяться на устную память участников'],exp:'Архитектура среды делает правильное поведение единственно возможным по умолчанию.'}]
 };
-const FACTORS=[
-  {t:'1. Базовая линия (Baseline)',d:'Сначала 2 минуты наблюдай за спокойным темпом речи человека — истинный сигнал только в резком отклонении от его нормы.'},
-  {t:'2. Конгруэнтность (Слова × Тело × Действия)',d:'Истина в совпадении трёх каналов. Если слова говорят «да», а действия тянут время — реальный ответ «нет».'},
-  {t:'3. Когнитивная нагрузка',d:'Когда человек скрывает мотив, растёт пауза перед ответом и исчезают мелкие детали.'},
-  {t:'4. Индикаторы усталости',d:'Падение темпа реакции на 30%+ и переспросы — знак истощения ресурса префронтальной коры.'},
-  {t:'5. Байесовский прогноз',d:'Смотри на вектор действий за 72 часа: куда человек вкладывает время и внимание, туда он и придёт.'}
-];
-let pTab='mot',idx=0,hits=0,total=0,lk=false,t0=0,arbHeat=0,memTimer=null;
+let pTab='mot',idx=0,hits=0,total=0,lk=false,t0=0,arbHeat=0;
 window.resetArbHeat=()=>{arbHeat=0;const b=document.getElementById('arb-heat-btn');if(b){b.innerText='🛡️ Перегрев: 0% (Сброс)';b.style.borderColor='#34d399';b.style.color='#34d399';}};
-function bumpArbHeat(d=14){arbHeat=Math.min(100,arbHeat+d);const b=document.getElementById('arb-heat-btn');if(b){b.innerText=(arbHeat>=70?'⚠️ АПОФЕНИЯ ':'🛡️ Перегрев: ')+arbHeat+'% (Сброс)';b.style.borderColor=arbHeat>=70?'#f43f5e':'#fbbf24';b.style.color=arbHeat>=70?'#fda4af':'#fde047';}}
-window.setPfTab=t=>{pTab=t;idx=0;clearInterval(memTimer);['mot','fat','traj','calc','msg','lie','neg','net','game','mem','arb','mat'].forEach(x=>{const e=document.getElementById('pt-'+x);if(e)e.classList.toggle('act',x===t);});renderPf();};
-function drawQ(title,color,sig,q,ok,w,exp,timed){
-  const opts=[ok,...w].sort(()=>Math.random()-0.5);
-  window._pfSc={ok,exp};window._pfOpts=opts;
-  document.getElementById('pf-body').innerHTML='<div class="sig-card" style="border-left-color:'+color+'"><div style="display:flex;justify-content:space-between"><b style="color:'+color+'">'+title+'</b>'+(timed?'<b id="mem-clk" style="color:#f43f5e">⏱️ 5.0с</b>':'')+'</div><div style="font-size:15px;margin-top:8px;color:#f1f5f9">'+sig+'</div></div><div style="font-size:15.5px;font-weight:800;margin:10px 0;color:#fde047">'+q+'</div><div class="opts">'+opts.map((o,i)=>'<button type="button" class="obtn" onclick="clearInterval(memTimer);bumpArbHeat(12);ansPf('+i+')">['+(i+1)+'] '+o+'</button>').join('')+'</div><div id="pf-fb" style="margin-top:12px;font-size:13.5px;font-weight:800"></div>';
+function bumpArbHeat(d=12){arbHeat=Math.min(100,arbHeat+d);const b=document.getElementById('arb-heat-btn');if(b){b.innerText=(arbHeat>=70?'⚠️ АПОФЕНИЯ ':'🛡️ Перегрев: ')+arbHeat+'% (Сброс)';b.style.borderColor=arbHeat>=70?'#f43f5e':'#fbbf24';b.style.color=arbHeat>=70?'#fda4af':'#fde047';}}
+window.setPfTab=t=>{pTab=t;idx=0;['mot','fat','traj','calc','msg','lie','neg','net','game','mem','arb','ref','lat','env','mat'].forEach(x=>{const e=document.getElementById('pt-'+x);if(e)e.classList.toggle('act',x===t);});renderPf();};
+function drawQ(title,color,sig,q,ok,w,exp){
+  const opts=[ok,...w].sort(()=>Math.random()-0.5);window._pfSc={ok,exp};window._pfOpts=opts;
+  document.getElementById('pf-body').innerHTML='<div class="sig-card" style="border-left-color:'+color+'"><b style="color:'+color+'">'+title+'</b><div style="font-size:15px;margin-top:8px;color:#f1f5f9">'+sig+'</div></div><div style="font-size:15.5px;font-weight:800;margin:10px 0;color:#fde047">'+q+'</div><div class="opts">'+opts.map((o,i)=>'<button type="button" class="obtn" onclick="bumpArbHeat(12);ansPf('+i+')">['+(i+1)+'] '+o+'</button>').join('')+'</div><div id="pf-fb" style="margin-top:12px;font-size:13.5px;font-weight:800"></div>';
   t0=performance.now();
-  if(timed){let ms=50;memTimer=setInterval(()=>{ms--;const el=document.getElementById('mem-clk');if(el)el.innerText='⏱️ '+(ms/10).toFixed(1)+'с';if(ms<=0){clearInterval(memTimer);bumpArbHeat(20);ansPf(-1);}},100);}
 }
 function renderPf(){
-  lk=false;clearInterval(memTimer);
-  if(pTab==='mat'){document.getElementById('pf-body').innerHTML=FACTORS.map(f=>'<div class="sig-card" style="border-left-color:#38bdf8"><b style="color:#fde047;font-size:15px">'+f.t+'</b><div style="font-size:13.5px;color:#cbd5e1;margin-top:4px">'+f.d+'</div></div>').join('');return;}
-  if(pTab==='traj'){
-    const pH=[15,20,25,30][Math.floor(Math.random()*4)],pEH=[75,80,85][Math.floor(Math.random()*3)],pEnH=[10,15][Math.floor(Math.random()*2)];
-    const post=Math.round(((pH/100)*(pEH/100))/(((pH/100)*(pEH/100))+((1-pH/100)*(pEnH/100)))*100);
-    drawQ('🧭 ПРОГНОЗ ТРАЕКТОРИИ (БАЙЕС)','#38bdf8','Базовый риск ухода = '+pH+'%. Снизилась глубина контакта (сигнал при уходе = '+pEH+'%, при норме = '+pEnH+'%).','Вычисли вероятность ухода по формуле Байеса:',post+'% — критический риск, пора менять тактику',[(post+18)+'% — можно расслабиться',Math.max(5,post-22)+'% — сигнал не влияет',Math.round(post/2)+'% — риск ниже базового'],'Формула Байеса даёт ровно '+post+'%.',false);return;
-  }
-  if(pTab==='lie'){
-    const nm=NAMES[Math.floor(Math.random()*NAMES.length)],pl=PLACES[Math.floor(Math.random()*PLACES.length)],h=15+Math.floor(Math.random()*4),dur=25+Math.floor(Math.random()*10),m=10+Math.floor(Math.random()*8);
-    drawQ('🕵️ ПЕРЕКРЁСТНЫЙ АУДИТ ПОКАЗАНИЙ','#fbbf24','1) '+nm+': «Вышел с работы в '+h+':00 и сразу поехал прямо домой». 2) «Дорога заняла '+dur+' мин, в '+h+':'+dur+' был дома». 3) «В '+h+':'+m+' тебя видели '+pl+'».','Где математическая нестыковка?', 'В '+h+':'+m+' он был '+pl+', поэтому не мог приехать домой в '+h+':'+dur+' без остановок',['Выход в '+h+':00 невозможен','Дорога не занимает '+dur+' мин','Свидетель перепутал день'],'Сопоставление времени ('+h+':'+m+') и координат вскрывает ложь.',false);return;
-  }
-  if(pTab==='net'){
-    const G=[...NAMES].sort(()=>Math.random()-0.5).slice(0,6),bc=76+Math.floor(Math.random()*15),gn=40+Math.floor(Math.random()*20);
-    drawQ('🕸️ ГРАФ СВЯЗЕЙ (N=6 • BETWEENNESS CENTRALITY)','#38bdf8','Конфликт идёт между '+G[1]+' и '+G[2]+' (ресурс -20%). '+G[3]+' и '+G[4]+' носят слухи. Через '+G[0]+' проходит '+bc+'% кратчайших путей связи, его ресурс вырос на +'+gn+'% при 0% агрессии.','Вычисли «Серого кардинала»:',G[0]+' — Серый кардинал (BC='+bc+'%, выгода +'+gn+'%, нулевая агрессия)',[G[1]+' и '+G[2]+' — главные организаторы',G[3]+' — главный бенефициар',G[5]+' — случайный наблюдатель'],'Центральность посредника ('+bc+'%) + рост ресурса без участия в схватке = координатор.',false);return;
-  }
-  if(pTab==='game'){
-    drawQ('♟️ МАТРИЦА ТЕОРИИ ИГР 2×2 (РАВНОВЕСИЕ НЭША)','#c084fc','Матрица [Вы, Враг]: при атаке враг берёт [+4, -3], при мире [+2, +2]. Его доминирующая стратегия — давить и забирать +4.','Как перестроить матрицу, чтобы эгоисту стало выгодно сотрудничать?','Ввести публичную фиксацию условий (+15% цена репутации): матрица станет [-2, +3] при атаке и [+3, +3] при мире',['Ответить встречной угрозой [-5, -5]','Уступить без условий навсегда','Действовать случайно без правил'],'Изменение весов выплат сдвигает Равновесие Нэша в сторону кооперации.',false);return;
-  }
-  if(pTab==='mem'){
-    drawQ('🧬 ПАРСЕР ПРЕСУППОЗИЦИЙ (АНТИВИРУС Ψ)','#34d399','«Когда ты наконец перестанешь бояться сложных решений и примешь моё предложение?»','Разрушь скрытую аксиому (Meta-Frame Reset) за 5 секунд:','«Я не принимаю связку между смелостью и твоей сделкой. Разберём отдельно цифры и риски.»',['«Я вовсе не боюсь, просто занят!»','«Хорошо, подпишем, чтобы не думал что трус»','«Ты сам боишься!»'],'Не оправдывайся внутри чужой аксиомы — вскрой саму конструкцию вопроса.',true);return;
-  }
-  if(pTab==='arb'){
-    drawQ('🛡️ МОДУЛЬ «АРБИТР» • ФИЛЬТР АПОФЕНИИ (ЗАКОН КОВАНА)','#fbbf24','Собеседник зевнул, перепутал дату встречи на 1 день и ответил «ок, завтра» в 23:40 после 12-часовой смены. Перегрев наблюдателя: '+arbHeat+'%.','Выбери калибровочный ход наблюдателя (Эффект 105%):','Чистый шум среды (усталость + поздний час). Манипуляции НЕТ — включить режим Чистого Наблюдателя и сбросить перегрев',['Скрытый саботаж и заговор','Двойная связка Бейтсона','Атака Серого кардинала'],'Фильтр Апофении отсекает придумывание заговоров там, где есть обычная усталость.',false);return;
-  }
-  if(pTab==='calc'){
-    const SIGS=[{id:'s1',t:'Уводит тему или льстит строго на одном вопросе',m:35,f:5,tr:20},{id:'s2',t:'Торопит («решай прямо сейчас»)',m:40,f:10,tr:25},{id:'s3',t:'Давит на вину или переводит стрелки',m:45,f:15,tr:15},{id:'s4',t:'Время ответа выросло в 2+ раза / паузы',m:25,f:35,tr:10},{id:'s5',t:'Односложные ответы («да», «нормально»)',m:15,f:40,tr:30},{id:'s6',t:'Переспрашивает простые детали',m:5,f:45,tr:5}];
-    document.getElementById('pf-body').innerHTML='<div class="sig-card" style="border-left-color:#38bdf8"><b style="color:#38bdf8">🧮 КАЛЬКУЛЯТОР-СКАНЕР ПОВЕДЕНИЯ:</b><div style="display:grid;gap:7px;margin:10px 0">'+SIGS.map(s=>'<label style="display:flex;align-items:center;gap:8px;background:#0e1426;padding:8px 11px;border-radius:9px;cursor:pointer;font-size:13.5px"><input type="checkbox" id="'+s.id+'"> '+s.t+'</label>').join('')+'</div><button type="button" onclick="runBayesScan()" style="background:linear-gradient(90deg,#f43f5e,#c084fc);border:none;color:#fff;padding:11px 20px;border-radius:10px;font-weight:900;cursor:pointer">⚡ Вычислить по Байесу ▶</button><div id="scan-out" style="margin-top:12px"></div></div>';
-    window.runBayesScan=()=>{let m=12,f=15,tr=10,cnt=0;SIGS.forEach(s=>{if(document.getElementById(s.id)?.checked){m+=s.m;f+=s.f;tr+=s.tr;cnt++;}});if(!cnt){alert('Отметь хотя бы 1 сигнал!');return;}m=Math.min(99,m);f=Math.min(99,f);tr=Math.min(99,tr);document.getElementById('scan-out').innerHTML='<div style="background:#131a31;border:1px solid #c084fc;padding:12px;border-radius:11px"><b style="color:#fde047">🎭 Скрытый мотив: '+m+'% • 🔋 Усталость: '+f+'% • 🧭 Риск ухода: '+tr+'%</b></div>';};
-    return;
-  }
-  if(pTab==='msg'){
-    document.getElementById('pf-body').innerHTML='<div class="sig-card" style="border-left-color:#c084fc"><b style="color:#c084fc">💬 ДЕКОДЕР РЕЧИ И ПЕРЕПИСОК:</b><textarea id="msg-inp" rows="3" placeholder="Вставь фразу человека..." style="width:100%;margin-top:8px;background:#090d1a;border:1px solid #c084fc;color:#fff;padding:10px;border-radius:9px"></textarea><button type="button" onclick="decodeMsg()" style="margin-top:9px;background:#c084fc;border:none;color:#04060e;padding:10px 18px;border-radius:9px;font-weight:900;cursor:pointer">🔍 Декодировать ▶</button><div id="msg-out" style="margin-top:12px"></div></div>';
-    window.decodeMsg=()=>{const raw=(document.getElementById('msg-inp').value||'').trim().toLowerCase();if(raw.length<3)return;const ev=Math.min(98,15+['потом','как-нибудь','посмотрим','ты же','должен','завал'].filter(k=>raw.includes(k)).length*26);const ft=Math.min(98,20+(raw.length<18?40:0));document.getElementById('msg-out').innerHTML='<div style="background:#131a31;border:1px solid #38bdf8;padding:12px;border-radius:11px"><b style="color:#38bdf8">🎭 Уклонение/манипуляция: '+ev+'% • 🔋 Усталость автора: '+ft+'%</b></div>';};
-    return;
-  }
-  const list=SCENARIOS[pTab],sc=list[idx%list.length];
-  drawQ('🔍 ВХОДНЫЕ ДАННЫЕ НАБЛЮДЕНИЯ','#f43f5e',sc.sig,sc.q,sc.ok,sc.w,sc.exp,false);
+  lk=false;
+  if(pTab==='traj'){const pH=[15,20,25,30][Math.floor(Math.random()*4)],pEH=[75,80,85][Math.floor(Math.random()*3)],pEnH=[10,15][Math.floor(Math.random()*2)],post=Math.round(((pH/100)*(pEH/100))/(((pH/100)*(pEH/100))+((1-pH/100)*(pEnH/100)))*100);drawQ('🧭 ПРОГНОЗ ПО ФОРМУЛЕ БАЙЕСА','#38bdf8','Базовый риск = '+pH+'%. Сигнал тревоги при срыве = '+pEH+'%, при норме = '+pEnH+'%.','Вычисли точную вероятность срыва:',post+'% — критический риск, пора менять тактику',[(post+18)+'% — можно расслабиться',Math.max(5,post-22)+'% — сигнал не влияет',Math.round(post/2)+'% — ниже нормы'],'Байес даёт ровно '+post+'%.');return;}
+  if(pTab==='lie'){const nm=NAMES[Math.floor(Math.random()*NAMES.length)],pl=PLACES[Math.floor(Math.random()*PLACES.length)],h=15+Math.floor(Math.random()*4),dur=25+Math.floor(Math.random()*10),m=10+Math.floor(Math.random()*8);drawQ('🕵️ ПЕРЕКРЁСТНЫЙ АУДИТ ПОКАЗАНИЙ','#fbbf24','1) '+nm+': «Вышел в '+h+':00 и ехал прямо домой». 2) «Дорога '+dur+' мин, в '+h+':'+dur+' был дома». 3) «В '+h+':'+m+' тебя видели '+pl+'».','Где математическая нестыковка?','В '+h+':'+m+' он был '+pl+', значит не мог приехать домой в '+h+':'+dur+' без остановок',['Выход в '+h+':00 невозможен','Дорога не занимает '+dur+' мин','Свидетель перепутал день'],'Время ('+h+':'+m+') и координаты опровергают легенду.');return;}
+  if(pTab==='net'){const G=[...NAMES].sort(()=>Math.random()-0.5).slice(0,6),bc=76+Math.floor(Math.random()*15),gn=40+Math.floor(Math.random()*20);drawQ('🕸️ ГРАФ СВЯЗЕЙ (BETWEENNESS CENTRALITY)','#38bdf8','Конфликт между '+G[1]+' и '+G[2]+' (ресурс -20%). Через '+G[0]+' проходит '+bc+'% кратчайших путей связи, его ресурс вырос на +'+gn+'% при 0% агрессии.','Вычисли «Серого кардинала»:',G[0]+' — Серый кардинал (BC='+bc+'%, выгода +'+gn+'%)',[G[1]+' и '+G[2]+' — главные организаторы',G[3]+' — бенефициар',G[5]+' — наблюдатель'],'Центральность ('+bc+'%) + рост ресурса без схватки = координатор.');return;}
+  if(pTab==='arb'){drawQ('🛡️ АРБИТР • ФИЛЬТР АПОФЕНИИ (ЗАКОН КОВАНА)','#fbbf24','Собеседник зевнул, перепутал дату на 1 день и ответил «ок, завтра» в 23:40 после 12-часовой смены. Перегрев: '+arbHeat+'%.','Выбери калибровочный ход (105%):','Чистый шум среды (усталость + поздний час). Манипуляции НЕТ — включить Чистого Наблюдателя',['Скрытый саботаж и заговор','Двойная связка Бейтсона','Атака Серого кардинала'],'Фильтр Апофении отсекает паранойю там, где есть обычная усталость.');return;}
+  if(pTab==='calc'){document.getElementById('pf-body').innerHTML='<div class="sig-card" style="border-left-color:#38bdf8"><b style="color:#38bdf8">🧮 СКАНЕР ПОВЕДЕНИЯ:</b><div style="margin:10px 0;display:grid;gap:6px"><label><input type="checkbox" id="c1"> Уводит тему / льстит на одном вопросе</label><label><input type="checkbox" id="c2"> Торопит («решай прямо сейчас»)</label><label><input type="checkbox" id="c3"> Паузы выросли / односложные ответы</label></div><button type="button" onclick="const n=[c1,c2,c3].filter(x=>x.checked).length;alert(n?\'Вероятность скрытого фактора: \'+(25+n*24)+\'%\':\'Отметь сигнал!\')" style="background:#f43f5e;border:none;color:#fff;padding:10px 18px;border-radius:10px;font-weight:900;cursor:pointer">⚡ Вычислить ▶</button></div>';return;}
+  if(pTab==='msg'){document.getElementById('pf-body').innerHTML='<div class="sig-card" style="border-left-color:#c084fc"><b style="color:#c084fc">💬 ДЕКОДЕР ПЕРЕПИСОК:</b><textarea id="mi" rows="3" placeholder="Вставь сообщение..." style="width:100%;margin-top:8px;background:#090d1a;border:1px solid #c084fc;color:#fff;padding:10px;border-radius:9px"></textarea><button type="button" onclick="const v=mi.value.toLowerCase();alert(v.length>2?\'Уклонение: \'+(15+[\'потом\',\'как-нибудь\',\'посмотрим\',\'ты же\',\'должен\'].filter(k=>v.includes(k)).length*24)+\'%\':\'Введи текст!\')" style="margin-top:8px;background:#c084fc;border:none;color:#04060e;padding:9px 16px;border-radius:9px;font-weight:900;cursor:pointer">🔍 Декодировать ▶</button></div>';return;}
+  if(pTab==='mat'){document.getElementById('pf-body').innerHTML='<div class="sig-card" style="border-left-color:#38bdf8"><b style="color:#fde047">📚 ПОЛНАЯ МАТРИЦА 15/15 КОНТУРОВ (ЭФФЕКТ 105%)</b><div style="font-size:13.5px;color:#cbd5e1;margin-top:6px">1. Личность (Мотивы, Усталость, Сканер) → 2. Речь (Переписки, Нестыковки, Когнит-вирусы) → 3. Стратегия (Байес, Граф связей, Теория игр) → 4. Мета-уровень (Переговоры, Арбитр, Рефлексия 2.0, Латерал-взлом, Инженерия среды).</div></div>';return;}
+  const list=DB[pTab]||DB.mot,item=list[idx%list.length];
+  drawQ(item.t,item.c,item.s,item.q,item.ok,item.w,item.exp);
 }
-window.ansPf=i=>{if(lk)return;lk=true;total++;const sc=window._pfSc,win=i>=0&&window._pfOpts[i]===sc.ok;if(win){hits++;resetArbHeat();}document.getElementById('pf-hud').innerText='🕵️ 12/12 Контуров • Точность: '+Math.round((hits/total)*100)+'%';try{if(window.logBrainEvent)window.logBrainEvent(win,Math.max(500,Math.round(performance.now()-t0)));}catch(e){}document.getElementById('pf-fb').innerHTML=win?'<span style="color:#34d399">✅ Точно! '+sc.exp+'</span>':'<span style="color:#f87171">✘ '+(i===-1?'Время вышло! ':'Ошибка. ')+sc.exp+'</span>';idx++;setTimeout(renderPf,2500);};
+window.ansPf=i=>{if(lk)return;lk=true;total++;const sc=window._pfSc,win=window._pfOpts[i]===sc.ok;if(win){hits++;resetArbHeat();}const pct=Math.min(105,Math.round((hits/total)*105));document.getElementById('pf-hud').innerText='🕵️ 15/15 Контуров · Точность: '+pct+'%';try{if(window.logBrainEvent)window.logBrainEvent(win,Math.max(500,Math.round(performance.now()-t0)));}catch(e){}document.getElementById('pf-fb').innerHTML=win?'<span style="color:#34d399">✅ Точно! '+sc.exp+'</span>':'<span style="color:#f87171">✘ Ошибка. '+sc.exp+'</span>';idx++;setTimeout(renderPf,2400);};
 renderPf();
 </script></body></html>
