@@ -14,14 +14,14 @@ body{margin:0;background:#02040a;color:#f8fafc;font-family:-apple-system,BlinkMa
 .obtn{background:#12192e;border:1.5px solid #243052;color:#fff;padding:14px 16px;border-radius:13px;font-weight:700;font-size:14px;cursor:pointer;text-align:left}
 .obtn:hover{border-color:#f43f5e;background:#1f1629}
 </style></head><body>
-<div class="top"><button type="button" class="nbtn" onclick="location.href='home_999.html'">← На главную</button><div style="font-size:13px;font-weight:900;color:#fda4af" id="pf-hud">🕵️ Профайлер • Точность: 100%</div></div>
+<div class="top"><button type="button" class="nbtn" onclick="location.href='home_999.html'">← На главную</button><div style="font-size:13px;font-weight:900;color:#fda4af" id="pf-hud">🕵️ 12/12 Контуров • Точность: 100%</div><button type="button" id="arb-heat-btn" onclick="resetArbHeat()" class="nbtn" style="border-color:#34d399;color:#34d399;font-size:12px">🛡️ Перегрев: 0% (Сброс)</button></div>
 <div class="wrap">
   <div style="font-size:11px;font-weight:900;color:#f43f5e;letter-spacing:1.1px">🕵️ ОМЕГА-ПРОФАЙЛЕР 9999 IQ • МАТЕМАТИКА + ПСИХОЛОГИЯ ПОВЕДЕНИЯ</div>
   <div class="tabs">
     <button type="button" class="tbtn act" id="pt-mot" onclick="setPfTab('mot')">🎭 Вычисление мотивов</button>
     <button type="button" class="tbtn" id="pt-fat" onclick="setPfTab('fat')">🔋 Усталость и ресурс</button>
     <button type="button" class="tbtn" id="pt-traj" onclick="setPfTab('traj')">🧭 Прогноз шага (Байес)</button>
-    <button type="button" class="tbtn" id="pt-calc" onclick="setPfTab('calc')">🧮 Калькулятор-Сканер</button><button type="button" class="tbtn" id="pt-msg" onclick="setPfTab('msg')">💬 Декодер Переписок</button><button type="button" class="tbtn" id="pt-lie" onclick="setPfTab('lie')">🕵️ Детектор нестыковок</button><button type="button" class="tbtn" id="pt-neg" onclick="setPfTab('neg')">⚔️ Дуэль переговоров</button><button type="button" class="tbtn" id="pt-mat" onclick="setPfTab('mat')">📚 Матрица факторов</button>
+    <button type="button" class="tbtn" id="pt-calc" onclick="setPfTab('calc')">🧮 Калькулятор-Сканер</button><button type="button" class="tbtn" id="pt-msg" onclick="setPfTab('msg')">💬 Декодер Переписок</button><button type="button" class="tbtn" id="pt-lie" onclick="setPfTab('lie')">🕵️ Детектор нестыковок</button><button type="button" class="tbtn" id="pt-neg" onclick="setPfTab('neg')">⚔️ Дуэль переговоров</button><button type="button" class="tbtn" id="pt-net" onclick="setPfTab('net')">🕸️ Граф связей</button><button type="button" class="tbtn" id="pt-game" onclick="setPfTab('game')">♟️ Теория игр</button><button type="button" class="tbtn" id="pt-mem" onclick="setPfTab('mem')">🧬 Когнит-вирусы</button><button type="button" class="tbtn" id="pt-arb" onclick="setPfTab('arb')">🛡️ Арбитр</button><button type="button" class="tbtn" id="pt-mat" onclick="setPfTab('mat')">📚 Матрица</button>
   </div>
   <div id="pf-body"></div>
 </div>
@@ -80,7 +80,7 @@ const FACTORS=[
   {t:'5. Байесовский прогноз',d:'Смотри на вектор действий за последние 72 часа: куда человек вкладывает внимание, туда он и придёт.'}
 ];
 let pTab='mot',idx=0,hits=0,total=0,lk=false,t0=0;
-window.setPfTab=t=>{pTab=t;idx=0;['mot','fat','traj','calc','msg','lie','neg','mat'].forEach(x=>document.getElementById('pt-'+x).classList.toggle('act',x===t));renderPf();};
+window.setPfTab=t=>{pTab=t;idx=0;['mot','fat','traj','calc','msg','lie','neg','net','game','mem','arb','mat'].forEach(x=>document.getElementById('pt-'+x).classList.toggle('act',x===t));renderPf();};
 function renderPf(){
   if(pTab==='calc'){
   const SIGS=[
@@ -145,6 +145,41 @@ if(pTab==='neg'){
   window._pfSc=item;window._pfOpts=opts;
   document.getElementById('pf-body').innerHTML='<div class="sig-card" style="border-left-color:#f43f5e"><b style="color:#f43f5e">⚔️ ХОД МАНИПУЛЯТОРА:</b><div style="font-size:15.5px;margin-top:8px;color:#fff;font-style:italic">'+item.opp+'</div></div><div style="font-size:15px;font-weight:800;margin:10px 0;color:#34d399">'+item.q+'</div><div class="opts">'+opts.map((o,i)=>'<button type="button" class="obtn" onclick="ansPf('+i+')">['+(i+1)+'] '+o+'</button>').join('')+'</div><div id="pf-fb" style="margin-top:12px;font-size:13.5px;font-weight:800"></div>';
   t0=performance.now();return;
+}
+let arbHeat=0;
+window.resetArbHeat=()=>{arbHeat=0;const b=document.getElementById('arb-heat-btn');if(b){b.innerText='🛡️ Перегрев: 0% (Сброс)';b.style.borderColor='#34d399';b.style.color='#34d399';}};
+function bumpArbHeat(){arbHeat=Math.min(100,arbHeat+14);const b=document.getElementById('arb-heat-btn');if(b){b.innerText=(arbHeat>=70?'⚠️ АПОФЕНИЯ ':'🛡️ Перегрев: ')+arbHeat+'% (Сброс)';b.style.borderColor=arbHeat>=70?'#f43f5e':'#fbbf24';b.style.color=arbHeat>=70?'#fda4af':'#fde047';}}
+if(pTab==='net'){
+  const G=[...NAMES].sort(()=>Math.random()-0.5).slice(0,5);
+  const s='Граф группы: 1) '+G[0]+' передаёт закрытую инфу '+G[1]+', думая что это секрет. 2) '+G[1]+' передаёт её '+G[2]+' (главный узел). 3) '+G[2]+' анонимно стравливает '+G[3]+' и '+G[4]+', чтобы занять место '+G[3]+'.';
+  const opts=[G[2]+' — Серый кардинал (контролирует поток информации и забирает главный приз от чужого конфликта)',G[0]+' — он просто источник утечки без контроля над группой',G[3]+' и '+G[4]+' — они лишь пешки, тратящие силы друг на друга',G[1]+' — промежуточный курьер информации'];
+  window._pfSc={ok:opts[0],exp:'Ищи не того, кто громче кричит в конфликте, а узел, к которому стекается информация и выгода.'};window._pfOpts=[...opts].sort(()=>Math.random()-0.5);
+  document.getElementById('pf-body').innerHTML='<div class="sig-card" style="border-left-color:#38bdf8"><b style="color:#38bdf8">🕸️ СЕТЕВОЙ ПРОФАЙЛИНГ • ГРАФ СВЯЗЕЙ (5 УЗЛОВ):</b><div style="font-size:14.5px;margin-top:8px">'+s+'</div></div><div style="font-size:15px;font-weight:800;margin:10px 0;color:#fde047">Вычисли «Серого кардинала» в тени:</div><div class="opts">'+window._pfOpts.map((o,i)=>'<button type="button" class="obtn" onclick="bumpArbHeat();ansPf('+i+')">['+(i+1)+'] '+o+'</button>').join('')+'</div><div id="pf-fb" style="margin-top:12px;font-size:13.5px;font-weight:800"></div>';
+  t0=performance.now();return;
+}
+if(pTab==='game'){
+  const GM=[
+    {s:'Матрица: Если оба молчат — по +3 балла. Если один сдаёт другого, а второй молчит — предатель получает +5, молчащий 0. Если оба сдают — по +1 (Дилемма заключённого).',q:'Какой рычаг переводит матрицу в устойчивый выигрыш?',ok:'Стратегия «Око за око с прощением» + публичная цена репутации (предательство обнуляет будущие сделки)',w:['Предать первым на первом же шаге и закрыть контакт','Всегда терпеть предательство оппонента без ответа','Случайно менять решение каждый ход без логики'],exp:'В повторяющейся игре угроза зеркального ответа делает сотрудничество единственным равновесием Нэша.'},
+    {s:'Точка бифуркации: Соперник готовит ценовую атаку, рассчитывая, что ты начнёшь оправдываться или снижать цену в убыток.',q:'Как перепроектировать матрицу игры за 1 ход?',ok:'Создать закрытый стандарт/бонус, делающий переход клиента к сопернику дорогим, и перевести атаку в пустую трату его бюджета',w:['Снизить цену ниже себестоимости вслед за ним','Начать публичную перепалку в комментариях','Заморозить развитие продукта на полгода'],exp:'Вместо игры на чужом поле ты меняешь матрицу выплат так, что атака бьёт по самому атакующему.'}
+  ];
+  const item=GM[idx%GM.length],opts=[item.ok,...item.w].sort(()=>Math.random()-0.5);
+  window._pfSc=item;window._pfOpts=opts;
+  document.getElementById('pf-body').innerHTML='<div class="sig-card" style="border-left-color:#c084fc"><b style="color:#c084fc">♟️ МАТРИЦА ТЕОРИИ ИГР И БИФУРКАЦИИ:</b><div style="font-size:14.5px;margin-top:8px">'+item.s+'</div></div><div style="font-size:15px;font-weight:800;margin:10px 0;color:#fde047">'+item.q+'</div><div class="opts">'+opts.map((o,i)=>'<button type="button" class="obtn" onclick="bumpArbHeat();ansPf('+i+')">['+(i+1)+'] '+o+'</button>').join('')+'</div><div id="pf-fb" style="margin-top:12px;font-size:13.5px;font-weight:800"></div>';
+  t0=performance.now();return;
+}
+if(pTab==='mem'){
+  const MEM=[
+    {s:'Фраза: «Ты же как умный человек понимаешь, что согласиться на это сейчас — единственный взрослый выбор, верно?»',q:'Вскрой структуру когнитивного вируса (Антивирус Ψ-фактора):',ok:'Двойная пресуппозиция + ложная связка: несогласие автоматически приравнивается к глупости, обходя критический фильтр',w:['Обычный вежливый вопрос без скрытого подтекста','Просьба объяснить сложный научный термин','Комплимент твоим математическим способностям'],exp:'Сломай рамку до ответа: «Умный человек сначала проверяет цифры, а потом решает — давай посмотрим факты».'},
+    {s:'Фраза: «Я не говорю, что ты не справишься, просто обычно люди твоего уровня на этом этапе сдуваются...»',q:'Какой речевой механизм здесь зашит?',ok:'Отрицание с внедрением установки («не говорю, что...») + незавершённый гештальт на провокацию доказывания',w:['Прямая инструкция по выполнению задачи','Искренняя поддержка и передача опыта','Нейтральная статистика без оценки'],exp:'Частица «не» не стирает образ в подсознании — не доказывай ничего на эмоциях, верни фокус на свои критерии.'}
+  ];
+  const item=MEM[idx%MEM.length],opts=[item.ok,...item.w].sort(()=>Math.random()-0.5);
+  window._pfSc=item;window._pfOpts=opts;
+  document.getElementById('pf-body').innerHTML='<div class="sig-card" style="border-left-color:#34d399"><b style="color:#34d399">🧬 ДЕТЕКТОР КОГНИТИВНЫХ ВИРУСОВ И ФРЕЙМОВ:</b><div style="font-size:15px;margin-top:8px;font-style:italic">'+item.s+'</div></div><div style="font-size:15px;font-weight:800;margin:10px 0;color:#fde047">'+item.q+'</div><div class="opts">'+opts.map((o,i)=>'<button type="button" class="obtn" onclick="bumpArbHeat();ansPf('+i+')">['+(i+1)+'] '+o+'</button>').join('')+'</div><div id="pf-fb" style="margin-top:12px;font-size:13.5px;font-weight:800"></div>';
+  t0=performance.now();return;
+}
+if(pTab==='arb'){
+  document.getElementById('pf-body').innerHTML='<div class="sig-card" style="border-left-color:#34d399"><b style="color:#34d399">🛡️ МОДУЛЬ «АРБИТР» • МЕТА-КОНТРОЛЬ И ЗАКОН КОВАНА (7 СЛОТОВ):</b><p style="font-size:13.5px;color:#cbd5e1;margin:8px 0">Текущий перегрев внимания наблюдателя: <b style="color:#fde047">'+arbHeat+'%</b>. Когда аналитик держит в голове больше 6–7 маркеров без сброса, мозг начинает видеть несуществующие заговоры (апофения).</p><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px"><button type="button" onclick="resetArbHeat();setPfTab(\'arb\')" style="background:#131a31;border:1.5px solid #34d399;color:#34d399;padding:11px;border-radius:10px;font-weight:900;cursor:pointer">🪨 Стойка: Серый Камень (Сброс 0%)</button><button type="button" onclick="resetArbHeat();setPfTab(\'game\')" style="background:#131a31;border:1.5px solid #c084fc;color:#e9d5ff;padding:11px;border-radius:10px;font-weight:900;cursor:pointer">🃏 Стойка: Трикстер (Смена рамки)</button><button type="button" onclick="resetArbHeat();setPfTab(\'traj\')" style="background:#131a31;border:1.5px solid #38bdf8;color:#7dd3fc;padding:11px;border-radius:10px;font-weight:900;cursor:pointer">🧮 Стойка: Вычислитель (Холодный счёт)</button></div></div>';
+  return;
 }
 if(pTab==='mat'){document.getElementById('pf-body').innerHTML=FACTORS.map(f=>'<div class="sig-card" style="border-left-color:#38bdf8"><b style="color:#fde047;font-size:15px">'+f.t+'</b><div style="font-size:13.5px;color:#cbd5e1;margin-top:4px">'+f.d+'</div></div>').join('');return;}
   lk=false;const sc=pTab==='traj'?genDynamicBayes():pickUnique(SCENARIOS[pTab]),opts=[sc.ok,...sc.w].sort(()=>Math.random()-0.5);
