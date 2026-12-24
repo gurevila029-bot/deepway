@@ -21,7 +21,7 @@ body{margin:0;background:#02040a;color:#f8fafc;font-family:-apple-system,BlinkMa
     <button type="button" class="tbtn act" id="pt-mot" onclick="setPfTab('mot')">🎭 Вычисление мотивов</button>
     <button type="button" class="tbtn" id="pt-fat" onclick="setPfTab('fat')">🔋 Усталость и ресурс</button>
     <button type="button" class="tbtn" id="pt-traj" onclick="setPfTab('traj')">🧭 Прогноз шага (Байес)</button>
-    <button type="button" class="tbtn" id="pt-calc" onclick="setPfTab('calc')">🧮 Калькулятор-Сканер</button><button type="button" class="tbtn" id="pt-mat" onclick="setPfTab('mat')">📚 Матрица факторов</button>
+    <button type="button" class="tbtn" id="pt-calc" onclick="setPfTab('calc')">🧮 Калькулятор-Сканер</button><button type="button" class="tbtn" id="pt-msg" onclick="setPfTab('msg')">💬 Декодер Переписок</button><button type="button" class="tbtn" id="pt-mat" onclick="setPfTab('mat')">📚 Матрица факторов</button>
   </div>
   <div id="pf-body"></div>
 </div>
@@ -47,7 +47,7 @@ const FACTORS=[
   {t:'5. Байесовский прогноз',d:'Смотри на вектор действий за последние 72 часа: куда человек вкладывает внимание, туда он и придёт.'}
 ];
 let pTab='mot',idx=0,hits=0,total=0,lk=false,t0=0;
-window.setPfTab=t=>{pTab=t;idx=0;['mot','fat','traj','calc','mat'].forEach(x=>document.getElementById('pt-'+x).classList.toggle('act',x===t));renderPf();};
+window.setPfTab=t=>{pTab=t;idx=0;['mot','fat','traj','calc','msg','mat'].forEach(x=>document.getElementById('pt-'+x).classList.toggle('act',x===t));renderPf();};
 function renderPf(){
   if(pTab==='calc'){
   const SIGS=[
@@ -69,6 +69,27 @@ function renderPf(){
     try{if(window.logBrainEvent)window.logBrainEvent(true,1200);}catch(e){}
     const advice=m>=60?'🎭 ОБНАРУЖЕН СКРЫТЫЙ МОТИВ: Не принимай решение в спешке. Задай прямой закрытый вопрос в слабую точку и возьми паузу 24 часа.':(f>=60?'🔋 КРИТИЧЕСКАЯ УСТАЛОСТЬ: Префронтальная кора собеседника истощена. Перенеси сложные переговоры — сейчас он будет действовать на автопилоте или сорвётся.':'🧭 ВЕКТОР ВЫХОДА / СМЕНЫ КУРСА: Человек уже внутренне принял решение о дистанцировании. Фиксируй договорённости письменно и готовь запасной план.');
     document.getElementById('scan-out').innerHTML='<div style="background:#131a31;border:1.5px solid #c084fc;border-radius:13px;padding:15px"><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-bottom:10px"><div style="background:#090d1a;padding:9px;border-radius:9px"><span style="font-size:11px;color:#94a3b8">Скрытый мотив</span><br><b style="color:#f43f5e;font-size:18px">'+m+'%</b></div><div style="background:#090d1a;padding:9px;border-radius:9px"><span style="font-size:11px;color:#94a3b8">Усталость / стресс</span><br><b style="color:#fbbf24;font-size:18px">'+f+'%</b></div><div style="background:#090d1a;padding:9px;border-radius:9px"><span style="font-size:11px;color:#94a3b8">Риск ухода / срыва</span><br><b style="color:#38bdf8;font-size:18px">'+tr+'%</b></div></div><div style="font-size:13.5px;color:#f1f5f9;line-height:1.45"><b>Тактический вывод 9999 IQ:</b> '+advice+'</div></div>';
+  };
+  return;
+}
+if(pTab==='msg'){
+  document.getElementById('pf-body').innerHTML='<div class="sig-card" style="border-left-color:#c084fc"><b style="color:#c084fc">💬 ПСИХОМАТЕМАТИЧЕСКИЙ ДЕКОДЕР РЕЧИ И ПЕРЕПИСОК 9999 IQ:</b><p style="font-size:13px;color:#94a3b8;margin:6px 0 10px">Вставь фразу или сообщение человека — алгоритм вычислит скрытый подтекст, уровень усталости и лучший ответ:</p><textarea id="msg-inp" rows="3" placeholder="Например: Слушай, давай потом как-нибудь решим, сейчас вообще завал, ты же понимаешь..." style="width:100%;background:#090d1a;border:1.5px solid #c084fc;color:#fff;padding:11px;border-radius:10px;font-size:14px;outline:none"></textarea><button type="button" onclick="decodeMsg598()" style="margin-top:10px;background:linear-gradient(90deg,#c084fc,#38bdf8);border:none;color:#04060e;padding:11px 22px;border-radius:11px;font-weight:900;font-size:14px;cursor:pointer">🔍 Декодировать сообщение ▶</button><div id="msg-out" style="margin-top:14px"></div></div>';
+  window.decodeMsg598=()=>{
+    const raw=(document.getElementById('msg-inp').value||'').trim();
+    if(raw.length<4){alert('Вставь фразу или сообщение собеседника!');return;}
+    const t=raw.toLowerCase();
+    const evadeKeys=['потом','как-нибудь','посмотрим','не знаю','наверное','может быть','постараюсь','завал','некогда','позже'];
+    const guiltKeys=['ты же','обид','виноват','ради тебя','всегда так','никогда не','должен','обязан'];
+    const dryKeys=['ок','да','нет','норм','ясно','понятно','как знаешь','ладно'];
+    let evade=15+evadeKeys.filter(k=>t.includes(k)).length*24+guiltKeys.filter(k=>t.includes(k)).length*28;
+    let fatigue=20+(raw.length<18?35:0)+(dryKeys.some(k=>t===k||t.startsWith(k+' '))?38:0)+((raw.match(/\.\.\./g)||[]).length*15);
+    const hasNumbers=/\d/.test(raw);
+    if(hasNumbers) evade=Math.max(8,evade-18);
+    evade=Math.min(98,evade);fatigue=Math.min(98,fatigue);
+    const intent=evade>=55?'Уклонение от обязательств / Скрытый отказ':(fatigue>=60?'Энергетическое истощение / Защитное закрытие':'Деловой конструктив / Открытый диалог');
+    const reply=evade>=55?'«Понял тебя. Чтобы не подвешивать вопрос: назови точную дату и время, когда вернёмся к решению — во вторник в 15:00 или в четверг?»':(fatigue>=60?'«Вижу, сейчас высокая нагрузка. Давай не будем перегружаться сегодня — спишемся завтра утром на свежую голову.»':'«Отлично, фиксируем конкретные цифры и следующий шаг по плану.»');
+    try{if(window.logBrainEvent)window.logBrainEvent(true,1100);}catch(e){}
+    document.getElementById('msg-out').innerHTML='<div style="background:#131a31;border:1.5px solid #38bdf8;border-radius:13px;padding:15px"><div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;text-align:center;margin-bottom:10px"><div style="background:#090d1a;padding:9px;border-radius:9px"><span style="font-size:11px;color:#94a3b8">Уклонение / Манипуляция</span><br><b style="color:#f43f5e;font-size:18px">'+evade+'%</b></div><div style="background:#090d1a;padding:9px;border-radius:9px"><span style="font-size:11px;color:#94a3b8">Усталость автора текста</span><br><b style="color:#fbbf24;font-size:18px">'+fatigue+'%</b></div></div><div style="font-size:13.5px;color:#cbd5e1;margin-bottom:8px"><b>🧭 Вектор намерения:</b> <span style="color:#38bdf8">'+intent+'</span></div><div style="background:#090d1a;border-left:3px solid #34d399;padding:10px 12px;border-radius:8px;font-size:13px;color:#f1f5f9"><b>⚡ Оптимальный ответ 9999 IQ:</b><br>'+reply+'</div></div>';
   };
   return;
 }
