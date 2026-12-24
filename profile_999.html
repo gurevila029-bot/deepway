@@ -451,7 +451,7 @@ window.addEventListener('DOMContentLoaded', () => setTimeout(window.renderFriend
   }
 })();
 </script>
-<!-- fix588_done --><script src="https://jsdelivr.net"></script><script src="neuro_apps/google_auth_676.js"></script><div style="position:fixed;bottom:0;left:0;right:0;background:#071021;border-top:1px solid #1e3a5f;display:flex;justify-content:space-around;padding:9px;z-index:9999"><button type="button" onclick="location.href='home_999.html'" style="background:none;border:none;color:#94a3b8;font-weight:800;cursor:pointer">🏠 ГЛАВНАЯ</button><button type="button" onclick="location.href='profile_999.html'" style="background:none;border:none;color:#38bdf8;font-weight:900;cursor:pointer">👤 ПРОФИЛЬ</button></div><script src="neuro_apps/google_auth_676.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<!-- fix588_done --><script src="https://jsdelivr.net"></script><script src="neuro_apps/google_auth_676.js"></script><script src="neuro_apps/google_auth_676.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
 window.openAuth680=()=>{
   if(document.getElementById('m680'))return;
@@ -498,6 +498,44 @@ window.addEventListener('DOMContentLoaded',()=>{
       document.querySelectorAll('button').forEach(b=>{if((b.innerText||'').trim()==='Войти'){b.innerText='✔ В сети';b.style.borderColor='#34d399';b.style.color='#34d399';}});
     }
   },250);
+});
+</script>
+<div id="nav-5-690" style="position:fixed;bottom:0;left:0;right:0;background:rgba(7,16,33,0.97);border-top:1px solid #1e3a5f;display:flex;justify-content:space-around;padding:8px 4px;z-index:9999;backdrop-filter:blur(10px)"><button type="button" onclick="location.href='home_999.html'" style="background:none;border:none;color:#94a3b8;font-size:11px;font-weight:800;cursor:pointer">🏠 ГЛАВНАЯ</button><button type="button" onclick="location.href='home_999.html#duel'" style="background:none;border:none;color:#94a3b8;font-size:11px;font-weight:800;cursor:pointer">⚔️ БИТВА 1v1</button><button type="button" onclick="location.href='home_999.html#clans'" style="background:none;border:none;color:#94a3b8;font-size:11px;font-weight:800;cursor:pointer">🛡️ КЛАНЫ</button><button type="button" onclick="location.href='memory_palace_999.html'" style="background:none;border:none;color:#94a3b8;font-size:11px;font-weight:800;cursor:pointer">🧪 ЛАБОРАТОРИЯ</button><button type="button" onclick="location.href='profile_999.html'" style="background:none;border:none;color:#38bdf8;font-size:11px;font-weight:900;cursor:pointer">👑 ПРОФИЛЬ</button></div><script>
+window.addEventListener('DOMContentLoaded',()=>{
+  const oldBox=document.getElementById('auth-status-687');if(oldBox)oldBox.remove();
+  const idLine=[...document.querySelectorAll('div,p,span')].find(el=>el.children.length<=2&&(el.innerText||'').includes('Боевой ID:'));
+  if(idLine&&!document.getElementById('hero-auth-690')){
+    const bar=document.createElement('div');bar.id='hero-auth-690';
+    bar.style.cssText='margin-top:8px;display:inline-flex;align-items:center;gap:10px;padding:5px 12px;border-radius:9px;background:rgba(15,23,42,0.9);border:1px solid #1e3a5f;font-size:12px;color:#94a3b8';
+    bar.innerHTML='<span>○ Гостевой режим</span><button type="button" onclick="window.openAuthHead&&openAuthHead()" style="background:#0284c7;border:none;color:#fff;padding:3px 10px;border-radius:6px;font-size:11.5px;font-weight:800;cursor:pointer">Войти через Google</button>';
+    idLine.parentNode.appendChild(bar);
+    const t=setInterval(async()=>{
+      if(!window.supabase)return;clearInterval(t);
+      const s=String.fromCharCode(47);
+      const sb=window.supabase.createClient('https:'+s+s+'civmcalromhxxominvve.supabase.co','sb_publishable_NpSdAxNaQhBwFupz5i8nag_QEkxM6Re');
+      const {data:{session}}=await sb.auth.getSession();
+      if(session&&session.user){
+        bar.style.borderColor='rgba(52,211,153,0.5)';
+        bar.innerHTML='<span style="color:#34d399;font-weight:800">● Вы зарегистрированы • Облачный сейф активен</span><span style="font-family:Consolas,monospace;font-size:10.5px;color:#a7f3d0;background:rgba(52,211,153,0.15);padding:2px 7px;border-radius:5px">ЗАЩИЩЕНО</span>';
+      }
+    },250);
+  }
+});
+</script>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+  const checkAuth=setInterval(async()=>{
+    if(!window.supabase)return;clearInterval(checkAuth);
+    const sb=window.supabase.createClient('https://civmcalromhxxominvve.supabase.co','sb_publishable_NpSdAxNaQhBwFupz5i8nag_QEkxM6Re');
+    const {data:{session}}=await sb.auth.getSession();
+    const hasTok=Object.keys(localStorage).some(k=>k.includes('auth-token'));
+    if((session&&session.user)||hasTok){
+      localStorage.setItem('abyss_registered_ok','1');
+      document.querySelectorAll('button').forEach(b=>{if((b.innerText||'').trim()==='Войти'){b.innerText='✔ Вы зарегистрированы';b.style.borderColor='#34d399';b.style.color='#34d399';b.onclick=null;}});
+      const bar=document.getElementById('hero-auth-690');
+      if(bar){bar.style.borderColor='rgba(52,211,153,0.5)';bar.innerHTML='<span style="color:#34d399;font-weight:800">● Вы зарегистрированы • Облачный сейф активен</span><span style="font-family:Consolas,monospace;font-size:10.5px;color:#a7f3d0;background:rgba(52,211,153,0.15);padding:2px 7px;border-radius:5px">ЗАЩИЩЕНО</span>';}
+    }
+  },200);
 });
 </script>
 </body></html>
