@@ -10,7 +10,30 @@
 .obtn{background:#151d36;border:2px solid #243052;color:#fff;padding:16px;border-radius:14px;font-weight:800;font-size:16px;cursor:pointer;transition:0.12s}
 .obtn:hover{border-color:#38bdf8;background:#1c2747}
 @media(max-width:540px){.grid{grid-template-columns:1fr}}
-</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style></head><body>
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important}</style><style id="ew-clean-717">
+#q-text,.q-text,[id*="question"]{white-space:normal!important;word-break:normal!important;max-width:680px;margin:0 auto!important;line-height:1.35!important}
+</style>
+<script>
+window.addEventListener('DOMContentLoaded',()=>{
+  let lastSolved='',stuckTicks=0;
+  setInterval(()=>{
+    const txt=document.body.innerText||'';
+    const m=txt.match(/Решено:\s*(\d+)\s*\/\s*(\d+)/);
+    const hasVerdict=txt.includes('✓ Точно')||txt.includes('Ошибка');
+    if(hasVerdict&&m){
+      const sig=m[1]+'_'+txt.slice(0,220);
+      if(sig===lastSolved){stuckTicks++;}else{lastSolved=sig;stuckTicks=0;}
+      if(stuckTicks>=2){
+        stuckTicks=0;
+        const fns=['nextQuestion','renderQuestion','generateTask','nextTask','loadNext','startRound'];
+        for(const fn of fns){if(typeof window[fn]==='function'){try{window[fn]();return;}catch(e){}}}
+        location.reload();
+      }
+    }else{stuckTicks=0;}
+  },350);
+});
+</script>
+</head><body>
 <div class="top">
   <button type="button" class="nbtn" onclick="location.href='home_999.html'">← На главную</button>
   <span style="font-size:14px;font-weight:800;color:#38bdf8">⚡ Тренировка дня (Уникальный поток)</span>
