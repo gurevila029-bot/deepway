@@ -1,9 +1,1 @@
-﻿{
-  "name": "DEEPWAY 999 IQ — Тренажёр Интеллекта",
-  "short_name": "DEEPWAY 999",
-  "start_url": "./index.html",
-  "display": "standalone",
-  "background_color": "#060811",
-  "theme_color": "#0f1b38",
-  "orientation": "portrait"
-}
+﻿{"name":"DEEPWAY 9999 IQ","short_name":"DEEPWAY","start_url":"https://gurevila029-bot.github.io/deepway/home_999.html","scope":"https://gurevila029-bot.github.io/deepway/","display":"standalone","orientation":"portrait","background_color":"#040a17","theme_color":"#040a17","description":"Нейро-тренажёр интеллекта и рабочей памяти","icons":[{"src":"https://gurevila029-bot.github.io/deepway/icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"https://gurevila029-bot.github.io/deepway/icon-512.png","sizes":"512x512","type":"image/png","purpose":"any maskable"}]}
