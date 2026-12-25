@@ -1,8 +1,1 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "com.neuronix.omega999",
-        "sha256_cert_fingerprints": ["97:34:04:C4:B5:6C:21:02:C5:00:9A:1C:6A:0C:16:AF:59:54:AD:45:DC:93:25:E0:91:66:61:39:94:5F:DC:52"]
-      }
-    }]
+[{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"com.neuronix.omega999","sha256_cert_fingerprints":["97:34:04:C4:B5:6C:21:02:C5:00:9A:1C:6A:0C:16:AF:59:54:AD:45:DC:93:25:E0:91:66:61:39:94:5F:DC:52"]}},{"relation":["delegate_permission/common.handle_all_urls"],"target":{"namespace":"android_app","package_name":"io.github.gurevila029_bot.twa","sha256_cert_fingerprints":["97:34:04:C4:B5:6C:21:02:C5:00:9A:1C:6A:0C:16:AF:59:54:AD:45:DC:93:25:E0:91:66:61:39:94:5F:DC:52"]}}]
