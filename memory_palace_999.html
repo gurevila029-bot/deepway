@@ -1,4 +1,30 @@
-﻿<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>DEEPWAY // ОМЕГА ДВОРЕЦ ПАМЯТИ 5X</title>
+﻿<style id="native-mobile-737">
+*{user-select:none!important;-webkit-user-select:none!important;-webkit-touch-callout:none!important;touch-action:manipulation}
+input,textarea{user-select:text!important;-webkit-user-select:text!important}
+</style>
+<script>
+window.calcRealIQ737=function(){
+  const span=Number(localStorage.getItem('abyss_wm_span')||4);
+  const lvl=Number(localStorage.getItem('abyss_asc_lvl')||1);
+  let rp=100;for(let i=0;i<localStorage.length;i++){const v=localStorage.getItem(localStorage.key(i))||'';const m=v.match(/"rp"\s*:\s*(\d+)/i);if(m&&Number(m[1])>rp)rp=Number(m[1]);}
+  const zMem=(span-6)*0.42,zLvl=(lvl-2)*0.35,zRp=Math.log10(Math.max(100,rp)/100)*1.15;
+  const iq=Math.min(172,Math.max(82,Number((100+15*(zMem+zLvl+zRp)).toFixed(1))));
+  return iq;
+};
+window.addEventListener('DOMContentLoaded',()=>{
+  setInterval(()=>{
+    const iq=window.calcRealIQ737();
+    document.querySelectorAll('div,span,b,p').forEach(el=>{
+      if(el.children.length<=1){
+        const t=(el.innerText||'');
+        if(t.includes('100.55 IQ'))el.innerText=t.replace('100.55 IQ',iq+' IQ');
+        if(t.trim()==='100.0')el.innerText=iq.toFixed(1);
+      }
+    });
+  },300);
+});
+</script>
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0"><title>DEEPWAY // ОМЕГА ДВОРЕЦ ПАМЯТИ 5X</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#03050c;color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;padding-bottom:84px}

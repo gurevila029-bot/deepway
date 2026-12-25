@@ -1,4 +1,30 @@
-﻿<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#040a17"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("pwa_sw.js");</script>
+﻿<style id="native-mobile-737">
+*{user-select:none!important;-webkit-user-select:none!important;-webkit-touch-callout:none!important;touch-action:manipulation}
+input,textarea{user-select:text!important;-webkit-user-select:text!important}
+</style>
+<script>
+window.calcRealIQ737=function(){
+  const span=Number(localStorage.getItem('abyss_wm_span')||4);
+  const lvl=Number(localStorage.getItem('abyss_asc_lvl')||1);
+  let rp=100;for(let i=0;i<localStorage.length;i++){const v=localStorage.getItem(localStorage.key(i))||'';const m=v.match(/"rp"\s*:\s*(\d+)/i);if(m&&Number(m[1])>rp)rp=Number(m[1]);}
+  const zMem=(span-6)*0.42,zLvl=(lvl-2)*0.35,zRp=Math.log10(Math.max(100,rp)/100)*1.15;
+  const iq=Math.min(172,Math.max(82,Number((100+15*(zMem+zLvl+zRp)).toFixed(1))));
+  return iq;
+};
+window.addEventListener('DOMContentLoaded',()=>{
+  setInterval(()=>{
+    const iq=window.calcRealIQ737();
+    document.querySelectorAll('div,span,b,p').forEach(el=>{
+      if(el.children.length<=1){
+        const t=(el.innerText||'');
+        if(t.includes('100.55 IQ'))el.innerText=t.replace('100.55 IQ',iq+' IQ');
+        if(t.trim()==='100.0')el.innerText=iq.toFixed(1);
+      }
+    });
+  },300);
+});
+</script>
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#040a17"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("pwa_sw.js");</script>
 <button type="button" id="b89-solo" onclick="openArchMatrix89()" style="display:none;position:fixed;bottom:16px;right:16px;z-index:9999999;background:#0f172a;border:1.5px solid #fde047;color:#fde047;padding:10px 16px;border-radius:12px;font-size:12.5px;font-weight:900;cursor:pointer;box-shadow:0 0 20px rgba(253,224,71,0.3)">🧬 Матрица 89 Ядер</button><script src="arch89.js"></script><script>localStorage.setItem("abyss_arch_999","1");setInterval(()=>{const b=document.getElementById("b89-solo");if(b)b.style.display=(document.body&&document.body.classList.contains("arch-mode"))||localStorage.getItem("abyss_arch_999")==="1"?"block":"none";},300);</script>
 <!DOCTYPE html><html lang="ru"><head><script>
 (function(){
