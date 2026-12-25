@@ -1,4 +1,5 @@
-﻿<button type="button" id="b89-solo" onclick="openArchMatrix89()" style="display:none;position:fixed;bottom:16px;right:16px;z-index:9999999;background:#0f172a;border:1.5px solid #fde047;color:#fde047;padding:10px 16px;border-radius:12px;font-size:12.5px;font-weight:900;cursor:pointer;box-shadow:0 0 20px rgba(253,224,71,0.3)">🧬 Матрица 89 Ядер</button><script src="arch89.js"></script><script>localStorage.setItem("abyss_arch_999","1");setInterval(()=>{const b=document.getElementById("b89-solo");if(b)b.style.display=(document.body&&document.body.classList.contains("arch-mode"))||localStorage.getItem("abyss_arch_999")==="1"?"block":"none";},300);</script>
+﻿<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#040a17"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("pwa_sw.js");</script>
+<button type="button" id="b89-solo" onclick="openArchMatrix89()" style="display:none;position:fixed;bottom:16px;right:16px;z-index:9999999;background:#0f172a;border:1.5px solid #fde047;color:#fde047;padding:10px 16px;border-radius:12px;font-size:12.5px;font-weight:900;cursor:pointer;box-shadow:0 0 20px rgba(253,224,71,0.3)">🧬 Матрица 89 Ядер</button><script src="arch89.js"></script><script>localStorage.setItem("abyss_arch_999","1");setInterval(()=>{const b=document.getElementById("b89-solo");if(b)b.style.display=(document.body&&document.body.classList.contains("arch-mode"))||localStorage.getItem("abyss_arch_999")==="1"?"block":"none";},300);</script>
 <!DOCTYPE html><html lang="ru"><head><script>
 (function(){
   if('serviceWorker' in navigator){navigator.serviceWorker.getRegistrations().then(rs=>rs.forEach(r=>r.unregister()));}
@@ -103,24 +104,7 @@ body{margin:0;background:#060811;color:#f8fafc;font-family:-apple-system,BlinkMa
 .u-d2{transform-origin:24px 24px;animation:dnaPulse 2.2s 0.45s infinite ease-in-out}
 .u-d3{transform-origin:24px 34px;animation:dnaPulse 2.2s 0.9s infinite ease-in-out}
 @media(max-width:600px){.tiles{grid-template-columns:1fr}.mini-grid{grid-template-columns:repeat(2,1fr)}.hero h1{font-size:21px}}
-</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important;height:0!important;overflow:hidden!important}</style><link rel="manifest" href="manifest.json"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="theme-color" content="#0f1b38"><style id="native-3col-697">
-@media(min-width:960px){
-  aside,nav[class*="side"],div[class*="sidebar"],div[class*="left-panel"],div[class*="right-panel"]{display:flex!important;visibility:visible!important;opacity:1!important}
-}
-body:not(.arch-mode) [data-arch-only="1"]{display:none!important}
-</style>
-<style id="hide-pult-716">
-body:not(.arch-mode) button[onclick*="omega"],
-body:not(.arch-mode) [id*="pult"],
-body:not(.arch-mode) [class*="pult"]{display:none!important}
-</style>
-<script>
-window.addEventListener('DOMContentLoaded',()=>{
-  const hide=()=>{const isArch=document.body.classList.contains('arch-mode');document.querySelectorAll('button,div,span').forEach(el=>{if(el.children.length<=1&&(el.innerText||'').trim()==='Пульт'){el.style.display=isArch?'':'none';}});};
-  hide();setInterval(hide,400);
-});
-</script>
-</head><body><script>if(new URLSearchParams(location.search).get("duel"))location.href="duel_arena_999.html"+location.search;</script>
+</style><style>#unified-brain-bar-125,div[id*="brain-bar"],body>button:first-of-type{display:none!important;height:0!important;overflow:hidden!important}</style></head><body><script>if(new URLSearchParams(location.search).get("duel"))location.href="duel_arena_999.html"+location.search;</script>
 
 <div class="header">
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
