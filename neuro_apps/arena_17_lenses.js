@@ -85,6 +85,6 @@ function mountArena17(){
   }
   render();if(trg)host.insertBefore(hud,trg);else host.appendChild(hud);
 }
-setInterval(mountArena17,200);
+setInterval(mountArena17, 1500);
 
 })();

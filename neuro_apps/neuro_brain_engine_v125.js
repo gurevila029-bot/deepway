@@ -617,7 +617,7 @@ window.addEventListener('DOMContentLoaded', function() {
   const origRAF = window.requestAnimationFrame;
   window.requestAnimationFrame = function(cb) {
     if (window.__abyssPaused || document.hidden) {
-      return setTimeout(() => origRAF(cb), 250);
+      return setTimeout(() => origRAF(cb), 1500);
     }
     return origRAF(cb);
   };
@@ -713,7 +713,7 @@ window.addEventListener('DOMContentLoaded', function() {
   };
 
   window.addEventListener('DOMContentLoaded', renderModBadge);
-  setTimeout(renderModBadge, 200);
+  setTimeout(renderModBadge, 1500);
 })();
 
 // === ОБНОВЛЕНИЕ #319: Движок Анти-Стагнации (непрерывное усложнение во всех модулях) ===
@@ -757,7 +757,7 @@ window.addEventListener('DOMContentLoaded', function() {
   };
 
   window.addEventListener('DOMContentLoaded', drawStagBar);
-  setTimeout(drawStagBar, 250);
+  setTimeout(drawStagBar, 1500);
 })();
 
 // === ОБНОВЛЕНИЕ #320: Визуальный индикатор постоянного роста во всех модулях ===
@@ -1231,7 +1231,7 @@ window.addEventListener('DOMContentLoaded', function() {
   };
 
   window.addEventListener('DOMContentLoaded', renderLeagueHud);
-  setTimeout(renderLeagueHud, 200);
+  setTimeout(renderLeagueHud, 1500);
 })();
 // === ОБНОВЛЕНИЕ #346: СЕМАНТИЧЕСКИЙ СТРАЖ 1000X (Раскладка + Энтропия + Био-граммы) ===
 (function(){
@@ -1682,7 +1682,7 @@ window.addEventListener('DOMContentLoaded', function() {
     };
     document.body.appendChild(btn);
     applyLang();
-    setTimeout(applyLang, 250);
+    setTimeout(applyLang, 1500);
   });
 })();
 
@@ -1817,7 +1817,7 @@ window.addEventListener('DOMContentLoaded', function() {
       const b = document.getElementById('unified-brain-bar-125');
       if (b && location.pathname.includes('home_999')) b.remove();
     };
-    hideOldBar(); setTimeout(hideOldBar, 150);
+    hideOldBar(); setTimeout(hideOldBar, 1500);
 
     const cPop = document.getElementById('combo-pop-355');
     if (cPop) { cPop.style.top = '54px'; cPop.style.right = '14px'; cPop.style.fontSize = '13px'; }
@@ -3370,7 +3370,7 @@ window.addEventListener('keydown', e => {
         else el.remove();
       }
     });
-  }, 200);
+  }, 1500);
 })();
 // === ОБНОВЛЕНИЕ #519: Детектор Пика Мозга + Эффект Зейгарник ===
 (function(){
@@ -3581,7 +3581,7 @@ window.getOptimalDifficultyTier = function() {
         el.style.display = 'none';
       }
     });
-  }, 150);
+  }, 1500);
 })();
 // === ОБНОВЛЕНИЕ #529: Сквозной Калибратор Сложности + 90-сек Ментальный Разгон (2X RP) ===
 (function(){
@@ -4001,7 +4001,7 @@ window.getOptimalDifficultyTier = function() {
     const isTaskPage = !/home_999|index|profile_999/i.test(location.pathname);
     const modalOpen = document.getElementById('warmup-mod-529')?.style.display === 'flex';
     document.body.classList.toggle('in-deep-solve', isTaskPage || modalOpen);
-  }, 250);
+  }, 1500);
 })();
 
 // === ОБНОВЛЕНИЕ #545: НЕЙРО-СЛОВАРЬ С ВЕРИФИКАЦИЕЙ ЧЕРЕЗ ЭНЦИКЛОПЕДИЮ ===

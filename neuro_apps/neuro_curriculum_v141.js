@@ -148,7 +148,7 @@
       b.onmousedown = function(e){ e.preventDefault(); e.stopPropagation(); location.href = item.url; };
       container.insertBefore(b, row);
     });
-  }, 250);
+  }, 1500);
 })();
 
 
