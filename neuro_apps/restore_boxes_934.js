@@ -52,3 +52,24 @@
   setTimeout(rebuildCenter, 120);
   setTimeout(rebuildCenter, 550);
 })();
+(function(){
+  function finalPolish939(){
+    var hub = document.getElementById("clean-hub-938");
+    if(hub){
+      hub.querySelectorAll(".m99-tag").forEach(function(e){ e.remove(); });
+    }
+    var rp = Number(localStorage.getItem("omega_earned_rp") || 0);
+    var cl = JSON.parse(localStorage.getItem("omega_road_cleared_928") || "[]").length;
+    var srs = JSON.parse(localStorage.getItem("omega_srs_queue_897") || "[]").filter(function(x){ return x.due <= Date.now() && x.st < 5; }).length;
+    document.querySelectorAll("div,span").forEach(function(el){
+      if(el.children.length <= 2 && el.offsetHeight < 42){
+        var t = (el.innerText || "").trim();
+        if(t.indexOf("ANTICHRIST") !== -1) el.innerText = "1. Личный рейтинг • " + rp + " RP";
+        if(t.indexOf("ShadowMind") !== -1) el.innerText = "2. Пройдено уровней Карты • " + cl + " / 6";
+        if(t.indexOf("Vector99") !== -1) el.innerText = "3. Эббингауз к повтору • " + srs;
+      }
+    });
+  }
+  setTimeout(finalPolish939, 180);
+  setTimeout(finalPolish939, 750);
+})();
