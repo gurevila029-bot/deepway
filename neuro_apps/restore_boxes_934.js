@@ -1,1 +1,28 @@
-﻿(function(){const origRemove=Element.prototype.remove;Element.prototype.remove=function(){if(this.tagName==="STYLE"){return;}return origRemove.apply(this,arguments);};function paint()[document.querySelectorAll(".m99-tag").forEach(sp=>{const p=(sp.parentElement&&sp.parentElement.innerText)||"";if(!/\u041f\u0440\u043e\u0444\u0430\u0439\u043b\u0435\u0440|\u0425\u0440\u043e\u043d\u043e|\u042d\u043a\u0437\u043e\u043a|\u0424\u0435\u0439\u043d\u043c\u0430|\u0414\u0432\u043e\u0440\u0435\u0446|\u0410\u0440\u0435\u043d\u0430/.test(p))sp.remove();});const inp=Array.from(document.querySelectorAll("input")).find(i=>(i.placeholder||"").includes("\u0411\u044b\u0441\u0442\u0440\u044b\u0439 \u043f\u043e\u0438\u0441\u043a"));if(!inp)return;const col=inp.closest("div").parentNode;Array.from(col.children).forEach(ch=>{const tx=ch.innerText||"";if(tx.includes("\u041f\u041b\u0410\u041d \u0414\u041d\u042f"))ch.style.cssText="background:#081226 !important;border:1.5px solid #1e3a5f !important;border-radius:16px !important;padding:14px 18px !important;margin-top:12px !important;line-height:1.7 !important";if(tx.includes("\u041a\u041e\u041c\u0410\u041d\u0414\u041d\u042b\u0419 \u0426\u0415\u041d\u0422\u0420"))ch.style.cssText="background:#121024 !important;border:1.5px solid #854d0d !important;border-radius:16px !important;padding:14px 18px !important;margin-top:12px !important;line-height:1.65 !important";});}setInterval(paint,300);})();
+﻿(function(){
+  function lockCards(){
+    document.querySelectorAll(".m99-tag").forEach(function(sp){
+      var p = (sp.parentElement && sp.parentElement.innerText) || "";
+      if(!/Профайлер 15\/15|Хроно-Реактор Речи|Экзокортекс \+ Голос|Симулятор Фейнмана|Дворец Памяти|Арена 17 Мышления/.test(p)) sp.remove();
+    });
+    var divs = document.querySelectorAll("div");
+    for(var i=0; i<divs.length; i++){
+      var el = divs[i];
+      var tx = el.innerText || "";
+      if(tx.indexOf("ПЛАН ДНЯ НА 5 МИНУТ") === 0 && el.offsetHeight > 80 && el.offsetHeight < 350){
+        el.style.setProperty("background", "linear-gradient(145deg,#081226,#040814)", "important");
+        el.style.setProperty("border", "1.5px solid #1e3a5f", "important");
+        el.style.setProperty("border-radius", "16px", "important");
+        el.style.setProperty("padding", "14px 18px", "important");
+        el.style.setProperty("margin-top", "12px", "important");
+      }
+      if(tx.indexOf("КОМАНДНЫЙ ЦЕНТР АРХИТЕКТОРА") !== -1 && tx.indexOf("Пробить Ядро") !== -1 && el.offsetHeight > 120 && el.offsetHeight < 420){
+        el.style.setProperty("background", "linear-gradient(145deg,#121024,#060814)", "important");
+        el.style.setProperty("border", "1.5px solid #854d0d", "important");
+        el.style.setProperty("border-radius", "16px", "important");
+        el.style.setProperty("padding", "14px 18px", "important");
+        el.style.setProperty("margin-top", "12px", "important");
+      }
+    }
+  }
+  setInterval(lockCards, 200);
+})();
